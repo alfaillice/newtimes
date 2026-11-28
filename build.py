@@ -584,6 +584,14 @@ def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> Non
             art.fotos_extra.append(f)
 
 
+def _blanco_y_negro(datos: bytes) -> bool:
+    """Foto sin color (o casi): se descarta, salvo que la noticia la marque como histórica."""
+    from PIL import Image
+    im = Image.open(BytesIO(datos)).convert("RGB").resize((64, 64))
+    px = list(im.getdata())
+    return sum(max(p) - min(p) for p in px) / len(px) < 10
+
+
 def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos: list) -> dict | None:
     """Descarga (una sola vez) y optimiza una imagen. Se sirve siempre desde la web propia."""
     try:
@@ -613,6 +621,8 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
                 datos = (RAIZ / "static" / origen.lstrip("/")).read_bytes()
             Image.open(BytesIO(datos)).verify()
             original.write_bytes(datos)
+        if not img.get("historica") and _blanco_y_negro(original.read_bytes()):
+            raise ValueError("imagen en blanco y negro")
         destino = salida / "img" / "n"
         destino.mkdir(parents=True, exist_ok=True)
         tamanos = {}
@@ -634,6 +644,7 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
             "autor": img.get("autor"), "licencia": (LICENSES_EN if art.edicion == "en" else LICENCIAS).get(img["licencia"], img["licencia"]),
             "licencia_url": img.get("licencia_url") or "", "fuente": img.get("fuente") or "",
             "original": original,
+            "archivo": str(img.get("archivo_commons") or origen),
         }
     except Exception as e:  # noqa: BLE001 — sin foto se usa la cubierta tipográfica
         avisos.append(f"{art.ruta_fuente}: no se pudo preparar la imagen ({e})")
@@ -839,11 +850,19 @@ class Constructor:
         base_ctx["ultima_hora"] = articulos[0] if articulos and articulos[0].fecha >= self.ahora - timedelta(hours=2) else None
         cache_og = RAIZ / ".cache" / "og"
         hoy_local = self.ahora.date()
+        fotos_vistas: set = set()
         for a in articulos:
             # En portada y listas, la hora sola solo vale para lo de hoy; lo anterior lleva la fecha
             a.de_hoy = a.fecha.date() == hoy_local
             a.actualizada = bool(a.actualizado and a.actualizado > a.fecha + timedelta(minutes=10))
             preparar_foto(a, self.salida, RAIZ / ".cache" / "img", self.avisos)
+            # Una misma foto no se repite: se queda en la noticia más reciente (la lista va de más a menos reciente)
+            if a.foto:
+                if a.foto["archivo"] in fotos_vistas:
+                    self.avisos.append(f"{a.ruta_fuente}: foto repetida en otra noticia más reciente; se muestra sin foto")
+                    a.foto = None
+                else:
+                    fotos_vistas.add(a.foto["archivo"])
             a.og = generar_og(a, self.salida, cache_og)
 
         ultimo = articulos[0].fecha if articulos else self.ahora

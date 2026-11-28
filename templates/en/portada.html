@@ -103,7 +103,6 @@
     <span class="bloque__velo" aria-hidden="true"></span>
     <h2 id="bloque-{{ s.slug }}" class="bloque__titulo bloque__banner-titulo">{{ s.nombre }}</h2>
   </a>
-  {% if banner and creditos.get(banner) %}{% set c = creditos[banner] %}<p class="bloque__credito">Foto: {{ c.autor }} ({{ c.licencia }}), <a href="{{ c.url }}" rel="noopener">Wikimedia Commons</a></p>{% endif %}
   <div class="rejilla-tienda">
     {% for a in lista %}
     {{ tarjeta(a, pre, con_cubierta=true, con_entradilla=false, seccion=false, grande=false) }}

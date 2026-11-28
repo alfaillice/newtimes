@@ -561,9 +561,9 @@ html { scroll-padding-top: 4rem; }
 
 /* Portada de escritorio por secciones: banner fotográfico y rejilla de noticias con imagen (28/11) */
 .bloque--tienda { border-top: 0; padding-top: 0; margin-top: 2.25rem; }
-.bloque__banner { position: relative; display: flex; align-items: flex-end; min-height: 8.5rem; border-radius: 6px; overflow: hidden; background: #2a2a2a center / cover no-repeat; text-decoration: none; }
+.bloque__banner { position: relative; display: flex; align-items: flex-end; min-height: 5rem; border-radius: 6px; overflow: hidden; background: #2a2a2a center / cover no-repeat; text-decoration: none; }
 .bloque__velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .72) 0%, rgb(0 0 0 / .25) 70%, rgb(0 0 0 / .1) 100%); }
-.bloque__banner-titulo { position: relative; margin: 0; padding: 1rem 1.25rem; color: #fff; }
+.bloque__banner-titulo { position: relative; margin: 0; padding: .8rem 1.25rem; color: #fff; }
 .bloque__credito { margin: .3rem 0 0; font-size: .7rem; text-align: right; }
 .bloque__pie { margin: .9rem 0 0; text-align: right; }
 .rejilla-tienda { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem .9rem; margin-top: 1rem; }
