@@ -589,7 +589,7 @@ def _buscar_og(url: str) -> str:
         if not m:
             return ""
         absoluta = urljoin(url, html.unescape(m.group(1)).strip())
-        if urlparse(absoluta).scheme != "https" or re.search(r"logo|default|placeholder|sprite|avatar|opengraph|generic|share-?image", absoluta, re.I):
+        if urlparse(absoluta).scheme != "https" or re.search(r"(?:^|[/_.-])(logo|placeholder|sprite|avatar|opengraph|generic|default-?(?:og|share|image))(?:[/_.-]|$)", absoluta, re.I):
             return ""
         return absoluta
     except Exception:  # noqa: BLE001 — una fuente que no responde no bloquea la portada
@@ -673,6 +673,15 @@ def _blanco_y_negro(datos: bytes) -> bool:
     return sum(max(p) - min(p) for p in px) / len(px) < 10
 
 
+def _es_imagen(datos: bytes) -> bool:
+    from PIL import Image
+    try:
+        Image.open(BytesIO(datos)).verify()
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
 def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos: list) -> dict | None:
     """Descarga (una sola vez) y optimiza una imagen. Se sirve siempre desde la web propia."""
     try:
@@ -696,6 +705,14 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
                 pet = urllib.request.Request(str(img["url"]), headers=AGENTE_CABECERA)
                 with urllib.request.urlopen(pet, timeout=20) as r:
                     datos = r.read(25 * 1024 * 1024 + 1)
+                if not _es_imagen(datos):
+                    # Se ha pegado la página de una noticia: se usa su imagen principal
+                    pagina_og = _buscar_og(str(img["url"]))
+                    if not pagina_og:
+                        raise ValueError("la URL no es una imagen ni tiene imagen principal")
+                    pet = urllib.request.Request(pagina_og, headers=AGENTE_CABECERA)
+                    with urllib.request.urlopen(pet, timeout=20) as r:
+                        datos = r.read(25 * 1024 * 1024 + 1)
                 if len(datos) > 25 * 1024 * 1024:
                     raise ValueError("imagen de más de 25 MB")
             else:
