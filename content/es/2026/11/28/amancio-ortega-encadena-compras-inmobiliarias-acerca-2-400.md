@@ -11,11 +11,9 @@ etiquetas:
 - Pontegadea
 - Inditex
 imagen:
-  buscar:
-  - Amancio Ortega
-  - Amancio Ortega Inditex
   alt: Retrato del fundador de Inditex, Amancio Ortega
   pie: Imagen de archivo de Amancio Ortega, fundador de Inditex.
+  url: https://i.blogs.es/578c2f/amancio-ortega-inditex/500_333.jpeg
 fuentes:
 - medio: ABC
   titulo: Amancio Ortega cerrará 2026 con más de 2.400 millones en compras inmobiliarias
