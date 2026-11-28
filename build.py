@@ -17,6 +17,7 @@ import html
 import json
 import math
 import os
+import random
 import re
 from collections import Counter
 import shutil
@@ -651,6 +652,83 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
         return None
 
 
+def _mezcla(c1, c2, t):
+    return tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3))
+
+
+def generar_imagen_articulo(art: Articulo, salida: Path, cache: Path) -> dict | None:
+    """Imagen gráfica única para las noticias sin foto: composición abstracta en el color de la sección.
+    No es una fotografía; por eso se indica como imagen generada por ordenador."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return None
+    rng = random.Random(int(hashlib.sha1(f"{art.titulo}|{art.fecha_iso}".encode()).hexdigest()[:12], 16))
+    c = art.seccion["color"].lstrip("#")
+    base = tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+    oscuro, claro = _mezcla(base, (0, 0, 0), 0.55), _mezcla(base, (255, 255, 255), 0.25)
+    W, H = 1200, 800
+    fondo = Image.new("RGB", (W, H))
+    d0 = ImageDraw.Draw(fondo)
+    for y in range(H):
+        d0.line([(0, y), (W, y)], fill=_mezcla(claro, oscuro, y / H))
+    capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    blanco = (255, 255, 255)
+    for _ in range(rng.randint(4, 7)):
+        forma = rng.choice(("disco", "anillo", "franjas", "puntos", "arcos"))
+        alfa = rng.randint(35, 110)
+        x, y = rng.randint(0, W), rng.randint(0, H)
+        if forma == "disco":
+            r = rng.randint(90, 330)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=blanco + (alfa // 2,))
+        elif forma == "anillo":
+            r = rng.randint(80, 300)
+            d.ellipse([x - r, y - r, x + r, y + r], outline=blanco + (alfa,), width=rng.randint(6, 18))
+        elif forma == "franjas":
+            inclinacion = rng.uniform(-0.6, 0.6)
+            ancho = rng.randint(30, 120)
+            x0 = rng.randint(-200, W)
+            for k in range(rng.randint(2, 4)):
+                xk = x0 + k * (ancho + rng.randint(20, 60))
+                d.polygon([(xk, 0), (xk + ancho, 0), (xk + ancho + H * inclinacion, H), (xk + H * inclinacion, H)],
+                          fill=blanco + (alfa // 3,))
+        elif forma == "puntos":
+            paso = rng.randint(34, 60)
+            for px in range(rng.randint(0, W // 2), W, paso):
+                for py in range(rng.randint(0, H // 2), H, paso):
+                    d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=blanco + (alfa,))
+        else:
+            r = rng.randint(120, 360)
+            inicio = rng.randint(0, 270)
+            d.arc([x - r, y - r, x + r, y + r], start=inicio, end=inicio + rng.randint(60, 200),
+                  fill=blanco + (alfa,), width=rng.randint(4, 12))
+    im = Image.alpha_composite(fondo.convert("RGBA"), capa).convert("RGB")
+    clave = hashlib.sha1(f"gen|{art.titulo}|{art.fecha_iso}".encode()).hexdigest()[:16]
+    cache.mkdir(parents=True, exist_ok=True)
+    original = cache / f"{clave}.orig"
+    im.save(original, "JPEG", quality=85)
+    destino = salida / "img" / "n"
+    destino.mkdir(parents=True, exist_ok=True)
+    tamanos = {}
+    for ancho in (1200, 640):
+        f = destino / f"{clave}-{ancho}.jpg"
+        en_cache = cache / f.name
+        if not en_cache.exists():
+            copia = im if ancho == 1200 else im.resize((640, round(640 * H / W)), Image.LANCZOS)
+            copia.save(en_cache, "JPEG", quality=82, optimize=True, progressive=True)
+        shutil.copyfile(en_cache, f)
+        with Image.open(en_cache) as hecho:
+            tamanos[ancho] = hecho.size
+    return {
+        "src": f"/img/n/{clave}-1200.jpg", "src_peq": f"/img/n/{clave}-640.jpg",
+        "ancho": tamanos[1200][0], "alto": tamanos[1200][1],
+        "alt": f"Ilustración gráfica de la sección {art.seccion['nombre']}", "pie": "",
+        "autor": "NewTimes.news", "licencia": "imagen generada por ordenador", "licencia_url": "", "fuente": "",
+        "original": original, "archivo": f"generada:{clave}",
+    }
+
+
 # ---------------------------------------------------------------- imágenes para compartir
 
 def generar_og(art: Articulo, salida: Path, cache: Path) -> str:
@@ -863,6 +941,8 @@ class Constructor:
                     a.foto = None
                 else:
                     fotos_vistas.add(a.foto["archivo"])
+            if not a.foto:
+                a.foto = generar_imagen_articulo(a, self.salida, RAIZ / ".cache" / "img")
             a.og = generar_og(a, self.salida, cache_og)
 
         ultimo = articulos[0].fecha if articulos else self.ahora
@@ -880,8 +960,10 @@ class Constructor:
             horas.setdefault((a.fecha.date(), a.fecha.hour), []).append(a)
         bloques = []
         mapa_banner = BANNER_EN if codigo == "en" else BANNER_ES
+        # «Lo último» y las categorías no repiten noticias: lo último va primero y las categorías siguen con lo anterior
+        vistas_portada = {id(a) for a in resto[:12]}
         for s in ed["secciones"]:
-            lista = [a for a in por_seccion[s["slug"]] if a not in destacados][:PORTADA_POR_SECCION]
+            lista = [a for a in por_seccion[s["slug"]] if a not in destacados and id(a) not in vistas_portada][:PORTADA_POR_SECCION]
             if lista:
                 bloques.append((s, lista, mapa_banner.get(s["slug"])))
         ruta_creditos = RAIZ / "static/img/banners/creditos.json"
