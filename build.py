@@ -25,7 +25,7 @@ import sys
 import unicodedata
 import urllib.request
 from io import BytesIO
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from email.utils import format_datetime
@@ -573,6 +573,81 @@ def _elegir_commons(paginas: list, exacto: bool) -> dict | None:
     return None
 
 
+def _buscar_og(url: str) -> str:
+    """Imagen principal (og:image o twitter:image) de una página de fuente. Vacío si no hay o falla."""
+    try:
+        pet = urllib.request.Request(url, headers=AGENTE_CABECERA)
+        with urllib.request.urlopen(pet, timeout=8) as r:
+            texto = r.read(400 * 1024).decode("utf-8", "ignore")
+        m = (re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']', texto, re.I)
+             or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\']', texto, re.I))
+        if not m:
+            return ""
+        absoluta = urljoin(url, html.unescape(m.group(1)).strip())
+        if urlparse(absoluta).scheme != "https" or re.search(r"logo|default|placeholder|sprite|avatar|opengraph|generic|share-?image", absoluta, re.I):
+            return ""
+        return absoluta
+    except Exception:  # noqa: BLE001 — una fuente que no responde no bloquea la portada
+        return ""
+
+
+_OG: dict | None = None
+
+
+def og_de(url: str, cache: Path) -> str:
+    """Imagen de la fuente (og:image) para una URL, con caché en cache/img/og.json; se consulta solo si hace falta."""
+    global _OG
+    cache.mkdir(parents=True, exist_ok=True)
+    registro = cache / "og.json"
+    if _OG is None:
+        _OG = json.loads(registro.read_text(encoding="utf-8")) if registro.exists() else {}
+    if url not in _OG:
+        _OG[url] = _buscar_og(url)
+        registro.write_text(json.dumps(_OG, ensure_ascii=False), encoding="utf-8")
+    return _OG[url]
+
+
+def imagen_de_video(art: Articulo, salida: Path, cache: Path, avisos: list) -> dict | None:
+    """Miniatura del vídeo de YouTube de la noticia (preferente si existe)."""
+    vid = (art.video or {}).get("id")
+    if not vid:
+        return None
+    img = {"url": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "autor": str(art.video.get("autor") or "YouTube"),
+           "licencia": "video-oficial", "alt": str(art.video.get("titulo") or art.titulo), "minimo": 300}
+    return _preparar_imagen(art, img, salida, cache, avisos)
+
+
+def completar_imagenes(a: Articulo, salida: Path, cache: Path, avisos: list, vistas: set) -> None:
+    """Hasta dos imágenes por noticia, sin repetir ninguna en otra noticia.
+    Orden: las propias de la noticia y después la imagen principal de cada fuente (og:image)."""
+    extras = []
+    for f in a.fotos_extra:
+        if f["archivo"] not in vistas:
+            vistas.add(f["archivo"])
+            extras.append(f)
+    a.fotos_extra = extras
+    if a.foto is None and a.fotos_extra:
+        a.foto = a.fotos_extra.pop(0)
+    es_en = "/en/" in str(a.ruta_fuente)
+    for f in a.fuentes:
+        if a.foto is not None and a.fotos_extra:
+            break
+        url = str(f.get("url", ""))
+        og = og_de(url, cache) if url.startswith("https://") else ""
+        if not og:
+            continue
+        foto = _preparar_imagen(a, {"url": og, "autor": str(f.get("medio") or "Fuente"),
+                                    "licencia": "source image" if es_en else "imagen de la fuente",
+                                    "alt": a.titulo, "minimo": 600}, salida, cache, avisos)
+        if not foto or foto["archivo"] in vistas:
+            continue
+        vistas.add(foto["archivo"])
+        if a.foto is None:
+            a.foto = foto
+        else:
+            a.fotos_extra.append(foto)
+
+
 def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> None:
     """Prepara la foto principal y las adicionales, sin repetir la misma imagen."""
     art.foto = _preparar_imagen(art, art.imagen, salida, cache, avisos) if art.imagen else None
@@ -621,6 +696,8 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
             else:
                 datos = (RAIZ / "static" / origen.lstrip("/")).read_bytes()
             Image.open(BytesIO(datos)).verify()
+            if img.get("minimo") and Image.open(BytesIO(datos)).size[0] < img["minimo"]:
+                raise ValueError("imagen demasiado pequeña")
             original.write_bytes(datos)
         if not img.get("historica") and _blanco_y_negro(original.read_bytes()):
             raise ValueError("imagen en blanco y negro")
@@ -677,7 +754,7 @@ def generar_imagen_articulo(art: Articulo, salida: Path, cache: Path) -> dict | 
     blanco = (255, 255, 255)
     for _ in range(rng.randint(4, 7)):
         forma = rng.choice(("disco", "anillo", "franjas", "puntos", "arcos"))
-        alfa = rng.randint(35, 110)
+        alfa = rng.randint(120, 230)
         x, y = rng.randint(0, W), rng.randint(0, H)
         if forma == "disco":
             r = rng.randint(90, 330)
@@ -692,7 +769,7 @@ def generar_imagen_articulo(art: Articulo, salida: Path, cache: Path) -> dict | 
             for k in range(rng.randint(2, 4)):
                 xk = x0 + k * (ancho + rng.randint(20, 60))
                 d.polygon([(xk, 0), (xk + ancho, 0), (xk + ancho + H * inclinacion, H), (xk + H * inclinacion, H)],
-                          fill=blanco + (alfa // 3,))
+                          fill=blanco + (alfa // 2,))
         elif forma == "puntos":
             paso = rng.randint(34, 60)
             for px in range(rng.randint(0, W // 2), W, paso):
@@ -941,8 +1018,15 @@ class Constructor:
                     a.foto = None
                 else:
                     fotos_vistas.add(a.foto["archivo"])
-            if not a.foto:
-                a.foto = generar_imagen_articulo(a, self.salida, RAIZ / ".cache" / "img")
+            if a.video:
+                vf = imagen_de_video(a, self.salida, RAIZ / ".cache" / "img", self.avisos)
+                if vf and vf["archivo"] not in fotos_vistas:
+                    if a.foto:
+                        fotos_vistas.discard(a.foto["archivo"])
+                        a.fotos_extra.insert(0, a.foto)
+                    a.foto = vf
+                    fotos_vistas.add(vf["archivo"])
+            completar_imagenes(a, self.salida, RAIZ / ".cache" / "img", self.avisos, fotos_vistas)
             a.og = generar_og(a, self.salida, cache_og)
 
         ultimo = articulos[0].fecha if articulos else self.ahora
