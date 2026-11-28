@@ -14,7 +14,7 @@ etiquetas:
 imagen:
   alt: Vista del puerto de Cartagena
   pie: Imagen de archivo del puerto de Cartagena.
-  url: https://www.eldiario.es/murcia/gobierno-murcia-pedira-justicia-medidas-cautelarisimas-impedir-buque-naufragado-llegue-cartagena_1_13701200.html
+  url: https://static.eldiario.es/clip/40c1a2a1-4d1d-4082-9bab-b41a29ccb987_16-9-discover-aspect-ratio_50p_0.webp
 fuentes:
 - medio: El Confidencial
   titulo: Murcia pedirá a la Justicia que se revoque el traslado del Med Emre a Cartagena que ya está en camino
