@@ -12,12 +12,9 @@ etiquetas:
 - accidente marítimo
 - Ibiza
 imagen:
-  buscar:
-  - Cartagena port Escombreras
-  - Cartagena harbour
-  - Cartagena Spain port
   alt: Vista del puerto de Cartagena
   pie: Imagen de archivo del puerto de Cartagena.
+  url: https://www.eldiario.es/murcia/gobierno-murcia-pedira-justicia-medidas-cautelarisimas-impedir-buque-naufragado-llegue-cartagena_1_13701200.html
 fuentes:
 - medio: El Confidencial
   titulo: Murcia pedirá a la Justicia que se revoque el traslado del Med Emre a Cartagena que ya está en camino
