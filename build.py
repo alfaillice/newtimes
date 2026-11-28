@@ -309,6 +309,11 @@ def comprobar_imagen(imagen, cfg: dict) -> None:
         if not imagen.get("alt"):
             raise ValueError("la imagen necesita 'alt' (descripción de lo que se ve)")
         return  # autor y licencia se toman de Commons al construir
+    if imagen.get("url"):
+        u = urlparse(str(imagen["url"]))
+        if u.scheme != "https" or not u.hostname:
+            raise ValueError("la URL de la imagen tiene que empezar por https://")
+        return  # URL directa: no exige autor, licencia ni fuente
     lic = str(imagen.get("licencia", "")).lower()
     if lic not in LICENCIAS_VALIDAS:
         raise ValueError("licencia de imagen no válida. Usa una de: " + ", ".join(sorted(LICENCIAS_VALIDAS)))
@@ -718,8 +723,8 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
         return {
             "src": f"/img/n/{clave}-1200.jpg", "src_peq": f"/img/n/{clave}-640.jpg",
             "ancho": tamanos[1200][0], "alto": tamanos[1200][1],
-            "alt": img.get("alt") or img.get("descripcion_commons") or "", "pie": img.get("pie") or "",
-            "autor": img.get("autor"), "licencia": (LICENSES_EN if art.edicion == "en" else LICENCIAS).get(img["licencia"], img["licencia"]),
+            "alt": img.get("alt") or img.get("descripcion_commons") or art.titulo, "pie": img.get("pie") or "",
+            "autor": img.get("autor") or "", "licencia": (LICENSES_EN if art.edicion == "en" else LICENCIAS).get(img.get("licencia") or "", img.get("licencia") or ""),
             "licencia_url": img.get("licencia_url") or "", "fuente": img.get("fuente") or "",
             "original": original,
             "archivo": str(img.get("archivo_commons") or origen),
