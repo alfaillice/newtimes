@@ -23,11 +23,8 @@ fuentes:
   url: https://www.eldiario.es/politica/feijoo-apela-votante-izquierdas-dias-elecciones-no-les-enganar-presidente_1_13700418.html
 lugar: Sevilla
 imagenes:
-- buscar:
-  - Isla de la Cartuja Seville
-  - Seville Cartuja Island
-  alt: Vista de la Isla de la Cartuja, en Sevilla
-  pie: Imagen de archivo de la Isla de la Cartuja, en Sevilla, donde se celebró el mitin.
+- url: https://img.rtve.es/n/feijoo-pide-voto-socialistas-verdad-quieran-jubilar-sanchez-politica-espanola_17326133.jpg
+- url: https://e01-phantom-elmundo.uecdn.es/45912c3bdae823c8b80fd6440a644d71/crop/18x11/1600x1066/resize/828/f/jpg/assets/multimedia/imagenes/2026/11/27/17958042918633.jpg
 ---
 
 Alberto Núñez Feijóo ha pedido este viernes en Sevilla el voto de los votantes de izquierdas para el Partido Popular en las elecciones generales de este domingo, 29 de noviembre. En el último mitin de la campaña, celebrado en el Pabellón de la Navegación de la Isla de la Cartuja, se dirigió directamente a quienes han votado a la izquierda: «No os pido que dejéis de sentiros de izquierdas», les dijo. Según explicó, no pide cambiar de ideología, sino apoyo para cambiar el país.
