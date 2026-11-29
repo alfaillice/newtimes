@@ -14,7 +14,7 @@ etiquetas:
 imagen:
   alt: Vista del puerto de Cartagena
   pie: Imagen de archivo del puerto de Cartagena.
-  url: https://static.eldiario.es/clip/40c1a2a1-4d1d-4082-9bab-b41a29ccb987_16-9-discover-aspect-ratio_50p_0.webp
+  url: https://e01-phantom-elmundo.uecdn.es/de3be8bcfa40c563704f5856acc37bcd/crop/12x1569/3024x3576/resize/828/f/jpg/assets/multimedia/imagenes/2026/11/28/17958659120154.jpg
 fuentes:
 - medio: El Confidencial
   titulo: Murcia pedirá a la Justicia que se revoque el traslado del Med Emre a Cartagena que ya está en camino
@@ -27,11 +27,8 @@ fuentes:
   url: https://www.eldiario.es/murcia/gobierno-murcia-pedira-justicia-medidas-cautelarisimas-impedir-buque-naufragado-llegue-cartagena_1_13701200.html
 lugar: Murcia
 imagenes:
-- buscar:
-  - Mar Menor lagoon
-  - Mar Menor Murcia
-  alt: Vista de la laguna del Mar Menor
-  pie: Imagen de archivo del Mar Menor, en la Región de Murcia.
+- url: https://theobjective.com/wp-content/uploads/2026/11/buque-med-emre.jpg
+- url: https://e01-phantom-elmundo.uecdn.es/de3be8bcfa40c563704f5856acc37bcd/crop/12x1569/3024x3576/resize/828/f/jpg/assets/multimedia/imagenes/2026/11/28/17958659120154.jpg
 ---
 
 El Gobierno de la Región de Murcia recurrirá ante el Tribunal Superior de Justicia de Madrid para pedir medidas cautelarísimas que impidan la llegada a Cartagena del buque Med Emre, el carguero volcado tras un accidente cerca de Ibiza. El presidente regional, Fernando López Miras, anunció la medida este sábado, después de reunirse con responsables de las cofradías de pescadores, del Ayuntamiento, de la patronal y de la Cámara de Comercio de Cartagena.
