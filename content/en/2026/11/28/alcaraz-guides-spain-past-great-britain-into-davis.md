@@ -12,11 +12,9 @@ etiquetas:
 - Great Britain
 - tennis
 imagen:
-  buscar:
-  - Carlos Alcaraz tennis
-  - Carlos Alcaraz
   alt: Carlos Alcaraz, the Spanish tennis player, in a match
   pie: File image of Carlos Alcaraz.
+  url: https://www.europapress.es/deportes/tenis-00166/noticia-jodar-atrapa-primer-punto-gran-bretana-acerca-espana-final-copa-davis-20261128140610.html
 fuentes:
 - medio: BBC Sport
   titulo: GB miss out on Davis Cup final as Alcaraz stars for Spain
