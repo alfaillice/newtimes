@@ -1,5 +1,20 @@
-generado: '2026-11-29T11:50:00+01:00'
+generado: '2026-11-29T14:50:00+01:00'
 titulares:
+- seccion: espana
+  medio: Europa Press
+  titulo: 'Elecciones generales 2026 en España, en directo: última hora del 29N y datos de participación'
+  url: https://www.europapress.es/nacional/noticia-elecciones-generales-2026-espana-directo-ultima-hora-29n-datos-participacion-20261129075954.html
+  resumen: España celebra este domingo 29 de noviembre elecciones generales para elegir a los diputados y senadores de la próxima legislatura. La participación a las 14.00 horas supera el 45%, lo que supone 5,2 puntos que en las de 2023, cuando fue del 40,48% a esa misma hora.
+- seccion: espana
+  medio: Europa Press
+  titulo: La participación a las 14 horas sube 5,27 puntos y alcanza el 45,75%
+  url: https://www.europapress.es/nacional/noticia-participacion-sube-52-puntos-14-horas-supera-45-20261129141244.html
+  resumen: La participación en las elecciones generales a las 14.00 horas se sitúa en el 45,75%, lo que supone 5,27 puntos más que en las de julio de 2023, cuando fue del 40,48% a esa misma hora. En comparación con las elecciones de noviembre de 2019, cuando alcanzó el 37,93%, la participación aumenta 7,82 pun
+- seccion: espana
+  medio: Europa Press
+  titulo: Yolanda Díaz define la jornada electoral como un día de "esperanza y alegría"
+  url: https://www.europapress.es/nacional/noticia-yolanda-diaz-define-jornada-electoral-dia-esperanza-alegria-20261129114154.html
+  resumen: La vicepresidenta segunda del Gobierno y ministra de Trabajo, Yolanda Díaz, ha definido este domingo la jornada electoral como un día de "esperanza, democracia y alegría" y ha reivindicado que los derechos son fruto de la lucha colectiva y de quienes creen que "las cosas pueden cambiar".
 - seccion: espana
   medio: Europa Press
   titulo: Aagesen ejerce su derecho a voto en un colegio electoral en Alcobendas (Madrid)
@@ -7,29 +22,104 @@ titulares:
   resumen: La vicepresidenta tercera y ministra para la Transición Ecológica y el Reto Demográfico, Sara Aagesen, ha ejercido este domingo su derecho a voto en un colegio electoral del municipio madrileño de Alcobendas.
 - seccion: espana
   medio: Europa Press
+  titulo: Constituidas con normalidad el 100% de las mesas de toda España a las 10.28 horas
+  url: https://www.europapress.es/nacional/noticia-constituidas-normalidad-999-mesas-toda-espana-10-horas-20261129100150.html
+  resumen: El 100% de las mesas electorales de toda España han quedado constituidas con normalidad a las 10.28 horas, según datos del Ministerio del Interior.
+- seccion: espana
+  medio: Europa Press
+  titulo: La jueza interroga esta semana al exdelegado del Gobierno en Ceuta, único imputado en la causa sobre la entrada masiva
+  url: https://www.europapress.es/nacional/noticia-jueza-interroga-semana-exdelegado-gobierno-ceuta-unico-imputado-causa-entrada-masiva-20261129132951.html
+  resumen: La jueza de la Audiencia Nacional María Tardón ha llamado para este martes como investigado al exdelegado del Gobierno en Ceuta Miguel Ángel Pérez Triano en la causa en la que investiga la entrada masiva de migrantes a la ciudad autónoma desde Marruecos.
+- seccion: espana
+  medio: Europa Press
   titulo: Una mesa electoral de Burriana (Castellón) fue la primera en constituirse en toda España a las 8.00 horas
   url: https://www.europapress.es/nacional/noticia-mesa-electoral-burriana-castellon-fue-primera-constituirse-toda-espana-800-horas-20261129110956.html
   resumen: La primera mesa electoral en comunicar su constitución este domingo ha sido la instalada en el Polideportivo Municipal de Burriana (Castellón), que lo ha hecho a las 8.00 horas en punto, mientras que el municipio riojano de Villarroya, que ha vuelto a ser el primero en cerrar sus urnas, se ha quedad
 - seccion: espana
-  medio: El Confidencial
-  titulo: López Miras asegura que el buque 'Med Emre' llegará a Cartagena el miércoles o el jueves
-  url: https://www.elconfidencial.com/espana/2026-11-29/buque-med-emre-ibiza-cartagena-1tps_4474965/
-  resumen: El desembarco se retrasa respecto al plan inicial tras el aviso telefónico del vicepresidente primero del Gobierno
+  medio: El País
+  titulo: España dirime las elecciones más trascendentales en décadas
+  url: https://elpais.com/espana/elecciones-generales/2026-11-29/espana-dirime-las-elecciones-mas-trascendentales-en-decadas.html
+  resumen: La campaña, seguida con un interés inusitado, apunta a una gran movilización ciudadana tras un enconado choque ideológico entre los dos bloques
+- seccion: espana
+  medio: El País
+  titulo: Huesca, una disputa voto a voto en la ciudad que más se parece a España
+  url: https://elpais.com/espana/elecciones-generales/2026-11-29/huesca-una-disputa-voto-a-voto-en-la-ciudad-que-mas-se-parece-a-espana.html
+  resumen: La urbe aragonesa es una España en miniatura, la localidad que más se asemeja al conjunto del país. Y además vota casi como España. Sus calles son un termómetro político en la recta final de la campaña
+- seccion: espana
+  medio: El País
+  titulo: Cómo ha votado España en todas las elecciones generales desde 1977, en mapas y gráficos
+  url: https://elpais.com/espana/elecciones-generales/2026-11-29/como-ha-votado-espana-en-todas-las-elecciones-generales-desde-1977-en-mapas-y-graficos.html
+  resumen: 'En el mapa puede explorar el voto en 16 elecciones, municipio a municipio: repasamos además datos históricos de participación y reparto escaños en todas las provincias'
+- seccion: espana
+  medio: El País
+  titulo: La Audiencia Nacional investiga si una trama de prostitución pagaba la casa o el coche de un teniente coronel de la Guardia Civil
+  url: https://elpais.com/espana/2026-11-29/la-audiencia-nacional-investiga-si-una-trama-de-prostitucion-pagaba-la-casa-o-el-coche-de-un-teniente-coronel-de-la-guardia-civil.html
+  resumen: La causa, que mantiene en prisión provisional a la esposa del agente, apunta a que el matrimonio ingresó en efectivo en el cajero más de medio millón de euros en una década
+- seccion: espana
+  medio: El País
+  titulo: 'Cómo fue el escrutinio de 2023: el PSOE empezó ganando y luego creció el PP'
+  url: https://elpais.com/espana/elecciones-generales/2026-11-29/como-fue-el-escrutinio-de-2023-el-psoe-empezo-ganando-y-luego-crecio-el-pp.html
+  resumen: El recuento sigue patrones habituales. En 2023 y 2019, conforme avanzaba el conteo de votos, bajaba la izquierda y subía la derecha
+- seccion: espana
+  medio: El País
+  titulo: Liturgia cívica
+  url: https://elpais.com/opinion/2026-11-29/liturgia-civica.html
+  resumen: Lo que más debería importarnos no es que gane este o aquel, sino la erosión institucional, que no se subviertan las reglas
 - seccion: espana
   medio: El Confidencial
-  titulo: Muy grave un repartidor tras ser atropellado por un vehículo bajo el Puente de Vallecas
-  url: https://www.elconfidencial.com/espana/madrid/2026-11-29/repartidor-atropellado-bicicleta-vallecas-1tna-1tps_4474933/
-  resumen: El accidente ha ocurrido sobre las 5:15 horas. Sanitarios del Samur-Protección Civil han atendido al ciclista, que presentaba un traumatismo craneoencefálico severo y una fractura en la pierna izquierda
+  titulo: El PP denuncia ante la JEC una "supuesta" orden policial para retirar votos en Toledo y exige explicaciones a Interior
+  url: https://www.elconfidencial.com/espana/2026-11-29/pp-jec-orden-policial-retirar-votos-toledo_4475023/
+  resumen: El PP acude de urgencia a la Junta Electoral Central tras denunciar que agentes de la Policía Nacional pidieron retirar votos en cinco mesas de Toledo. El partido urge a Interior a aclarar quién dio la orden
+- seccion: espana
+  medio: El Confidencial
+  titulo: Detenidos dos hombres por agredir a otro con una navaja en Palma
+  url: https://www.elconfidencial.com/espana/2026-11-29/detenidos-agresion-navaja-palma-1tna-1tps_4475006/
+  resumen: La víctima necesitó puntos de sutura tras sufrir un corte en el antebrazo durante una pelea; los sospechosos fueron localizados con armas blancas
+- seccion: espana
+  medio: El Confidencial
+  titulo: 'Sonrisas, fotos y llamadas a una movilización "épica", "masiva" o "sin pesimismo": así han votado los candidatos'
+  url: https://www.elconfidencial.com/espana/2026-11-29/elecciones-generales-voto-candidatos_4474932/
+  resumen: Pedro Sánchez, Alberto Núñez Feijóo, Santiago Abascal y Ada Colau han acudido a su mesa electoral para depositar sus votos al Congreso y al Senado, previo a esperar en sus respectivas sedes a los resultados
+- seccion: espana
+  medio: El Confidencial
+  titulo: Abascal anima a los españoles a votar de forma "masiva" para que "no haya que arrepentirse mañana"
+  url: https://www.elconfidencial.com/espana/2026-11-29/santiago-abascal-anima-votar-masivamente-1tps_4474994/
+  resumen: El dirigente reclama una jornada pacífica y libre, especialmente para quienes suelen abstenerse por desconfianza en el sistema político
+- seccion: espana
+  medio: El Confidencial
+  titulo: Colau dice que las mujeres no van a estar "calladitas" este 29N al haber "mucho en juego"
+  url: https://www.elconfidencial.com/espana/2026-11-29/ada-colau-elecciones-mujeres-protagonistas-1tna-1tps_4474992/
+  resumen: Tras depositar su voto en Barcelona, ha reclamado una participación masiva para proteger derechos sociales y frenar una campaña marcada por el miedo y la confrontación
+- seccion: espana
+  medio: El Confidencial
+  titulo: 'Feijóo pide votar sin miedo: "Soy un demócrata y confío en el sistema de mi país"'
+  url: https://www.elconfidencial.com/espana/2026-11-29/feijoo-vota-elecciones-espana-1tps_4474993/
+  resumen: Tras depositar su papeleta junto a su esposa, el candidato conservador reclama acudir a las urnas con memoria e ilusión y destaca la labor de quienes supervisan el recuento
+- seccion: espana
+  medio: El Confidencial
+  titulo: 'Papeleta blanca y sepia: así se rellena la del Senado este 29N'
+  url: https://www.elconfidencial.com/espana/2026-11-29/como-vtar-al-senado-claves-papeleta-elecciones_4474989/
+  resumen: La papeleta sepia del Senado exige marcar con una equis a los candidatos elegidos, con un máximo de tres cruces en las circunscripciones provinciales
+- seccion: espana
+  medio: El Confidencial
+  titulo: 'DNI caducado o carnet de conducir: con qué documentos se puede votar'
+  url: https://www.elconfidencial.com/espana/2026-11-29/carnet-conducir-dni-caducado-elecciones-votar_4474985/
+  resumen: La legislación electoral permite ejercer el derecho al voto en estas elecciones generales con el DNI caducado, el pasaporte, el permiso de conducir o mediante la aplicación oficial MiDNI
+- seccion: espana
+  medio: El Confidencial
+  titulo: Investigado un conductor ebrio tras saltarse dos semáforos en rojo en Palma de Mallorca
+  url: https://www.elconfidencial.com/espana/2026-11-29/conductor-ebrio-alcohol-palma-1tna-1tps_4474970/
+  resumen: El varón, de 36 años, ignoró varias órdenes policiales y dio 0,89 mg/l en la prueba de alcoholemia antes de ser citado a juicio rápido
+- seccion: espana
+  medio: El Confidencial
+  titulo: El buque 'Med Emre' avanza estable y sin manchas hacia Cartagena donde llegará el miércoles o el jueves
+  url: https://www.elconfidencial.com/espana/2026-11-29/buque-med-emre-ibiza-cartagena-1tps_4474965/
+  resumen: La supervisión técnica del buque ha constatado que "ninguno de los puntos de análisis de flotabilidad y estructura ha registrado cambios" desde el inicio del remolque
 - seccion: espana
   medio: El Confidencial
   titulo: 'Sánchez vota en Madrid y pide una gran participación en el 29-N: "Veo una movilización histórica"'
   url: https://www.elconfidencial.com/espana/2026-11-29/pedro-sanchez-vota-pide-participacion-1tps_4474928/
   resumen: El aspirante socialista acude a las urnas y destaca que la movilización ciudadana determinará la composición del próximo Parlamento y la fuerza del Ejecutivo
-- seccion: espana
-  medio: El Confidencial
-  titulo: Los bomberos actúan en una explosión de gas en una barbacoa en un chalé de Calp (Alicante)
-  url: https://www.elconfidencial.com/espana/comunidad-valenciana/2026-11-29/explosion-gas-barbacoa-calp-1tna-1tps_4474924/
-  resumen: El suceso ocurrió durante la pasada noche en la partida Buenvista y dejó completamente afectada la estructura de obra, según el organismo provincial
 - seccion: espana
   medio: El Confidencial
   titulo: Quién es Alvise Pérez y a qué se dedicaba antes de fundar Se Acabó La Fiesta
@@ -40,21 +130,16 @@ titulares:
   titulo: 'Qué estudió y a qué se dedicaba Irene Montero antes de ser política: de vender electrodomésticos a ministra de Igualdad'
   url: https://www.elconfidencial.com/espana/2026-11-29/que-dedicaba-irene-montero-antes-ser-politica_4461945/
   resumen: La actual candidata de Podemos a las próximas elecciones generales dispone de una trayectoria académica profesional más allá de la política
-- seccion: espana
-  medio: El Confidencial
-  titulo: 'El nombre de niña que enamora a los valencianos: de origen griego y que está relacionado con Zeus'
-  url: https://www.elconfidencial.com/espana/comunidad-valenciana/2026-11-29/nombre-nina-valencia-origen-griego-zeus-1qrt-1tna_4462837/
-  resumen: La tradición lingüística valenciana conserva nombres femeninos poco habituales que destacan por su sonoridad y significado. Una de estas opciones esconde una curiosa historia que se remonta a la Antigüedad
-- seccion: espana
-  medio: El Confidencial
-  titulo: La cadena familiar que supera a Mercadona en superficie en Jaén apuesta por los frescos
-  url: https://www.elconfidencial.com/espana/andalucia/2026-11-29/la-cadena-familiar-que-supera-a-mercadona-en-superficie-en-jaen-apuesta-por-los-frescos_4474403/
-  resumen: Luis Piña abastece a sus 82 Masymas, Minymas y Eurocash desde Marmolejo, donde ha invertido cerca de 23 millones en una plataforma logística
-- seccion: espana
-  medio: El Confidencial
-  titulo: A qué hora se sabrá y dónde seguir quién ha ganado y los resultados de las elecciones generales en España
-  url: https://www.elconfidencial.com/espana/2026-11-29/hora-quien-ganado-elecciones-espana-datos-provisionales_4474767/
-  resumen: Los colegios electorales dejarán de recibir nuevos votantes a partir de las 20:00 para comenzar con el recuento de votos
+- seccion: internacional
+  medio: Europa Press
+  titulo: El expresidente de Filipinas Rodrigo Duterte se mide al TPI en un histórico juicio por crímenes de lesa humanidad
+  url: https://www.europapress.es/internacional/noticia-expresidente-filipinas-rodrigo-duterte-mide-tpi-historico-juicio-crimenes-lesa-humanidad-20261129082251.html
+  resumen: Una década después del lanzamiento de su letal 'guerra contra las drogas', miles de familias filipinas buscan justicia en plena crisis del TPI
+- seccion: internacional
+  medio: Europa Press
+  titulo: Los hutíes amenazan con atacar los puertos saudíes del mar Rojo tras un ataque de Riad en Ras Isa
+  url: https://www.europapress.es/internacional/noticia-huties-amenazan-atacar-puertos-saudies-mar-rojo-ataque-riad-ras-isa-20261129120604.html
+  resumen: Los rebeldes hutíes de Yemen han amenazado este domingo con atacar el puerto saudí de Yeda y el resto de instalaciones portuarias del reino en la costa del mar Rojo, después de que la coalición internacional liderada por Riad anunciara una respuesta militar contra el puerto yemení de Ras Isa.
 - seccion: internacional
   medio: Europa Press
   titulo: Hamás reclama mayor solidaridad internacional con Palestina y exige responsabilidades a Israel por sus acciones
@@ -62,9 +147,64 @@ titulares:
   resumen: El Movimiento de Resistencia Islámica (Hamás) ha instado a la comunidad internacional y a los pueblos de todo el mundo a reforzar su apoyo a la causa palestina y a exigir responsabilidades a las autoridades israelíes por sus acciones en los territorios ocupados, en un comunicado difundido este domin
 - seccion: internacional
   medio: Europa Press
+  titulo: Las tropas rusas toman otra localidad en la provincia ucraniana de Dnipropetrovsk
+  url: https://www.europapress.es/internacional/noticia-tropas-rusas-toman-otra-localidad-provincia-ucraniana-dnipropetrovsk-20261129130016.html
+  resumen: El Ministerio de Defensa ruso ha anunciado este domingo que sus tropas han tomado el control de la localidad de Kolomiytsi, en la provincia ucraniana de Dnipropetrovsk, una operación que, según Moscú, permitirá ampliar su presencia en la zona y facilitar nuevos avances militares.
+- seccion: internacional
+  medio: Europa Press
+  titulo: Al menos un muerto y cuatro heridos en un ataque ruso en la región ucraniana de Zaporiyia
+  url: https://www.europapress.es/internacional/noticia-menos-muerto-cuatro-heridos-ataque-ruso-region-ucraniana-zaporiyia-20261129102435.html
+  resumen: Al menos una mujer ha fallecido y cuatro personas más, entre ellas un niño, han resultado heridas como consecuencia de un ataque ruso perpetrado durante la madrugada de este domingo contra la ciudad ucraniana de Zaporiyia, según ha informado la Administración Militar regional.
+- seccion: internacional
+  medio: Europa Press
   titulo: Rusia derriba más de 1.000 drones ucranianos durante una sola noche
   url: https://www.europapress.es/internacional/noticia-rusia-derriba-mas-1000-drones-ucranianos-sola-noche-20261129093456.html
   resumen: Las autoridades de Rusia han anunciado este domingo el que han "interceptado y destruido" de 1.017 drones lanzados por el Ejército de Ucrania durante la pasada noche, lo que supone una de las cifras más altas de interceptaciones en una sola jornada de las últimas semanas en el marco de la invasión f
+- seccion: internacional
+  medio: Europa Press
+  titulo: Las fuerzas de EEUU repelieron este mes un presunto ataque con drones iraníes contra una base británica
+  url: https://www.europapress.es/internacional/noticia-fuerzas-eeuu-repelieron-mes-presunto-ataque-drones-iranies-contra-base-britanica-20261129040926.html
+  resumen: Aunque las informaciones sugieren que Irán podría haber estado detrás de la incursión, la Fuerza Aérea estadounidense no ha confirmado la conexión.
+- seccion: internacional
+  medio: El País
+  titulo: El peligro para la democracia no es una exageración
+  url: https://elpais.com/internacional/2026-11-29/el-peligro-para-la-democracia-no-es-una-exageracion.html
+  resumen: La toxicidad de Trump tras las elecciones en EE UU se mantiene intacta. Ahora estará bajo control parlamentario, pero podrá recurrir al veto presidencial, que promete utilizar a discreción
+- seccion: internacional
+  medio: El País
+  titulo: Alemania descubre la vida del ‘señor Merkel’
+  url: https://elpais.com/internacional/2026-11-29/alemania-descubre-la-vida-del-senor-merkel.html
+  resumen: Joachim Sauer, marido de la excanciller democristiana, triunfa con una biografía en la que expone por primera vez su personalidad y la influencia que tuvo en ambos la Alemania comunista
+- seccion: internacional
+  medio: El País
+  titulo: Tres mujeres que no se hablan tienen en sus manos el futuro de Venezuela
+  url: https://elpais.com/america/2026-11-29/tres-mujeres-que-no-se-hablan-tienen-en-sus-manos-el-futuro-de-venezuela.html
+  resumen: Una negociadora, una líder opositora y una presidenta sin votos marcan el rumbo de un país tutelado por Estados Unidos
+- seccion: economia
+  medio: El País
+  titulo: De qué sirve tener a españoles en el corazón del poder económico europeo
+  url: https://elpais.com/economia/2026-11-29/de-que-sirve-tener-a-espanoles-en-el-corazon-del-poder-economico-europeo.html
+  resumen: El próximo nombramiento de Cos al frente del BCE se suma al de Ribera en la Comisión Europea y Calviño en el Banco Europeo de Inversiones, pero la mejora de la influencia no pasa por la defensa de los intereses nacionales
+- seccion: economia
+  medio: El País
+  titulo: 'Amy Montagne, presidenta de Nike: “Nuestro futuro pasa por volver a poner al deportista en el centro”'
+  url: https://elpais.com/economia/negocios/2026-11-29/amy-montagne-presidenta-de-nike-nuestro-futuro-pasa-por-volver-a-poner-al-deportista-en-el-centro.html
+  resumen: La ejecutiva de la marca deportiva se muestra orgullosa del auge del deporte entre las mujeres. “Están cambiando el juego”, dice
+- seccion: economia
+  medio: El País
+  titulo: Ir a votar es solo el primer paso
+  url: https://elpais.com/economia/negocios/2026-11-29/ir-a-votar-es-solo-el-primer-paso.html
+  resumen: Necesitamos que la prosperidad compartida llegue todavía con más fuerza a todos los barrios
+- seccion: economia
+  medio: El País
+  titulo: 'Llueve quinoa en el campo español: el superalimento crece gracias a la demanda y la rentabilidad'
+  url: https://elpais.com/economia/2026-11-29/llueve-quinoa-en-el-campo-espanol-el-superalimento-crece-gracias-a-la-demanda-y-la-rentabilidad.html
+  resumen: Los cultivos de regadío mejoran la producción por las últimas precipitaciones abundantes y los agricultores optan por pasarse a productos de moda como el pistacho, con más margen
+- seccion: economia
+  medio: El País
+  titulo: Visita guiada al fondo de la ciberseguridad
+  url: https://elpais.com/economia/negocios/2026-11-29/visita-guiada-al-fondo-de-la-ciberseguridad.html
+  resumen: Una jornada organizada por el BBVA junto a EL PAÍS analiza los desafíos a los que se enfrentan las organizaciones para prevenir el fraude por la fuga de datos
 - seccion: economia
   medio: BBC
   titulo: Harsh winter in Europe could drive energy prices 'even higher', agency boss warns
@@ -85,36 +225,31 @@ titulares:
   titulo: How to cut the cost of Christmas, from dinners to days out
   url: https://www.bbc.co.uk/news/articles/cqn70d8n50jxo?at_medium=RSS&at_campaign=rss
   resumen: Three content creators from the West Midlands who post about budgeting online share their top tips.
-- seccion: economia
-  medio: El Mundo
-  titulo: Este 'tecnobro' quiere ser líder en la producción de monos para experimentos
-  url: https://www.elmundo.es/economia/macroeconomia/2026/11/29/6b09b95fe4d4d8942a8b459e.html
-  resumen: Análisis de las tendencias mundiales que, tarde o temprano, afectarán a su bolsillo. Leer
-- seccion: economia
-  medio: El Mundo
-  titulo: Del "infalible" sistema eléctrico español a una red al límite y un 'milagro' renovable que no llega al recibo
-  url: https://www.elmundo.es/economia/empresas/2026/11/28/6b087459e9cf4a3f3c8b457b.html
-  resumen: La apuesta 'verde' de la Administración Sánchez ha disparado el atractivo inversor de España, pero su efecto en la factura de los consumidores ha sido limitado. Abaratarla, desbloquear la red y elevar la demanda son los retos del futuro Gobierno Leer
-- seccion: economia
-  medio: El Mundo
-  titulo: Hernández de Cos, un "milagro político" y el primer español en llegar a la cima de la política económica europea
-  url: https://www.elmundo.es/economia/macroeconomia/2026/11/29/6b09a69a21efa0e7208b4573.html
-  resumen: Perteneciente a la élite académica de los economistas su candidatura se planteó como un todo o nada. No había rival. Es el "técnico sin ideología" que consiguió crear consenso en la polarizada política nacional Leer
+- seccion: sociedad
+  medio: Europa Press
+  titulo: El 90,6% de personas con discapacidad sitúa el empleo y la salud como prioridades para la legislatura
+  url: https://www.europapress.es/epsocial/igualdad/noticia-906-personas-discapacidad-situa-empleo-salud-prioridades-legislatura-20261129123255.html
+  resumen: El acceso al empleo y la atención sanitaria encabezan las prioridades para la próxima legislatura de las personas con discapacidad en edad laboral, con un 90,6% que las sitúa entre los aspectos más importantes.
 - seccion: sociedad
   medio: Europa Press
   titulo: El 51% de personas con discapacidad teme exclusión o sesgos por la IA en los procesos de selección
   url: https://www.europapress.es/epsocial/igualdad/noticia-51-personas-discapacidad-teme-exclusion-sesgos-ia-procesos-seleccion-20261129113251.html
   resumen: Más de la mitad de las personas con discapacidad (51%) considera que los sistemas automatizados utilizados en los procesos de contratación pueden generar nuevas formas de exclusión o sesgo durante la selección, según el informe 'Impacto de la IA en la accesibilidad de las personas con discapacidad',
+- seccion: sociedad
+  medio: Europa Press
+  titulo: El Papa recuerda a los mártires beatificados este sábado en Madrid y pide "pasos concretos" para la paz en Adviento
+  url: https://www.europapress.es/sociedad/noticia-papa-recuerda-martires-beatificados-sabado-madrid-pide-pasos-concretos-paz-adviento-20261129130022.html
+  resumen: El Papa León XIV ha recordado este domingo, tras el rezo del Ángelus, que ayer fueron beatificados los mártires españoles Ignacio Aláez Vaquero, seminarista, y 10 compañeros sacerdotes diocesanos, seminaristas y laicos, a quienes ha presentado como ejemplo de "quienes dieron testimonio de Cristo has
 - seccion: ciencia-salud
   medio: BBC
-  titulo: Investigation under way into E.coli outbreak linked to nursery
-  url: https://www.bbc.co.uk/news/articles/c3j4ryq2nv4zo?at_medium=RSS&at_campaign=rss
-  resumen: The Public Health Agency is managing the outbreak, but did not confirm how many children have been affected.
+  titulo: The stone that helped Darwin study earthworms
+  url: https://www.bbc.co.uk/news/articles/c60mdlv0zevro?at_medium=RSS&at_campaign=rss
+  resumen: A stone is hidden at Leith Hill that helped Charles Darwin prove a theory about earthworms.
 - seccion: ciencia-salud
   medio: BBC
-  titulo: 'Coming off the pill: Why it''s no longer the automatic choice when it comes to contraception'
-  url: https://www.bbc.co.uk/news/articles/cm98x7ky84g7o?at_medium=RSS&at_campaign=rss
-  resumen: The proportion of young women taking the pill has dropped over the past decade - and experts say the reasons are complex.
+  titulo: Paramedic talks mental health with Prince William
+  url: https://www.bbc.co.uk/news/articles/cq0l36pdknp1o?at_medium=RSS&at_campaign=rss
+  resumen: Joe Cartwright says more support is needed for front-line workers who are dealing with trauma.
 - seccion: ciencia-salud
   medio: The Guardian
   titulo: ‘Historic moment’ as Europe to decide on continent’s first human space programme
@@ -127,6 +262,26 @@ titulares:
   resumen: After feeling overwhelmed by AI’s power, leading professors say value in maths is more than simply finding solutions to problems The mood at the Royal Society meeting was anxious, to say the least. The gathering, a full house of more than 300 in-person and 700 online, was hastily convened to discuss
 - seccion: tecnologia
   medio: The Guardian
+  titulo: Senior minister warns of risk of more cyber-attacks amid DWP hack fallout
+  url: https://www.theguardian.com/technology/2026/nov/29/uk-cyber-attack-risk-other-departments-dwp-hack
+  resumen: Lucy Powell refuses to speculate on whether Russia may be behind attack as millions remain unable to access services Department for Work and Pensions confirms cyber-attack on its systems UK politics live – latest updates Cyber-attacks on UK government departments could become more frequent, a cabine
+- seccion: tecnologia
+  medio: The Guardian
+  titulo: 'I’ve joined the Muse mafia: but Meta’s new AI assistant is basically a protection racket | Emily Bell'
+  url: https://www.theguardian.com/commentisfree/2026/nov/29/muse-mafia-meta-new-ai-assistant-protection-racket
+  resumen: 'The application clearly has good uses, but in truth it is being sold to protect us from the world AI itself created I am not using AI to write this article. But without AI this article would not have been written. My AI agent, Muse , sent me an alert that the Guardian opinion desk had been in touch '
+- seccion: tecnologia
+  medio: The Guardian
+  titulo: Who will reap the riches of the AI Gilded Age?
+  url: https://www.theguardian.com/technology/2026/nov/29/anthropic-ipo-business-productivity-inequality
+  resumen: It could portend a future in which owners of capital take all, or enable small businesses to reap huge productivity gains Artificial intelligence hasn’t quite recreated the Gilded Age, yet. Dario Amodei and his six co-founders have been made immensely rich. But their windfall from the initial public
+- seccion: tecnologia
+  medio: The Guardian
+  titulo: Trump’s Nvidia intervention shows disdain for voters’ corruption concerns
+  url: https://www.theguardian.com/us-news/2026/nov/29/trump-nvidia-corruption-concerns-jensen-huang
+  resumen: The president’s pressure to reinstate Jensen Huang as CEO is calculated to have increased his personal wealth by $15m If the Republicans’ thumping rejection in the midterms was meant as a rebuke over voters’ fears about rising corruption, Donald Trump’s brazen actions over Nvidia suggest he was obli
+- seccion: tecnologia
+  medio: The Guardian
   titulo: 'Bargain hunting at 4.30am and hiding post from my family: am I addicted to Vinted?'
   url: https://www.theguardian.com/money/2026/nov/29/vinted-shopping-am-i-addicted
   resumen: The experts who treat gambling and substance misuse are increasingly seeing online shopping addicts, too. But fixing the problem isn’t as simple as just deleting the apps One Monday morning, eight days before I got married, I sat on my bathroom floor staring at my phone, convinced that the success o
@@ -137,12 +292,42 @@ titulares:
   resumen: Many are returning to Leonida’s violent underworld with less spare time and more worries about its family-unfriendly themes After putting his kids to bed last Thursday, Chris Ailey went on a crime spree. He nicked a van and slammed it into a street corner before hopping on a speedboat to collect a s
 - seccion: tecnologia
   medio: Xataka
+  titulo: En 2023 un profesor salió a estirar las piernas por el Palmeral de Elche. Ahora tenemos 361 nuevos grabados del Paleolítico
+  url: https://www.xataka.com/magnet/2023-profesor-salio-a-estirar-piernas-palmeral-elche-ahora-tenemos-361-nuevos-grabados-paleolitico
+  resumen: A lo largo de su extensa carrera, el prehistoriador Sergio Ripoll ha trabajado en cuevas, laboratorios, bibliotecas y despachos, pero (ironías de la vida académica) uno de sus hallazgos más sorprendentes lo hizo durante un paseo para estirar las piernas por Elche. Ocurrió a comienzos de 2023, cuando
+- seccion: tecnologia
+  medio: Xataka
+  titulo: El INE ya permite conectar agentes de IA con su MCP oficial. Acabo de probarlo y me ha creado una gráfica del paro en minutos
+  url: https://www.xataka.com/robotica-e-ia/ine-permite-conectar-agentes-ia-su-mcp-oficial-acabo-probarlo-me-ha-creado-grafica-paro-minutos
+  resumen: 'El Instituto Nacional de Estadística acumula una ingente cantidad de datos públicos que ofrece a través de su web. Como muchas páginas de la administración española, la del INE no es precisamente moderna: pese a dar acceso a la información completa, encontrarla es una tortura. Aunque esta vez se han'
+- seccion: tecnologia
+  medio: Xataka
+  titulo: Todo lo que sabemos sobre 'GTA Online 2', el modo multijugador de 'GTA VI'
+  url: https://www.xataka.com/videojuegos/todo-que-sabemos-gta-online-modo-multijugador-gta-vi
+  resumen: GTA VI lleva poco más de una semana en tiendas y son millones de personas las que están disfrutando de todo lo que ofrece el mastodóntico título de Rockstar Games. A pesar de ello, algunas miradas están puestas ya en GTA Online, la vertiente multijugador de GTA que, tras su rotundo éxito en GTA V, e
+- seccion: tecnologia
+  medio: Xataka
+  titulo: 'En su loca carrera hacia los 100 millones de turistas, España se ha encontrado con un peaje: hoteles más caros que nunca'
+  url: https://www.xataka.com/magnet/su-loca-carrera-100-millones-turistas-espana-se-ha-encontrado-peaje-hoteles-caros-que-nunca
+  resumen: 'Si te gusta viajar por España y conocer sus pueblos, montañas y playas, probablemente ya lo hayas experimentado en tus carnes bolsillos: turistear en nuestro país cuesta cada vez más dinero . Tanto se ha encarecido, de hecho, que en función de la fecha es probable que te compense más viajar al Carib'
+- seccion: tecnologia
+  medio: Xataka
+  titulo: Movistar Plus ha preparado un aluvión de estrenos para diciembre. Prepárate para un maratón de cine y series
+  url: https://www.xataka.com/internet-y-television/movistar-plus-ha-preparado-aluvion-estrenos-para-diciembre-preparate-para-maraton-cine-series
+  resumen: 'Ya estamos a las puertas de diciembre y, con la vista puesta en Navidad, Movistar Plus ha adelantado este año la activación de su canal navideño con contenidos para todos los públicos . Además, tiene preparado un puñado de estrenos de cine y series entre los que también hay algunos relacionados con '
+- seccion: tecnologia
+  medio: Xataka
+  titulo: Llevo años usando KeePassXC como gestor de contraseñas. El hackeo de 1Password me recuerda las ventajas (y los riesgos) de hacerlo
+  url: https://www.xataka.com/aplicaciones/llevo-anos-usando-keepassxc-como-gestor-contrasenas-hackeo-1password-me-recuerda-ventajas-riesgos-hacerlo
+  resumen: Hace unas horas nos enterábamos de que 1Password, uno de los gestores de contraseñas más populares del mundo, había sido hackeado . El alcance del problema parece que no ha sido trágico, pero aun así nos recuerda una vez más que la seguridad perfecta no existe. Es una buena ocasión de que existen al
+- seccion: tecnologia
+  medio: Xataka
   titulo: Disneyland París ha convertido 11.200 plazas de su aparcamiento en una de las mayores centrales solares sobre parkings de Europa
   url: https://www.xataka.com/energia/disneyland-paris-ha-convertido-11-200-plazas-su-aparcamiento-mayores-centrales-solares-parkings-europa
   resumen: Encontrar aparcamiento en lugares tan multitudinarios como el Movistar Arena o Disneyland es una odisea. Y si lo consigues y vas a pasar el día entero, dejarlo en la solana en pleno verano no es lo más apetecible del mundo. Por eso una plaza con techo es un bien preciado. En Disneyland París han enc
 - seccion: tecnologia
   medio: Xataka
-  titulo: Sanitas confirma un ciberataque a su app y advierte de un "riesgo alto" de fraude y estafas
+  titulo: 'Sanitas confirma un ciberataque y advierte de un "riesgo alto" de fraude: el DNI y datos médicos, al descubierto'
   url: https://www.xataka.com/seguridad/sanitas-confirma-ciberataque-a-su-app-advierte-riesgo-alto-fraude-estafas
   resumen: Si eres cliente de Sanitas, ándate con mil ojos porque la empresa de salud ha sufrido un incidente de seguridad bastante grave en el que información tan importante como el nombre y apellidos, DNI y datos de salud se han visto afectados. Sanitas ha comenzado a informar a sus clientes mediante mail de
 - seccion: tecnologia
@@ -167,7 +352,7 @@ titulares:
   resumen: El mercado de los televisores está viviendo un proceso de transformación empujado por la meteórica evolución de la tecnología MiniLED , que ha dado un golpe en la mesa ofreciendo una excelente calidad de imagen a unos precios más bajos y en un formato más grande. El MiniLED se ha encontrado a una ga
 - seccion: tecnologia
   medio: Xataka
-  titulo: Aragón montará un gimnasio para robots en 2027 donde aprenderán el oficio de los operarios de las fábricas
+  titulo: 'Aragón montará un gimnasio para robots en 2027: allí aprenderán el oficio de los operarios de fábrica'
   url: https://www.xataka.com/robotica-e-ia/aragon-montara-gimnasio-para-robots-2027-donde-aprenderan-oficio-operarios-fabricas
   resumen: 'Los prototipos e invenciones pueden dejarnos con la boca abierta, pero la auténtica hora de la verdad llega con el salto del laboratorio a la fábrica. Y en el caso de los robots, con todo el sentido del mundo: la carrera de los robots humanoides tiene como objetivo automatizar tareas de la manufactu'
 - seccion: tecnologia
@@ -181,10 +366,10 @@ titulares:
   url: https://www.xataka.com/energia/he-viajado-a-toulouse-para-conocer-avion-que-quiere-volar-gota-combustible-funciona-hidrogeno
   resumen: Amanece en Toulouse. Sobre esta ciudad, el 9 de octubre de 1890 se elevó en el aire el primer prototipo de avión de la historia. Su creador, un ingeniero local llamado Clément Ader, consiguió planear unos 50 metros basándose en el vuelo de los murciélagos. Más de cien años después, Toulouse se ha co
 - seccion: tecnologia
-  medio: Xataka
-  titulo: 'El MP3 estuvo a punto de morir dos veces antes de cambiar para siempre la música: lo salvaron la NHL y las descargas'
-  url: https://www.xataka.com/historia-tecnologica/mp3-estuvo-a-punto-morir-dos-veces-antes-cambiar-para-siempre-musica-salvaron-nhl-descargas
-  resumen: Cada cierto tiempo aparece una tecnología que cambia el mundo para siempre, aunque a veces no nos damos cuenta de ello. Una de ellas fue el formato MP3, que nos llevó a una nueva era de la música en la que dejamos de necesitar soportes físicos para poder llevar nuestra música siempre con nosotros. P
+  medio: HardZone
+  titulo: 'Ryzen 7 5800X3D en 2026: ¿aún vale la pena tras dos años de X3D nuevos?'
+  url: https://hardzone.es/noticias/procesadores/ryzen-7-5800x3d-compensa-2026/
+  resumen: El Ryzen 7 5800X3D parecía destinado a ser historia de la informática cuando fue descatalogado por AMD para obligar a los usuarios a dar el salto al socket AM5. Este procesador llegó al mercado en 2022 acompañado de 8 núcleos y 16 hilos y rápidamente se convirtió en el máximo representante de plataf
 - seccion: tecnologia
   medio: HardZone
   titulo: 'Cómo calibrar tu monitor sin colorímetro: pasos y herramientas gratuitas'
@@ -195,11 +380,6 @@ titulares:
   titulo: ¿Cuánto cuesta jugar a todos los nominados al GOTY 2026?
   url: https://hardzone.es/noticias/juegos/goty-todos-2026-jugar-cuesta-nominados/
   resumen: El premio GOTY es uno de los más importantes que puede recibir un juego a lo largo de un año, y lo califica como el mejor de ese periodo, por lo que todos quieren llevárselo. Sin embargo, solamente estar nominado ya es un privilegio que les otorga mucho reconocimiento. Ahora bien, ¿cuánto valen esos
-- seccion: cultura
-  medio: Europa Press
-  titulo: La RAE celebra elecciones el próximo miércoles para elegir a su director o directora para los próximos cuatro años
-  url: https://www.europapress.es/cultura/noticia-rae-celebra-elecciones-proximo-miercoles-elegir-director-directora-proximos-cuatro-anos-20261129114448.html
-  resumen: En el 'conclave' de la institución puede salir elegido cualquier de ellos, incluido Muñoz Machado, que accedería a un tercer mandato
 - seccion: cultura
   medio: BBC
   titulo: The Beach Boys co-founder Mike Love dies aged 85
@@ -212,9 +392,24 @@ titulares:
   resumen: The disgraced former newsreader denies his Observer interview is part of a campaign to rehab his image.
 - seccion: cultura
   medio: The Guardian
-  titulo: Beach Boys co-founder and singer Mike Love dies aged 85
-  url: https://www.theguardian.com/culture/2026/nov/29/beach-boys-co-founder-and-singer-mike-love-dies-aged-85
-  resumen: Love co-wrote hits such as Good Vibrations and I Get Around, and fronted the group in its latter years, sometimes amid legal disputes Mike Love of the Beach Boys – a life in pictures Mike Love, the co-founder of the Beach Boys who later led the group as its sole original member, has died aged 85. “A
+  titulo: 'Musketeers, Mariah Carey and the Messiah: the hottest tickets to theatre, comedy, music and more around the UK this Christmas'
+  url: https://www.theguardian.com/culture/2026/nov/29/christmas-culture-guide-mariah-three-musketeers-rsc-nutcracker-jungle-book-pride-messiah
+  resumen: Why stay at home watching repeats or underwhelming festive specials when you could be out on the town clutching hot tickets to go with your hot mulled wine? Here’s the best culture to see you into 2027 Live at Christmas Touring to 20 December Nationwide comedy tours tend to fizzle out around this ti
+- seccion: cultura
+  medio: The Guardian
+  titulo: Mike Love obituary
+  url: https://www.theguardian.com/music/2026/nov/29/mike-love-obituary
+  resumen: Beach Boys singer and songwriter reluctant to move away from sun-drenched beach culture into uncharted musical territory In the opinion of Mike Love, a founder member of the Beach Boys, who had written and sung the lyrics to the melodies created by his cousin Brian Wilson for California Girls , Good
+- seccion: cultura
+  medio: The Guardian
+  titulo: Are we in the middle of a crisis of relational intelligence?
+  url: https://www.theguardian.com/books/2026/nov/29/are-we-in-the-middle-of-a-crisis-of-relational-intelligence
+  resumen: 'Devices allow us to disconnect from everyday experience – and we’re paying the price in social skill A few weeks ago, I walked into my office building when the doorman, who’s been working at New York University for decades, came barrelling out of his security booth. He was irritated as hell. “MISS, '
+- seccion: cultura
+  medio: The Guardian
+  titulo: Alan Cumming’s boyish charm brings out the spiky streak in a joyfully spirited My Fair Lady
+  url: https://www.theguardian.com/stage/2026/nov/29/alan-cummings-my-fair-lady-pitlochry-festival-theatre
+  resumen: Pitlochry Festival theatre The classic musical’s moral knottiness is unravelled by a riotous Cumming, a delightful Verity Power and a powerful ensemble especially glorious in the big numbers When Mrs Higgins remarks that her son Henry, a professor of phonetics, and his companion Col Pickering are “a
 - seccion: cultura
   medio: The Guardian
   titulo: 'TV tonight: the unsolved disappearance of teenager Amy Fitzpatrick'
@@ -222,29 +417,14 @@ titulares:
   resumen: A documentary exploring the case of the Irish teen who vanished from the Costa del Sol in 2008. Plus, the Princess of Wales talks to Kirsty Young about her cancer recovery. Here’s what to watch this evening 9pm, Sky Documentaries On New Year’s Day 2008, just months after the disappearance of Madelei
 - seccion: cultura
   medio: El Mundo
-  titulo: Carolina Durante lo dan todo ante un público entregado en el Palau Sant Jordi de Barcelona
-  url: https://www.elmundo.es/cultura/musica/2026/11/29/6b0b776efc6c83b8418b45a1.html
-  resumen: La electricidad que generó el público desde el primer minuto hubiese servido para iluminar el recinto durante todo el concierto de Carolina Durante Leer
-- seccion: cultura
-  medio: El Mundo
   titulo: Muere Mike Love, cofundador de Beach Boys y voz de "California Girls", a los 85 años
   url: https://www.elmundo.es/cultura/musica/2026/11/29/6b0bc12521efa0f5038b4591.html
   resumen: '"Un ícono cultural estadounidense, será recordado por su talento singular y por inspirar a generaciones de músicos. Celebramos su notable contribución a la música estadounidense y la alegría que sentía al actuar para sus queridos fans" Leer'
 - seccion: cultura
   medio: ABC
-  titulo: Muere Mike Love, el último cantante de los Beach Boys
+  titulo: Muere Mike Love, cantante de los Beach Boys
   url: https://www.abc.es/cultura/musica/muere-mike-love-ultimo-cantante-beach-boys-20261129113307-nt.html
   resumen: No ha muerto con las botas puestas, sobre el escenario tal como parecía desear, pero ha estado todo lo cerca que ha podido. Apenas unas semanas después de dar sus últimos conciertos postrado en una silla de ruedas, provocando un fuerte debate sobre los limites de la jubilación en el rock, Mike Love,
-- seccion: cultura
-  medio: ABC
-  titulo: 'La era del ''post-streaming'': así ha enamorado el lobby de la IA a la industria discográfica'
-  url: https://www.abc.es/cultura/musica/era-poststreaming-enamorado-lobby-ia-industria-discografica-20261129015918-nt.html
-  resumen: Las primeras canciones hechas con Inteligencia Artificial eran muy pobres, se les notaba la inhumanidad en milésimas de segundo, sonaban a pastiche. Pero la evolución de esta tecnología está empezando a alumbrar producciones asombrosamente creíbles y su avance está siendo tan rápido que, en el tiemp
-- seccion: cultura
-  medio: ABC
-  titulo: Sordo y estreñido
-  url: https://www.abc.es/cultura/sordo-estrenido-20261129015704-nt.html
-  resumen: 'Al llegar de noche al aeropuerto dominicano de La Romana con cuatro horas de retraso, horas en las que agonizamos dentro del avión, los motores apagados, la nave detenida, sin que el capitán diera explicaciones razonables sobre la demora, un simpático agente aduanero me reconoció y dijo, levantando '
 - seccion: cultura
   medio: La Vanguardia
   titulo: Muere Mike Love, legendario vocalista de los Beach Boys, a los 85 años
@@ -342,9 +522,24 @@ titulares:
   resumen: Da igual que sepamos que la imagen es una ficción, que se trata de un retrato estudiado con la meticulosidad del mejor estudio de 'marketing', porque esa máscara no pretende engañarnos, sino simbolizar los valores que el partido quiere transmitir
 - seccion: deportes
   medio: Europa Press
-  titulo: 'Martina Sande: "Es algo muy especial haber conseguido una medalla en el Mundial"'
-  url: https://www.europapress.es/deportes/noticia-martina-sande-algo-muy-especial-haber-conseguido-medalla-mundial-20261129113945.html
-  resumen: La española Martina Sande reconoce "la experiencia increíble" que ha supuesto su paso por el Mundial Paralímpico de Tenis de Mesa de Pattaya (Tailandia), donde logró "algo muy especial" como una histórica medalla de bronce, y también destaca su pertenencia al Fuencarral TM donde se siente muy a gust
+  titulo: Manu González, campeón del mundo de Moto2
+  url: https://www.europapress.es/deportes/motociclismo-00311/noticia-manu-gonzalez-campeon-mundo-moto2-20261129130334.html
+  resumen: El madrileño termina quinto, justo por detrás de Izan Guevara, que se queda a 2,5 puntos, en una carrera en la que Collin Veijer ejerció de juez
+- seccion: deportes
+  medio: Europa Press
+  titulo: 'Manu González: "Estaba 200% convencido de que hoy era el día"'
+  url: https://www.europapress.es/deportes/motociclismo-00311/noticia-manu-gonzalez-estaba-200-convencido-hoy-era-dia-20261129132201.html
+  resumen: El piloto español Manu González (Kalex) ha asegurado que estaba "200% convencido de que hoy era el día" de coronarse campeón del mundo, como así ha sido, en el Gran Premio de la Comunitat Valenciana, en el que certificó su título al quedar quinto y aventajar en 2,5 puntos en la clasificación general
+- seccion: deportes
+  medio: El País
+  titulo: 'La triunfal Italia, de aquella manera... pero vuelve a estar ahí: “Estamos vivos por los pelos”'
+  url: https://elpais.com/deportes/tenis/2026-11-29/la-triunfal-italia-de-aquella-manera-pero-vuelve-a-estar-ahi-duelo-con-espana-por-la-ensaladera.html
+  resumen: Los de Volandri, campeones en las tres últimas ediciones, afrontan la final contra España con Cobolli fundido, entre roces y tras haber subsistido en las series previas
+- seccion: deportes
+  medio: BBC Sport
+  titulo: England hold nerve to seal T20 series victory
+  url: https://www.bbc.co.uk/sport/cricket/articles/c8752qglyp5xo?at_medium=RSS&at_campaign=rss
+  resumen: Henry Crocombe holds his nerve at the death as England beat Australia by seven runs in a thrilling fourth T20 international to clinch the series 3-1 with one match to play.
 - seccion: deportes
   medio: BBC Sport
   titulo: 'Arsenal v Man City: The title showdown that probably doesn''t matter'
@@ -357,11 +552,6 @@ titulares:
   resumen: In his latest BBC Sport column, World Cup winner Matt Dawson reflects on England's Nations Championship campaign, after they finished with a defeat by New Zealand.
 - seccion: deportes
   medio: BBC Sport
-  titulo: Derby day arrives as Liverpool find belief again with Iraola
-  url: https://www.bbc.co.uk/sport/football/articles/cmn4k7vdqx4vo?at_medium=RSS&at_campaign=rss
-  resumen: With the attack finally firing and Liverpool looking more solid at the back, Andoni Iraola has got the fans believing again. Just in time for derby day.
-- seccion: deportes
-  medio: BBC Sport
   titulo: Why counter-attacks will be crucial for Man City against Arsenal - Pulis
   url: https://www.bbc.co.uk/sport/football/articles/c60md827w38mo?at_medium=RSS&at_campaign=rss
   resumen: BBC Sport columnist Tony Pulis explains what Arsenal and Manchester City do without the ball could decide Sunday's clash of the Premier League giants.
@@ -372,9 +562,14 @@ titulares:
   resumen: Leon Smith looks back at his time as Britain's Davis Cup captain, including their stunning 2015 triumph.
 - seccion: deportes
   medio: BBC Sport
-  titulo: Kabayel stops injured Hysa to retain heavyweight title
-  url: https://www.bbc.co.uk/sport/boxing/articles/c60md4xz4r0eo?at_medium=RSS&at_campaign=rss
-  resumen: Agit Kabayel retains his WBC heavyweight world title with a bizarre second-round stoppage of Nelson Hysa - who appeared to injure his elbow - in Dusseldorf.
+  titulo: Arsenal keeper Raya awaits medical clearance to face Man City
+  url: https://www.bbc.co.uk/sport/football/articles/cwdd1mvgv188o?at_medium=RSS&at_campaign=rss
+  resumen: Arsenal hope David Raya will be fit to face Manchester City as medical staff prepare to test his injured shoulder.
+- seccion: deportes
+  medio: BBC Sport
+  titulo: Bristol Rovers sack Evans after latest home defeat
+  url: https://www.bbc.co.uk/sport/football/articles/cwkgry7e4g39o?at_medium=RSS&at_campaign=rss
+  resumen: Bristol Rovers part company with manager Steve Evans following a 10th defeat of the season against Tranmere Rovers.
 - seccion: deportes
   medio: BBC Sport
   titulo: Von Dellingshausen wins DP World Tour opener
@@ -382,44 +577,69 @@ titulares:
   resumen: Nicolai von Dellingshausen holds off a rally by Nicolai Hojgaard to win the Australian PGA Championship in Sydney.
 - seccion: deportes
   medio: BBC Sport
-  titulo: How Cardiff are changing Swansea derby narrative
-  url: https://www.bbc.co.uk/sport/football/articles/c6174nyvq2evo?at_medium=RSS&at_campaign=rss
-  resumen: Cardiff City used to be the dysfunctional poor relations in south Wales derbies, but they are changing the narrative with their rivals Swansea City.
+  titulo: Gallagher targets world title after defeating Todd
+  url: https://www.bbc.co.uk/sport/boxing/articles/c52e8jj4r3npo?at_medium=RSS&at_campaign=rss
+  resumen: Tysie Gallagher has her sights set on a world title after retaining her Commonwealth super-bantamweight belt against Cassidy Todd.
+- seccion: deportes
+  medio: BBC Sport
+  titulo: From schoolboy Devil to the Australian SAS
+  url: https://www.bbc.co.uk/sport/ice-hockey/articles/cq98x7933rjlo?at_medium=RSS&at_campaign=rss
+  resumen: Now retired after decades with the Australian army and police, Bleddyn Davies is proud to have been Cardiff Devils' first Welsh player.
+- seccion: deportes
+  medio: BBC Sport
+  titulo: Wales start to bring back feelgood factor in 2026
+  url: https://www.bbc.co.uk/sport/rugby-union/articles/c60md9v49ldxo?at_medium=RSS&at_campaign=rss
+  resumen: Another year completed for the Welsh men's rugby team who won five Tests out of 12 in 2026.
 - seccion: deportes
   medio: BBC Sport
   titulo: Will Wilkinson's story lead her to a sixth World Cup - and a first for Wales?
   url: https://www.bbc.co.uk/sport/football/articles/cqx2wr4mx1v2o?at_medium=RSS&at_campaign=rss
   resumen: The remarkable story of Rhian Wilkinson, the Wales head coach who is hoping to lead the land of her mother to a first Women's World Cup.
 - seccion: deportes
-  medio: BBC Sport
-  titulo: Gloucester-Hartpury bounce back for first PWR win
-  url: https://www.bbc.co.uk/sport/rugby-union/articles/cw987dn72d81o?at_medium=RSS&at_campaign=rss
-  resumen: Gloucester-Hartpury edge past Loughborough Lightning for their first win of the Premiership Women's Rugby season, while Bristol Bears and Trailfinders maintain their winning starts.
-- seccion: deportes
   medio: The Guardian
   titulo: 'Everton v Liverpool: Premier League – live'
   url: https://www.theguardian.com/football/live/2026/nov/29/everton-v-liverpool-premier-league-live
-  resumen: '⚽️ Premier League updates from the 12pm GMT kick-off ⚽️ Live match centre | Premier League table | Email Daniel So much of how we perceive our lives is dictated by the stories we tell ourselves; to significant extent, the job of psychotherapy is to unravel or reshape them. Or, in other words, there '
+  resumen: '⚽️ Premier League updates from the 12pm GMT kick-off ⚽️ Live match centre | Premier League table | Email Daniel As for Liverpool, the’ll surely want Barcola and Isak to run off Keane, who lacks pace, while feeding Ngumoha as often as possible – his soft feet, bouncing gait and willingness to attack '
 - seccion: deportes
   medio: The Guardian
-  titulo: Arsenal face off with Manchester City on big day in the Premier League – matchday live
-  url: https://www.theguardian.com/football/live/2026/nov/29/merseyside-derby-buildup-and-arsenal-face-off-with-manchester-city-matchday-live
-  resumen: 'Latest team news, Premier League updates and more Today’s fixtures | Tables | Mail the matchday live team The games bookending today’s Premier League schedule are pretty appetising: Everton v Liverpool at midday and Arsenal v Manchester City, the 4.30pm offering. For as long as City have the whole c'
+  titulo: 'Brighton v Newcastle, Sunderland v Tottenham, and more: Premier League – live'
+  url: https://www.theguardian.com/football/live/2026/nov/29/brighton-v-newcastle-sunderland-v-tottenham-and-more-premier-league-live
+  resumen: '️⚽️ Premier League updates from the 2.05pm GMT kick-offs ⚽️ Live match centre | Latest table | Follow us on BlueSky Crystal Palace striker Jørgen Strand Larsen has been speaking to Ben Fisher this week on a cause close to his heart after his father received a terminal diagnosis for prostate cancer. '
 - seccion: deportes
   medio: The Guardian
   titulo: Ramsey and Wilshere reunite to see Luton and Oxford deliver breathless draw
   url: https://www.theguardian.com/football/2026/nov/29/jack-wilshere-aaron-ramsey-luton-oxford-league-one
   resumen: Former teammates turned rival managers are making their mark, but a striker older than both sealed point Jack Wilshere and Aaron Ramsey were keen to divert the attention away from themselves in the buildup to Saturday’s clash between two of the form sides in League One. At the full-time whistle afte
+- seccion: deportes
+  medio: The Guardian
+  titulo: Ashley Cole holds talks with Bristol Rovers for first management job in England
+  url: https://www.theguardian.com/football/2026/nov/28/ashley-cole-bristol-rovers-manager-steve-evans-league-two
+  resumen: Steve Evans sacked after 3-1 home defeat Swansea poised to appoint Freyr Alexandersson Ashley Cole is in talks with Bristol Rovers about taking his first management job in England after Steve Evans was sacked. Cole, whose sole senior coaching job was in Serie B with Cesena, is prominent among the ca
 - seccion: general
   medio: Europa Press
-  titulo: Un voto por correo ha impedido a Villarroya batir su récord de cerrar en menos de un minuto
-  url: https://www.europapress.es/la-rioja/noticia-voto-correo-impedido-villarroya-batir-record-cerrar-menos-minuto-20261129103449.html
-  resumen: La localidad riojana de Villarroya, que mantenía la singularidad de cerrar sus urnas en menos de un minuto -en 2023 lo hizo en 26 segundos-, este año no ha podido batir su récord, por la tardanza en la llegada de un voto por correo, que ha derivado en que hayan tenido que hacerlo pasadas las 09,35 h
+  titulo: Sánchez ve una movilización "épica" y llama a votar "en masa" para despejar los "bulos" de fraude electoral
+  url: https://www.europapress.es/nacional/noticia-sanchez-ve-movilizacion-epica-llama-votar-masa-despejar-bulos-fraude-electoral-20261129094619.html
+  resumen: El presidente del Gobierno y candidato a la reelección, Pedro Sánchez, ha apelado este domingo a una movilización "épica" en las urnas de cara a la jornada electoral de este domingo, 29 de noviembre, y ha llamado a los ciudadanos a votar "en masa" para despejar los "bulos" sobre un posible fraude el
 - seccion: general
   medio: Europa Press
-  titulo: Un total de 4.622 candidatos aspiran a un escaño en las Cortes, un 5,52% menos que en 2023
-  url: https://www.europapress.es/nacional/noticia-total-4622-candidatos-aspiran-escano-cortes-552-menos-2023-20261129073950.html
-  resumen: Un total de 4.622 candidatos competirán por los 350 escaños del Congreso y los 209 del Senado que se eligen en los comicios generales de este domingo, lo que supone una media de once aspirantes por cada plaza en la Cámara Baja y casi cuatro por cada asiento en el Palacio del Senado.
+  titulo: Abascal anima a los españoles a votar de forma "masiva" para que "no haya que arrepentirse mañana"
+  url: https://www.europapress.es/nacional/noticia-abascal-anima-espanoles-votar-forma-masiva-no-haya-arrepentirse-manana-20261129115843.html
+  resumen: El presidente de Vox y candidato a las elecciones generales, Santiago Abascal, ha animado a los españoles a votar de forma "masiva" para que "no haya que arrepentirse mañana".
+- seccion: general
+  medio: Europa Press
+  titulo: Irene Montero llama "a votar con el corazón" para construir un país "en el que sea más fácil y más feliz vivir"
+  url: https://www.europapress.es/nacional/noticia-irene-montero-llama-votar-corazon-construir-pais-sea-mas-facil-mas-feliz-vivir-20261129121356.html
+  resumen: La candidata de Podemos a las elecciones generales, Irene Montero, ha llamado a "votar con el corazón" para construir un país "en el que sea más fácil y más feliz vivir para todas las personas".
+- seccion: general
+  medio: Europa Press
+  titulo: El Gobierno subraya la "total normalidad" en la apertura de los colegios
+  url: https://www.europapress.es/nacional/noticia-gobierno-subraya-total-normalidad-apertura-colegios-20261129105604.html
+  resumen: El Gobierno ha subrayado la "total normalidad" con que se ha desarrollado el proceso de apertura de los colegios electorales en toda España, donde, una hora y media después de la apertura de las urnas, se encontraban ya constituidas el total de las mesas electorales.
+- seccion: general
+  medio: El Mundo
+  titulo: 'Récord histórico de participación en el primer avance: se dispara hasta el 45,7%, cinco puntos más que en 2023'
+  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b0f3efdddff99588b458f.html
+  resumen: Comunidad Valenciana y La Rioja registran una participación superior al 50%, mientras que el mayor incremento del flujo de votantes se produce en País Vasco, Ceuta y Melilla Leer
 - seccion: general
   medio: El Mundo
   titulo: 'La derecha llega a su gran domingo segura del cambio: "Sánchez ha movilizado pero se va a poner fin a su era"'
@@ -427,19 +647,9 @@ titulares:
   resumen: El día D para el futuro de España ha llegado con más emoción de la que parecía cuando se disolvieron las Cortes. El 29-N se presentaba muy negro para el PSOE, que ha remontado en campaña Leer
 - seccion: general
   medio: El Mundo
-  titulo: 'Feijóo cierra su segunda carrera a La Moncloa sin desinflarse y con "muchos pequeños éxitos": "La campaña ha sido nuestra y solo nuestra"'
-  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b03b421efa0b6378b4577.html
-  resumen: El PP mantiene su ventaja y se sacude el sambenito de que siempre se desinfla al final Leer
-- seccion: general
-  medio: El Mundo
-  titulo: 'De la ruptura con Rajoy al horizonte con Feijóo: el examen a un Vox renovado que aspira a su mejor marca histórica'
-  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0b15a9fc6c83014e8b4597.html
-  resumen: Con otros perfiles a su alrededor y una hoja de ruta aterrizada, Abascal afronta hoy sus sextas elecciones como candidato a la Presidencia del Gobierno Leer
-- seccion: general
-  medio: El Mundo
-  titulo: 'Todos los ''fantasmas'' de Sánchez tras ocho años de relevos y destituciones desde Moncloa: del fraude fiscal de Máxim Huerta a los 115 muertos del tren con Puente'
-  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6afc8acefdddff677e8b459f.html
-  resumen: Por crisis o por necesidad electoral, el presidente apartó a referentes políticos y 'caras bonitas' Leer
+  titulo: 'Las incidencias de las elecciones: denuncia del PP contra una supuesta orden policial para retirar votos, una mujer herida al caerle una cabina y una camiseta sobre Gaza'
+  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0c1e1de85ecef10a8b4578.html
+  resumen: La demora en recibir los dispositivos para la identificación con el DNI digital ha provocado retrasos en algunas mesas Leer
 - seccion: general
   medio: El Mundo
   titulo: 'El prodigio de la Semana Santa que puso música al cambio de Feijóo: "Es una marcha de esperanza y eso es lo que necesita España"'
@@ -447,34 +657,9 @@ titulares:
   resumen: Escondía la trompeta en casa de un amigo para que sus padres no supieran que se presentaba a la Asociación Musical Virgen de los Reyes. Dos décadas después, ha visto como su marcha 'Esperanza de María' supera los cinco millones de reproducciones, suena en bodas y acompaña al Partido Popular en su ca
 - seccion: general
   medio: El Mundo
-  titulo: 'La ''Puerta de Europa'' en el Magreb que "controla" Marruecos: "El Estado español ha hecho un papelón en Ceuta"'
-  url: https://www.elmundo.es/espana/2026/11/29/6b08774021efa02d428b457a.html
-  resumen: Guardias civiles y dirigentes en Ceuta y Melilla analizan su realidad en la frontera Leer
-- seccion: general
-  medio: El Mundo
-  titulo: La batalla de Frederiksen contra el 'Gran Reemplazo' para salvar el estado de bienestar danés
-  url: https://www.elmundo.es/internacional/2026/11/28/6b085856fc6c83eb7c8b45bc.html
-  resumen: La primera ministra socialdemócrata provoca una fuerte polémica tras recurrir a un concepto antimigratorio asociado a la extrema derecha como argumento para justificar que Dinamarca mantenga una política de extranjería especialmente estricta Leer
-- seccion: general
-  medio: El Mundo
-  titulo: El primer chispazo de 2027, el año del cortocircuito
-  url: https://www.elmundo.es/internacional/2026/11/29/6b0afa08e9cf4a3f0f8b458b.html
-  resumen: Leer
-- seccion: general
-  medio: El Mundo
-  titulo: 'El magnicidio de Carrero Blanco: un atentado que sacudió los cimientos del franquismo'
-  url: https://www.elmundo.es/madrid/2026/11/28/6b09b4b1e9cf4add388b45af.html
-  resumen: El 20 de diciembre de 1973, ETA asesinó en Madrid a Luis Carrero Blanco, presidente del Gobierno. Una carga explosiva colocada bajo la calle Claudio Coello le hizo volar por los aires, consumando un asesinato que conmocionó a la sociedad española Leer
-- seccion: general
-  medio: El Mundo
-  titulo: En el supermercado chino de los drones de guerra para las trincheras de Ucrania
-  url: https://www.elmundo.es/internacional/2026/11/29/6b040a56e85ece27238b4573.html
-  resumen: En el mayor bazar tecnológico de China, drones, cámaras térmicas, motores y sensores se venden para usos civiles, pero sus componentes también alimentan los arsenales de rusos y ucranianos Leer
-- seccion: general
-  medio: El Mundo
-  titulo: 'La casualidad de Vinicius y el enfado de Mourinho: "A este árbitro le gusta demostrar que es un fenómeno, a ver si en el próximo expulsa a Courtois"'
-  url: https://www.elmundo.es/deportes/futbol/2026/11/28/6b0b53c1fdddff1e348b456d.html
-  resumen: 'El brasileño, titular en Liga por primera vez desde la derrota del Metropolitano, completa otra noche irregular. El técnico, molesto: "Dedicaros a analizar nuestra derrota, ahora tenéis mucho que criticar y comentar", dijo. Leer'
+  titulo: Fracasa la reunión entre Netanyahu y Eisenkot sobre la formación de un Gobierno de unidad
+  url: https://www.elmundo.es/internacional/2026/11/29/6b0c256021efa0525f8b459f.html
+  resumen: Ante la posible formación del Ejecutivo por parte de su rival, el líder del Likud le ofrece ser primer ministro en los dos primeros años en un acuerdo de rotación Leer
 - seccion: general
   medio: El Mundo
   titulo: El partido que desafía a China gana terreno en Taiwán mientras Pekín redobla sus advertencias contra el separatismo
@@ -482,99 +667,124 @@ titulares:
   resumen: El partido del presidente Lai Ching-te obtiene su mejor resultado en una década en unas elecciones locales marcadas por la presión militar china Leer
 - seccion: general
   medio: El Mundo
+  titulo: Muere un hombre de 75 años en un incendio de rastrojos en una finca de Vélez-Málaga
+  url: https://www.elmundo.es/andalucia/2026/11/29/6b0c1e0de85eceb1168b4575.html
+  resumen: Las primeras pesquisas apuntan a que el hombre, de 75 años, estaba realizando una quema de rastrojos pero "se le descontroló", y al intentar contener el incendio se produjo la muerte. La hipótesis es que se intoxicó por inhalación de humo Leer
+- seccion: general
+  medio: El Mundo
   titulo: Detenido un conductor ebrio y drogado tras atropellar en Puente de Vallecas a un repartidor que se encuentra muy grave
   url: https://www.elmundo.es/madrid/2026/11/29/6b0be1a3fc6c83610c8b456e.html
   resumen: El arrestado conducía un Jaguar a toda velocidad y le seguía un coche de la Policía Nacional. Leer
 - seccion: general
-  medio: El Mundo
-  titulo: 'El día de los mínimos históricos en el Black Friday de Amazon: esto es lo que está más barato que nunca'
-  url: https://www.elmundo.es/ofertas-regalos/black-friday/2026/11/28/6b0afa8efdddffc7238b45b9.html
-  resumen: Si todavía no has comprado en este Black Friday, aquí te dejamos una selección con los productos que han alcanzado su precio más bajo del año Leer
-- seccion: general
-  medio: El Mundo
-  titulo: 'Alcohol e infidelidad: la combinación que dispara el riesgo de sufrir muerte súbita durante una relación sexual'
-  url: https://www.elmundo.es/salud/2026/11/29/6b08e94afc6c834a7f8b457b.html
-  resumen: Aunque ese tipo de fallecimientos son poco frecuentes, el 75% de los que se producen suceden en relaciones extraconyugales. Los internistas explican cómo el estrés, el sobreesfuerzo y las copas actúan como detonantes en personas vulnerables Leer
-- seccion: general
   medio: ABC
-  titulo: Colau pide que las mujeres no estén calladas y llama a los catalanes a parar los pies al fascismo
-  url: https://www.abc.es/espana/cataluna/colau-pide-mujeres-calladas-llama-catalanes-parar-20261129113901-nt.html
-  resumen: «Las mujeres tendremos la última palabra en estas elecciones». Así ha comenzado su intervención la candidato del Frente Amplio para el 29N, Ada Colau, tras votar en una escuela de Barcelona. Así, ha aprovechado la polémica por las palabras del cabeza de lista de los populares durante el debate a cua
-- seccion: general
-  medio: ABC
-  titulo: Una explosión de gas en una barbacoa causa destrozos en un chalé de Calpe
-  url: https://www.abc.es/espana/comunidad-valenciana/alicante/explosion-gas-barbacoa-causa-destrozos-chale-calpe-20261129113703-nt.html
-  resumen: Una explosión de gas en una barbacoa ha causado daños en un chalé con la destrucción completa de este equipamiento exterior de la vivienda en Calpe (Alicante), tal como han informado fuentes del Consorcio Provincial de Bomberos. El aviso se recibió cerca de las nueve de la noche del pasado sábado en
-- seccion: general
-  medio: ABC
-  titulo: El Puertollano no se rinde, mientras que el Talavera sufre un varapalo inesperado en Segovia
-  url: https://www.abc.es/espana/castilla-la-mancha/toledo/deportes/puertollano-rinde-talavera-sufre-varapalo-inesperado-segovia-20261129112800-nt.html
-  resumen: La tarde de sábado se disputó la mayor parte de la jornada 13 del Grupo V de Segunda RFEF, de hecho, tres equipos de los cinco de la región en esta competición juagaron sus partidos correspondientes. De esta manera, el Calvo Sotelo de Puertollano alcanzó un buen triunfo por 3-1 ante el Atlético de M
-- seccion: general
-  medio: ABC
-  titulo: 'José Luis Sanz: «Los sevillanos nos jugamos nuestro futuro»'
-  url: https://www.abc.es/sevilla/ciudad/sanz-sevillanos-jugamos-futuro-20261129112334-nts.html
-  resumen: El alcalde de Sevilla, José Luis Sanz , ha ejercido su derecho al voto en la mañana de este domingo de elecciones generales y ha aprovechado para invitar a que «no falte ninguno». El primer edil ha publicado un mensaje en sus redes sociales en el que llamaba a sus seguidores a «votar para cambiar el
-- seccion: general
-  medio: ABC
-  titulo: Estopa hace vibrar a 15.000 fieles en Valencia para celebrar los 125 años de Iberdrola
-  url: https://www.abc.es/espana/comunidad-valenciana/estopa-reune-15000-fieles-roig-arena-banda-20261129111923-nt.html
-  resumen: Estopa congregó este sábado a más de 15.000 fieles en el Roig Arena de Valencia en un concierto que recorrió la extensa carrera del grupo y puso de manifiesto «la vigencia de un cancionero que forma parte de la banda sonora de varias generaciones», tal como han resaltado desde la organización. El di
-- seccion: general
-  medio: ABC
-  titulo: 'Juan Jesús Vivas vota en Ceuta: «Estamos en una encrucijada y los ciudadanos deciden nuestro camino»'
-  url: https://www.abc.es/espana/juan-jesus-vivas-vota-ceuta-encrucijada-ciudadanos-20261129111346-nt.html
-  resumen: El presidente de Ceuta, Juan Jesús Vivas, votó este domingo a las diez de la mañana en unas Elecciones Generales que catalogó de «trascendentales». «Lo son para el conjunto de España, pero particularmente lo son para Ceuta. Son unas elecciones que van a estar marcadas por la invasión que sufrió nues
-- seccion: general
-  medio: ABC
-  titulo: 'Brillo y glamour en el baile de debutantes: de Olimpia Báez-Herrera a Clementine Vaughn'
-  url: https://www.abc.es/gente/brillo-glamour-baile-debutantes-olimpia-baezherrera-clementine-20261129111319-nt.html
-  resumen: Llegó la cita y no defraudó a nadie. El baile de debutantes reunió en París a las hijas y nietas de grandes sagas de la moda, la aristocracia y la sociedad internacional, 19 jóvenes que vivieron una noche de ensueño en su presentación en sociedad con diseños de alta costura, joyas excepcionales, bri
-- seccion: general
-  medio: ABC
-  titulo: Velázquez llama a llenar las urnas de ilusión y esperanza por «un futuro mejor para España»
-  url: https://www.abc.es/espana/castilla-la-mancha/toledo/velazquez-llama-llenar-urnas-ilusion-esperanza-futuro-20261129111207-nt.html
-  resumen: El presidente provincial del Partido Popular y cabeza de lista al Congreso de los Diputados por Toledo, Carlos Velázquez, ha ejercido esta mañana en el colegio público de Valparaíso su derecho al voto y ha hecho un llamamiento «a la participación de todos los toledanos en una jornada que ha califica
-- seccion: general
-  medio: ABC
-  titulo: 'Pellegrino Matarazzo analiza al Sevilla FC: «Hacen cosas sencillas, pero las hacen con una intensidad muy alta»'
-  url: https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/pellegrino-matarazzo-analiza-sevilla-sencillas-intensidad-alta-20261129110902-nts.html
-  resumen: El Sevilla FC se enfrentará este domingo a la Real Sociedad en San Sebastián (21 horas). El equipo donostiarra llega a la cita algo desgastado tras haberse enfrentado el pasado jueves al Crystal Palace inglés en la Europa League. Sobre este asunto y el rival reflexionó en la rueda de prensa previa a
-- seccion: general
-  medio: ABC
-  titulo: Un colegio electoral de Barbate amplía su horario de votación hasta las 20.30 horas
-  url: https://www.abc.es/espana/andalucia/colegio-electoral-barbate-amplia-horario-votacion-2030-20261129110629-nts.html
-  resumen: Cádiz ha sido uno de los lugares protagonistas en las primeras horas de esta jornada de elecciones. Junta Electoral de Zona ha acordado ampliar en 30 minutos el horario de votación en un colegio electoral de la localidad gaditana de Barbate, donde podrá ejercerse el derecho al voto hasta las 20.30 h
-- seccion: general
-  medio: ABC
-  titulo: 'Disparidad de resultados en LaLiga tras la Champions: del triunfo en Villarreal a la derrota contra el Rayo'
-  url: https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/disparidad-resultados-laliga-tras-champions-triunfo-villarreal-20261129110537-nts.html
-  resumen: 'La situación del Betis en la Champions y LaLiga es muy buena. Cuarto en el torneo liguero y sexto y clasificado virtualmente en el top 24 en la máxima competición continental. Eso lo dice todo Las notas es verdad que se dan a final de temporada, pero no es menos cierto que en los primeros parciales '
-- seccion: general
-  medio: ABC
-  titulo: 'Susanna Griso: «En Barcelona, la oferta de alquiler se ha estrangulado un 20%. Yo, que tengo una nómina y garantías, he tardado cuatro meses en encontrar casa»'
-  url: https://www.abc.es/espana/cataluna/susanna-griso-barcelona-oferta-alquiler-estrangulado-nomina-20261129110000-nt.html
-  resumen: 'Encontrar un piso de alquiler en Barcelona es una tarea cada vez más complicada incluso para quienes pueden acreditar una nómina estable. Susanna Griso lo ha comprobado en primera persona: la presentadora asegura que ha necesitado cuatro meses para encontrar una vivienda en la capital catalana. Así '
-- seccion: general
-  medio: ABC
-  titulo: 'Elecciones generales en España, en directo: jornada electoral 29N, votaciones y última hora de Feijóo, Sánchez, Abascal, Rufián, Colau y el resto de candidatos'
+  titulo: 'Elecciones generales en España, en directo: datos de participación, votaciones, jornada electoral 19N y última hora de Feijóo, Sánchez, Abascal, Rufián, Colau y el resto de candidatos'
   url: https://www.abc.es/espana/elecciones-generales-espana-29n-directo-resultados-ganador-20261129151338-di.html
-  resumen: Sigue en directo las elecciones generales en España , con la última hora de la jornada electoral 29N, el horario de los colegios electorales, las votaciones, los datos de participación, el escrutinio, los resultados, quién ha ganado y los escaños obtenidos por el PP, PSOE, Vox, Frente Amplio y el re
+  resumen: 'Consulta los datos de participación en directo y la última hora de las elecciones generales en España , con la jornada electoral 29N, el horario de los colegios electorales, las votaciones, los datos de participación, el escrutinio, los resultados, quién ha ganado y los escaños obtenidos por el PP, '
 - seccion: general
   medio: ABC
-  titulo: 'Feijóo anima a votar «sin miedo»: «Nos jugamos el destino de España en la próxima década»'
-  url: https://www.abc.es/espana/feijoo-anima-gente-votar-miedo-jugamos-destino-20261129105424-nt.html
-  resumen: 'El candidato del Partido Popular Alberto Núñez Feijóo ha animado a los españoles a ejercer su derecho al voto este domingo sin ningún «miedo» y ha confiado en sus posibilidades de ganar los comicios, los sextos en su carrera política. «Nos jugamos el destino de España durante la próxima década», ha '
+  titulo: 'Participación récord en Castilla-La Mancha: sube más de tres puntos y alcanza el 48,03%'
+  url: https://www.abc.es/espana/castilla-la-mancha/participacion-record-castillala-mancha-sube-tres-puntos-20261129143739-nt.html
+  resumen: La participación en las elecciones generales de este domingo en Castilla-La Mancha se sitúa en el 48,03% a las dos de la tarde, lo que supone un incremento de 3,33 puntos porcentuales respecto a los comicios de 2023, cuando a esa misma hora había acudido a las urnas el 44,70% del electorado. La comu
 - seccion: general
   medio: ABC
-  titulo: Detenido en Medina del Campo por quebrantar una orden de alejamiento y amenazar con un arma blanca a la víctima
-  url: https://www.abc.es/espana/castilla-leon/detenido-medina-campo-quebrantar-orden-alejamiento-amenazar-20261129103848-nt.html
-  resumen: Agentes de la Policía Nacional han detenido en Medina del Campo (Valladolid) a un hombre como presunto autor de un delito de quebrantamiento de una orden de alejamiento y otro de amenazas con arma blanca. La actuación, que tuvo lugar el pasado 24 de noviembre, se debe a la denuncia presentada por ot
+  titulo: Jódar - Musetti | Sigue ya en directo el primer punto de la final España - Italia
+  url: https://www.abc.es/deportes/tenis/directo-partido-final-copa-davis-italia-espana-20261129170224-di.html
+  resumen: ''
+- seccion: general
+  medio: ABC
+  titulo: La participación en Córdoba cae 1,24 puntos a las 14.00 horas hasta el 44,83%, pero repunta en la capital
+  url: https://www.abc.es/espana/andalucia/cordoba/participacion-cordoba-cae-124-puntos-1400-horas-20261129142657-nts.html
+  resumen: La participación en las elecciones generales de este domingo 29 de noviembre en la provincia de Córdoba alcanza el 44,83% hasta las 14.00 horas, según los datos oficiales del primer avance de la jornada. Esta cifra supone un descenso de 1,24 puntos respecto a los anteriores comicios generales celebr
+- seccion: general
+  medio: ABC
+  titulo: Alcaraz y Jódar, titulares ante Italia
+  url: https://www.abc.es/deportes/tenis/alcaraz-jodar-titulares-ante-italia-20261129142136-nt.html
+  resumen: Una vez liberado de la tensión de la primera eliminatoria, protegido por los compañeros e impulsado por ellos para que diera el pase a la final, Carlos Alcaraz ya está listo para alcanzar la gloria. No hubo apenas desgaste contra Arthur Fery y ya dijo que el sentimiento y las ganas y la motivación e
+- seccion: general
+  medio: ABC
+  titulo: La participación a las 14.00 horas en Castilla y León alcanza el 44,79%, más de tres puntos que en 2023
+  url: https://www.abc.es/espana/castilla-leon/participacion-1400-horas-castilla-leon-alcanza-4479-20261129141958-nt.html
+  resumen: El primer dato de participación a las 14.00 horas para estas elecciones generales del 29N supera con creces la registrada en los comicios de 2023. Cinco horas después de la apertura de los colegios electorales, esta se sitúa en el 44,71 por ciento, tras haber votado 786.681 electores. Este porcentaj
+- seccion: general
+  medio: ABC
+  titulo: 'Datos participación Elecciones Generales España 29N: primer porcentaje'
+  url: https://www.abc.es/espana/datos-participacion-elecciones-generales-espana-29n-primer-20261129140813-nt.html
+  resumen: Las elecciones generales en España ya han comenzado. Este 29 de noviembre más de 38 millones de españoles están llamados a ejercer su derecho a voto en las urnas para elegir qué candidato y partido va a estar al frente del Gobierno. Han pasado algo más de tres años desde que vivimos las últimas elec
+- seccion: general
+  medio: ABC
+  titulo: 'Aumenta la participación en Andalucía en las elecciones generales del 29N a las 14:00 horas: primeros datos y avances'
+  url: https://www.abc.es/espana/andalucia/participacion-andalucia-elecciones-generales-29N-14-horas-20261129140732-nts.html
+  resumen: Las elecciones generales ya están en marcha. Más de 6,8 millones de andaluces están llamados a las urnas este domingo, 29 de noviembre, para elegir a sus representantes en el Congreso de los Diputados y el Senado. Andalucía, la comunidad autónoma más poblada de España, repartirá un total de 60 escañ
+- seccion: general
+  medio: ABC
+  titulo: El Sevilla Atlético retoma a lo grande el camino de las victorias (3-0)
+  url: https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/sevilla-atletico-retoma-grande-camino-victorias-20261129140444-nts.html
+  resumen: El Sevilla Atlético salió este domingo a lo grande de la racha de cuatro partidos seguidos sin conocer la victoria que los pupilos de Diego Galiano acumulaban en las últimas jornadas del campeonato liguero del grupo 4 de Segunda RFEF. Visitaba el estadio Jesús Navas de la ciudad deportiva Cisneros P
+- seccion: general
+  medio: ABC
+  titulo: David Moreno (Vox) llama a una movilización masiva para lograr un cambio de rumbo en España
+  url: https://www.abc.es/espana/castilla-la-mancha/toledo/talavera/david-moreno-vox-llama-movilizacion-masiva-lograr-20261129135440-nt.html
+  resumen: El presidente del grupo parlamentario de Vox en las Cortes de Castilla-La Mancha, David Moreno, ha hecho este domingo un llamamiento a la participación en las elecciones generales, confiando en que se produzca «una movilización masiva que dé como resultado un cambio de rumbo en España». Moreno ha ej
+- seccion: general
+  medio: ABC
+  titulo: 'Elecciones generales del 29N en Sevilla: «Siempre hay una primera vez»'
+  url: https://www.abc.es/sevilla/ciudad/elecciones-generales-29n-sevilla-siempre-primera-vez-20261129135338-nts.html
+  resumen: A las ocho de la mañana comenzó el proceso de constitución de las mesas electorales y una hora después arrancó la jornada de elecciones generales de este domingo 29 de noviembre. Pocos minutos después ya se hacía notar la afluencia de votantes en los colegios electorales en una mañana de buena tiemp
+- seccion: general
+  medio: ABC
+  titulo: Artemis rompe los pronósticos y deja a España y Australia sin el premio gordo
+  url: https://www.abc.es/deportes/vela/vela-crucero/artemis-rompe-pronosticos-deja-espana-australia-premio-20261129134539-nt.html
+  resumen: La vela también tiene sus golpes de efecto. Y el de este domingo en Abu Dabi ha sido de los que hacen historia. Cuando todos los focos apuntaban a Australia y España, los dos grandes dominadores de la temporada del circuito Rolex SailGP, apareció Artemis para cambiar el guion y llevarse el premio go
+- seccion: general
+  medio: ABC
+  titulo: 'Rueda augura una elevada participación este domingo: «España se juega mucho y Galicia también»'
+  url: https://www.abc.es/espana/galicia/rueda-augura-elevada-participacion-domingo-espana-juega-20261129133534-nt.html
+  resumen: El presidente de la Xunta y del PPdeG, Alfonso Rueda, ha augurado este domingo una elevada participación en las elecciones generales, tras ejercer su derecho al voto en el Centro Gallego de Tecnificación Deportiva de Pontevedra. «En las elecciones España se juega mucho y Galicia, por supuesto, tambi
+- seccion: general
+  medio: ABC
+  titulo: 'Las historias del 29N: pintadas, wifi del vecino y la Guardia Civil en busca de miembros para mesas electorales'
+  url: https://www.abc.es/espana/historias-29n-pintadas-wifi-vecino-guardia-civil-20261129132826-nt.html
+  resumen: 'Una ministra sin DNI físico que sale a la puerta a cazar cobertura, una cabina vencida sobre una votante en Córdoba, la Guardia Civil llamando a los timbres en Teruel para completar una mesa y un vecino de Guadalajara prestando su wifi para salvar el escrutinio. Más allá del pulso por las mayorías, '
+- seccion: general
+  medio: ABC
+  titulo: 'Un monje octogenario de la Cartuja de Miraflores no puede votar al no estar en las listas: «Era como si se hubiese muerto»'
+  url: https://www.abc.es/espana/castilla-leon/monje-octogenario-cartuja-miraflores-puede-votar-estar-20261129132646-nt.html
+  resumen: Sorpresa mayúscula la que ha tenido un monje de la Cartuja de Miraflores al ir a ejercer su derecho al voto este 29N en un colegio de Burgos y no poder hacerlo por no aparecer su nombre en las listas. Así lo han indicado a la Agencia Ical fuentes de la Cartuja, que aseguran que a las 10.00 horas, cu
 - seccion: general
   medio: elDiario.es
-  titulo: 'Elecciones 2026 en directo: última hora de las generales del 29N | Sánchez, Feijóo, Colau y Abascal ya han votado entre llamadas a la movilización el 29N'
-  url: https://www.eldiario.es/politica/elecciones-2026-directo-ultima-hora-elecciones-generales-29n_133_13701663.html
-  resumen: 'Ha llegado el día: los colegios electorales ya están abiertos. Y el primer candidato en votar ha sido Pedro Sánchez. “Hoy es el día que España va a decidir qué futuro quiere”, ha dicho tras depositar su papeleta en el colegio de Nuestra Señora del Buen Consejo de Madrid. El segundo de los cabeza de '
+  titulo: La participación en las elecciones se dispara hasta un récord histórico del 45,7% a las 14:00 horas, cinco puntos más que en 2023
+  url: https://www.eldiario.es/politica/participacion-elecciones-generales-dispara-45-54-cinco-puntos-14-00-horas_1_13702104.html
+  resumen: 'La participación se dispara más de diez puntos en Euskadi, Ceuta y Melilla mientras en Catalunya marca un nuevo máximo histórico Directo - Sigue la jornada electoral en directo // Avance: "pavance" (14h), "savance" (18h) o "cierre" (20h; sin el mapa de municipios). // Escalas del «Sube o baja»: punt'
+- seccion: general
+  medio: elDiario.es
+  titulo: MAPA | Consulta los datos de participación en las elecciones de 2026 a las 14.00, municipio a municipio
+  url: https://www.eldiario.es/politica/mapa-consulta-datos-participacion-elecciones-2026-14-00-municipio-municipio_1_13700093.html
+  resumen: 'La participación en el primer avance este 29N es de +5 puntos respecto al porcentaje de los últimos comicios de 2023, aunque de manera desigual en las diferentes regiones y municipios // Avance: "pavance" (14h), "savance" (18h) o "cierre" (20h; sin el mapa de municipios). // Escalas del «Sube o baja'
+- seccion: general
+  medio: elDiario.es
+  titulo: 'De la “participación histórica” de Sánchez a los “motivos para la inquietud” de Abascal: así han votado los principales candidatos'
+  url: https://www.eldiario.es/politica/participacion-historica-sanchez-motivos-inquietud-abascal-han-votado-principales-candidatos_1_13702143.html
+  resumen: 'Sánchez, Feijóo, Colau y Abascal acuden a las urnas entre apelaciones a la “memoria” por parte del líder del PP y a no quedarse “calladas”, en palabras de la candidata del Frente Amplio Directo - Elecciones 2026 en directo: última hora de las generales del 29N Todos los cabeza de listas de los parti'
+- seccion: general
+  medio: elDiario.es
+  titulo: Impiden votar a una joven por llevar una camiseta con un lema antifascista en el centro de València
+  url: https://www.eldiario.es/comunitat-valenciana/politica/impiden-votar-joven-llevar-camiseta-lema-antifascista-centro-valencia_1_13702435.html
+  resumen: La incidencia se ha dado en el Colegio de Notarios de la capital valenciana, donde ha acudido la Policía Nacional, y la joven ha tenido que quitarse la camiseta en el centro, ante la presencia del diputado de Compromís Alberto Ibáñez y la candidata a la alcaldía Mónica Oltra España elige entre la re
+- seccion: general
+  medio: elDiario.es
+  titulo: El PP denuncia ante la Junta Electoral Central una supuesta orden policial para retirar votos de cinco mesas de Toledo
+  url: https://www.eldiario.es/castilla-la-mancha/politica/pp-denuncia-junta-electoral-central-supuesta-orden-policial-retirar-votos-cinco-mesas-toledo_1_13702754.html
+  resumen: 'Pide además al Ministerio del Interior que aclare de forma urgente quién ha dado esa presunta autorización, de la que no aporta pruebas Jornada “rara, rara” en Illana: la falta de Internet y cobertura móvil complica la comunicación con sus mesas electorales El Partido Popular ha presentado una denun'
+- seccion: general
+  medio: elDiario.es
+  titulo: El pueblo que más rápido vota de España no consigue batir su récord por el retraso de la cartera con un voto por correo
+  url: https://www.eldiario.es/la-rioja/pueblo-rapido-vota-espana-no-batir-record-retraso-cartera-voto-correo_1_13700323.html
+  resumen: La cartera ha llegado a Villarroya (La Rioja) a las 9.28 hora de la mañana y, tras hablar con la administración y votar los miembros de la mesa, el colegio electoral ha cerrado las urnas a las 9.46 horas. Está por confirmar si siguen siendo los más rápidos del país Colocan una pancarta del PP frente
+- seccion: general
+  medio: elDiario.es
+  titulo: 'Jornada "rara, rara" en Illana: la falta de Internet y cobertura móvil complica la comunicación con sus mesas electorales'
+  url: https://www.eldiario.es/castilla-la-mancha/provincias/guadalajara/jornada-rara-rara-illana-falta-internet-cobertura-movil-complica-comunicacion-mesas-electorales_1_13702368.html
+  resumen: La ausencia de conexión en esta localidad de Guadalajara también dificulta la información a las administraciones y a los Cuerpos de Seguridad ante cualquier posible incidencia La localidad de Illana, en Guadalajara, afronta las elecciones generales sin cobertura móvil ni Internet El municipio guadal
 - seccion: general
   medio: elDiario.es
   titulo: ¿Quieren quedarse calladitos los votantes?
@@ -582,14 +792,29 @@ titulares:
   resumen: '''Política para supervivientes'' es una carta semanal de Iñigo Sáenz de Ugarte exclusiva para socios y socias de elDiario.es con historias sobre política nacional. Si tú también lo quieres leer y recibir cada domingo en tu buzón, hazte socio, hazte socia de elDiario.es Los debates en las campañas elec'
 - seccion: general
   medio: elDiario.es
-  titulo: El pueblo que más rápido vota de España no consigue batir su récord por el retraso de la cartera con un voto por correo
-  url: https://www.eldiario.es/la-rioja/pueblo-rapido-vota-espana-no-batir-record-retraso-cartera-voto-correo_1_13700323.html
-  resumen: La cartera ha llegado a Villarroya (La Rioja) a las 9.28 hora de la mañana y, tras hablar con la administración y votar los miembros de la mesa, el colegio electoral ha cerrado las urnas a las 9.46 horas. Está por confirmar si siguen siendo los más rápidos del país Un minuto y 23 segundos han tardad
+  titulo: 'A las urnas en el corazón del ''boom'' de los centros de datos: "Nos venden que son buenos, pero hay desconocimiento"'
+  url: https://www.eldiario.es/aragon/politica/urnas-corazon-boom-centros-datos-han-vendido-bueno-hay-desconocimiento_1_13701298.html
+  resumen: Vox concentra en el área metropolitana de Zaragoza, donde se proyectan una decena de granjas de servidores, un porcentaje de voto muy superior a la media aragonesa. Uno de esos puntos es La Puebla de Alfindén, donde van en aumento las protestas vecinales por el proyecto de ACS El pueblo de Huesca qu
 - seccion: general
   medio: elDiario.es
-  titulo: Colocan una pancarta del PP frente al colegio electoral de Alberite
-  url: https://www.eldiario.es/la-rioja/colocan-pancarta-pp-frente-colegio-electoral-alberite_1_13702019.html
-  resumen: El PSOE ha exigido que se retire de inmediato y denunciado los hechos ante la Junta Electoral, ya que la ley prohíbe los actos de propaganda electoral una vez finalizada la campaña El PSOE ha presentado una denuncia ante la Junta Electoral tras detectar una pancarta de propaganda del Partido Popular
+  titulo: FOTOS | La jornada de elecciones generales, en imágenes
+  url: https://www.eldiario.es/politica/fotos-jornada-elecciones-generales-imagenes_3_13702337.html
+  resumen: 38,61 millones de españoles están llamados a votar en las decimoséptimas elecciones generales que se celebran en España en esta etapa democrática Directo - La última hora de las elecciones generales, en directo Madrugando para votar. Haciendo cola. Solos o acompañados. En la España rural o en una gr
+- seccion: general
+  medio: elDiario.es
+  titulo: Paiporta vuelve a las urnas entre colas, la memoria de la dana y el fantasma del fraude electoral
+  url: https://www.eldiario.es/comunitat-valenciana/politica/paiporta-vuelve-urnas-colas-memoria-dana-fantasma-fraude-electoral_1_13702691.html
+  resumen: 'Los apoderados de PSOE, PP, Vox y Compromís coinciden en destacar la movilización desde primera hora en una jornada en la que los vecinos discrepan sobre las responsabilidades políticas de la catástrofe y algunos cuestionan la limpieza del proceso electoral Del barro a las urnas: la zona cero de la '
+- seccion: general
+  medio: elDiario.es
+  titulo: Discípula de Severo Ochoa, es considerada una de las mejores científicas españolas y en este espacio se puede ver la última bata que utilizó
+  url: https://www.eldiario.es/spin/discipula-severo-ochoa-considerada-mejores-cientificas-espanolas-espacio-ver-ultima-bata-utilizo-pm_1_13702101.html
+  resumen: 'Nacida en Canero (Asturias), Margarita Salas simboliza el rigor, la humildad y la dedicación inquebrantable a la investigación molecular En 1921 logró, sin brújula ni mapa y con solo 25 años, ser la primera mujer en cruzar en avioneta los Andes La ''Reina del Desierto'': la arqueóloga que hablaba ocho'
+- seccion: general
+  medio: elDiario.es
+  titulo: 'Ya está confirmado: México guarda los restos de Yotzin, uno de los primeros habitantes de América, hallados junto a fósiles de mamut'
+  url: https://www.eldiario.es/spin/confirmado-mexico-guarda-restos-yotzin-primeros-habitantes-america-hallados-fosiles-mamut-pm_1_13697285.html
+  resumen: Arqueología prehistórica - Los sedimentos de un antiguo lago mexicano han conservado los restos de un hombre que vivió cuando el continente americano todavía albergaba mamuts Para capturar un mamut, los habitantes prehistóricos del centro de México pudieron recurrir a una herramienta tan elemental c
 - seccion: general
   medio: elDiario.es
   titulo: ¿Qué ocurrió realmente en Mohenjo-daro para que algunos hablaran de una guerra nuclear en plena Antigüedad?
@@ -601,115 +826,100 @@ titulares:
   url: https://www.eldiario.es/spin/representa-realmente-figura-sarcofago-palenque-confundieron-astronauta-pm_1_13687496.html
   resumen: Arqueología - Las fauces del inframundo, la posición reclinada de Pakal y el árbol cósmico forman una representación de su muerte y transformación vinculada a los distintos planos del universo religioso maya Unas fauces abiertas bajo el cuerpo de un rey maya acabaron convertidas en el supuesto motor
 - seccion: general
-  medio: elDiario.es
-  titulo: El asalto a un castillo dio origen al peculiar sobrenombre de los vecinos de este pequeño pueblo palentino
-  url: https://www.eldiario.es/spin/asalto-castillo-dio-origen-peculiar-sobrenombre-vecinos-pequeno-pueblo-palentino-pm_1_13701946.html
-  resumen: Los habitantes de la localidad de Dueñas no solo responden al gentilicio oficial de eldanenses, sino que llevan con orgullo el sobrenombre de botijeros El pequeño pueblo en el que se casó Fernando el Católico, en segundas nupcias, hace justo 520 años Por qué hay varios pueblos con nombres que acaban
-- seccion: general
-  medio: elDiario.es
-  titulo: Fue una de las grandes intelectuales españolas y legó 3.000 monografías y 200 publicaciones para que pudieran consultarse en esta biblioteca malagueña
-  url: https://www.eldiario.es/spin/grandes-intelectuales-espanolas-lego-3-000-monografias-200-publicaciones-pudieran-consultarse-biblioteca-malaguena-pm_1_13701931.html
-  resumen: Todo el acervo bibliográfico y documental de María Zambrano pasó a constituir el fondo central de la fundación que lleva su nombre y que abrió sus puertas en Vélez-Málaga Esta diseñadora rompió moldes y llegó a vestir a Lola Flores o Sara Montiel y ahora una muestra enseña lo mejor de su legado Exis
-- seccion: general
-  medio: elDiario.es
-  titulo: 'España sitúa a 77 restaurantes entre los mil mejores del mundo según La Liste 2027: estos son los mejor valorados'
-  url: https://www.eldiario.es/viajes/espana-situa-77-restaurantes-mil-mejores-mundo-liste-2027-son-mejor-valorados-pm_1_13701877.html
-  resumen: El restaurante de Martín Berasategui comparte la máxima puntuación de la clasificación con otros doce establecimientos internacionales, seguido en España por El Celler de Can Roca El bar de vinos más famoso del mundo edita un libro, se muda a Tokio, abre una tienda y deja el punk para pasarse al pop
-- seccion: general
-  medio: elDiario.es
-  titulo: 'Dónde viajar estas fiestas: cinco destinos españoles que se transforman con la llegada de la Navidad'
-  url: https://www.eldiario.es/viajes/viajar-fiestas-cinco-destinos-espanoles-transforman-llegada-navidad-pm_1_13701892.html
-  resumen: 'Espectáculos de luces, mercados tradicionales, belenes y cabalgatas son algunos de los atractivos que ofrecen estas localidades durante diciembre y los primeros días de enero Estrasburgo, capital europea de la Navidad: qué hacer en esta ciudad de cuento en diciembre Con la llegada de diciembre, much'
-- seccion: general
-  medio: elDiario.es
-  titulo: Al volante de RAM Rampage, una 'pickup' americana que aspira a SUV para conquistar Europa
-  url: https://www.eldiario.es/motor/novedades/volante-ram-rampage-pickup-americana-aspira-suv-conquistar-europa_1_13700646.html
-  resumen: La nueva apuesta de la marca estadounidense de Stellantis combina una carrocería de poco más de cinco metros, capacidad todoterreno con motores de combustión y un interior digitalizado y de calidad para atraer a quienes buscan algo más que un todocamino convencional En un día gris y lluvioso más pro
-- seccion: general
   medio: OKDiario
-  titulo: 'Cómo van las Elecciones generales 29-N, en directo: resultado en tiempo real de las elecciones en España, datos de participación, quien va ganando las elecciones en españa, horario de los colegios electorales, dónde votar y a qué hora se conocen los resultados'
+  titulo: 'Cómo van las Elecciones generales 29-N, en directo: últimas encuestas, como van la elecciones, resultado en tiempo real, primeros sondeos, datos de participación, quien va ganando las elecciones en España y a qué hora se conocen los resultados y última hora de Feijóo, Sánchez, Abascal, Rufián y Colau en vivo'
   url: https://okdiario.com/espana/elecciones-generales-29n-directo-como-van-elecciones-espana-ultima-hora-horario-colegios-electorales-donde-votar-que-hora-conocen-resultados-21297131
-  resumen: 'Elecciones generales 29N en directo: hoy domingo 29 de noviembre España vota para elegir un nuevo Congreso de los Diputados y un nuevo Senado. Más de 38,7 millones de electores están llamados a las urnas, y los colegios electorales abren a las 9:00 horas. Sigue en OKDIARIO la última hora, cómo van l'
+  resumen: 'Elecciones generales 29N en directo: hoy domingo 29 de noviembre España vota para elegir un nuevo Congreso de los Diputados y un nuevo Senado. Más de 38,7 millones de electores están llamados a las urnas y los colegios electorales están abiertos desde las 9:00 horas. Sigue en OKDIARIO el seguimiento'
 - seccion: general
   medio: OKDiario
-  titulo: 'Pérez-Reverte (75 años) comparte una reflexión de Séneca sobre la estupidez que sigue vigente: «¿Por qué nos domina de modo tan persistente?»'
-  url: https://okdiario.com/curiosidades/perez-reverte-75-anos-comparte-reflexion-seneca-sobre-estupidez-que-sigue-vigente-que-nos-domina-modo-tan-persistente-21298278
-  resumen: Arturo Pérez-Reverte ha vuelto a recurrir a los grandes clásicos de la literatura para compartir una reflexión sobre el comportamiento humano. El escritor y académico de la Real Academia Española ha publicado en su cuenta de X un fragmento de las Cartas a Lucilio, del filósofo romano Séneca, en el q
+  titulo: Marc Márquez se despide de MotoGP con un gran segundo puesto y victoria de Raúl Fernández
+  url: https://okdiario.com/deportes/marc-marquez-despide-motogp-gran-segundo-puesto-victoria-raul-fernandez-21299353
+  resumen: Raúl Fernández ha reinado en la despedida de Marc Márquez. El GOAT se ha despedido por todo lo alto con un magnífico segundo puesto. Lo intentó hasta la última vuelta, pero Raúl aguantó muy bien y mantuvo a raya al diez veces campeón del mundo. Y Acosta le acompañó en el podio tras adelantar a … Con
 - seccion: general
   medio: OKDiario
-  titulo: 'Hacemos zoom al palco VIP del Mutua Madrid Horse Week: de la infanta Elena acompañada por Luis Astolfi a Sonia Ferrer, Mar Saura o Luis Figo'
-  url: https://okdiario.com/cool/famosos/hacemos-zoom-palco-vip-del-mutua-madrid-horse-week-infanta-elena-acompanada-luis-astolfi-sonia-ferrer-luis-figo-o-mar-saura-21298024
-  resumen: 'El Mutua Madrid Horse Week no solo reúne cada año a algunas de las grandes figuras de la hípica internacional. También se ha convertido en una de esas citas imprescindibles para los amantes de la crónica social. Y es que, más allá de las competiciones y de los espectaculares saltos de los caballos, '
+  titulo: Ayuso llama a llenar las urnas con «ilusión» tras votar y celebra la alta participación
+  url: https://okdiario.com/espana/ayuso-llama-llenar-urnas-ilusion-votar-celebra-alta-participacion-21299405
+  resumen: La presidenta de la Comunidad de Madrid, Isabel Díaz Ayuso, tras votar cerca de las 13:00 horas en el IES Fortuny del distrito madrileño de Chamberí, ha animado a los españoles a acudir a las urnas con «muchísima ilusión» en estas elecciones generales. Ayuso fue recibida por los vecinos y apoderados
 - seccion: general
   medio: OKDiario
-  titulo: Estopa pone el broche de oro a las celebraciones musicales del 125 aniversario de Iberdrola
-  url: https://okdiario.com/economia/estopa-pone-broche-oro-celebraciones-musicales-del-125-aniversario-iberdrola-21298298
-  resumen: Iberdrola ha culminado este sábado, en el Roig Arena de Valencia, su programa de eventos musicales destinados a celebrar su 125 aniversario con la sociedad española. Estopa ha ofrecido ante cerca de 15.000 personas su único concierto en 2026 en una velada que ha reunido a varias generaciones de segu
+  titulo: 'MotoGP en directo: cómo va y dónde ver online la Carrera de MotoGP del GP de Valencia en vivo'
+  url: https://okdiario.com/deportes/motogp-directo-sigue-online-carrera-motogp-del-gp-valencia-vivo-21298059
+  resumen: ¡Bienvenidos y bienvenidas al último Gran Premio de MotoGP de la temporada! El Gran Premio de la Comunidad Valenciana cierra el año de motociclismo con un protagonismo absoluto. Marc Márquez ganó su octavo título mundial en categoría reina el pasado fin de semana y hace escasos días anunció su retir
 - seccion: general
   medio: OKDiario
-  titulo: 'La ironía de Roberto Carlos en redes por el penalti anulado a Bellingham: «Para el árbitro sí, para el señor de VAR no»'
-  url: https://okdiario.com/diariomadridista/real-madrid/ironia-roberto-carlos-redes-penalti-anulado-bellingham-arbitro-si-senor-var-no-21298216
-  resumen: Roberto Carlos utilizó sus redes sociales tras la derrota del Real Madrid en el Santiago Bernabéu contra el Deportivo Alavés para protestar por el penalti sobre Jude Bellingham que Soto Grado pitó sobre el terreno de juego y que el VAR anuló minutos después. El ex jugador madridista ironizó con la a
+  titulo: 'Duelo de estilo en las urnas: Abascal apuesta por la moda española, Feijóo por la elegancia clásica, Sánchez por lo básico y Colau por la informalidad'
+  url: https://okdiario.com/cool/moda/duelo-estilo-urnas-moda-espanola-abascal-elegancia-clasica-feijoo-look-basico-sanchez-apuesta-informal-ada-colau-21299075
+  resumen: Las urnas se han abierto y, mientras los españoles depositan sus votos, los principales líderes políticos también han pasado por el inevitable examen de estilo. Porque una jornada electoral es, además de una cita con las urnas, una oportunidad para proyectar imagen, personalidad y, por qué no, elega
 - seccion: general
   medio: OKDiario
-  titulo: 'Gonzalo Ruiz Utrilla, experto en longevidad y biomedicina (44 años), sobre su análisis de ADN: «Por cada año que pasa, mi cuerpo envejece 8 meses y 3 semanas»'
-  url: https://okdiario.com/curiosidades/gonzalo-ruiz-utrilla-experto-longevidad-biomedicina-44-anos-sobre-analisis-adn-cada-ano-que-pasa-cuerpo-envejece-8-meses-3-semanas-21258716
-  resumen: Cumplimos un año cada 365 días, pero el cuerpo no siempre se desgasta al ritmo del calendario. La edad biológica, la que marcan las células, puede ir por delante o por detrás de la del DNI, y hoy algunos análisis de ADN intentan medir esa diferencia con una muestra de sangre. Gonzalo Ruiz Utrilla, i
+  titulo: 'Arturo Pérez Reverte (74 años) avisa: «Marruecos es un enemigo potencial y España está indefensa»'
+  url: https://okdiario.com/internacional/arturo-perez-reverte-74-anos-avisa-marruecos-enemigo-potencial-espana-esta-indefensa-21283435
+  resumen: Arturo Pérez-Reverte ha vuelto a generar debate con unas declaraciones sobre la seguridad nacional y las relaciones entre España y Marruecos. El escritor y académico de la Real Academia Española aprovechó su visita a El Hormiguero para presentar su nueva novela, La hipótesis más peligrosa, y reflexi
 - seccion: general
   medio: OKDiario
-  titulo: 'Zazie Todd, experta en conducta animal: «Muchos problemas de los gatos se deben a que la gente no les proporciona lo que necesitan»'
-  url: https://okdiario.com/mascotas/zazie-todd-experta-conducta-animal-muchos-problemas-gatos-deben-que-gente-no-les-proporciona-lo-que-necesitan-21297316
-  resumen: 'Los gatos tienen fama de ariscos e independientes, pero también pueden aprender trucos y conductas sencillas. Con paciencia y dedicación, es posible enseñarles a levantarse sobre las patas traseras, abrir una gatera o rodar sobre su espalda. Para conseguirlo, es fundamental encontrar una recompensa '
+  titulo: ¿Hasta qué hora se puede votar en las elecciones generales del 29-N en España? La hora límite
+  url: https://okdiario.com/espana/hasta-que-hora-puede-votar-elecciones-generales-del-29-n-espana-hora-limite-21269584
+  resumen: Las elecciones generales que se celebran hoy, 29 de noviembre, tienen un horario establecido para que todos los ciudadanos puedan ejercer su derecho a voto. Los colegios electorales abrirán sus puertas a las 9:00 horas y la jornada se prolongará hasta las 20:00 horas, momento en el que finalizará of
 - seccion: general
   medio: OKDiario
-  titulo: ¿Qué es la ley D’Hondt y cómo funciona en las elecciones del 29-N? Así se reparten los 350 escaños del Congreso
-  url: https://okdiario.com/espana/que-ley-dhondt-como-funciona-elecciones-del-29-n-asi-reparten-350-escanos-del-congreso-21296653
-  resumen: Una vez cierren los colegios electorales este domingo 29 de noviembre, comenzará el recuento de votos que determinará la composición del nuevo Congreso de los Diputados. Sin embargo, conseguir muchos votos no garantiza necesariamente obtener un número proporcional de representantes. Para transformar
+  titulo: La raza progre
+  url: https://okdiario.com/opinion/raza-progre-21299290
+  resumen: Vivimos en la era de la raza progre. La raza progre es la más numerosa del planeta, aunque no se clasifique como las demás razas, porque para ella no existe más raza que la raza humana. Y eso le convierte en la raza suprema, como la vaca gallega o el buey de Kobe. No hay … Continuar leyendo "La raza
 - seccion: general
   medio: OKDiario
-  titulo: Marga Prohens llama a la participación masiva en unas elecciones que considera «trascendentales» para España y Baleares
-  url: https://okdiario.com/baleares/marga-prohens-llama-participacion-masiva-unas-elecciones-que-considera-trascendentales-espana-baleares-21298214
-  resumen: La presidenta del Govern balear, Marga Prohens, ha animado este domingo a toda la ciudadanía a acudir a las urnas y participar de forma masiva en las elecciones generales, una jornada que ha calificado de «trascendental» para el futuro de España y de Baleares. Prohens ha realizado estas declaracione
+  titulo: 'Ferrer repite fórmula para la final de la Davis: Jódar y Alcaraz en individual'
+  url: https://okdiario.com/deportes/ferrer-repite-formula-final-davis-jodar-alcaraz-individual-21299395
+  resumen: Si algo funciona, mejor no tocar. La alineación de España contra Italia es la misma que derrotó a Gran Bretaña en semifinales. Rafa Jódar y Carlos Alcaraz para los puntos individuales y Marcel Granollers junto a Pedro Martínez para el dobles si fuera necesario. Jódar se enfrentará a Musetti, mientra
 - seccion: general
   medio: OKDiario
-  titulo: 'El error que muchos peluqueros cometen y los expertos capilares rechazan: «Cubrir del todo las canas hace que se note más su crecimiento en la raíz»'
-  url: https://okdiario.com/cool/belleza/error-que-muchos-peluqueros-cometen-expertos-capilares-rechazan-cubrir-del-todo-canas-hace-que-note-mas-crecimiento-raiz-21298054
-  resumen: Aunque esté de moda dejarse las canas, no siempre lo hacemos bien cuando nos referimos a la raíz del cabello. Según los peluqueros, cubrir del todo las canas hace que se note más su crecimiento en la raíz. Para evitar este efecto y conseguir una coloración más favorecedora y fácil de mantener, convi
+  titulo: 'Máximo histórico de participación en democracia: A las 14:00h ya ha votado un 45,74%, 5 puntos más que en 2023'
+  url: https://okdiario.com/espana/participacion-14-h-del-4566-518-puntos-mas-que-2023-21298909
+  resumen: A las 14:00 de la tarde, la participación registrada es de 45,74%, lo que significa que ha aumentado 5,26 puntos con respecto a los últimos comicios, del 23 de julio de 2023. Hace tres años, a esta misma hora, la participación registrada era de un total de 40,48%, lo que suponía que un total de 14.2
 - seccion: general
   medio: OKDiario
-  titulo: Marí Bosó (PP) celebra que «por fin» haya elecciones y espera una jornada de «intensa participación» en Baleares
-  url: https://okdiario.com/baleares/mari-boso-pp-celebra-que-fin-haya-elecciones-espera-jornada-intensa-participacion-baleares-21298108
-  resumen: El candidato del PP al Congreso de los Diputados por Baleares, José Vicente Marí Bosó, ha votado este domingo en Eivissa, donde ha celebrado que «por fin, hay elecciones en España» y ha expresado su deseo de que la jornada electoral registre una «intensa participación» ciudadana. Tras ejercer su der
+  titulo: La participación en Baleares se sitúa en el 44,73% y sube 7,4 puntos respecto a las elecciones de 2023
+  url: https://okdiario.com/baleares/participacion-baleares-situa-4473-sube-74-puntos-respecto-elecciones-2023-21299326
+  resumen: La participación en las elecciones generales de este domingo 29 de noviembre está siendo histórica. En el caso de Baleares, se ha situado en un 44,73% hasta las 14.00 horas y sube 7,46 puntos porcentuales respecto a las generales de 2023, según el avance de participación del Gobierno de España. Segú
 - seccion: general
   medio: OKDiario
-  titulo: A qué hora es el GP Valencia de MotoGP 2026 hoy y dónde ver la carrera en directo por TV gratis y en vivo online
-  url: https://okdiario.com/deportes/gp-valencia-del-mundial-motogp-2026-cuando-horario-todas-pruebas-como-ver-carrera-directo-tv-gratis-vivo-online-21267829
-  resumen: Este fin de semana se celebra el GP de Valencia de MotoGP, al que llega Marc Márquez después de lograr su décimo título mundial en Portimao. El ocho veces campeón del mundo en la categoría reina recibirá un merecido homenaje ante la afición española en el Circuito Ricardo Tormo de Cheste, que se lle
+  titulo: 'Las marquesinas de Torroja en el Hipódromo de la Zarzuela acaban en 6 centímetros: la obra iniciada en 2008 les dejó sensores dentro, y en 2018 uno marcaba más riesgo de corrosión, según el CSIC'
+  url: https://okdiario.com/techy/hipodromo-zarzuela-cubiertas-torroja-seis-centimetros-sensores-csic-corrosion-carbonatacion-21297205
+  resumen: Las láminas de hormigón que cubren las tribunas del Hipódromo de la Zarzuela arrancan con sesenta y cinco centímetros de espesor junto a los pilares. En el borde acaban en un filo de seis. Esas dos cifras son las del diseño original de la lámina, y así las recogen los ingenieros que evaluaron las cu
 - seccion: general
   medio: OKDiario
-  titulo: A qué jora empieza el Deportivo – Barcelona y dónde ver en directo por televisión y streaming el partido de la Liga
-  url: https://okdiario.com/deportes/deportivo-barcelona-cuando-juega-que-jora-empieza-como-ver-directo-television-streaming-partido-liga-21289243
-  resumen: 'La batalla por la Liga continúa en la decimocuarta jornada de la competición doméstica. El FC Barcelona tratará de mantener su ventaja de tres puntos respecto al Real Madrid sumando un nuevo triunfo ante el Deportivo de A Coruña. El conjunto blaugrana regresa a Riazor ocho años después de su última '
+  titulo: Buscaban voluntarios europeos para vivir 12 meses gratis en una isla de la Polinesia francesa a cambio de cuidar un ave de la que quedan apenas 17 ejemplares en todo el mundo
+  url: https://okdiario.com/curiosidades/buscan-voluntarios-europeos-vivir-12-meses-gratis-isla-polinesia-francesa-cambio-cuidar-ave-que-quedan-apenas-17-ejemplares-todo-mundo-21262448
+  resumen: 'Hacer de voluntario en una isla de la Polinesia francesa suena paradisiaco: playas de arena negra, montañas cubiertas de selva y un océano que lo rodea todo. Pero la realidad de esta oferta es menos idílica. Quienes la acepten pasarán sus días entre laderas resbaladizas, ríos que hay que vadear y nu'
 - seccion: general
   medio: OKDiario
-  titulo: Arranca la jornada electoral en Baleares con 1.275 mesas constituidas y sin incidencias destacables
-  url: https://okdiario.com/baleares/arranca-jornada-electoral-baleares-1-275-mesas-constituidas-sin-incidencias-destacables-21298030
-  resumen: La jornada electoral ha arrancado este domingo en Baleares con la constitución, sin incidencias destacables, de las 1.275 mesas electorales distribuidas en 377 colegios del archipiélago, en una convocatoria que registra un aumento del censo respecto a las elecciones generales de 2023. Un total de 87
+  titulo: 'España ya conoce su camino para la Davis de 2027: Japón o Hungría'
+  url: https://okdiario.com/deportes/espana-ya-conoce-camino-davis-2027-japon-o-hungria-21299240
+  resumen: Todavía no ha terminado la Copa Davis de 2026, en la que España pugna con Italia por la corona, cuando ya se conoce el camino para la Davis del año que viene. La Armada jugará la eliminatoria de septiembre contra el ganador del cruce previo entre Japón y Hungría. Todavía está por definir la localía,
 - seccion: general
   medio: OKDiario
-  titulo: 'María Jesús García, primera operadora del sistema eléctrico peninsular, sobre entrar en 1988 en un equipo de doce: «Para todos era normal porque estábamos juntos desde el primer día»'
-  url: https://okdiario.com/techy/maria-jesus-garcia-primera-operadora-sistema-electrico-peninsular-cecoel-turno-tiempo-real-21297035
-  resumen: La noche del 11 de julio de 2010, millones de españoles miraban la final del Mundial. María Jesús García la pasó al frente del Centro de Control Eléctrico, en turno. Ella formaba parte, cuenta Red Eléctrica, del equipo que cuidaba de que la electricidad llegase a todos los televisores. Ese centro, e
+  titulo: El Real Madrid se queda sin red
+  url: https://okdiario.com/diariomadridista/real-madrid/real-madrid-queda-sin-red-21297714
+  resumen: 'El Real Madrid se ha quedado sin red en la Liga, pase lo que pase entre el Barcelona y el Deportivo de La Coruña. El golpe frente al Alavés (1-2) deja al bloque de José Mourinho tercero, con 33 puntos, por detrás del Atlético, que suma 34, y de un líder que tiene 36 con … Continuar leyendo "El Real '
 - seccion: general
   medio: La Vanguardia
-  titulo: No todos son iguales
-  url: https://www.lavanguardia.com/opinion/20261129/11695990/todos-son-iguales.html
-  resumen: Este 29-N es trascendental para la democracia, como admiten los políticos de ambos bloques
+  titulo: 'Elecciones generales | Récord de participación a las 14.00: un 45,75%, cinco puntos más que en el 2023'
+  url: https://www.lavanguardia.com/politica/20261129/11695141/elecciones-generales-2026-29n-votaciones-participacion-ultima-hora-en-directo.html
+  resumen: El primer avance de participación de las elecciones generales del 29-N sitúa la afluencia a las urnas en el 45% a las 14:00 horas
+- seccion: general
+  medio: La Vanguardia
+  titulo: 'Así han votado los candidatos: Sánchez el más madrugador; Feijóo, “sin miedo”'
+  url: https://www.lavanguardia.com/politica/20261129/11696198/asi-han-votado-candidatos-pedro-sanchez-mas-madrugador.html
+  resumen: Un total de 38,61 millones de españoles están llamados a las urnas en estos comicios
 - seccion: general
   medio: La Vanguardia
   titulo: Elecciones generales | Los cuatro escenarios posibles para el 29-N
   url: https://www.lavanguardia.com/politica/20261129/11692590/cuatro-escenarios-29-n.html
   resumen: La derecha tiene opciones de cosechar una mayoría histórica, frente a una izquierda que depende de su grado de movilización
+- seccion: general
+  medio: La Vanguardia
+  titulo: No todos son iguales
+  url: https://www.lavanguardia.com/opinion/20261129/11695990/todos-son-iguales.html
+  resumen: Este 29-N es trascendental para la democracia, como admiten los políticos de ambos bloques
 - seccion: general
   medio: La Vanguardia
   titulo: 'Sánchez y Feijóo: sólo hay sitio para uno'
@@ -722,29 +932,9 @@ titulares:
   resumen: La incertidumbre ha diluido la propuesta de dar prima al partido con más votos
 - seccion: general
   medio: La Vanguardia
-  titulo: 'La guía para poder seguir el recuento electoral: de la ley d''Hondt al umbral para la mayoría absoluta'
+  titulo: A qué hora se sabe quién gana, los escaños decisivos y el papel del voto exterior
   url: https://www.lavanguardia.com/politica/20261129/11695857/guia-seguir-recuento-electoral-ley-d-hondt-umbral-46-mayoria-absoluta.html
   resumen: El voto exterior, el voto útil, el sistema electoral y otras cuestiones clave ante el escrutinio
-- seccion: general
-  medio: La Vanguardia
-  titulo: Así han votado los candidatos
-  url: https://www.lavanguardia.com/politica/20261129/11696198/asi-han-votado-candidatos-pedro-sanchez-mas-madrugador.html
-  resumen: Un total de 38,61 millones de españoles están llamados a las urnas en estos comicios
-- seccion: general
-  medio: La Vanguardia
-  titulo: No te hundas si tu equipo pierde
-  url: https://www.lavanguardia.com/opinion/20261129/11695860/te-hundas-equipo-pierde.html
-  resumen: Una victoria en el clásico contra el Barça, como una de tu partido en el clásico electoral de hoy, la celebras
-- seccion: general
-  medio: La Vanguardia
-  titulo: 'El voto: ¿información privilegiada o intoxicación?'
-  url: https://www.lavanguardia.com/economia/20261129/11695884/voto-informacion-privilegiada-intoxicacion.html
-  resumen: ''
-- seccion: general
-  medio: La Vanguardia
-  titulo: Cómo se hizo la foto de portada del 29-N de La Vanguardia
-  url: https://www.lavanguardia.com/politica/20261129/11696004/hizo-foto-portada-29-n.html
-  resumen: La Vanguardia explica el origen y proceso de la imagen que ilustra la portada de este domingo 29 de noviembre y que representa el tema de la vivienda que provocó el adelanto electoral
 - seccion: general
   medio: La Vanguardia
   titulo: La prensa internacional se fija en España y la ve por primera vez a un paso de la extrema derecha
@@ -752,7 +942,32 @@ titulares:
   resumen: The New York Times, The Guardian, Corriere de la Sera y los medios francófonos coinciden en que el PP necesitaría a Vox para gobernar pero no descartan una sorpresa de ultima hora con los votos de izquierdas
 - seccion: general
   medio: La Vanguardia
-  titulo: 25 años después del corralito, Argentina vuelve a la recesión
+  titulo: Las largas colas para votar marcan las imágenes de la jornada electoral
+  url: https://www.lavanguardia.com/politica/elecciones/20261129/11696267/imagenes-jornada-electoral.html
+  resumen: Según los datos oficiales del Ministerio del Interior hay 22.493 locales electorales repartidos por todo el país, 61.033 mesas electorales constituidas, 210.000 urnas instaladas
+- seccion: general
+  medio: La Vanguardia
+  titulo: 'Las anécdotas de la jornada electoral: la carrera por ser el primer colegio electoral en cerrar, una mesa ''sin nietos'' y más'
+  url: https://www.lavanguardia.com/politica/elecciones/20261129/11696252/voto-correo-evita-villarroya-rioja-cierre-urnas-segundos.html
+  resumen: El 29-N deja hasta el momento escasas incidencias con el 100% de las mesas electorales constituidas
+- seccion: general
+  medio: La Vanguardia
+  titulo: No te hundas si tu equipo pierde
+  url: https://www.lavanguardia.com/opinion/20261129/11695860/te-hundas-equipo-pierde.html
+  resumen: Una victoria en el clásico contra el Barça, como una de tu partido en el clásico electoral de hoy, la celebras
+- seccion: general
+  medio: La Vanguardia
+  titulo: 'Así se hizo la portada de LaVanguardia del 29-N: en balcones de Barcelona para retratar unas elecciones marcadas por la vivienda'
+  url: https://www.lavanguardia.com/politica/20261129/11696004/hizo-foto-portada-29-n.html
+  resumen: La Vanguardia explica el origen y proceso de la imagen que ilustra la portada de este domingo 29 de noviembre y que representa el tema de la vivienda que provocó el adelanto electoral
+- seccion: general
+  medio: La Vanguardia
+  titulo: 'El voto: ¿información privilegiada o intoxicación?'
+  url: https://www.lavanguardia.com/economia/20261129/11695884/voto-informacion-privilegiada-intoxicacion.html
+  resumen: ''
+- seccion: general
+  medio: La Vanguardia
+  titulo: Argentina vuelve a la recesión 25 años después del corralito
   url: https://www.lavanguardia.com/dinero/20261129/11695307/argentina-recesion-crisis-economia-javier-milei-corralito.html
   resumen: 'La economía se resiente otra vez tras el fuerte ajuste de Javier Milei: el impacto de las medidas se hace notar en las empresas y las familias'
 - seccion: general
