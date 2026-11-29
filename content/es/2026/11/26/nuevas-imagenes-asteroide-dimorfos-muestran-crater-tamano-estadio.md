@@ -23,6 +23,10 @@ fuentes:
 - medio: The Guardian
   titulo: Nasa knocked an asteroid off course. New closeup photos shed light on aftermath
   url: https://www.theguardian.com/science/2026/nov/25/dimorphos-asteroid-spacecraft-crash-closeup-images
+imagenes:
+- url: https://upload.wikimedia.org/wikipedia/commons/b/ba/Stacked_image_of_Dimorphos_true_orientation.jpg
+- url: https://earthsky.org/upl/2026/03/Dimorphos-streaks-Univ-of-Maryland.png
+- url: https://earthsky.org/upl/2026/03/Didymos-Dimorphos-DART-post-impact-ASI-NASA.jpeg
 ---
 
 Las primeras imágenes tomadas de cerca por la sonda Hera, de la Agencia Espacial Europea (ESA), muestran que el asteroide Dimorfos tiene un cráter de tamaño comparable al de un estadio de fútbol. La lesión procede del choque de la nave Dart, de la NASA, contra este pequeño asteroide el 26 de septiembre de 2022. Dimorfos no suponía amenaza alguna para la Tierra: la misión buscaba comprobar si un impacto podía desviar una roca espacial de su trayectoria.
