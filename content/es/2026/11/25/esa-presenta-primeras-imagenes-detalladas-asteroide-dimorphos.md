@@ -12,12 +12,9 @@ etiquetas:
 - asteroides
 - defensa planetaria
 imagen:
-  buscar:
-  - Hera spacecraft ESA asteroid
-  - Hera space mission
-  - Hera ESA
   alt: Ilustración de la sonda Hera de la Agencia Espacial Europea junto a un asteroide
   pie: Imagen de archivo de la misión Hera de la Agencia Espacial Europea.
+  url: https://media.esa.int/legacy/web/images/esa_multimedia/images/2020/10/hera_and_its_cubesats_at_didymos_system/22247285-8-eng-GB/237445/image-thumb__237445__fit_large/Hera_and_its_CubeSats_at_Didymos_system~-~media--4bb50129--query@2x.802715b4.webp
 fuentes:
 - medio: Agencia Espacial Europea (ESA)
   titulo: 'First light: Hera resolves two asteroids instead of one'
@@ -33,12 +30,7 @@ fuentes:
   url: https://www.wsbtv.com/news/science/europes-hera/ATGLMA7IJI22VHYHEG2DNVUM7Q/
 lugar: Darmstadt
 imagenes:
-- buscar:
-  - Dimorphos DART final image
-  - Dimorphos
-  - Didymos Dimorphos DART
-  alt: Superficie rocosa del asteroide Dimorphos fotografiada por la nave DART antes del impacto
-  pie: Imagen de archivo de Dimorphos tomada por la nave DART de la NASA en septiembre de 2022, poco antes del choque.
+- url: https://media.esa.int/legacy/web/images/esa_multimedia/images/2020/10/hera_and_its_cubesats_at_didymos_system/22247285-8-eng-GB/237445/image-thumb__237445__fit_large/Hera_and_its_CubeSats_at_Didymos_system~-~media--4bb50129--query@2x.802715b4.webp
 ---
 
 La Agencia Espacial Europea (ESA) tiene previsto mostrar este miércoles, 25 de noviembre, las primeras imágenes detalladas de Dimorphos, el pequeño asteroide contra el que la NASA estrelló deliberadamente su nave DART hace algo más de cuatro años. Las ha tomado la sonda Hera, que llegó a principios de noviembre al sistema doble formado por Dimorphos y su compañero mayor, Didymos, tras más de dos años de viaje.
