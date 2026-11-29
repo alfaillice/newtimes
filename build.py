@@ -306,9 +306,7 @@ def comprobar_imagen(imagen, cfg: dict) -> None:
     if imagen.get("commons") or imagen.get("buscar"):
         if imagen.get("commons") and not str(imagen["commons"]).startswith("File:"):
             raise ValueError("'commons' debe ser el nombre del archivo en Wikimedia Commons, empezando por 'File:'")
-        if not imagen.get("alt"):
-            raise ValueError("la imagen necesita 'alt' (descripción de lo que se ve)")
-        return  # autor y licencia se toman de Commons al construir
+        return  # autor, licencia y, si falta, el texto alternativo se toman de Commons o del titular
     if imagen.get("url"):
         u = urlparse(str(imagen["url"]))
         if u.scheme != "https" or not u.hostname:
