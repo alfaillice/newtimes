@@ -29,6 +29,7 @@ fuentes:
 imagenes:
 - url: https://i0.wp.com/efe.com/wp-content/uploads/2026/11/feijoo-colau.webp
 - url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgg0WrTmEU6k05MTuxMs2sNsk7lvbRfVyMtWqR3jI9D4GkWQEzeD6TbDs&s=10
+- url: https://static.eldiario.es/clip/c172f907-70d0-4f5f-ac05-14a617957229_16-9-discover-aspect-ratio_default_0.jpg
 ---
 
 El candidato del PP a la presidencia del Gobierno, Alberto Núñez Feijóo, mantiene este viernes la frase «y usted, calladita» que dirigió a Ada Colau en el debate a cuatro del jueves. A tres días de las elecciones del 29N, la polémica ha llegado al último día de campaña y los partidos la usan como argumento para movilizar a su electorado.
