@@ -11,11 +11,9 @@ etiquetas:
 - tenis
 - España
 imagen:
-  buscar:
-  - Carlos Alcaraz tennis
-  - Carlos Alcaraz
   alt: Carlos Alcaraz durante un partido de tenis
   pie: Imagen de archivo de Carlos Alcaraz.
+  url: https://okdiario.com/img/2026/11/28/cronica-2026-tenis-alcaraz-fery-interior-635x358.jpg
 fuentes:
 - medio: Europa Press
   titulo: Alcaraz y Jódar sellan el pase de España a la final de la Copa Davis
