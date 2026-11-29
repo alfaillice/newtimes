@@ -13,7 +13,7 @@ etiquetas:
 imagen:
   alt: Asteroide rocoso de forma irregular sobre un fondo oscuro del espacio
   pie: Imagen de archivo de un asteroide rocoso, en la línea de los cuerpos estudiados por la misión Hera.
-  url: https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Didymos-Dimorphos_true_orientation.png
+  commons: File:Stacked image of Dimorphos true orientation.jpg
 fuentes:
 - medio: BBC
   titulo: Images of asteroid targeted to test Earth's defences reveal stadium-sized crater
