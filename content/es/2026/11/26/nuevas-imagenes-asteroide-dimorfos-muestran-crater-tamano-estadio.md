@@ -13,7 +13,9 @@ etiquetas:
 imagen:
   alt: Asteroide rocoso de forma irregular sobre un fondo oscuro del espacio
   pie: Imagen de archivo de un asteroide rocoso, en la línea de los cuerpos estudiados por la misión Hera.
-  commons: File:Stacked image of Dimorphos true orientation.jpg
+  buscar:
+  - Dimorphos true orientation
+  - Dimorphos asteroid
 fuentes:
 - medio: BBC
   titulo: Images of asteroid targeted to test Earth's defences reveal stadium-sized crater
@@ -21,12 +23,6 @@ fuentes:
 - medio: The Guardian
   titulo: Nasa knocked an asteroid off course. New closeup photos shed light on aftermath
   url: https://www.theguardian.com/science/2026/nov/25/dimorphos-asteroid-spacecraft-crash-closeup-images
-imagenes:
-- buscar:
-  - Hera spacecraft ESA
-  - Hera mission spacecraft
-  alt: Sonda espacial Hera de la Agencia Espacial Europea
-  pie: Imagen de archivo de la sonda Hera de la Agencia Espacial Europea.
 ---
 
 Las primeras imágenes tomadas de cerca por la sonda Hera, de la Agencia Espacial Europea (ESA), muestran que el asteroide Dimorfos tiene un cráter de tamaño comparable al de un estadio de fútbol. La lesión procede del choque de la nave Dart, de la NASA, contra este pequeño asteroide el 26 de septiembre de 2022. Dimorfos no suponía amenaza alguna para la Tierra: la misión buscaba comprobar si un impacto podía desviar una roca espacial de su trayectoria.
