@@ -13,11 +13,9 @@ etiquetas:
 - PP
 - Frente Amplio
 imagen:
-  buscar:
-  - Alberto Núñez Feijóo
-  - Feijóo
   alt: Alberto Núñez Feijóo, líder del Partido Popular, en un acto público
   pie: Imagen de archivo de Alberto Núñez Feijóo.
+  url: https://i0.wp.com/efe.com/wp-content/uploads/2026/11/feijoo-colau.webp?fit=900%2C600&ssl=1
 fuentes:
 - medio: Europa Press
   titulo: Colau replica a Feijóo que se "retrató él solo" en el debate como "derecha machista" y "toda España lo vio"
@@ -29,11 +27,8 @@ fuentes:
   titulo: 'Feijóo se enreda en la polémica tras su “calladita” y Ada Colau responde: “Las mujeres no vamos a estar calladitas”'
   url: https://www.eldiario.es/politica/feijoo-enreda-polemica-calladita-referirse-ada-colau-mujeres-no-calladitas_1_13697743.html
 imagenes:
-- buscar:
-  - Ada Colau
-  - Ada Colau politician
-  alt: Ada Colau, candidata de Frente Amplio, en un acto público
-  pie: Imagen de archivo de Ada Colau.
+- url: https://i0.wp.com/efe.com/wp-content/uploads/2026/11/feijoo-colau.webp
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgg0WrTmEU6k05MTuxMs2sNsk7lvbRfVyMtWqR3jI9D4GkWQEzeD6TbDs&s=10
 ---
 
 El candidato del PP a la presidencia del Gobierno, Alberto Núñez Feijóo, mantiene este viernes la frase «y usted, calladita» que dirigió a Ada Colau en el debate a cuatro del jueves. A tres días de las elecciones del 29N, la polémica ha llegado al último día de campaña y los partidos la usan como argumento para movilizar a su electorado.
