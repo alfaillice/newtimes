@@ -11,12 +11,9 @@ etiquetas:
 - Agencia Espacial Europea
 - defensa planetaria
 imagen:
-  buscar:
-  - Dimorphos asteroid
-  - Didymos asteroid
-  - asteroid in space
   alt: Asteroide rocoso de forma irregular sobre un fondo oscuro del espacio
   pie: Imagen de archivo de un asteroide rocoso, en la línea de los cuerpos estudiados por la misión Hera.
+  url: https://i.guim.co.uk/img/media/a1bcb8238d8c88cf1a3cc56e85e7e881f37502e3/0_124_985_788/master/985.jpg?width=1140&dpr=2&s=none&crop=none
 fuentes:
 - medio: BBC
   titulo: Images of asteroid targeted to test Earth's defences reveal stadium-sized crater
