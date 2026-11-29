@@ -11,12 +11,9 @@ etiquetas:
 - DNI digital
 - voto
 imagen:
-  buscar:
-  - Spanish identity card DNI
-  - Documento Nacional de Identidad Spain
-  - identity card Spain
   alt: Documento Nacional de Identidad español sobre una superficie clara
   pie: Imagen de archivo de un Documento Nacional de Identidad español.
+  url: https://static.eldiario.es/clip/8ecf4a9c-e802-4e59-8188-3a1045066032_16-9-discover-aspect-ratio_default_0.jpg
 fuentes:
 - medio: Europa Press
   titulo: 'Cómo votar con el DNI digital en las elecciones generales del 29N: qué necesitas para usar MiDNI'
@@ -25,12 +22,9 @@ fuentes:
   titulo: 'Votar con el DNI digital: así será posible por primera vez en unas elecciones generales'
   url: https://www.elconfidencial.com/espana/2026-11-28/votar-dni-electronico-sera-posible-primera-vez-elecciones_4474797/
 imagenes:
-- buscar:
-  - polling station Spain election
-  - Spain voting booth ballot
-  - colegio electoral urna España
-  alt: Urna y papeletas en un colegio electoral
-  pie: Imagen de archivo de una mesa electoral en un colegio.
+- url: https://files-101tv-londres.s3-accelerate.amazonaws.com/2026/11/SE-PODRA-IDENTIFICAR-CON-EL-DNI-DIGITAL.jpg
+- url: https://images.ecestaticos.com/qdb6_1dcDfcMYlsbNWj08NUVfKU=/0x0:828x552/1200x900/filters:fill(white):format(jpg)/f.elconfidencial.com%2Foriginal%2F2f5%2F8c7%2Fb0f%2F2f58c7b0fb86a40386b445bdcfa0f0f4.jpg
+- url: https://www.hoyaragon.es/media/hoyaragon/images/2026/08/09/2026080910542095331.jpg
 ---
 
 Los electores podrán identificarse ante la mesa electoral en las elecciones generales de este domingo 29 de noviembre con el DNI digital, sin necesidad de llevar el documento físico. El sistema se basa en MiDNI, la aplicación oficial de la Policía Nacional, que debe estar instalada y activada en el teléfono móvil. La Junta Electoral Central ha autorizado este método de identificación para la jornada, y el Tribunal Supremo ha avalado su uso durante la votación.
