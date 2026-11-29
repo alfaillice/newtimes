@@ -11,11 +11,9 @@ etiquetas:
 - Alberto Núñez Feijóo
 - 29N
 imagen:
-  buscar:
-  - Alberto Núñez Feijóo
-  - Feijóo politician Spain
   alt: Alberto Núñez Feijóo, líder del PP, durante un acto político
   pie: Imagen de archivo de Alberto Núñez Feijóo.
+  url: https://static.eldiario.es/clip/c098aa3e-6fb6-47e5-b226-f70a9d738387_16-9-discover-aspect-ratio_default_1156743.webp
 fuentes:
 - medio: Europa Press
   titulo: 'Feijóo pide a los votantes de izquierdas que apoyen al PP para "cambiar" España: "Es necesario un Gobierno limpio"'
