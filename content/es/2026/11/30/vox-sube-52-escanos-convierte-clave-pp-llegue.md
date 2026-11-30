@@ -29,11 +29,8 @@ fuentes:
   url: https://www.eldiario.es/politica/abascal-crece-52-escanos-sera-clave-gobernar-pp_1_13703203.html
 lugar: Madrid
 imagenes:
-- buscar:
-  - Congress of Deputies Madrid
-  - Palacio de las Cortes Madrid
-  alt: Fachada del Congreso de los Diputados en Madrid
-  pie: Imagen de archivo del Congreso de los Diputados, en Madrid.
+- url: https://s3.elespanol.com/k/imgp/cms/elespanol/11413868.jpg
+- url: https://files.maldita.es/uploads/2019/11/photo5949343846531969167.jpg
 ---
 
 Vox ha logrado 52 escaños en el Congreso de los Diputados en las elecciones generales del 29N, 19 más que en 2023, y se consolida como tercera fuerza parlamentaria. Con más del 99 % de los votos escrutados, el partido que preside Santiago Abascal obtiene el 16 % de los sufragios, unos 4,5 millones de votos, y es la formación que más crece en votos y escaños. Iguala así su mejor resultado, el de noviembre de 2019.
