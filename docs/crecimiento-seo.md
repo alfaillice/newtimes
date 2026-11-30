@@ -7,19 +7,19 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 
 | # | Acción | Impacto | Urgencia | Esfuerzo | Responsable | Estado |
 |---|---|---|---|---|---|---|
-| 1 | Verificar newtimes.news en Google Search Console (registro TXT en Cloudflare) y enviar sitemap.xml, sitemap-noticias.xml y /en/sitemap-noticias.xml. Sin esto no hay medición de tráfico ni de indexación, y AdSense no tendrá historial para la revisión | Muy alto | Inmediata | 15 min | JM | ⛔ (4.ª semana) |
-| 2 | **Volumen indexable**: desde el 22/11 solo se indexan noticias con 300+ palabras y 2 medios distintos. Hoy 67 de 538 ES (12 %) y 53 de 229 EN (23 %); sitemap.xml pasó de 778 a 201 URLs. Objetivo: ≥ 14 indexables/día ES y ≥ 8 EN. Encargos con dos medios obligatorios (7be4f31); medir a diario en `docs/salud-seo.md` («Indexables») | Muy alto | Alta | Bajo | Claude | 🛠 |
-| 3 | Google News: alta en Publisher Center (ES y EN por separado). Esperar a una semana con el objetivo de indexables cumplido | Alto | Media | 30 min | JM | ⛔ |
-| 4 | Análisis originales con datos oficiales (piloto BOE del 22/11): uno por semana como mínimo, ligados a los grandes asuntos (29N, vivienda, huelga educativa). Es lo que más pesa para E-E-A-T, Google News y AdSense | Alto | Alta | Medio | Claude | 📋 |
-| 5 | Fuente original: 1 de 157 noticias ES y 2 de 97 EN enlazan el documento oficial o científico. Ahora además cuenta como segunda fuente | Alto | Media | Bajo | Claude | 🛠 |
-| 6 | Encargos descartados: 102 del 16 al 22/11 (≈60 por la caída de la API del 17-19/11; el resto por cifras, «sin texto suficiente», verificación y, desde el 22/11, «menos de 2 medios») | Medio (costes) | Media | Bajo | Claude | 🛠 |
-| 7 | Edición EN: Spain 5 noticias en 7 días (World 29); 52 % de titulares EN por encima de 70 caracteres | Medio | Media | Bajo | Claude | 📋 |
-| 8 | Recarga automática y aviso de gasto en la API de Anthropic: la caída del 17-19/11 dejó ES en 2 y 8 noticias y EN en 0 y 4 | Alto | Alta | 5 min | JM | ⛔ (verificar) |
+| 1 | Verificar newtimes.news en Google Search Console (registro TXT en Cloudflare) y enviar sitemap.xml, sitemap-noticias.xml y /en/sitemap-noticias.xml. Sin esto no hay medición de tráfico ni de indexación, y AdSense no tendrá historial para la revisión | Muy alto | Inmediata | 15 min | JM | ⛔ (5.ª semana) |
+| 2 | **Decidir la edición EN**: el 28/11 se pausaron las 269 noticias anteriores (049cf99) por ser reelaboraciones de BBC/Guardian/Al Jazeera, pero el redactor EN no ha cambiado desde entonces y las 31 nuevas (28-30/11) sí se indexan y van al sitemap de noticias. O se mejora la originalidad del redactor EN y se reactiva todo, o las nuevas también deben quedar en pausa | Alto | Alta | 10 min decidir | JM (decide) + Claude (aplica) | ⛔ |
+| 3 | Google News: alta en Publisher Center (ES). ES ya cumple: 147 de 155 noticias indexables en 7 días y ≥ 14 al día los 7 días. EN, después de decidir el punto 2 | Alto | Media | 30 min | JM | ⛔ |
+| 4 | Ciencia y salud (4 noticias ES en 7 d) y Tecnolog-IA (9): criterio de encargos actualizado (3b37960); EN culture, society y science-health por debajo de la mitad de la media | Medio | Alta | Bajo | Claude | 🛠 |
+| 5 | Análisis originales con datos oficiales (uno por semana): tras el 29N, explicador de resultados, escaños y calendario de investidura con fuentes oficiales (Ministerio del Interior, BOE, Congreso) | Alto | Alta | Medio | Claude | 📋 |
+| 6 | Fuente original: 8 de 155 ES y 5 de 129 EN (antes 1 y 2) | Alto | Media | Bajo | Claude | 🛠 (mejorando) |
+| 7 | Hueco EN de 6 h entre 7 y 23 h (29-30/11) y turno del jefe de las 21:06 del 29/11 sin disparar (list_triggers: último disparo 18:06) | Medio | Media | Bajo | Claude (vigilar) | 📋 |
+| 8 | Recarga automática y aviso de gasto en la API de Anthropic (hay workflow «Alerta API») | Alto | Media | 5 min | JM | ⛔ (verificar) |
 | 9 | Perfiles de marca (X, Bluesky, Telegram, canal de WhatsApp) y añadirlos a `perfiles` en config/site.yaml (hoy `sameAs` vacío). Textos listos abajo | Medio | Media | 1 h | JM + Claude | ⛔ |
 | 10 | Alta en Bing Webmaster Tools (importar desde Search Console) | Medio | Baja | 10 min | JM | ⛔ |
-| 11 | Pilares: las páginas `/tema/` ya no se indexan (decisión AdSense, 22/11). Los pilares deben ser páginas editoriales propias (explicador + enlaces), no listas de titulares | Medio | Baja | Medio | Claude | 📋 |
-| 12 | Segunda imagen genérica de relleno: que el redactor la omita si no muestra el hecho | Medio | Baja | Bajo | Claude | 📋 |
-| — | Verificado en producción el 23/11 (auditoría 45135175115): robots con 3 sitemaps, ads.txt, h1 en portadas ✅ (pendiente desde la revisión 6), canonical, hreflang, NewsArticle con autor y 3 imágenes, HSTS/CSP/gzip, 301/410 heredados. Descartado: recortar meta description en plantilla (Google reescribe el fragmento; impacto mínimo) | | | | | |
+| 11 | Pilares editoriales propios (explicador + enlaces), no listas: `/tema/` y secciones están en noindex | Medio | Baja | Medio | Claude | 📋 |
+| 12 | «Cómo trabajamos» afirma revisión diaria de JM: mantenerla solo si se hace (auditoría AdSense 28/11) | Medio | Media | 5 min | JM | ⛔ |
+| — | Verificado en producción el 30/11 (auditoría 46377963640): robots con 3 sitemaps, ads.txt, h1, canonical, hreflang en portadas, NewsArticle con autor y 3 imágenes, HSTS/CSP/gzip, 301/410 heredados. Sin críticos | | | | | |
 
 ### Textos para abrir perfiles (JM crea la cuenta; Claude añade la URL a `perfiles`)
 - Nombre: NewTimes.news. Usuario: `newtimesnews` (o el más parecido disponible).
@@ -29,6 +29,34 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 - Automatización posible con el RSS (`/rss.xml`, `/en/rss.xml`) cuando existan las cuentas.
 
 ## Registro de revisiones
+
+### Revisión 8 · 30/11/2026 09:15 (semanal, programada)
+**Contexto**: semana de la auditoría AdSense del 28/11 (sin nombres de medios en 902 textos, secciones en noindex e80be37, edición EN en pausa 049cf99, portada rediseñada, vigilante desactivado, agentes de tendencias e imágenes) y de las elecciones generales del 29N.
+
+**Datos verificados**
+- Ritmo (seo_salud.py --dias 7, 30/11 08:58): ES 33 en 24 h y 155 en 7 d; EN 15 y 129 (objetivos 14 y 8). Por día ES 23-29/11: 21, 21, 23, 23, 17, 16, 23 (todos ≥ 14); EN: 18, 13, 19, 23, 18, 18, 16.
+- Indexables (criterio de build.es_indexable): ES 147 de 155 en 7 d (95 %, la semana anterior 12 % del archivo); todos los días ≥ 14. EN: 31 de 129, todas posteriores a la pausa del 28/11 (0 del 23 al 27/11). El informe nocturno daba 128 de 129 en EN porque no contaba el noindex temporal: corregido.
+- Mayor hueco diurno: ES 2,2 h; EN 6,0 h ⚠.
+- Secciones ES (7 d): España 47, deportes 31, internacional 18, sociedad 17, economía 16, cultura 13, tecnología 9, ciencia-salud 4 ⚠. EN: world 54, sport 19, business 14, spain 12, technology 10, culture 7, science-health 7, society 6.
+- Titulares: mediana ES 78 y EN 72 caracteres (objetivo cumplido). Una sola fuente: 0 en ambas ediciones. Documento original: ES 8 de 155, EN 5 de 129. Fuentes ES: europapress.es 72, eldiario.es 51, elmundo.es 46, bbc.co.uk 43.
+- Encargos descartados 23-29/11: 63 (102 la semana anterior); motivos principales: cifras sin fuente, verificación, «menos de 2 medios», nombres de medios en el texto. `pendientes/` vacío. Tendencias del 30/11: 0 temas.
+- Producción (workflow «Auditoría producción», ejecución 46377963640, lanzada a mano 07:59 UTC; la programada de las 6:20 no corrió, segunda semana): robots con 3 sitemaps; ads.txt 200; sitemap.xml 278 URLs (48 /en/, 0 /tema/, 14 sin lastmod); sitemap-noticias ES 43 URLs (última hace 0,6 h) y EN 31 (hace 0,4 h); portadas ES y EN 200 con h1, canonical, hreflang, JSON-LD; 3 noticias con NewsArticle (autor, fechas, 3 imágenes), descriptions 134-156; 301/410 heredados. Críticos: ninguno. Description de la portada ES: 80 caracteres (es el lema; sin cambio).
+- Vigilancia portada: fallos de noche (28/11 22:43 y 29/11 23:03 UTC) porque build.py oculta la barra de última hora si la última noticia tiene más de 2 h; el aviso decía «no se encuentra la barra»: corregido para distinguirlo.
+- Tareas (list_triggers): jefe de redacción SUCCEEDED (último disparo 29/11 18:06 Madrid; el de las 21:06 no figura); tendencias e imágenes SUCCEEDED; vigilante de la redacción desactivado desde el 28/11.
+- `build.py --check`: 979 artículos válidos, 0 errores.
+- `site:newtimes.news` y "NewTimes.news" (buscador de la herramienta, no Google): ningún resultado propio.
+- No disponible: WebFetch (sustituido por el workflow), Search Console, analítica, red saliente a newtimes.news desde este entorno (proxy 403).
+
+**Cambios** (3b37960) 🛠
+- `redaccion/seo_salud.py`: «Indexables» descuenta `config/noindex_temporal.yaml` (probado: EN 31 de 129, igual que build.py).
+- `.github/workflows/vigilancia-portada.yml`: si falta la barra, informa «sin noticia en las últimas 2 h» en vez de error de formato.
+- `redaccion/ENCARGOS.md`: criterios con datos de esta semana (ciencia y salud y tecnología; agenda posterior al 29N con fechas oficiales; fuente original 8 de 155).
+
+**Problemas**
+- Edición EN incoherente: la pausa del 28/11 retira las antiguas por falta de originalidad, pero el redactor EN sigue igual y sus piezas nuevas se indexan. Decisión de JM (prioridad 2).
+- Quinta semana sin Search Console: no hay dato de indexación real ni de tráfico.
+- Ciencia y salud casi desaparecida en ES (4 en 7 días).
+- El cron semanal de la auditoría en GitHub Actions no corre los lunes (dos semanas): se lanza a mano en cada revisión.
 
 ### Revisión 7 · 23/11/2026 09:15 (semanal, programada)
 **Contexto**: el 22/11 se aplicaron los cambios por el rechazo de AdSense (noindex en noticias con menos de 300 palabras o un solo medio, en `/tema/`, hemeroteca y juegos; redactor con dos medios obligatorios; sin nombres de medios en el texto). El historial de git se reescribió ese día: `main` empieza en 9001ba4 (22/11 09:36 UTC), así que el git log no cubre del 16 al 21/11.
@@ -198,5 +226,7 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 - Licencias de las imágenes en producción (Commons no responde desde el entorno de revisión).
 - Enlaces entrantes (no hay herramienta de backlinks disponible).
 - Impresiones y clics de las noticias indexables frente a las noindex (solo con Search Console).
-- Por qué no corrió la auditoría programada del lunes 23/11 a las 6:20 UTC.
+- Por qué no corre la auditoría programada de los lunes a las 6:20 UTC (23/11 y 30/11; se lanza a mano).
+- Por qué no figura el turno del jefe de redacción de las 21:06 del 29/11.
+- Originalidad de los textos EN frente a sus fuentes (necesario para decidir la pausa).
 - Ya resuelto: producción se verifica con el workflow «Auditoría producción» (no hace falta WebFetch).
