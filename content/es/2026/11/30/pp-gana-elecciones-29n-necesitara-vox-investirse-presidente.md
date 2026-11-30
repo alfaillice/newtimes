@@ -12,11 +12,9 @@ etiquetas:
 - Alberto Núñez Feijóo
 - Congreso de los Diputados
 imagen:
-  buscar:
-  - Alberto Núñez Feijóo
-  - Feijóo portrait
   alt: Alberto Núñez Feijóo, líder del Partido Popular
   pie: Imagen de archivo de Alberto Núñez Feijóo.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZURy-YHHhyla0zfaKvNnnz7EF5jb2NQpuQMCmGz9EONx826wzFt26u3RJ&s=10
 fuentes:
 - medio: Europa Press
   titulo: El PP gana las elecciones y suma mayoría absoluta con Vox, el PSOE retrocede y su izquierda se desploma
