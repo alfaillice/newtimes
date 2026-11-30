@@ -16,7 +16,7 @@ imagen:
   - Santiago Abascal
   - Santiago Abascal portrait
   alt: Retrato de Santiago Abascal, líder de Vox
-  pie: Imagen de archivo de Santiago Abascal, líder de Vox.
+  pie: Santiago Abascal, líder de Vox.
 fuentes:
 - medio: Europa Press
   titulo: 'Vox cumple su objetivo: aumenta 19 escaños, hasta los 52, y sumará con el PP para desalojar a Sánchez'
