@@ -42,14 +42,14 @@ fuentes:
 - Pon `tema` y `titulo` siempre **entre comillas dobles** (y escapa con `\"` las comillas interiores): un «: » sin comillas rompe el YAML. Antes del commit, comprueba los archivos con `python3 -c "import yaml,sys; [yaml.safe_load(open(f)) for f in sys.argv[1:]]" redaccion/encargos/pendientes/*.yaml`.
 - El `tema` solo orienta: no incluyas datos que no estén en las fuentes, porque el verificador descartará la noticia.
 
-## Criterios de crecimiento (revisión SEO 6, 16/11/2026)
+## Criterios de crecimiento (revisión SEO 6, 16/11/2026; actualizados en la 8, 30/11)
 
 Al elegir entre temas de igual interés, el jefe de redacción prefiere, por este orden:
 
-1. **Fuente original.** Si la pieza de agencia se basa en un documento oficial o científico abierto (nota del INE, BOE, Banco de España, AEMET, DGT, estudio en una revista), ponlo también en `fuentes`. Del 16 al 22/11 solo 1 de 157 noticias ES y 2 de 97 EN lo enlazaban; además cuenta como segunda fuente.
-2. **Secciones flojas**: Tecnolog-IA (13 noticias ES en 7 días, frente a 28 de Deportes) y, en la edición inglesa, Spain (5 frente a 29 de World): un tema de tecnología por turno si `titulares.yaml` trae alguno con hechos nuevos. (Datos de la revisión SEO 7, 23/11.)
+1. **Fuente original.** Si la pieza de agencia se basa en un documento oficial o científico abierto (nota del INE, BOE, Banco de España, AEMET, DGT, estudio en una revista), ponlo también en `fuentes`. Del 23 al 30/11 lo enlazaban 8 de 155 noticias ES y 5 de 129 EN (la semana anterior, 1 y 2); además cuenta como segunda fuente.
+2. **Secciones flojas**: Ciencia y salud (4 noticias ES del 23 al 30/11, frente a 47 de España) y Tecnolog-IA (9). Un tema de cada una por turno si `titulares.yaml` o `tendencias.yaml` traen alguno con hechos nuevos; en ciencia, mejor si hay estudio, agencia sanitaria u organismo oficial que enlazar como fuente original. (Datos de la revisión SEO 8, 30/11.)
 3. **Temas de servicio que la gente busca**, siempre con hechos de fuentes admitidas y sin especular: avisos naranja o rojo de la AEMET (zonas, horas), huelgas con fechas y servicios mínimos, operaciones especiales de tráfico de la DGT, plazos y calendarios oficiales (campaña de la renta, festivos, cambio de hora), resultados de los grandes partidos con datos del encuentro. El titular dice qué, dónde y cuándo.
-4. **Seguimiento de los grandes asuntos** (elecciones generales del 29N, huelga educativa de Madrid, COP31, vivienda, Ucrania, inteligencia artificial): cuando haya un hecho nuevo, nombra el asunto en el campo `tema` con esas mismas palabras para que el agente use la etiqueta existente y la cobertura quede enlazada. Las páginas `/tema/` ya no se indexan (22/11); el valor está en noticias completas y con dos fuentes.
+4. **Seguimiento de los grandes asuntos** (tras las elecciones generales del 29N: escrutinio definitivo y voto exterior, constitución de las Cortes, ronda de consultas del rey e investidura; huelga educativa de Madrid; vivienda; Ucrania; inteligencia artificial): cuando haya un hecho nuevo, nombra el asunto en el campo `tema` con esas mismas palabras para que el agente use la etiqueta existente y la cobertura quede enlazada. Las páginas `/tema/` ya no se indexan (22/11); el valor está en noticias completas y con dos fuentes. Después del 29N, prioriza piezas de servicio con fechas oficiales (calendario de la investidura, plazos de la Junta Electoral) sobre reacciones repetidas.
 
 ## Encargo mensual de Cultura: lanzamientos musicales
 

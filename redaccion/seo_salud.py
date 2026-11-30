@@ -52,7 +52,8 @@ def es_primaria(url):
 
 
 def indexable(meta):
-    """Mismo criterio que build.es_indexable (300+ palabras y 2 medios admitidos distintos): solo esas
+    """Mismo criterio que build.es_indexable (300+ palabras, 2 medios admitidos distintos y fuera de la lista de
+    noindex temporal): solo esas
     noticias van al sitemap de noticias y pueden aparecer en Google. None si build.py no se puede importar."""
     try:
         import sys
@@ -61,6 +62,10 @@ def indexable(meta):
         _, cuerpo = build.leer_markdown(meta["_ruta"])
     except Exception:  # noqa: BLE001
         return None
+    ruta = Path(meta["_ruta"])
+    edicion = ruta.relative_to(RAIZ / "content").parts[0]
+    if f"{edicion}/{ruta.stem}" in build._noindex_temporal():  # pausadas a mano (config/noindex_temporal.yaml)
+        return False
     palabras = len(build.texto_plano(build.md_a_html(cuerpo)).split())
     return palabras >= build.PALABRAS_MINIMAS_INDEXAR and build.fuentes_distintas(meta.get("fuentes") or []) >= build.FUENTES_MINIMAS_INDEXAR
 
@@ -88,7 +93,7 @@ def informe(dias):
         idx1 = [indexable(m) for m in d1]
         if None not in idx1:
             idxn = sum(indexable(m) for m in dn)
-            out.append(f"- Indexables (300+ palabras y 2 medios; las únicas que van al sitemap): **{sum(idx1)}** en 24 h"
+            out.append(f"- Indexables (300+ palabras, 2 medios y sin pausa manual; las únicas que van al sitemap): **{sum(idx1)}** en 24 h"
                        + f" y {idxn} de {len(dn)} en {dias} d" + (" ⚠ (por debajo del objetivo)" if sum(idx1) < objetivo else "") + ".")
         hueco = mayor_hueco(arts, ahora - timedelta(hours=24), ahora)
         if hueco is not None:

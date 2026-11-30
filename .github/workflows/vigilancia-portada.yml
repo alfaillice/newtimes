@@ -29,7 +29,9 @@ jobs:
               sys.exit(0 if ok else 1)
           m = re.search(r'class="ultima-hora__titular"><time datetime="([^"]+)">[^<]*</time>\s*<a href="([^"]+)">([^<]+)</a>', html)
           if not m:
-              salida("ERROR: no se encuentra la barra de última hora en la portada", False)
+              # build.py oculta la barra si la última noticia tiene más de 2 h: no es un fallo de plantilla
+              motivo = "PORTADA SIN ACTUALIZAR: sin barra de última hora (ninguna noticia en las últimas 2 h)" if 'class="portada' in html or "<main" in html else "ERROR: la portada no tiene el formato esperado"
+              salida(motivo, False)
           fecha = datetime.fromisoformat(m.group(1))
           if fecha.tzinfo is None:
               fecha = fecha.replace(tzinfo=timezone.utc)
