@@ -15,7 +15,7 @@ imagen:
   buscar:
   - Santiago Abascal
   - Santiago Abascal portrait
-  alt: Retrato de Santiago Abascal, líder de Vox
+  alt: Santiago Abascal, líder de Vox
   pie: Santiago Abascal, líder de Vox.
 fuentes:
 - medio: Europa Press
