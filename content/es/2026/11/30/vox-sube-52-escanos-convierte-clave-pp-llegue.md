@@ -12,10 +12,9 @@ etiquetas:
 - Alberto Núñez Feijóo
 - Santiago Abascal
 imagen:
-  buscar:
-  - Santiago Abascal
   alt: Santiago Abascal, líder de Vox
   pie: Santiago Abascal, líder de Vox.
+  url: https://www.democrata.es/uploads/s1/36/21/78/2/fotonoticia-20261130002845-1920_26_1200x900.jpeg
 fuentes:
 - medio: Europa Press
   titulo: 'Vox cumple su objetivo: aumenta 19 escaños, hasta los 52, y sumará con el PP para desalojar a Sánchez'
