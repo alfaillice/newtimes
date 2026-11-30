@@ -29,6 +29,7 @@ fuentes:
   url: https://www.eldiario.es/politica/sondeo-rtve-deja-aire-suma-pp-vox-quedaria-debajo-mayoria-absoluta-horquilla-baja_1_13702188.html
 imagenes:
 - url: https://img.rtve.es/n/2454429/
+- url: https://okdiario.com/img/2026/11/29/las-redes-le-devuelven-interior.jpg
 ---
 
 **Felipe VI fija el 30 de diciembre para iniciar la ronda de consultas tras la victoria de la derecha el 29-N**
