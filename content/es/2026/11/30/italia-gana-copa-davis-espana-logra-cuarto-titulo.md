@@ -26,11 +26,8 @@ fuentes:
   url: https://www.bbc.co.uk/sport/tennis/articles/c6174941dke1o?at_medium=RSS&at_campaign=rss
 lugar: Bolonia
 imagenes:
-- buscar:
-  - BolognaFiere
-  - Bologna fair arena
-  alt: Recinto ferial de Bolonia, sede de la Final 8 de la Copa Davis
-  pie: Imagen de archivo del recinto BolognaFiere de Bolonia.
+- url: https://okdiario.com/img/2026/11/29/cronica-2026-tenis-espana-italia-interior-1-2.png
+- url: https://okdiario.com/img/2026/11/29/dobles-2.jpg
 ---
 
 Italia se proclamó campeona de la Copa Davis por cuarto año consecutivo tras imponerse a España por 2-1 en la final disputada en Bolonia. El punto decisivo llegó en el dobles, donde Lorenzo Musetti y Andrea Vavassori derrotaron a Carlos Alcaraz y Marcel Granollers por 6-2 y 7-5.
