@@ -14,7 +14,7 @@ etiquetas:
 imagen:
   alt: Feijóo y Abascal, mayoria absoluta, pero tienen que pactar.
   pie: Imagen de archivo de Alberto Núñez Feijóo.
-  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSf7HUqHgo83qO5xdVqxlMw-BxttuyQendZhNgZZlJeOGRAWNAZJmVylK0&s=10
+  url: https://www.ecoavant.com/uploads/s1/27/51/02/resultados-de-las-elecciones-generales-del-23-de-julio-de-2023-1.webp
 fuentes:
 - medio: Europa Press
   titulo: El PP gana las elecciones y suma mayoría absoluta con Vox, el PSOE retrocede y su izquierda se desploma
