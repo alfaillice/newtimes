@@ -29,11 +29,7 @@ fuentes:
   url: https://www.eldiario.es/politica/espana-cambia-ciclo-feijoo-gana-podra-presidente-vox_1_13703246.html
 lugar: Madrid
 imagenes:
-- buscar:
-  - Congress of Deputies Madrid
-  - Congreso de los Diputados Madrid
-  alt: Fachada del Congreso de los Diputados en Madrid
-  pie: Imagen de archivo del Congreso de los Diputados.
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZURy-YHHhyla0zfaKvNnnz7EF5jb2NQpuQMCmGz9EONx826wzFt26u3RJ&s=10
 ---
 
 El Partido Popular ha ganado las elecciones generales del pasado domingo, 29 de noviembre, con más de nueve millones de votos. Pero sus escaños no bastan por sí solos para alcanzar la mayoría absoluta, fijada en 176, y Alberto Núñez Feijóo necesitará el apoyo de Vox para ser investido presidente del Gobierno.
