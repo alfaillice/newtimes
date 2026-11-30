@@ -25,11 +25,8 @@ fuentes:
   url: https://www.theguardian.com/football/2026/nov/29/fulham-bournemouth-premier-league-match-report
 lugar: Londres
 imagenes:
-- buscar:
-  - Marco Rose football manager
-  - Marco Rose
-  alt: Marco Rose, entrenador del Bournemouth
-  pie: Imagen de archivo de Marco Rose.
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLj2jVyZW45wUIwQBiWzDqvBGsB295Y0_XpMj0pNdY2uaIaM26gT6j6KU
+- url: https://s.yimg.com/lo/mysterio/api/5d967e849022c235b27f23fad6ac720acd8719e06ed8121a0f541b3221b167ef/lightyear_networkapi/resizefill_w960%3Bquality_80%3Bformat_webp/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Froundtable_sports_afc_bournemouth_526%2F04c59b2a57c795ff0df28427418492fe.jpg
 ---
 
 El Bournemouth ganó el pasado domingo 2-1 al Fulham en Craven Cottage y encadenó su undécima victoria consecutiva en todas las competiciones, una racha que ningún equipo de las cinco grandes ligas europeas iguala. Marcus Tavernier adelantó a los visitantes en el minuto 21, Rodrigo Muniz empató de penalti antes del descanso y Justin Kluivert marcó el gol decisivo poco después de la hora de juego. El neerlandés fue expulsado con una segunda amarilla en la última jugada, cuando el partido ya estaba resuelto.
