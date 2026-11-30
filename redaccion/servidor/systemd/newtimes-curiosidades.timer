@@ -1,8 +1,10 @@
 [Unit]
-Description=NewTimes.news: curiosidades, una vez al día a las 11:10 (Madrid)
+Description=NewTimes.news: curiosidades, tres veces al día, 11:10, 15:10 y 19:10 (Madrid)
 
 [Timer]
 OnCalendar=*-*-* 11:10:00 Europe/Madrid
+OnCalendar=*-*-* 15:10:00 Europe/Madrid
+OnCalendar=*-*-* 19:10:00 Europe/Madrid
 Persistent=false
 
 [Install]
