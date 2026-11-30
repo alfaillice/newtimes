@@ -28,6 +28,7 @@ fuentes:
 lugar: Madrid
 imagenes:
 - url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZURy-YHHhyla0zfaKvNnnz7EF5jb2NQpuQMCmGz9EONx826wzFt26u3RJ&s=10
+- url: https://www.ecoavant.com/uploads/s1/27/51/02/resultados-de-las-elecciones-generales-del-23-de-julio-de-2023-1.webp
 ---
 
 El Partido Popular ha ganado las elecciones generales del pasado domingo, 29 de noviembre, con más de nueve millones de votos. Pero sus escaños no bastan por sí solos para alcanzar la mayoría absoluta, fijada en 176, y Alberto Núñez Feijóo necesitará el apoyo de Vox para ser investido presidente del Gobierno.
