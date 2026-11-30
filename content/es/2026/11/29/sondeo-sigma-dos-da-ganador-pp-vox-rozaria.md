@@ -28,6 +28,7 @@ fuentes:
 imagenes:
 - url: https://img.rtve.es/n/2454429/
 - url: https://okdiario.com/img/2026/11/29/las-redes-le-devuelven-interior.jpg
+- url: https://okdiario.com/img/2026/10/22/rey-felipe-vi.jpg
 ---
 
 **Felipe VI fija el 30 de diciembre para iniciar la ronda de consultas tras la victoria de la derecha el 29-N**
