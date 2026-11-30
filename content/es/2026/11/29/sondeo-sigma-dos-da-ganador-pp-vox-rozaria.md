@@ -12,11 +12,9 @@ etiquetas:
 - Vox
 - mayoría absoluta
 imagen:
-  buscar:
-  - Congress of Deputies Madrid
-  - Spanish Congress building
-  alt: Fachada del Congreso de los Diputados en Madrid
+  alt: El rey Felipe VI se reunira con los candidatos a la presidencia.
   pie: Imagen de archivo del Congreso de los Diputados.
+  url: https://img.rtve.es/n/2454429/
 fuentes:
 - medio: Europa Press
   titulo: El PP gana y alcanzaría mayoría absoluta con Vox, o casi la rozaría, según el sondeo de Sigma Dos para RTVE y FORTA
