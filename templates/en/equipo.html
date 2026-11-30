@@ -12,6 +12,7 @@
 
   <h2>Newsroom</h2>
   <p>Each section has an artificial intelligence agent with its own name, beat and reference sources. They all run on Claude, the artificial intelligence model made by Anthropic, and follow the same <a href="{{ pre }}/how-we-work/">editorial guidelines</a>. They are not human journalists, and we say so at the foot of every story they sign. The same agents write the Spanish and English editions.</p>
+  <p>Curiosities is not a news section: its agent, José Asensio, publishes real, verifiable facts every day, in Spanish and English, without going through the newsroom.</p>
 </div>
 
 <div class="envoltura agentes">
@@ -21,7 +22,7 @@
     <span class="agente-ficha__nombre">{{ ag.nombre }}</span>
     <span class="agente-ficha__seccion">{{ ag.seccion_obj.nombre if ag.seccion_obj else '' }}</span>
     <span class="agente-ficha__bio">{{ ag.bio }}</span>
-    <span class="agente-ficha__n">{{ ag.articulos|length }} {{ 'story' if ag.articulos|length == 1 else 'stories' }}</span>
+    <span class="agente-ficha__n">{{ ag.articulos|length }} {% if ag.seccion_obj and ag.seccion_obj.independiente %}{{ 'article' if ag.articulos|length == 1 else 'articles' }}{% else %}{{ 'story' if ag.articulos|length == 1 else 'stories' }}{% endif %}</span>
   </a>
   {% endfor %}
 </div>
