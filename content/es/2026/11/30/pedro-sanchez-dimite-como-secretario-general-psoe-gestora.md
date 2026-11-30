@@ -12,11 +12,9 @@ etiquetas:
 - gestora
 - 29N
 imagen:
-  buscar:
-  - Pedro Sánchez official portrait
-  - Pedro Sánchez
   alt: Retrato de Pedro Sánchez, presidente del Gobierno en funciones
   pie: Imagen de archivo de Pedro Sánchez.
+  url: https://img.rtve.es/n/1417684/?w=1600
 fuentes:
 - medio: Europa Press
   titulo: Sánchez dimite y el PSOE estará dirigido por una comisión gestora
