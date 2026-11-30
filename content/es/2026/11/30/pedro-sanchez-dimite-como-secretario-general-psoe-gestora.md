@@ -14,7 +14,7 @@ etiquetas:
 imagen:
   alt: Retrato de Pedro Sánchez, presidente del Gobierno en funciones
   pie: Imagen de archivo de Pedro Sánchez.
-  url: https://img.rtve.es/n/1417684/?w=1600
+  url: https://img.rtve.es/n/1417684/
 fuentes:
 - medio: Europa Press
   titulo: Sánchez dimite y el PSOE estará dirigido por una comisión gestora
@@ -27,11 +27,8 @@ fuentes:
   url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0d51abfdddff9b428b4583.html
 lugar: Madrid
 imagenes:
-- buscar:
-  - Ferraz headquarters Madrid PSOE
-  - PSOE headquarters Madrid
-  alt: Fachada de la sede del PSOE en la calle de Ferraz, en Madrid
-  pie: Imagen de archivo de la sede del PSOE en la calle Ferraz, en Madrid.
+- url: https://img.rtve.es/n/1417684/
+- url: https://pbs.twimg.com/card_img/2127352003185590273/U16I6x6z?format=jpg
 video:
   id: QBcBV-2HieQ
   titulo: 🔴 DIRECTO | Pedro Sánchez dimite como líder del PSOE tras las elecciones del 29N
