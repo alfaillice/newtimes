@@ -14,7 +14,6 @@ etiquetas:
 imagen:
   buscar:
   - Santiago Abascal
-  - Santiago Abascal portrait
   alt: Santiago Abascal, líder de Vox
   pie: Santiago Abascal, líder de Vox.
 fuentes:
@@ -29,6 +28,7 @@ fuentes:
   url: https://www.eldiario.es/politica/abascal-crece-52-escanos-sera-clave-gobernar-pp_1_13703203.html
 lugar: Madrid
 imagenes:
+- url: https://www.democrata.es/uploads/s1/36/21/78/2/fotonoticia-20261130002845-1920_26_1200x900.jpeg
 - url: https://s3.elespanol.com/k/imgp/cms/elespanol/11413868.jpg
 - url: https://files.maldita.es/uploads/2019/11/photo5949343846531969167.jpg
 ---
