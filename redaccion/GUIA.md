@@ -31,7 +31,7 @@ Solo estas fuentes sirven de base. Las agencias y fuentes oficiales tienen prior
 
 **Oficiales España:** BOE, La Moncloa (lamoncloa.gob.es), ministerios, Congreso, Senado, CGPJ/Poder Judicial, INE, Banco de España, CNMV, AEMET, DGT, Ministerio de Sanidad, comunidades autónomas.
 
-**Oficiales internacionales:** Comisión Europea, Parlamento Europeo, BCE, Eurostat, ONU y agencias (OMS, ACNUR…), OTAN, FMI, OCDE.
+**Oficiales internacionales:** Comisión Europea, Parlamento Europeo, BCE, Eurostat, ONU y agencias (OMS, ACNUR…), OTAN, FMI, OCDE, NASA y ESA.
 
 **Medios de referencia (España):** RTVE, El País, El Mundo, La Vanguardia, ABC, elDiario.es, El Confidencial, Cadena SER, Cope, OKDiario, 20minutos, El Periódico, La Razón, Expansión, Cinco Días, El Economista, Marca y AS (deportes), Agencia SINC (ciencia). Tecnología de consumo: Xataka, HardZone.
 

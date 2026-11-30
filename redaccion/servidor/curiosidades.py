@@ -1,0 +1,313 @@
+#!/usr/bin/env python3
+"""Curiosidades de NewTimes.news: datos reales y comprobables, fuera de la redacción de noticias.
+
+Curiosidades no es noticia: no pasa por encargos ni por el redactor de actualidad, y no va a la
+portada, a «Lo último», a la hemeroteca ni al RSS general. Cada ejecución:
+  1. busca hechos curiosos con la búsqueda web de la API de Claude;
+  2. comprueba que cada fuente está admitida y se puede leer (las mismas reglas que las noticias);
+  3. escribe el artículo con el agente de la sección (jose-asensio), con al menos dos imágenes
+     y un vídeo si hay uno en las fuentes, y lo verifica contra ellas;
+  4. si pasa build.py --check, hace commit y push: el servidor publica en unos minutos.
+
+Uso: python3 redaccion/servidor/curiosidades.py [--max 3] [--prueba]
+  --prueba  escribe los archivos pero no hace commit ni push
+"""
+import argparse
+import json
+import os
+import sys
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import redactor as R  # API, lectura de páginas, vídeos, verificación y escritura compartidas con las noticias
+
+SECCION = "curiosidades"
+AGENTE = "jose-asensio"
+CATEGORIAS = ["naturaleza", "geografía", "historia", "ciencia", "tecnología", "cultura",
+              "cuerpo humano", "espacio", "animales", "matemáticas"]
+
+GUIA = """Guía de Curiosidades de NewTimes.news
+
+Curiosidades no es noticia. Cada artículo cuenta un hecho real, verificable y sorprendente, para lectores curiosos que vuelven por el gusto de aprender algo.
+
+1. Hecho real y comprobable: se apoya en al menos una fuente oficial, científica o de agencia que puedas leer. Nada de leyendas, rumores ni datos sin fuente.
+2. Sorpresa explicada: qué es, por qué ocurre y qué se sabe con seguridad.
+3. Alcance honesto: si es una hipótesis, un estudio concreto o un hallazgo preliminar, se dice.
+4. Sin actualidad: no empieces con «hoy» ni «esta semana» ni cites cifras de la última hora.
+5. Tono de divulgación, cercano y claro. El titular enseña el dato.
+6. Imágenes: dos como mínimo, de motivos distintos y relacionadas con el hecho; un vídeo si hay uno que muestre exactamente el hecho.
+7. Nada de consejos médicos, ofertas ni contenido comercial.
+8. Ningún medio de comunicación nombrado en el texto; las fuentes van al final, con su enlace."""
+
+
+def publicados_recientes(n: int = 60) -> list:
+    """Títulos de las últimas curiosidades publicadas, para no repetir tema."""
+    titulos = []
+    for ruta in sorted((R.RAIZ / "content" / "es").rglob("*.md"), reverse=True):
+        cabecera = ruta.read_text(encoding="utf-8")[:800]
+        if f"seccion: {SECCION}" not in cabecera:
+            continue
+        for linea in cabecera.splitlines():
+            if linea.startswith("titulo:"):
+                titulos.append(linea.split(":", 1)[1].strip().strip("\"'"))
+                break
+        if len(titulos) >= n:
+            break
+    return titulos
+
+
+def claude_con_busqueda(sistema: str, usuario: str, max_tokens: int = 8000) -> str:
+    """Como R.claude, pero con la herramienta de búsqueda web de la API."""
+    cuerpo = json.dumps({
+        "model": os.environ.get("NEWTIMES_MODELO", "claude-haiku-5-5"),
+        "max_tokens": max_tokens,
+        "system": sistema,
+        "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 8}],
+        "messages": [{"role": "user", "content": usuario}],
+    }).encode()
+    pet = urllib.request.Request(R.API, data=cuerpo, headers={
+        "x-api-key": os.environ["ANTHROPIC_API_KEY"],
+        "anthropic-version": "2023-06-01",
+        "content-type": "application/json",
+    })
+    try:
+        with urllib.request.urlopen(pet, timeout=300) as r:
+            resp = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        detalle = R._detalle_http(e)
+        R.log(f"ERROR de la API: {detalle}")
+        if 400 <= e.code < 500 and e.code not in (408, 409, 429):
+            raise R.ErrorAPI(f"API: {detalle}") from e
+        raise R.Reintentar(f"API: {detalle}") from e
+    except OSError as e:
+        raise R.Reintentar(f"API: {e}") from e
+    uso = resp.get("usage", {})
+    R.GASTO["entrada"] += uso.get("input_tokens", 0)
+    R.GASTO["salida"] += uso.get("output_tokens", 0)
+    if resp.get("stop_reason") not in ("end_turn", "stop_sequence", None):
+        raise ValueError(f"respuesta incompleta de la API: {resp.get('stop_reason')}")
+    return "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+
+
+def buscar_candidatas(n: int, ya_publicadas: list) -> list:
+    ahora = datetime.now(R.TZ)
+    evitar = "\n".join("- " + t for t in ya_publicadas) or "- (ninguno)"
+    categorias = ", ".join(CATEGORIAS)
+    cfg = R._admitidas()
+    dominios = ", ".join(cfg["fuertes"])
+    sistema = ("Eres el documentalista de la sección Curiosidades de NewTimes.news. Buscas hechos reales, "
+               "comprobables y sorprendentes. Respondes solo con JSON válido.")
+    usuario = f"""Hoy es {ahora:%d/%m/%Y}. Busca en la web {n * 3 + 2} hechos reales y curiosos, cada uno apoyado en fuentes
+oficiales, científicas o de agencias (NASA, ESA, CSIC, universidades, museos, organismos oficiales, Nature, Science, EFE, Europa Press…).
+Ejemplos del tipo de dato que buscamos: nieve en el Sáhara, pueblos sin calles, el país más antiguo, pulpos con tres corazones, delfines que duermen con medio cerebro.
+Reparte las categorías entre estas: {categorias}.
+No es noticia de actualidad: el hecho debe ser verdadero y seguir siéndolo, no una polémica ni una cifra de hoy.
+No repitas ninguno de estos temas ya publicados:
+{evitar}
+
+Las URL tienen que ser de estos dominios de fuentes oficiales, científicas o de agencias, y de ningún otro: {dominios}.
+Para cada hecho indica la URL exacta de cada página que hayas abierto en la búsqueda (1 a 3 por hecho) y el nombre del medio u organismo.
+Responde solo con este JSON:
+{{"candidatas": [{{"tema": "frase que describe el hecho", "categoria": "una de las categorías", "fuentes": [{{"medio": "nombre", "url": "https://..."}}]}}]}}"""
+    datos = R.extraer_json(claude_con_busqueda(sistema, usuario, 8000))
+    return datos.get("candidatas") or []
+
+
+def fuentes_legibles(candidata: dict) -> list:
+    fuentes = []
+    for f in candidata.get("fuentes") or []:
+        url = str(f.get("url", "")).strip()
+        if not url.startswith("https://") or not R.clasificar(url):
+            R.log(f"  fuente no admitida o no válida: {url}")
+            continue
+        texto = R.texto_pagina(url)
+        if len(texto) < R.MIN_LEGIBLE:
+            R.log(f"  fuente sin texto legible: {url}")
+            continue
+        fuentes.append({"medio": str(f.get("medio") or R.dominio(url)),
+                        "titulo": R._titulo_html(url) or url, "url": url, "texto": texto})
+    return fuentes
+
+
+def prompts(agente: dict, tema: str, fuentes: list, videos: list, ahora: datetime):
+    bloque = "\n\n".join(f"### FUENTE {n}: {f['medio']}\n{f['texto'][:9000]}" for n, f in enumerate(fuentes, 1))
+    lista_videos = "\n".join(f"[{v['id']}] «{v['titulo']}» — canal: {v['autor']}" for v in videos) or "(ninguno)"
+    sistema = f"""Eres {agente['nombre']}, autor de la sección Curiosidades de NewTimes.news. Tu estilo: {agente['estilo']}
+
+Sigue esta guía (manda sobre tu estilo):
+{GUIA}"""
+    usuario = f"""Hoy es {ahora:%d/%m/%Y}. Escribe un artículo de curiosidades sobre: {tema}
+
+Usa ÚNICAMENTE los hechos de estas fuentes. No añadas ningún dato, cifra, nombre ni cita que no aparezca en ellas.
+Escribe con tus palabras y tu propia estructura. Citas literales: máximo dos, cortas, solo si están en la fuente.
+NUNCA nombres un medio de comunicación en el texto: las fuentes se listan aparte, al final.
+El titular y la entradilla no afirman más que el cuerpo ni que las fuentes: sin precisiones de hora, lugar o resultado que no estén escritas en ellas.
+
+{bloque}
+
+VÍDEOS DE YOUTUBE insertados en las fuentes (elige uno solo si muestra exactamente este hecho):
+{lista_videos}
+
+Imágenes: son obligatorias DOS búsquedas en Wikimedia Commons (en inglés, 2-5 palabras, de la más precisa a la más general),
+una para la foto principal y otra para una segunda foto de un motivo distinto relacionado con el hecho.
+
+Responde solo con este JSON:
+{{"titulo": "...", "entradilla": "...", "lugar": "lugar del hecho o vacío", "etiquetas": ["...", "..."],
+ "imagen_buscar": ["búsqueda principal", "..."], "imagen_alt": "qué se ve", "imagen_pie": "Imagen de archivo de ...",
+ "imagen2_buscar": ["búsqueda de la segunda foto", "..."], "imagen2_alt": "qué se ve", "imagen2_pie": "Imagen de archivo de ...",
+ "video": "id de la lista de vídeos o vacío",
+ "cuerpo": "texto en Markdown, 250-450 palabras, párrafos separados por línea en blanco"}}
+Si las fuentes no bastan para un artículo riguroso, responde {{"descartar": "motivo"}}."""
+    return sistema, usuario
+
+
+def dos_imagenes(ruta: Path) -> bool:
+    """Comprueba en el archivo escrito que tiene la foto principal y al menos una segunda."""
+    cabecera = yaml.safe_load(ruta.read_text(encoding="utf-8").split("---", 2)[1]) or {}
+    return bool(cabecera.get("imagen", {}).get("buscar")) and len(cabecera.get("imagenes") or []) >= 1
+
+
+def escribir(candidata: dict, agente: dict, ahora: datetime):
+    tema = str(candidata.get("tema", "")).strip()
+    if not tema:
+        return None
+    fuentes = fuentes_legibles(candidata)
+    if not any(R.clasificar(f["url"])[0] == "fuerte" for f in fuentes):
+        R.log(f"descartada (sin fuente oficial, científica o de agencia legible): {tema}")
+        return None
+    videos = R.videos_fuentes(fuentes)
+    sistema, usuario = prompts(agente, tema, fuentes, videos, ahora)
+    # El mismo flujo que las noticias: texto, cifras frente a fuentes, verificación y build --check.
+    ruta = R._escribir({"seccion": SECCION, "destacado": False, "videos": videos},
+                       agente, fuentes, sistema, usuario, ahora)
+    if ruta and not dos_imagenes(R.RAIZ / ruta):
+        (R.RAIZ / ruta).unlink()
+        R.log(f"descartada (menos de dos imágenes): {tema}")
+        return None
+    return ruta
+
+
+def traducir(ruta_es: str, agente_en: dict, ahora: datetime):
+    """Versión inglesa del mismo artículo: la misma información, las mismas fuentes y la misma firma.
+    Se verifica contra las fuentes; si no pasa, no se publica ninguna de las dos versiones."""
+    origen = R.RAIZ / ruta_es
+    _, cabecera, cuerpo = origen.read_text(encoding="utf-8").split("---", 2)
+    meta = yaml.safe_load(cabecera)
+    fuentes = fuentes_legibles({"fuentes": [{"medio": f["medio"], "url": f["url"]} for f in meta["fuentes"]]})
+    if len(fuentes) < len(meta["fuentes"]):
+        R.log(f"  fuentes que ya no se leen: {ruta_es}")
+        return None
+    sistema = f"""You are {agente_en['nombre']}, author of the Curiosities section of NewTimes.news (English edition). Your style: {agente_en['estilo']}
+
+You translate and adapt the Spanish article below into British English for English-speaking readers. It must say exactly what the Spanish says: no new facts, figures, names or quotes, and the same sources. Keep dates and figures identical. Never name a media outlet in the text. Respond only with JSON."""
+    usuario = f"""ARTICLE (Spanish)
+Titular: {meta['titulo']}
+Entradilla: {meta.get('entradilla', '')}
+Lugar: {meta.get('lugar', '')}
+
+{cuerpo.strip()}
+
+Respond only with this JSON:
+{{"titulo": "...", "entradilla": "...", "lugar": "place or empty", "etiquetas": ["...", "..."],
+ "imagen_alt": "what is shown", "imagen_pie": "File image of ...",
+ "imagen2_alt": "what is shown", "imagen2_pie": "File image of ...",
+ "cuerpo": "Markdown, 250-450 words, paragraphs separated by a blank line"}}"""
+    d = R.extraer_json(R.claude(sistema, usuario, 12000))
+    if not d.get("titulo") or not d.get("cuerpo"):
+        R.log("  versión inglesa sin titular o texto")
+        return None
+    problemas = R.verificar({"titulo": d["titulo"], "entradilla": d.get("entradilla", ""),
+                             "lugar": d.get("lugar", ""), "cuerpo": d["cuerpo"]}, fuentes)
+    if problemas:
+        R.log("  versión inglesa no verificada: " + "; ".join(problemas)[:300])
+        return None
+
+    def pie(texto_pie):
+        texto_pie = (texto_pie or "File image.").strip()
+        return texto_pie if texto_pie.startswith("File image") else "File image. " + texto_pie
+
+    en = dict(meta)
+    en.update({"titulo": d["titulo"].strip(), "entradilla": d.get("entradilla", "").strip(),
+               "seccion": "curiosities", "agente": agente_en["slug"],
+               "etiquetas": d.get("etiquetas") or meta.get("etiquetas") or []})
+    if d.get("lugar"):
+        en["lugar"] = d["lugar"].strip()
+    en["imagen"] = {**meta["imagen"], "alt": d.get("imagen_alt") or meta["imagen"].get("alt", ""),
+                    "pie": pie(d.get("imagen_pie"))}
+    if meta.get("imagenes"):
+        en["imagenes"] = [{**meta["imagenes"][0], "alt": d.get("imagen2_alt") or meta["imagenes"][0].get("alt", ""),
+                           "pie": pie(d.get("imagen2_pie"))}]
+    relativo = origen.relative_to(R.RAIZ / "content" / "es").parent
+    carpeta = R.RAIZ / "content" / "en" / relativo
+    carpeta.mkdir(parents=True, exist_ok=True)
+    ruta = carpeta / f"{R.slugify(en['titulo'])}.md"
+    if ruta.exists():
+        return None
+    ruta.write_text("---\n" + yaml.safe_dump(en, allow_unicode=True, sort_keys=False, width=1000) + "---\n\n"
+                    + d["cuerpo"].strip() + "\n", encoding="utf-8")
+    ok, salida = R.check()
+    if not ok:
+        R.log("  versión inglesa no pasa build.py --check: " + salida[-300:])
+        ruta.unlink()
+        return None
+    R.log(f"  OK {ruta.relative_to(R.RAIZ)} — {en['titulo']}")
+    return str(ruta.relative_to(R.RAIZ))
+
+
+def publicar(rutas: list, ahora: datetime) -> None:
+    msg = f"Curiosidades {ahora:%Y-%m-%d}: {len(rutas) // 2} artículos en español e inglés (agente: {AGENTE}) [servidor]"
+    R.git("add", "--", *rutas)
+    R.git("commit", "-q", "-m", msg)
+    if R.git("push", "-q", "origin", "HEAD:main", ok=True).returncode:
+        R.git("pull", "-q", "--rebase", "origin", "main")
+        R.git("push", "-q", "origin", "HEAD:main")
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Escribe y publica curiosidades en español e inglés (sin pasar por la redacción de noticias).")
+    ap.add_argument("--max", type=int, default=3, help="curiosidades por ejecución (cada una en dos idiomas)")
+    ap.add_argument("--prueba", action="store_true", help="no hace commit ni push")
+    a = ap.parse_args()
+    ahora = datetime.now(R.TZ)
+    config = yaml.safe_load((R.RAIZ / "config/agentes.yaml").read_text(encoding="utf-8"))
+    agente = next(x for x in config["es"] if x["slug"] == AGENTE)
+    agente_en = next(x for x in config["en"] if x["slug"] == AGENTE)
+    try:
+        candidatas = buscar_candidatas(a.max, publicados_recientes())
+    except (R.ErrorAPI, R.Reintentar, ValueError) as e:
+        R.log(f"no se pudo buscar candidatas: {e}")
+        R.informar_gasto()
+        return
+    pares = []
+    for c in candidatas:
+        if len(pares) >= a.max:
+            break
+        ruta = None
+        try:
+            ruta = escribir(c, agente, datetime.now(R.TZ))
+            if not ruta:
+                continue
+            ruta_en = traducir(ruta, agente_en, datetime.now(R.TZ))
+        except Exception as e:  # noqa: BLE001
+            R.log(f"  fallo al escribir: {e}")
+            ruta_en = None
+        if not ruta_en:
+            if ruta:
+                (R.RAIZ / ruta).unlink()
+            R.log(f"descartada (sin versión inglesa verificada): {c.get('tema', '')}")
+            continue
+        pares.append((ruta, ruta_en))
+    R.informar_gasto()
+    if not pares or a.prueba:
+        R.log(f"{len(pares)} curiosidades escritas en español e inglés" + (" (modo prueba, sin commit)" if a.prueba else ""))
+        return
+    publicar([r for par in pares for r in par], ahora)
+    R.log(f"Publicadas {len(pares)} curiosidades en español e inglés")
+
+
+if __name__ == "__main__":
+    main()

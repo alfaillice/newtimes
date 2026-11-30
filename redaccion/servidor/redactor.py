@@ -1150,7 +1150,7 @@ def main():
         salud_api(a.prueba)
         return
     cfg = yaml.safe_load((RAIZ / "config/site.yaml").read_text(encoding="utf-8"))
-    secciones = [s["slug"] for s in cfg["ediciones"][EDICION]["secciones"]]
+    secciones = [s["slug"] for s in cfg["ediciones"][EDICION]["secciones"] if not s.get("independiente")]
     agentes = {x["seccion"]: x for x in yaml.safe_load((RAIZ / "config/agentes.yaml").read_text(encoding="utf-8"))[EDICION]}
     guia = (RAIZ / GUIAS[EDICION]).read_text(encoding="utf-8")
     if a.titulares:

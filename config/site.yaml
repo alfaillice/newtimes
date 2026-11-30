@@ -108,6 +108,12 @@ ediciones:
         color: "#2E6B3A"
         titulo_seo: "Deportes: fútbol, tenis, baloncesto y motor"
         descripcion: "Última hora deportiva: LaLiga, Champions, selección, tenis, baloncesto y motor. Resultados y crónicas con fuentes citadas."
+      - slug: curiosidades
+        nombre: Curiosidades
+        independiente: true
+        color: "#B5562E"
+        titulo_seo: "Curiosidades: datos sorprendentes de ciencia, tecnología, naturaleza e historia"
+        descripcion: "Datos sorprendentes explicados con rigor: ciencia, tecnología, geografía, naturaleza, historia y cultura, con fuentes citadas."
   en:
     activa: true
     idioma: en-GB
@@ -167,6 +173,12 @@ ediciones:
         color: "#2E6B3A"
         titulo_seo: "Sport news: football, tennis, basketball and motor racing"
         descripcion: "Latest sport news in English: La Liga, Champions League, Spain national team, tennis, basketball and motor racing."
+      - slug: curiosities
+        nombre: Curiosities
+        color: "#B5562E"
+        independiente: true
+        titulo_seo: "Curiosities: surprising facts from science, technology, nature and history"
+        descripcion: "Surprising, verified facts explained clearly: science, technology, geography, nature, history and culture, with cited sources."
   fr:
     activa: false
     idioma: fr-FR

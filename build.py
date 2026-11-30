@@ -48,9 +48,9 @@ DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sun
 # traducirlas en config/site.yaml > ediciones > <código> > rutas)
 # Banner fotográfico de cada sección de la portada (static/img/banners/<nombre>.jpg, con créditos en creditos.json).
 BANNER_ES = {"espana": "espana", "internacional": "internacional", "economia": "economia", "sociedad": "sociedad",
-             "ciencia-salud": "ciencia-salud", "tecnologia": "tecnologia", "cultura": "cultura", "deportes": "deportes"}
+             "ciencia-salud": "ciencia-salud", "tecnologia": "tecnologia", "cultura": "cultura", "deportes": "deportes", "curiosidades": "curiosidades"}
 BANNER_EN = {"spain": "espana", "world": "internacional", "business": "economia", "society": "sociedad",
-             "science-health": "ciencia-salud", "technology": "tecnologia", "culture": "cultura"}
+             "science-health": "ciencia-salud", "technology": "tecnologia", "culture": "cultura", "curiosities": "curiosidades"}
 PORTADA_POR_SECCION = 12  # rejilla de cada sección en la portada: 3 columnas en escritorio, 1 en móvil
 RUTAS_POR_DEFECTO = {"seccion": "seccion", "tema": "tema", "hemeroteca": "hemeroteca", "buscar": "buscar",
                      "directo": "directo", "equipo": "equipo"}
@@ -1016,6 +1016,10 @@ class Constructor:
 
     def edicion(self, codigo: str, articulos: list[Articulo]):
         ed = self.cfg["ediciones"][codigo]
+        # Curiosidades: sección independiente, no es noticia. Solo se ven en su sección, su artículo,
+        # el buscador y la página de su agente; no van a portada, «Lo último», temas, hemeroteca, directo ni RSS/sitemap de noticias.
+        todos = articulos
+        articulos = [a for a in todos if not a.seccion.get("independiente")]
         pre = f"/{ed['prefijo']}" if ed["prefijo"] else ""
         t = codigo  # carpeta de plantillas
         r = ed["rutas"]
@@ -1026,7 +1030,7 @@ class Constructor:
         cache_og = RAIZ / ".cache" / "og"
         hoy_local = self.ahora.date()
         fotos_vistas: set = set()
-        for a in articulos:
+        for a in todos:
             # En portada y listas, la hora sola solo vale para lo de hoy; lo anterior lleva la fecha
             a.de_hoy = a.fecha.date() == hoy_local
             a.actualizada = bool(a.actualizado and a.actualizado > a.fecha + timedelta(minutes=10))
@@ -1050,7 +1054,7 @@ class Constructor:
             a.og = generar_og(a, self.salida, cache_og)
 
         ultimo = articulos[0].fecha if articulos else self.ahora
-        por_seccion = {s["slug"]: [a for a in articulos if a.seccion["slug"] == s["slug"]] for s in ed["secciones"]}
+        por_seccion = {s["slug"]: [a for a in todos if a.seccion["slug"] == s["slug"]] for s in ed["secciones"]}
 
         # Portada
         destacados = elegir_portada(articulos, self.ahora)
@@ -1096,8 +1100,11 @@ class Constructor:
 
         # Artículos
         veces_etiqueta = Counter(e.lower() for a in articulos for e in set(a.etiquetas))
-        for a in articulos:
-            relacionados = relacionados_de(a, articulos, por_seccion[a.seccion["slug"]], veces_etiqueta)
+        veces_todas = Counter(e.lower() for a in todos for e in set(a.etiquetas))
+        for a in todos:
+            pool = todos if a.seccion.get("independiente") else articulos
+            relacionados = relacionados_de(a, pool, por_seccion[a.seccion["slug"]],
+                                           veces_todas if a.seccion.get("independiente") else veces_etiqueta)
             suficiente = es_indexable(a)
             self.escribir(a.url, self.render(f"{t}/articulo.html", **base_ctx, a=a, relacionados=relacionados,
                                              temas=self.temas, extension_suficiente=suficiente),
@@ -1136,7 +1143,7 @@ class Constructor:
 
         # Búsqueda (índice de los últimos 3000 artículos)
         indice = [{"t": a.titulo, "e": a.entradilla, "s": a.seccion["nombre"], "u": a.url,
-                   "f": a.fecha.strftime("%d/%m/%Y"), "g": a.etiquetas} for a in articulos[:3000]]
+                   "f": a.fecha.strftime("%d/%m/%Y"), "g": a.etiquetas} for a in todos[:3000]]
         (self.salida / pre.lstrip("/") / r["buscar"]).mkdir(parents=True, exist_ok=True)
         (self.salida / pre.lstrip("/") / r["buscar"] / "indice.json").write_text(
             json.dumps(indice, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -1156,7 +1163,7 @@ class Constructor:
         agentes = cargar_agentes(codigo)
         for ag in agentes:
             ag["seccion_obj"] = next((s for s in ed["secciones"] if s["slug"] == ag["seccion"]), None)
-            ag["articulos"] = [a for a in articulos if a.agente and a.agente["slug"] == ag["slug"]]
+            ag["articulos"] = [a for a in todos if a.agente and a.agente["slug"] == ag["slug"]]
             self.escribir(f"{pre}/{r['equipo']}/{ag['slug']}/", self.render(f"{t}/agente.html", **base_ctx, ag=ag,
                                                                      lista=ag["articulos"][:30],
                                                                      alternos=self.alternos("agente", slug=ag["slug"])),

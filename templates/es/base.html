@@ -63,7 +63,6 @@
       {% for s in secciones %}
       <li><a href="{{ pre }}/seccion/{{ s.slug }}/" style="--c: {{ s.color }}" {% if seccion_actual == s.slug %}aria-current="page"{% endif %}>{{ s.nombre }}</a></li>
       {% endfor %}
-      <li class="secciones__extra"><a href="{{ pre }}/hemeroteca/">Hemeroteca</a></li>
     </ul>
   </nav>
   {% if ultima_hora and seccion_actual != 'directo' %}
