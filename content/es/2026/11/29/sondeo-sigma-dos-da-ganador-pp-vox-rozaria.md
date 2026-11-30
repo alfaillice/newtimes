@@ -1,6 +1,6 @@
 ---
-titulo: El sondeo de Sigma Dos da ganador al PP, que con Vox rozaría la mayoría absoluta
-entradilla: Las horquillas sitúan la suma de PP y Vox en torno a los 176 escaños necesarios, mientras el PSOE quedaría por detrás de los populares.
+titulo: Felipe VI fija el 30 de diciembre para iniciar la ronda de consultas tras la victoria de la derecha el 29-N
+entradilla: Fuentes de la Casa Real sitúan el 30 de diciembre el inicio de la ronda de consultas tras la mayoría absoluta de PP y Vox. Recoge de entrada la atribución de la fecha que maneja Zarzuela junto con el resultado parlamentario del 29-N.
 seccion: espana
 agente: alvaro-luna
 fecha: '2026-11-29T20:21:00+01:00'
