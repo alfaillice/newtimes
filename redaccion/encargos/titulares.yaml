@@ -1,100 +1,60 @@
-generado: '2026-11-30T11:50:00+01:00'
+generado: '2026-11-30T14:50:00+01:00'
 titulares:
 - seccion: espana
-  medio: Europa Press
-  titulo: Sánchez dimite y el PSOE estará dirigido por una comisión gestora
-  url: https://www.europapress.es/nacional/noticia-sanchez-dimite-psoe-estara-dirigido-comision-gestora-20261130114053.html
-  resumen: El presidente del Gobierno en funciones, Pedro Sánchez, ha dimitido este lunes como secretario general del PSOE, y una gestora quedará al frente del PSOE, según han confirmado a Europa Press fuentes de Ferraz.
-- seccion: espana
-  medio: Europa Press
-  titulo: El PSOE vuelve a ser segunda fuerza, pierde cinco escaños y se queda lejos de la remontada
-  url: https://www.europapress.es/nacional/noticia-psoe-vuelve-ser-segunda-fuerza-pierde-cinco-escanos-queda-lejos-remontada-20261130002316.html
-  resumen: Sólo conserva su victoria en tres comunidades (Cataluña, Euskadi y Canarias) y le supera por primera vez el PP en Sevilla en votos
-- seccion: espana
-  medio: Europa Press
-  titulo: Podemos, del 'asalto a los cielos' a la catástrofe electoral en apenas doce años
-  url: https://www.europapress.es/nacional/noticia-podemos-asalto-cielos-catastrofe-electoral-apenas-doce-anos-20261130002727.html
-  resumen: Su referente, Irene Montero, se queda fuera de Congreso y los 'morados' salvan dos escaños gracias a sus alianzas en Alicante y Barcelona
-- seccion: espana
-  medio: Europa Press
-  titulo: 'Resultados elecciones generales 2026, en directo: Feijóo gana el 29N, Sánchez dimite y última hora de las reacciones'
-  url: https://www.europapress.es/nacional/noticia-resultados-elecciones-generales-2026-directo-feijoo-gana-29n-ultima-hora-reacciones-20261130082111.html
-  resumen: El candidato del PSOE, Pedro Sánchez, encabezará la reunión de la Ejecutiva Federal que hará el primer análisis de los resultados electorales y podría dar alguna pista de sus próximos planes. En el último debate electoral, Feijóo le retó a comprometerse a dejar su acta de diputado si perdía, tal com
-- seccion: espana
-  medio: Europa Press
-  titulo: 'Feijóo promete "gestión, seriedad y trabajo" y dice que buscará gobernar para "todos": "No os vamos a fallar"'
-  url: https://www.europapress.es/nacional/noticia-feijoo-promete-gestion-seriedad-trabajo-intentar-gobernar-todos-no-os-vamos-fallar-20261130001923.html
-  resumen: Desde el balcón de 'Génova', ante miles de simpatizantes, felicita a Abascal, el candidato que "más ha subido en porcentaje y diputados"
-- seccion: espana
-  medio: Europa Press
-  titulo: Alberto Núñez Feijóo conquista Moncloa haciendo valer su perfil de gestor tras 13 años de presidente de Galicia
-  url: https://www.europapress.es/nacional/noticia-alberto-nunez-feijoo-conquista-moncloa-haciendo-valer-perfil-gestor-13-anos-presidente-galicia-20261130013526.html
-  resumen: El líder del PP y candidato a la Presidencia del Gobierno, Alberto Núñez Feijóo, ha ganado este domingo por segunda vez unas elecciones generales y pone rumbo al Palacio de la Moncloa haciendo valer su perfil gestor, tras casi 13 años como presidente de la Xunta de Galicia y previamente como preside
-- seccion: espana
   medio: El País
-  titulo: 'Fechas clave tras la victoria del PP el 29-N: ¿Qué pasa a partir de ahora? ¿Cuándo se podrá formar gobierno?'
-  url: https://elpais.com/espana/elecciones-generales/2026-11-30/fechas-clave-tras-la-victoria-del-pp-el-29-n-que-pasa-a-partir-de-ahora-cuando-se-podra-formar-gobierno.html
-  resumen: El calendario electoral prosigue con la constitución de las Cortes el 23 de diciembre, el plazo de consultas del Rey y la primera sesión de investidura, previsiblemente en enero
+  titulo: Perfil | Pedro Sánchez, el último baile del jugador eterno
+  url: https://elpais.com/espana/elecciones-generales/2026-11-29/el-penultimo-baile-del-jugador-eterno.html
+  resumen: Sánchez lleva 12 años jugando siempre a todo o nada, desde que decidió presentarse a unas primarias en las que nadie daba un duro por él. Esta era su última aventura
 - seccion: espana
-  medio: El País
-  titulo: '¿Qué impacto tendrá a nivel internacional la victoria del PP y Vox el 29-N?: claves del giro de España en política exterior'
-  url: https://elpais.com/espana/elecciones-generales/2026-11-30/que-impacto-tendra-a-nivel-internacional-la-victoria-del-pp-y-vox-el-29-n-claves-del-giro-de-espana-en-politica-exterior.html
-  resumen: El resultado de las legislativas españolas profundiza la derechización de la UE, propicia la distensión con EE UU, el enfriamiento con Marruecos y un vuelco en la interacción con Latinoamérica
-- seccion: internacional
-  medio: Europa Press
-  titulo: Trump felicita a Feijóo y afirma que "España tiene la oportunidad de volver a ser grande"
-  url: https://www.europapress.es/internacional/noticia-trump-felicita-feijoo-afirma-espana-tiene-oportunidad-volver-ser-grande-20261130065449.html
-  resumen: El presidente de Estados Unidos, Donald Trump, ha felicitado al presidente del Partido Popular (PP), Alberto Núñez Feijóo, al que ha definido como un "firme conservador", por su victoria electoral en las elecciones generales españolas, tras las que el popular podría formar gobierno con Vox y con las
-- seccion: internacional
-  medio: Europa Press
-  titulo: Israel felicita a Feijóo y Abascal por los resultados electorales y confía en "restaurar" relaciones con España
-  url: https://www.europapress.es/internacional/noticia-israel-felicita-feijoo-abascal-resultados-electorales-confia-restaurar-relaciones-espana-20261130023932.html
-  resumen: El ministro de Asuntos Exteriores de Israel, Gideon Saar, y el embajador israelí ante Naciones Unidas, Danny Danon, han trasladado este domingo sus felicitaciones al líder del Partido Popular (PP), Alberto Núñez Feijóo, por su victoria en las elecciones generales en España, así como al presidente de
-- seccion: internacional
-  medio: Europa Press
-  titulo: Líderes latinoamericanos felicitan a Feijóo por su victoria electoral y saludan el resultado de Vox
-  url: https://www.europapress.es/internacional/noticia-lideres-latinoamericanos-felicitan-feijoo-victoria-electoral-espana-saludan-resultado-vox-20261130014410.html
-  resumen: Varios mandatarios y referentes políticos de América Latina han trasladado este domingo sus felicitaciones al líder del Partido Popular (PP), Alberto Núñez Feijóo, tras imponerse en las elecciones generales celebradas en España, al tiempo que han celebrado el resultado obtenido por Vox y su presiden
-- seccion: internacional
-  medio: Europa Press
-  titulo: Trump reconoce que "es posible" que Irán tuviera acceso al servicio Starlink para lanzar ataques contra EEUU
-  url: https://www.europapress.es/internacional/noticia-trump-reconoce-posible-iran-tuviera-acceso-servicio-starlink-lanzar-ataques-contra-eeuu-20261130113556.html
-  resumen: El presidente de Estados Unidos, Donald Trump, ha reconocido que Irán pudo tener acceso al comienzo de la guerra del servicio de satélites de Internet Starlink, clave para ejecutar operaciones militares, elemento que Teherán siempre ha apuntado y que ha atribuido a unas incautaciones de equipos esta
-- seccion: internacional
-  medio: Europa Press
-  titulo: La Junta de Paz celebra la firma del acuerdo de Israel para desplegar la fuerza internacional en Gaza
-  url: https://www.europapress.es/internacional/noticia-junta-paz-celebra-firma-acuerdo-israel-desplegar-fuerza-internacional-gaza-20261130010147.html
-  resumen: Mladenov destaca que el pacto "allana el camino" hacia la desmilitarización y la recuperación del enclave conforme al plan de Trump
-- seccion: internacional
-  medio: Europa Press
-  titulo: Hamás reclama un alto el fuego "auténtico" y el fin del bloqueo tras aprobar Israel la fuerza internacional en Gaza
-  url: https://www.europapress.es/internacional/noticia-hamas-reclama-alto-fuego-autentico-fin-bloqueo-aprobar-israel-fuerza-internacional-gaza-20261130021754.html
-  resumen: El Movimiento de Resistencia Islámica (Hamás) ha advertido que la autorización del Gobierno de Israel para permitir la entrada de una fuerza internacional en la Franja de Gaza "no debe desviar la atención" de los compromisos centrales del acuerdo, entre los que ha destacado un alto el fuego "auténti
-- seccion: internacional
-  medio: Europa Press
-  titulo: Colonos agreden a dos periodistas alemanes en los alrededores de Jericó, Cisjordania
-  url: https://www.europapress.es/internacional/noticia-colonos-agreden-dos-periodistas-alemanes-alrededores-jerico-cisjordania-20261130111256.html
-  resumen: El Gobierno israelí muestra su "firme condena" a lo sucedido y recalca que "este tipo de violencia es inaceptable y no será tolerada"
-- seccion: internacional
-  medio: Europa Press
-  titulo: Al menos un muerto y cuatro heridos, incluido un niño, en una oleada de ataques rusos contra Ucrania
-  url: https://www.europapress.es/internacional/noticia-menos-muerto-cuatro-heridos-incluido-nino-oleada-ataques-rusos-contra-ucrania-20261130004258.html
-  resumen: Al menos una persona ha fallecido y otras cuatro han resultado heridas, entre ellas un niño de seis años, como consecuencia de una serie de bombardeos ejecutados por las fuerzas armadas de Rusia contra las regiones ucranianas de Dnipropetrovsk y Jersón, según han denunciado este domingo las autorida
-- seccion: internacional
-  medio: Europa Press
-  titulo: Muere un hombre y otro resulta herido en un ataque con drones contra una instalación industrial en Kaluga, Rusia
-  url: https://www.europapress.es/internacional/noticia-muere-hombre-otro-resulta-herido-ataque-drones-contra-instalacion-industrial-kaluga-rusia-20261130061301.html
-  resumen: Al menos un hombre ha fallecido y otra persona ha resultado herida como consecuencia de un ataque ejecutado durante la noche con vehículos aéreos no tripulados contra una instalación industrial en la región rusa de Kaluga, situada al suroeste de Moscú, según han informado las autoridades locales.
-- seccion: economia
-  medio: El País
-  titulo: 'Los sindicatos expresan inquietud por la victoria de la derecha: “Es para que los trabajadores de este país estén preocupados”'
-  url: https://elpais.com/economia/2026-11-30/los-sindicatos-expresan-inquietud-por-la-victoria-de-la-derecha-es-para-que-los-trabajadores-de-este-pais-esten-preocupados.html
-  resumen: CEOE tiende la mano al próximo Gobierno y reclama la “necesaria recuperación del prestigio” de las instituciones. Un vicepresidentes de la patronal anticipa que “Feijóo va a ser un gran presidente”
-- seccion: economia
-  medio: El País
-  titulo: Los grandes inversores desarrollan 17.000 nuevas camas ante la alta demanda de residencias de estudiantes
-  url: https://cincodias.elpais.com/companias/2026-11-30/los-grandes-inversores-desarrollan-17000-nuevas-camas-ante-la-alta-demanda-de-residencias-de-estudiantes.html
-  resumen: Azora, GIC, Ares, Nuveen, PGGM o Greystar acelaran en la construcción de residencias
+  medio: El Confidencial
+  titulo: 'Feijóo baja los decibelios tras el fin de Sánchez y pide pasar página: "Haremos política para adultos"'
+  url: https://www.elconfidencial.com/espana/2026-11-30/dimision-pedro-sanchez-feijoo-1tps_4475742/
+  resumen: La cúpula conservadora festeja la marcha del dirigente socialista, mientras su jefe llama a superar años de confrontación y pensar en el futuro
+- seccion: espana
+  medio: El Confidencial
+  titulo: Cuándo son las próximas elecciones autonómicas y municipales en España
+  url: https://www.elconfidencial.com/espana/2026-11-30/cuando-son-proximas-elecciones-autonomicas-municipales-espana-1qrt_4475712/
+  resumen: Con la llamada a las urnas general muy reciente, son muchos los que miran al futuro para conocer la jornada en la que repetirán experiencia como electores
+- seccion: espana
+  medio: El Confidencial
+  titulo: Detienen a un hombre en Palma por vender un coche que tenía alquilado a una empresa
+  url: https://www.elconfidencial.com/espana/2026-11-30/detenido-palma-vender-coche-alquilado-1tna-1tps_4475713/
+  resumen: La compradora abonó el importe en efectivo, pero nunca recibió la documentación; la compañía localizó el vehículo por GPS y vinculó al sospechoso con otra operación similar
+- seccion: espana
+  medio: El Confidencial
+  titulo: 'Carlos Vives actuará en Pamplona el Día de Navarra: su único concierto confirmado en Europa y entradas desde 30 euros'
+  url: https://www.elconfidencial.com/espana/2026-11-30/carlos-vives-actuacion-3-diciembre-dia-navarra_4475650/
+  resumen: El artista colombiano llevará su gira 'Tour al Sol 2026' al Navarra Arena este jueves, 3 de diciembre, en una jornada festiva que también contará con tres conciertos gratuitos en otras tres localidades de la Comunidad Foral
+- seccion: espana
+  medio: El Confidencial
+  titulo: 'La trayectoria profesional de Pedro Sánchez: qué estudió y a qué se dedicaba antes de la política'
+  url: https://www.elconfidencial.com/espana/2026-11-30/trayectoria-profesional-pedro-sanchez-1qrt_4475626/
+  resumen: Tras su dimisión al frente del PSOE, vuelven a primer plano sus años de formación en Economía, su etapa como asesor en Bruselas y su trabajo como profesor universitario
+- seccion: espana
+  medio: El Confidencial
+  titulo: 'Pedro Sánchez (PSOE), tras anunciar su dimisión: "Este final debe ser un nuevo comienzo"'
+  url: https://www.elconfidencial.com/espana/2026-11-30/pedro-sanchez-expresidente-gobierno-final-nuevo-comienzo-1qrt_4475618/
+  resumen: El hasta entonces secretario general del PSOE renuncia a su puesto tras los resultados electorales de la pasada jornada del domingo
+- seccion: espana
+  medio: El Confidencial
+  titulo: Irene de Miguel abandona Podemos tras el batacazo para construir Unidas por Extremadura
+  url: https://www.elconfidencial.com/espana/2026-11-30/irene-de-miguel-abandona-podemos-tras-el-batacazo-para-construir-unidas-por-extremadura_4475546/
+  resumen: La dirigente extremeña y toda su dirección dejan el partido para armar una fuerza "sin tutelas" después de que el Frente Amplio y los morados apenas lograran 14.000 votos frente a los 55.000 de las autonómicas de hace un año
+- seccion: espana
+  medio: El Confidencial
+  titulo: Detenido en Cieza (Murcia) un septuagenario por disparar con una escopeta de perdigones contra un colegio
+  url: https://www.elconfidencial.com/espana/2026-11-30/detenido-disparos-colegio-cieza-1tna-1tps_4475560/
+  resumen: La investigación permitió localizar en un domicilio cercano un arsenal sin licencia, incluida una carabina cargada con perdigones de aluminio
+- seccion: espana
+  medio: El Confidencial
+  titulo: 'La hija mayor de Zapatero se planta ante el juez: "Hemos trabajado mucho y lo podemos justificar"'
+  url: https://www.elconfidencial.com/espana/2026-11-30/hijas-zapatero-caso-plus-ultra-1tps_4475411/
+  resumen: Laura Rodríguez se enfrentó a un exhaustivo interrogatorio del magistrado y contestó también a su defensa. Respondió en nombre de las dos hermanas mientras la segunda, Alba, se negó a responder.
+- seccion: espana
+  medio: El Confidencial
+  titulo: Evacuado en helicóptero un montañero que se cayó y se rompió las dos muñecas en Caudete (Albacete)
+  url: https://www.elconfidencial.com/espana/2026-11-30/rescate-montanista-caida-caudete-1tna-1tps_4475513/
+  resumen: El afectado recibió asistencia sobre el terreno y acabó en un centro hospitalario tras ser evacuado por vía aérea y entregado a una ambulancia
 - seccion: economia
   medio: BBC
   titulo: Chancellor to advise households to consider fixing energy prices ahead of January increase
@@ -107,19 +67,19 @@ titulares:
   resumen: Household energy bills are about to increase but there are ways to keep a lid on your expenditure.
 - seccion: economia
   medio: BBC
-  titulo: Did Nvidia's boss threaten national security? Questions Jensen Huang must answer
+  titulo: Three questions facing Nvidia's Jensen Huang as he appears before Congress
   url: https://www.bbc.co.uk/news/articles/c6174w90yr4eo?at_medium=RSS&at_campaign=rss
   resumen: The reinstated boss of the AI chipmaking company will be grilled by US lawmakers behind closed doors.
-- seccion: economia
-  medio: BBC
-  titulo: Graduates from poor backgrounds earn £6,000 a year less over their careers, think tank says
-  url: https://www.bbc.co.uk/news/articles/crgqx4dl0xqvo?at_medium=RSS&at_campaign=rss
-  resumen: Less privileged graduates face a 13% pay penalty ten years after leaving university, the Resolution Foundation has found.
 - seccion: economia
   medio: BBC
   titulo: Are you paying too much tax? Here's how to check
   url: https://www.bbc.co.uk/news/articles/cjy5xpn0n9pko?at_medium=RSS&at_campaign=rss
   resumen: Millions of people will receive their tax code digitally rather than through the post from February.
+- seccion: economia
+  medio: BBC
+  titulo: Some Scots in higher council tax bands to get £100 energy payment
+  url: https://www.bbc.co.uk/news/articles/cvrlg20ynn38o?at_medium=RSS&at_campaign=rss
+  resumen: The support is to be passed on to lower-income households in council tax bands E to H, John Swinney says.
 - seccion: economia
   medio: BBC
   titulo: '''My blood was boiling'' - AI photos of broken items used in refund claims against small businesses'
@@ -132,54 +92,54 @@ titulares:
   resumen: Claimants should call the government helpline if their payments are late or they are concerned about the attack.
 - seccion: economia
   medio: BBC
-  titulo: Why a bottled water scare has exposed India's struggle for safe drinking water
-  url: https://www.bbc.co.uk/news/articles/ckregv25130do?at_medium=RSS&at_campaign=rss
-  resumen: India's biggest water brand has pushed back after regulators said they found a sample from it to be unsafe.
-- seccion: economia
-  medio: BBC
-  titulo: Some Scots in higher council tax bands to get £100 energy payment
-  url: https://www.bbc.co.uk/news/articles/cvrlg20ynn38o?at_medium=RSS&at_campaign=rss
-  resumen: The support is to be passed on to lower-income households in council tax bands E to H, John Swinney says.
-- seccion: economia
-  medio: BBC
   titulo: Warm hub expecting more users after energy bill rise
   url: https://www.bbc.co.uk/news/articles/cqp86z46l0gro?at_medium=RSS&at_campaign=rss
   resumen: Charity bosses say they expect user numbers to "grow and grow" as bills rise by 26% in January.
+- seccion: economia
+  medio: Expansión
+  titulo: La Seguridad Social paga hasta el 100% del sueldo a los padres que reduzcan su jornada para cuidar de un hijo con cáncer o una enfermedad grave
+  url: https://www.expansion.com/economia/2026/11/30/seguridad-social-paga-100-sueldo-padres-reduzcan-jornada-cuidar-hijo-cancer-enfermedad-grave.html
+  resumen: El Ministerio de Inclusión, Seguridad Social y Migraciones ofrece una prestación económica para esos progenitores que se tengan que hacer cargo de sus hijos cuando estén sufriendo una enfermedad grave. Leer
+- seccion: economia
+  medio: Expansión
+  titulo: La encuesta del CIS de Tezanos falló por 66 escaños y más de 15 puntos
+  url: https://www.expansion.com/elecciones/2026/11/30/encuesta-cis-tezanos-fallo-66-escanos-15-puntos.html
+  resumen: Leer
+- seccion: economia
+  medio: Expansión
+  titulo: Pedro Sánchez dimite como secretario general del PSOE
+  url: https://www.expansion.com/elecciones/elecciones-generales/2026/11/30/pedro-sanchez-dimite-secretario-general-psoe.html
+  resumen: Leer
 - seccion: economia
   medio: Expansión
   titulo: Cuánto ganan los diputados del Congreso y qué ayudas reciben
   url: https://www.expansion.com/elecciones/elecciones-generales/2026/11/30/cuanto-ganan-diputados-congreso-ayudas-reciben.html
   resumen: Los diputados electos por Madrid cobrarán un mínimo mensual de 4.400 euros (sin contar teléfono, ayudas, complementos y gastos de representación), mientras que los de fuera de Madrid recibirán un mínimo de 5.528 euros al mes. Leer
 - seccion: economia
-  medio: Expansión
-  titulo: España lidia con tres baterías de aranceles estadounidenses
-  url: https://www.expansion.com/economia/2026/11/30/espana-lidia-tres-baterias-aranceles-estadounidenses.html
-  resumen: A las tarifas impuestas por Washington en julio contra el trabajo forzoso, se les suma la nueva oleada ligada a subvenciones a la industria y la amenaza particular que pende sobre España por negar el atraque a buques con armas. Leer
-- seccion: economia
-  medio: Expansión
-  titulo: Feijóo da el pistoletazo de salida a la negociación con Vox para formar gobierno
-  url: https://www.expansion.com/elecciones/elecciones-generales/2026/11/30/feijoo-da-pistoletazo-salida-negociacion-vox-formar-gobierno.html
-  resumen: El Partido Popular celebra con euforia un nuevo triunfo electoral de Alberto Núñez Feijóo, que en esta ocasión tiene en la palma de la mano alcanzar la Moncloa. Sólo necesitará los votos de Vox para gobernar a partir del 23 de diciembre. Leer
-- seccion: economia
-  medio: Expansión
-  titulo: El PP gana en Madrid y avanza hasta los 17 escaños
-  url: https://www.expansion.com/economia/2026/11/30/pp-gana-madrid-avanza-17-escanos.html
-  resumen: El PSOE iguala el resultado de 2023 y Vox se coloca como tercera fuerza en la capital. Leer
-- seccion: economia
-  medio: Expansión
-  titulo: Vox avanza a los 52 escaños y será llave para La Moncloa
-  url: https://www.expansion.com/economia/2026/11/30/vox-avanza-52-escanos-sera-llave-moncloa.html
-  resumen: Logra 19 diputados más y se consolida como tercera fuerza en el Congreso de los Diputados. Leer
+  medio: El Mundo
+  titulo: 'Euríbor hoy, lunes 30 de noviembre: cierra el mes con un nuevo récord al alza'
+  url: https://www.elmundo.es/economia/2026/11/30/6b0d5e40e9cf4aa92e8b459a.html
+  resumen: La media mensual se sitúa en el 3,314% Leer
 - seccion: economia
   medio: El Mundo
-  titulo: El 54,8% de la población ya usa la IA generativa, con un crecimiento de 17 puntos en 2026 y un uso orientado al empleo
-  url: https://www.elmundo.es/economia/macroeconomia/2026/11/30/6b09aca2e9cf4a66718b457c.html
-  resumen: Leer
+  titulo: Un avión que iba de Melbourne a Dallas regresa a Australia después de cuatro horas de vuelo tras encontrar piezas de la aeronave en la pista
+  url: https://www.elmundo.es/economia/2026/11/30/6b0d43f4fc6c8312428b4575.html
+  resumen: Se trata de un Boeing 787-9 Dreamliner de la aerolínea Qantas, que inició la ruta el sábado poco después del mediodía hacia Estados Unidos Leer
 - seccion: economia
   medio: El Mundo
-  titulo: ¿Temen los bancos a los neobancos? La gran banca recrudece la batalla para quedarse con los clientes y no (solo) con sus ahorros
-  url: https://www.elmundo.es/economia/empresas/2026/11/30/6b080fa4e9cf4a07788b458d.html
-  resumen: Las entidades 'tradicionales' elevan sus remuneraciones y afinan sus estrategias para plantar cara al auge de sus rivales de digitales y convertirse en el principal operador de sus usuarios Leer
+  titulo: 'Las bajas médicas cambian desde mañana: estas son las nuevas situaciones que cubrirá la Seguridad Social'
+  url: https://www.elmundo.es/economia/2026/11/30/6b0d5a23fdddfff92f8b45aa.html
+  resumen: A partir del 1 de diciembre, se amplían los supuestos especiales de incapacidad temporal Leer
+- seccion: economia
+  medio: El Mundo
+  titulo: SpaceX y Tesla se acercan a una fusión para consolidar el imperio de Musk
+  url: https://www.elmundo.es/economia/2026/11/30/6b0d60eefdddff882b8b4596.html
+  resumen: La operación, que sería la mayor de la historia, podría cerrarse antes de que termine el año Leer
+- seccion: economia
+  medio: El Mundo
+  titulo: 'Cambios en el precio del tabaco este 30 de noviembre de 2026: Chesterfield y Marlboro, entre las marcas afectadas'
+  url: https://www.elmundo.es/economia/2026/11/30/6b0d5e10fc6c837a4f8b4598.html
+  resumen: El BOE anuncia los nuevos precios de venta al público en estancos y máquinas en una docena de productos Leer
 - seccion: economia
   medio: El Mundo
   titulo: 'Precio de los huevos desde hoy, lunes 29 de noviembre, en los supermercados: cuánto cuestan en Mercadona, Carrefour o Alcampo'
@@ -194,17 +154,12 @@ titulares:
   medio: El Mundo
   titulo: La CEOE da la bienvenida a un Gobierno de PP y Vox para recuperar el "prestigio" de las instituciones y generar "un clima de estabilidad y moderación"
   url: https://www.elmundo.es/economia/2026/11/30/6b0d48fafc6c83151f8b4578.html
-  resumen: Los sindicatos CCOO y UGT muestran "preocupación" por las políticas que pueda materializar la coalición de derechas Leer
+  resumen: Las patronales catalanas piden estabilidad mientras los sindicatos CCOO y UGT muestran "preocupación" por las políticas que pueda materializar la coalición de derechas Leer
 - seccion: economia
   medio: El Mundo
   titulo: 'Precio del aceite de oliva virgen extra desde hoy, lunes, 30 de noviembre de 2026, en los supermercados: cuánto cuesta en Mercadona, Carrefour o Alcampo'
   url: https://www.elmundo.es/economia/2026/11/30/6b0d272fe4d4d81c448b4582.html
   resumen: Así evoluciona el precio del aceite según datos de FACUA Leer
-- seccion: economia
-  medio: El Mundo
-  titulo: Un avión que iba de Melbourne a Dallas regresa a Australia después de cuatro horas de vuelo tras encontrar restos de la aeronave en la pista
-  url: https://www.elmundo.es/economia/2026/11/30/6b0d43f4fc6c8312428b4575.html
-  resumen: Se trata de un Boeing 787-9 Dreamliner de la aerolínea Qantas, que inició la ruta el sábado poco después del mediodía hacia Estados Unidos Leer
 - seccion: economia
   medio: El Mundo
   titulo: La bolsa española española celebra la victoria electoral de la derecha el 29-N, pero mira con recelo al "papel" de Vox
@@ -215,51 +170,21 @@ titulares:
   titulo: Trump dice que Huang es "el mejor de la historia" y que Nvidia "no sería la misma" sin él
   url: https://www.elmundo.es/economia/empresas/2026/11/30/6b0d168fe4d4d818538b457a.html
   resumen: El presidente de EEUU afirmó que Jensen Huang tiene "nuevos chips a punto de salir al mercado" que, a su juicio, "nadie más podría fabricar" Leer
-- seccion: economia
-  medio: El Mundo
-  titulo: 'La natalidad en España, encallada ante una crianza hasta un 30% más cara: "Por ayuda económica no te planteas ser madre, son prácticamente inexistentes"'
-  url: https://www.elmundo.es/economia/2026/11/30/6b096462fdddff65498b45ba.html
-  resumen: A pesar de que los nacimientos han crecido por primera vez en tres años, el número medio de hijos se mantiene en el 1,11 y la edad media de ser madre se retrasa hasta los 32,7 años Leer
-- seccion: economia
-  medio: El Mundo
-  titulo: De Fainé a Beatriz Corredor, los ganadores y perdedores en el Ibex tras la victoria de PP y Vox
-  url: https://www.elmundo.es/economia/2026/11/30/6b0c9010e85eceb27d8b4593.html
-  resumen: Con un futuro gobierno de Feijóo, la Caixa se quedará con más poder en CaixaBank ante un nuevo baile de fusiones y pierden pie los presidentes de empresas colocados por el PSOE. Fuerte subida de Indra al calor del nuevo gasto militar Leer
 - seccion: sociedad
-  medio: Europa Press
-  titulo: Los obispos españoles felicitan a Feijóo y aplauden la "altísima participación" en las elecciones
-  url: https://www.europapress.es/sociedad/noticia-obispos-espanoles-felicitan-feijoo-aplauden-altisima-participacion-elecciones-20261130111410.html
-  resumen: Los obispos españoles han felicitado al "vencedor" de las elecciones generales, el presidente del PP, Alberto Núñez Feijóo, y han aplaudido la "altísima participación" en los comicios.
-- seccion: sociedad
-  medio: Europa Press
-  titulo: 'FELGTBI+ advierte a Feijóo sobre el cambio registral de sexo: "No puede dejar desprotegida al 10% de la población"'
-  url: https://www.europapress.es/sociedad/noticia-felgtbi-advierte-feijoo-cambio-registral-sexo-no-puede-dejar-desprotegida-10-poblacion-20261130112935.html
-  resumen: La presidenta de la Federación Estatal de Lesbianas, Gais, Trans, Bisexuales, Intersexuales y más (FELGTBI+), Paula Iglesias, ha advertido al presidente del PP, Alberto Núñez Feijóo, sobre el cambio registral de sexo de que "no puede dejar desprotegida e invisibilizada a más del 10% de la población"
-- seccion: sociedad
-  medio: Europa Press
-  titulo: Protección de Datos rechaza que los docentes envíen mensajes de WhatsApp a los alumnos y a sus padres y madres
-  url: https://www.europapress.es/sociedad/educacion-00468/noticia-proteccion-datos-rechaza-docentes-envien-mensajes-whatsapp-alumnos-padres-madres-20261130105320.html
-  resumen: Avisa de que los docentes no pueden, por iniciativa propia y sin base legal, introducir datos de su alumnado en herramientas de IA
+  medio: El País
+  titulo: Así se abre paso el agua con gas en las mesas españolas
+  url: https://elpais.com/sociedad/branded/sin-ir-mas-lejos/2026-11-30/asi-se-abre-paso-el-agua-con-gas-en-las-mesas-espanolas.html
+  resumen: El consumo de esta bebida embotellada ha crecido casi un 53% desde 2008. Los motivos radican en la búsqueda de opciones sin calorías ni alcohol y en una oferta en auge en la que muy pocas son realmente naturales
 - seccion: sociedad
   medio: elDiario.es
-  titulo: La IA desvela los descubrimientos ocultos en los cuadernos del hombre que transformó las matemáticas
-  url: https://www.eldiario.es/sociedad/ia-desvela-descubrimientos-ocultos-cuadernos-hombre-transformo-matematicas_1_13699982.html
-  resumen: 'Kurt Gödel dejó 1.009 páginas de texto densamente escrito —gran parte de él en una taquigrafía obsoleta— que, según un investigador, contienen cientos de teoremas demostrados años después y temas de lógica sin analizar Dos grupos verifican la afirmación del matemático de Anthropic que asegura haber '
-- seccion: sociedad
-  medio: elDiario.es
-  titulo: El 27% de las muertes atribuidas a las olas de calor en Madrid se produjeron en realidad por la contaminación
-  url: https://www.eldiario.es/sociedad/27-muertes-atribuidas-olas-calor-madrid-produjeron-realidad-contaminacion_1_13671837.html
-  resumen: Un estudio calcula que no tener en cuenta la polución atmosférica sobreestima en 54 fallecimientos la mortalidad anual asociada a las olas de calor; los investigadores reclaman la incorporación de medidas contra la contaminación más allá de las recomendaciones para las altas temperaturas Un calor ex
+  titulo: 'Fin a los vapeadores con sabor: la norma que prohíbe añadir aroma al tabaco entra en vigor en diciembre'
+  url: https://www.eldiario.es/sociedad/vapeadores-sabor-norma-prohibe-anadir-aroma-tabaco-entra-vigor-diciembre_1_13705120.html
+  resumen: 'La regulación afecta también a las bolsitas de nicotina y obliga a añadir nuevos mensajes de advertencia sobre los efectos nocivos de consumir cigarrillos electrónicos Radiografía del vapeo adolescente: problemas de salud antes de los 18 y una industria con ganancias millonarias La norma que prohíbe'
 - seccion: ciencia-salud
   medio: BBC
-  titulo: Rail and ferries disrupted as heavy rain sweeps across country
+  titulo: Rail line and roads closed by flooding as heavy rain sweeps in
   url: https://www.bbc.co.uk/news/articles/cmgreqerdz75o?at_medium=RSS&at_campaign=rss
-  resumen: A Met Office yellow warning is in place from the southern coast to the Highlands for heavy rain.
-- seccion: ciencia-salud
-  medio: BBC
-  titulo: Flights delayed across US on one of busiest travel days of the year
-  url: https://www.bbc.co.uk/news/articles/c6x29nl15n9po?at_medium=RSS&at_campaign=rss
-  resumen: More than 3 million people were expected to pass through US airports on Sunday, as foul weather and large numbers of passengers led to flight delays.
+  resumen: The A83 at the Rest and Be Thankful and the rail line between Kilmarnock and Dumfries are among routes closed by rain.
 - seccion: ciencia-salud
   medio: BBC
   titulo: '''Artificial light threatens bat populations'''
@@ -282,19 +207,9 @@ titulares:
   resumen: The scheme will "bring partners and communities together" in the Surrey Hills National Landscape.
 - seccion: ciencia-salud
   medio: BBC
-  titulo: Cancer-finding blood tests for patients with baffling disease
-  url: https://www.bbc.co.uk/news/articles/ck62pw71237wo?at_medium=RSS&at_campaign=rss
-  resumen: The ctDNA blood test looks for tell-tale genetic material that can suggest where the cancer began.
-- seccion: ciencia-salud
-  medio: BBC
   titulo: Family calls for clinical trials 'sooner' after son's brain tumour death
   url: https://www.bbc.co.uk/news/articles/cjr4gq9vxe21o?at_medium=RSS&at_campaign=rss
   resumen: Robbie Frew from Larkhall died in October after being diagnosed with an ependymoma in 2021.
-- seccion: ciencia-salud
-  medio: BBC
-  titulo: I've been in pain for years, but dentists won't touch my Turkey teeth
-  url: https://www.bbc.co.uk/news/articles/c6x297rx3nkeo?at_medium=RSS&at_campaign=rss
-  resumen: Dentists warn there's a lack of options for patients who have complications after treatment abroad.
 - seccion: ciencia-salud
   medio: The Guardian
   titulo: Patients in England could get blood test to identify their ‘mystery’ cancers
@@ -312,6 +227,16 @@ titulares:
   resumen: Ross, home to just 400 people, is hoping to trade on its biggest asset – the night sky – to attract astrotourists Get our breaking news email , free app or daily news podcast A tiny town in the middle of Tasmania is celebrating turning off the lights. In a bid to become the island state’s first inte
 - seccion: tecnologia
   medio: The Guardian
+  titulo: Nvidia’s Jensen Huang to face House questioning after affair with alleged Chinese spy
+  url: https://www.theguardian.com/technology/2026/nov/30/nvidia-jensen-huang-house-panels
+  resumen: 'Nvidia CEO to answer questions from three House panels about chip smuggling to China, among other related topics Jensen Huang , the recently reinstated CEO of Nvidia , is set to face questions from lawmakers this week about his ties to a woman who is suspected of being a Chinese intelligence asset, '
+- seccion: tecnologia
+  medio: The Guardian
+  titulo: Burnham must change AI strategy to protect British people and jobs, says Kendall
+  url: https://www.theguardian.com/politics/2026/nov/30/burnham-must-prioritise-ai-protect-british-people-jobs-liz-kendall
+  resumen: 'Exclusive: Labour ex-technology secretary says government needs to invest more in UK start-ups and have AI minister in every department Andy Burnham’s government “risks falling behind” on AI with major consequences for jobs and safety, the former technology secretary Liz Kendall has said. Kendall, w'
+- seccion: tecnologia
+  medio: The Guardian
   titulo: Blanchett, Winslet and McKellen call for action against ‘malicious’ AI deepfakes
   url: https://www.theguardian.com/technology/2026/nov/30/blanchett-winslet-mckellen-action-against-ai-deepfakes
   resumen: 'Actors sign open letter seeking ‘personality rights’ to protect an individual’s voice and likeness Cate Blanchett, Kate Winslet and Ian McKellen are among actors urging the government to bring in “personality rights” to stop unauthorised AI deepfakes. Equity, the performers’ trade union, is seeking '
@@ -322,64 +247,89 @@ titulares:
   resumen: You’ll find countless deals on Cyber Monday, but our editors have narrowed the list down to the very few actually worth your time The best Cyber Monday streaming deals Over Black Friday weekend, our editors and product reviewers vetted an endless sea of deals to help you save on holiday gifts , TV s
 - seccion: tecnologia
   medio: Xataka
-  titulo: SpaceX está cada vez más cerca de fusionarse con Tesla en un movimiento empresarial de consecuencias inciertas
-  url: https://www.xataka.com/espacio/spacex-esta-cada-vez-cerca-fusionarse-tesla-movimiento-empresarial-consecuencias-inciertas
-  resumen: SpaceX está a punto de protagonizar la mayor fusión empresarial de todos los tiempos. Si bien no hay nada cerrado todavía, la compañía espacial de Elon Musk busca fusionarse con Tesla , una empresa de la que el multimillonario es consejero delegado y mayor accionista individual. Puede parecer sencil
+  titulo: Varios de los criptógrafos más destacados del mundo crean un comité de crisis para prepararse ante un posible avance de IA contra RSA
+  url: https://www.xataka.com/seguridad/varios-criptografos-destacados-mundo-crean-comite-crisis-para-dia-que-ia-rompa-cifrado-rsa-hay-quien-dice-que-ha-pasado
+  resumen: 'Veintiuno de los principales criptógrafos del mundo han formado el Cryptography Incident Review Group (CIRG, por sus siglas). El objetivo de este grupo independiente es evaluar y coordinar la respuesta ante un posible avance en criptoanálisis impulsado o facilitado por la IA. De confirmarse, podría '
 - seccion: tecnologia
   medio: Xataka
-  titulo: En 1972, un británico regó por última vez una planta dentro de una botella. 40 años después, había creado una versión diminuta de la Tierra
-  url: https://www.xataka.com/ecologia-y-naturaleza/1972-britanico-rego-ultima-vez-planta-dentro-botella-40-anos-despues-se-habia-convertido-jungla
-  resumen: Hay quienes no consiguen mantener viva una planta de interior durante unas vacaciones. Sin embargo, hace más de medio siglo, un ingeniero británico decidió llevar al extremo una de las modas de jardinería de la época. Lo que comenzó como un entretenimiento doméstico acabó convirtiéndose en una extra
+  titulo: 'La psicología dice que las personas que hablan alto y a veces gritan no son agresivas: en realidad, hay una explicación que va más allá del enfado'
+  url: https://www.xataka.com/medicina-y-salud/psicologia-dice-que-personas-que-hablan-alto-a-veces-gritan-no-agresivas-realidad-hay-explicacion-que-va-alla-enfado
+  resumen: Hay personas que parecen incapaces de contar una anécdota, expresar su entusiasmo o defender una opinión sin elevar el volumen de su voz. Para quienes las rodean, esa forma de comunicarse puede resultar intimidante e incluso agresiva. Sin embargo, la psicología lleva décadas estudiando los mecanismo
 - seccion: tecnologia
   medio: Xataka
-  titulo: 'Las gangas del día hoy (30 de noviembre) en Amazon y PcComponentes: auriculares, teclados, tablets y más'
-  url: https://www.xataka.com/seleccion/gangas-dia-hoy-30-noviembre-amazon-pccomponentes-auriculares-teclados-tablets
-  resumen: 'Acabó el Black Friday de 2026 , pero no los chollos: hoy es Cyber Monday y la mayoría de tiendas siguen ofreciendo descuentazos en toda clase de artículos y dispositivos. Y estos son algunos de los más potentes que encontramos hoy , lunes 30 de noviembre: Nueva Amazon Alexa Tablet 8 Hoy en Amazon — '
+  titulo: Chollo del día en Carrefour con la barra de sonido Samsung que incluye subwoofer inalámbrico y que es ideal para ver pelis y series
+  url: https://www.xataka.com/seleccion/chollo-dia-carrefour-barra-sonido-samsung-que-incluye-subwoofer-inalambrico-que-ideal-para-ver-pelis-series
+  resumen: 'Las tiendas están celebrando el Cyber Monday con un gran surtido de ofertas, algunas procedentes del Black Friday. Es el caso de la Samsung HW-B650F , una barra de sonido bastante interesante para el precio que tiene en Carrefour. Ahora se puede comprar rebajada por 139 euros . Samsung HW-B650F PVP '
 - seccion: tecnologia
   medio: Xataka
-  titulo: 'Movistar subirá precios en 2027: los clientes pagarán 3,90 euros más de media al mes a partir de enero'
-  url: https://www.xataka.com/telecomunicaciones/movistar-subira-precios-2027-factura-media-se-encarecera-3-7-a-partir-enero
-  resumen: Si hay algo seguro cuando se acaba el año, es que en enero subirán los precios de muchas facturas. Y la de internet y móvil suele ser una de ellas cuando tienes los servicios contratados con uno de los denominados "operadores premium" (Movistar, Orange y Vodafone). Movistar ha sido el primero en com
+  titulo: PP y Vox tienen 184 diputados y el control del Senado pero hay algo que todavía no pueden hacer
+  url: https://www.xataka.com/legislacion-y-derechos/pp-vox-acaban-hacerse-mayoria-absoluta-congreso-esto-todo-que-pueden-hacer-ella
+  resumen: ¿Qué significa realmente que un gobierno posea “mayoría absoluta”? Vamos a tratar de explicar esto a fondo, qué significa gobernar con mayoría y qué poderes tiene un gobierno con tal estatus. 24 diputados . Esa es la distancia entre gobernar sin pactar con nadie y poder reescribir la Constitución. E
 - seccion: tecnologia
   medio: Xataka
-  titulo: '"Máximo de conocimientos con mínimo de esfuerzo": la apuesta de la maestra española que patentó en 1949 el primer "libro electrónico"'
-  url: https://www.xataka.com/magnet/mujer-espanola-imagino-1949-que-hoy-entendemos-ebook-fabrico-forma-completamente-analogica
-  resumen: En la sala Miscelánea del Museo Nacional de Ciencia y Tecnología de A Coruña se expone una caja de bronce, cinc y madera del tamaño de un libro de texto. La diseñó en la década de los cincuenta una maestra de Ferrol, Ángela Ruiz Robles, para que sus alumnos dejaran de cargar con docenas de libros, p
+  titulo: Amazon tiene (por 19,90 euros en su Cyber Monday) la solución a un problema muy común en muchas casas con la llegada de las lluvias y el frío
+  url: https://www.xataka.com/seleccion/amazon-tiene-19-90-euros-su-cyber-monday-solucion-a-problema-muy-comun-muchas-casas-llegada-lluvias-frio
+  resumen: El frío ha llegado, al parecer, para quedarse, y buena parte del territorio nacional registra temperaturas mucho más bajas que hace apenas unos días. Lo que, sumado a esta época en la que llueve a menudo y no se ventila con la misma frecuencia que en verano (para evitar, entre otras cosas, que se es
 - seccion: tecnologia
   medio: Xataka
-  titulo: 'Nuevo sorteo exclusivo para suscriptores de Xataka Xtra: así puedes conseguir un iRobot Roomba Max 705 Combo'
-  url: https://www.xataka.com/xataka-xtra/nuevo-sorteo-exclusivo-para-suscriptores-xataka-xtra-asi-puedes-conseguir-irobot-roomba-max-705-combo
-  resumen: Noviembre llega a su fin y encaramos la recta final del año con un nuevo sorteo bajo el brazo para la comunidad. En esta ocasión, el premio es un iRobot Roomba Max 705 Combo , uno de los robots aspiradores y friegasuelos más completos y avanzados que la compañía ha puesto en el mercado, pensado para
+  titulo: 'El Hubble se está viniendo literalmente abajo: la NASA pide ayuda a las empresas para salvarlo antes de 2032'
+  url: https://www.xataka.com/espacio/hubble-se-esta-viniendo-literalmente-abajo-nasa-pide-ayuda-a-empresas-para-salvarlo-antes-2032
+  resumen: El pasado 3 de julio se lanzó LINK, una nave fabricada en tiempo récord para intentar salvar al telescopio espacial Neil Gehrels Swift de su caída inminente. Desgraciadamente, la misión fracasó y el Swift se precipitó sobre Indonesia a principios de noviembre. A pesar de este triste final, la NASA q
 - seccion: tecnologia
   medio: Xataka
-  titulo: China nos ha inundado con híbridos enchufables baratísimos y la Unión Europea ha dicho basta
-  url: https://www.xataka.com/movilidad/china-nos-ha-inundado-hibridos-enchufables-baratisimos-union-europea-ha-dicho-basta
-  resumen: 'La Unión Europea cierra la puerta a China desde mañana. O, al menos, ha puesto unos cuantos muebles detrás para atrancarla y que el país asiático no la tire abajo. Impuestos aranceles a los coches eléctricos chinos, la UE ha emprendido una nueva estrategia con los híbridos enchufables: poner un cupo'
+  titulo: Autonomía sobresaliente y pantalla de gama alta en este smartwatch Huawei, ahora a precio mínimo en el Cyber Monday
+  url: https://www.xataka.com/seleccion/autonomia-sobresaliente-pantalla-gama-alta-este-smartwatch-huawei-ahora-a-precio-minimo-cyber-monday
+  resumen: El Cyber Monday es uno de los mejores momentos para aprovechar ofertas en dispositivos antes de que finalice el año. Si buscamos un buen smartwatch, ahora mismo tenemos a muy buen precio el Huawei Watch GT 7 Pro . Se encuentra rebajado en Amazon por 349 euros . Huawei Watch GT 7 Pro (46 mm) Hoy en A
 - seccion: tecnologia
   medio: Xataka
-  titulo: 'Ante la duda de qué auriculares comprar, lo tengo claro: los Huawei FreeBuds Neo que solo hoy estarán de oferta'
-  url: https://www.xataka.com/seleccion/duda-que-auriculares-comprar-tengo-claro-huawei-freebuds-neo-que-solo-hoy-estaran-oferta
-  resumen: Una de las cosas que priorizo a la hora de comprar unos auriculares es la batería, sobre todo si son TWS (True Wireless Stereo). Por ello, hace unos meses me decanté por los Huawei FreeBuds Neo , auriculares que, por el precio que tienen ahora en MediaMarkt de 80,10 euros , volvería a comprarlos sin
+  titulo: La mitad de las personas con despistes leves desarrollará demencia y la otra mitad no. Una nueva IA europea quiere distinguirlas a tiempo
+  url: https://www.xataka.com/medicina-y-salud/mitad-personas-despistes-leves-desarrollara-demencia-otra-mitad-no-nueva-ia-europea-quiere-distinguirlas-a-tiempo
+  resumen: En las consultas de neurología existe una zona gris que trae de cabeza tanto a médicos como a pacientes, y este es el deterioro cognitivo leve. Como su propio nombre indica, este es un estado que está entre el envejecimiento normal del cerebro y la demencia, en el que empiezan a aparecer despistes f
 - seccion: tecnologia
   medio: Xataka
-  titulo: Ceuta y Melilla vivieron la crisis migratoria en primera línea y han votado al revés que el resto de España
-  url: https://www.xataka.com/magnet/ceuta-melilla-vivieron-crisis-migratoria-primera-linea-han-votado-al-reves-que-resto-espana
-  resumen: 'España votó y el 29N dejó un mapa de colores claros: azul en la edad media y verde entre los jóvenes. El PP ganó con 134 escaños y, junto a los 52 de Vox, suma 186 , diez por encima de la mayoría absoluta. El PSOE cayó a 116. La participación ha alcanzado el 79% de la población votante, la más alta '
+  titulo: El Cyber Monday de Internxt no quiere que te quedes sin un servicio en la nube seguro con su 90% de descuento
+  url: https://www.xataka.com/seleccion/cyber-monday-internxt-no-quiere-que-te-quedes-servicio-nube-seguro-su-90-descuento
+  resumen: El Black Friday ya ha llegado a su fin. Sin embargo, esto solo significa que el Cyber Monday ha comenzado, y en Internxt lo han tenido muy claro. Desde hoy y hasta el próximo 4 de diciembre, el servicio sigue apostando por el mismo descuento que podíamos encontrar en el Black Friday, del 90% en todo
 - seccion: tecnologia
   medio: Xataka
-  titulo: 'El Cyber Monday abre una última ventana de ofertas en tecnología: estos son los mejores chollos que hemos encontrado hoy, 30 de noviembre'
-  url: https://www.xataka.com/seleccion/cyber-monday-abre-ultima-ventana-ofertas-tecnologia-estos-mejores-chollos-que-hemos-encontrado-hoy-30-noviembre
-  resumen: 'Una vez terminado el Black Friday , todavía tenemos una pequeña ventana de compra para aprovechar ofertas en tecnología: el Cyber Monday . Tenemos por delante varias horas en las que buscar ese dispositivo que queríamos renovar, pero que hemos dejado para última hora. Hay buenos descuentos en tienda'
+  titulo: España se prepara para una inversión térmica con un anticiclón de 1040 hPa desde este jueves que dejará el aire frío en el suelo
+  url: https://www.xataka.com/ecologia-y-naturaleza/espana-se-prepara-para-inversion-termica-anticiclon-1040-hpa-este-jueves-que-dejara-aire-frio-suelo
+  resumen: El puente de diciembre lo tenemos ya ahí, y parece que llegará con un clima poco amigable, puesto que a partir de este jueves un potente bloqueo anticiclónico en el norte de Europa extenderá su dorsal sobre toda la península ibérica, provocando un aire muy frío "pegado" al suelo el valles y mesetas,
 - seccion: tecnologia
   medio: Xataka
-  titulo: Han visto que la ballena azul antártica se recupera y ya pasa de 418 ejemplares en 1973 a unos 4.018 en 2024
-  url: https://www.xataka.com/ecologia-y-naturaleza/1974-habia-apenas-418-ballenas-oceano-austral-ahora-hemos-logrado-superar-4-000
-  resumen: Durante mucho tiempo, la historia de la ballena azul antártica fue el ejemplo más extremo de hasta dónde podía llegar la caza industrial. Hoy es también una historia de supervivencia, aunque bastante modesta, puesto que hemos conseguido que su población pase de apenas 418 ejemplares en 1974 a unos 4
+  titulo: 'Movistar ya prueba un nuevo descodificador de televisión: más pequeño, más moderno y sin WiFi'
+  url: https://www.xataka.com/telecomunicaciones/nuevo-descodificador-movistar-plus-se-queda-secretos-pequeno-moderno-wifi
+  resumen: Está claro que 2026 ha sido un año de renovación de equipamiento para Movistar. Primero fue el esperado router WiFi 7 , luego llegó el amplificador -también con WiFi 7- y el siguiente en la lista es el descodificador de Movistar Plus. Sí, has leído bien. Tras varios años con el descodificador UHD en
 - seccion: tecnologia
   medio: Xataka
-  titulo: Mientras medio mundo diseña máquinas para depurar el agua, Cataluña lleva diez años criando una que tiene cuatro centímetros y dos conchas
-  url: https://www.xataka.com/ecologia-y-naturaleza/cataluna-acaba-soltar-52-almejas-rio-diez-anos-laboratorio-sus-particulares-detectives-contaminacion
-  resumen: Hay animales cuya desaparición puede pasar completamente inadvertida para el ser humano, pero que esconden información valiosísima sobre el estado de la naturaleza. En Cataluña, un grupo de técnicos lleva más de una década trabajando para recuperar uno de ellos . Su supervivencia puede revelar mucho
+  titulo: 'Último día para comprar el nuevo Kindle mucho más barato: un lector para devorar cientos (o miles) de libros electrónicos'
+  url: https://www.xataka.com/seleccion/ultimo-dia-para-comprar-nuevo-kindle-mucho-barato-lector-para-devorar-cientos-miles-libros-electronicos
+  resumen: Aunque hoy se esté celebrando el Cyber Monday, muchas de las ofertas que vimos durante el Black Friday siguen estando disponibles hoy, pero solo hasta que finalice el día. El Kindle (2026) se lanzó hace poco tiempo y todavía se puede comprar por un precio de 154,99 euros . Kindle (2026) PVP en Media
+- seccion: tecnologia
+  medio: Xataka
+  titulo: 'Europa va a gastar 50.000 millones en tener sus propias tecnológicas. China empezó por otra cosa: cerrar la puerta a Google'
+  url: https://www.xataka.com/empresas-y-economia/europa-va-a-gastar-50-000-millones-tener-sus-propias-tecnologicas-china-consiguio-euro-cerrando-puerta-a-google
+  resumen: 'El sábado contamos cómo a Europa no le faltan 50.000 millones, sino alguien que compre lo que fabrica a nivel digital . La Comisión quiere entrar en el capital de sus tecnológicas, pero sus administraciones siguen firmando básicamente con Microsoft y Google. China ofrece un contraste incómodo: sus g'
+- seccion: tecnologia
+  medio: Xataka
+  titulo: 'Samsung ya tiene listo su primer robot humanoide: no viene a bailar, viene a trabajar en sus fábricas'
+  url: https://www.xataka.com/robotica-e-ia/samsung-tiene-listo-su-primer-robot-humanoide-no-viene-a-bailar-viene-a-trabajar-sus-fabricas
+  resumen: 'Samsung es uno de los mayores fabricantes de chips de memoria y smartphones del mundo, pero se estaba quedando atrás en la gran carrera para la próxima década: la de fabricar robots humanoides. Según recogía Reuters , los surcoreanos ya tienen listo el prototipo de su primer robot humanoide. La sema'
+- seccion: tecnologia
+  medio: Xataka
+  titulo: Renfe tiene trenes AVE de 1992 circulando a 300 km/h pero no tendremos sustitutos hasta dentro de tres años
+  url: https://www.xataka.com/movilidad/renfe-tiene-trenes-ave-1992-circulando-a-300-km-h-no-tendremos-sustitutos-dentro-tres-anos
+  resumen: 'España busca nuevos trenes para sus líneas de alta velocidad. Concretamente, Renfe busca quién le fabrique esos trenes. Y es que la compañía española quiere llegar a Barcelona a 350 km/h pero el problema es que no tiene trenes para ello y que las empresas españolas, punteras en este sector, tampoco '
+- seccion: tecnologia
+  medio: HardZone
+  titulo: 'De locos: una RTX 5090 quemada e inservible se vende por 2.875 euros en subasta'
+  url: https://hardzone.es/noticias/tarjetas-graficas/rtx-5090-quemada-subasta-2875-euros/
+  resumen: Al dueño de esta ZOTAC GeForce RTX 5090 le llegó olor a quemado mientras usaba el PC. Cuando lo apagó, el plástico del conector de alimentación ya se había carbonizado y parte de la carcasa blanca de la gráfica se había derretido. Decidió sacarla a subasta en la plataforma japonesa Mercari , donde d
+- seccion: tecnologia
+  medio: HardZone
+  titulo: 'NVIDIA RTX Spark en un mini PC: hasta 128 GB para editar vídeo, 3D e IA en algo del tamaño de un libro'
+  url: https://hardzone.es/noticias/inteligencia-artificial/editar-video-trabajar-3d-generar-contenido-ia-nvidia-rtx-spark/
+  resumen: Hasta hace relativamente poco, montar un ordenador para editar vídeo en 4K , trabajar con proyectos 3D o utilizar herramientas de inteligencia artificial implicaba contar con una torre bastante potente, una tarjeta gráfica dedicada y, normalmente, bastante espacio sobre el escritorio. Sin embargo, l
 - seccion: tecnologia
   medio: HardZone
   titulo: Exodus se podrá jugar con una RTX 2060, pero el salto al 4K apunta a una RTX 5080
@@ -397,24 +347,29 @@ titulares:
   resumen: La crisis de la RAM ha obligado tanto a Intel como a AMD a cambiar su hoja de ruta para adaptarse a las nuevas circunstancias del mercado. Mientras AMD no ha tenido ningún problema, periódicamente lanza nuevos procesadores compatibles con el socket AM4 , el equipo azul se ha visto obligado a recuper
 - seccion: cultura
   medio: El País
-  titulo: Universo Metrika, un aquelarre de “transgresión, originalidad y niñateo” a la conquista del mundo
-  url: https://elpais.com/cultura/2026-11-30/universo-metrika-un-aquelarre-de-transgresion-originalidad-y-ninateo-a-la-conquista-del-mundo.html
-  resumen: La artista presenta el disco ‘La orden’ en el que reúne una amalgama de referencias con las que trasciende el ‘trap’ a través del terror, la hiperfeminidad, lo ‘queer’ y lo choni
+  titulo: Llega a Sevilla ‘Houdini, un musical mágico’
+  url: https://elpais.com/suscripciones/elpaismas/experiencias/2026-11-30/llega-a-sevilla-houdini-un-musical-magico.html
+  resumen: Un espectáculo que combina emoción, riesgo y una historia profundamente humana
 - seccion: cultura
-  medio: El País
-  titulo: El bendito afán de coleccionar
-  url: https://elpais.com/cultura/2026-11-30/el-bendito-afan-de-coleccionar.html
-  resumen: Ya ha pasado el Día de las Tiendas de Discos, una iniciativa que, aseguran, también sirve para legitimar la depravación de muchos coleccionistas
-- seccion: cultura
-  medio: El País
-  titulo: Los Fabulosos Cadillacs convierten Madrid en una fiesta latinoamericana
-  url: https://elpais.com/cultura/2026-11-30/los-fabulosos-cadillacs-convierten-madrid-en-una-fiesta-latinoamericana.html
-  resumen: La banda argentina celebra sus 40 años ante 3.000 personas en Live Las Ventas, entre himnos generacionales, reivindicación política y memoria musical
+  medio: BBC
+  titulo: PM says Channel 4 must 'listen carefully' to critics of Huw Edwards film
+  url: https://www.bbc.co.uk/news/articles/c9ly4zz6vr22o?at_medium=RSS&at_campaign=rss
+  resumen: Andy Burnham says hearing from perpetrators risks "drowning out the voices of victims".
 - seccion: cultura
   medio: BBC
   titulo: 'BBC Sound of 2027: Meet your new favourite artists'
   url: https://www.bbc.co.uk/news/articles/ck1wr39prelgo?at_medium=RSS&at_campaign=rss
   resumen: The annual list tips the musicians who could become household names in the next 12 months.
+- seccion: cultura
+  medio: BBC
+  titulo: Observer editor-in-chief defends Huw Edwards interview after backlash
+  url: https://www.bbc.co.uk/news/articles/cxzd9rvg8g68o?at_medium=RSS&at_campaign=rss
+  resumen: The Observer's boss James Harding says an interview and podcast "is no rehabilitation exercise".
+- seccion: cultura
+  medio: BBC
+  titulo: Rob Brydon and Gruffalo creator Julia Donaldson join Hay Festival 40th anniversary line-up
+  url: https://www.bbc.co.uk/news/articles/c6lym94xm4n2o?at_medium=RSS&at_campaign=rss
+  resumen: The annual festival begins 27 May and features chef Rick Stein and children's author Michael Rosen.
 - seccion: cultura
   medio: BBC
   titulo: TV comics film Christmas special at Norfolk lakes
@@ -425,6 +380,16 @@ titulares:
   titulo: 'From Richard E Grant Traitors goblets to Tracey Emin cat bowls: it’s the world’s artsiest Christmas gift guide!'
   url: https://www.theguardian.com/culture/2026/nov/30/richard-e-grant-traitors-tracey-emin-christmas-gift-guide
   resumen: Put some fun in your festive with our bumper present suggestion special, featuring Thor’s hammer tool kits, Bayeux tapestry tea towels, Ai Weiwei skateboards and Zaha Hadid salt’n’pepper shakers! Yes, of course they mean art dealers … and what better way to salute the tastemakers and talent-spotters
+- seccion: cultura
+  medio: The Guardian
+  titulo: Five of the best translated fiction of 2026
+  url: https://www.theguardian.com/books/2026/nov/30/five-of-the-best-translated-fiction-of-2026
+  resumen: A foodie’s tour of Taiwan, women’s stories from Iran, addictive autofiction from Finland and a new novel from Eurotrash author Christian Kracht Taiwan Travelogue Yáng Shuāng-zǐ, translated by Lin King (And Other Stories) This year’s International Booker winner is a simple story in an ornate package.
+- seccion: cultura
+  medio: The Guardian
+  titulo: 'Mowgli and me: how I first met Rudyard Kipling’s man-cub and untangled The Jungle Book from its colonial roots'
+  url: https://www.theguardian.com/stage/2026/nov/30/mowgli-the-jungle-book-from-colonial-roots-kipling-national-theatre
+  resumen: 'The ancient Indian collection of animal fables that shaped Kipling’s stories is now at the heart of a new version at the National Theatre I grew up in a family of storytellers: my great-grandmother, a wizened old woman with brittle bones and a tart tongue, and her rival – her son-in-law, my grandfat'
 - seccion: cultura
   medio: The Guardian
   titulo: 'All shook up: Hollywood’s ‘queen of movement’ on how to channel Elvis, Freddie Mercury and the Beatles'
@@ -452,16 +417,6 @@ titulares:
   resumen: 'The latest in our series of writers detailing their go-to comfort watches is an unlikely pick for the Safdies’ anxiety-inducing New York spiral Here’s a tip: if you’ve ever wanted to watch someone’s eyes go blank from sheer anxiety in a manner of seconds, just suggest a Safdies film for a casual vie'
 - seccion: cultura
   medio: The Guardian
-  titulo: 'England cricketers Ben Stokes and Mark Wood team up: best podcasts of the week'
-  url: https://www.theguardian.com/tv-and-radio/2026/nov/30/england-cricketers-ben-stokes-and-mark-wood-team-up-best-podcasts-of-the-week
-  resumen: The duo go beyond sports talk, discussing everything from Sandpapergate to Celebrity Traitors. Plus, a comedy show for people pleasers Professional cricketer Ben Stokes kickstarts a new phase of his career by launching a new production company and a podcast. That’s Not Cricket will see the former En
-- seccion: cultura
-  medio: The Guardian
-  titulo: Harry Styles fan taken to hospital after fall from balcony at Melbourne concert
-  url: https://www.theguardian.com/music/2026/nov/30/harry-styles-fan-hospitalised-balcony-fall-melbourne-concert-marvel-stadium
-  resumen: Woman in a stable condition after she fell several metres at Marvel stadium, with witnesses ‘nearly vomiting and collapsing’ A Harry Styles fan has been hospitalised with multiple injuries after she fell from a balcony at the singer’s concert in Melbourne . Footage taken at the end of the show at Ma
-- seccion: cultura
-  medio: The Guardian
   titulo: 'TV tonight: how Trump’s Iran attack affected British armed forces'
   url: https://www.theguardian.com/tv-and-radio/2026/nov/30/tv-tonight-how-trumps-iran-attack-affected-british-armed-forces
   resumen: 'At their base in Cyprus, RAF personnel feel the threat of war up close. Plus: opulent fun in Julian Fellowes’ New York set period piece. Here’s what to watch this evening 9pm, Channel 4 It’s a military truism that no plan survives contact with the enemy. But what about contact with supposed allies? '
@@ -481,6 +436,31 @@ titulares:
   url: https://www.theguardian.com/music/2026/nov/30/felix-mendelssohn-a-midsummer-nights-dream-etc-album-review-maxim-emelyanychev
   resumen: SCO/Emelyanychev (Linn) Maxim Emelyanychev leads historically informed performances, from the atmospheric Hebrides Overture to the sparkling incidental music for Shakespeare’s comedy Three years after their recording of the Symphonies Nos 3 and 5, the Scottish Chamber Orchestra and Maxim Emelyanyche
 - seccion: cultura
+  medio: The Guardian
+  titulo: 'England cricketers Ben Stokes and Mark Wood team up: best podcasts of the week'
+  url: https://www.theguardian.com/tv-and-radio/2026/nov/30/england-cricketers-ben-stokes-and-mark-wood-team-up-best-podcasts-of-the-week
+  resumen: The duo go beyond sports talk, discussing everything from Sandpapergate to Celebrity Traitors. Plus, a comedy show for people pleasers Professional cricketer Ben Stokes kickstarts a new phase of his career by launching a new production company and a podcast. That’s Not Cricket will see the former En
+- seccion: cultura
+  medio: El Mundo
+  titulo: 'Se burlan del tamaño del pene del David en la película ''6 en la sombra'': condenan a Netflix a pagar 420.000 euros (y a eliminar la escena)'
+  url: https://www.elmundo.es/cultura/cine/2026/11/30/6b0d7b65fdddffb6568b4577.html
+  resumen: El rodaje tuvo lugar en 2018. El director Michael Bay recibió las Llaves de la Ciudad y aquella escena denigrante se añadió en la posproducción. En primera instancia, la condena ascendió a un millón de euros, pero posteriormente se redujo en apelación. Netflix anuncia que recurrirá la sentencia Leer
+- seccion: cultura
+  medio: ABC
+  titulo: Clare Pollard, contar los cuentos
+  url: https://www.abc.es/cultura/cultural/clare-pollard-contar-cuentos-20261130140607-nt.html
+  resumen: 'De pronto —casi sin esperarlo— un libro sin auto-ficción, ni patriarcado, ni metaficción, ni pandemia, ni blues de la vida on line, ni ajuste de cuentas con algún ser supuestamente querido, ni cambio climático, ni adicción a las redes sociales , ni miserias del mundo laboral, ni flujos migratorios, '
+- seccion: cultura
+  medio: ABC
+  titulo: Andrés Trapiello, rescatar momentos memorables
+  url: https://www.abc.es/cultura/cultural/andres-trapiello-rescatar-momentos-memorables-20261130140509-nt.html
+  resumen: 'Dos son los libros de poesía que acaba de publicar Andrés Trapiello: la edición corregida y aumentada de ''La Fuente del Encanto'' y ''El buen suceso'', su nueva entrega, en la que reúne los poemas escritos en estos últimos ocho años. La elección de esos dos títulos viene a reflejar que para Trapiello l'
+- seccion: cultura
+  medio: ABC
+  titulo: Las 'situaciones pictóricas' de Jessica Stockholder en Max Estrella
+  url: https://www.abc.es/cultura/cultural/situaciones-pictoricas-jessica-stockholder-max-estrella-20261130140414-nt.html
+  resumen: La variedad de técnicas, materiales y soportes que comprenden las prácticas artísticas contemporáneas hace que, a la hora de valorar ciertas obras, no podamos acogernos a categorías estéticas convencionales ligadas a determinados ámbitos disciplinares (pintura, escultura, dibujo…). La libertad de lo
+- seccion: cultura
   medio: ABC
   titulo: La cultura como patrimonio del adversario
   url: https://www.abc.es/cultura/karina-sainz-borgo-cultura-patrimonio-adversario-20261128031541-nt.html
@@ -490,6 +470,11 @@ titulares:
   titulo: 'De Tupac o Donald Trump a los barrios marginales, el viaje sin normas de Dana Lixenberg : «No estoy aquí para juzgar»'
   url: https://www.abc.es/cultura/dana-lixenberg-donald-trump-gustaba-verme-fotografiaba-20261127031102-nt.html
   resumen: Dana Lixenberg nunca pensó que la fotografía acabaría por definir por completo su vida. En el segundo año de instituto, se apuntó a unas clases y, desde el primer revelado, supo que eso es lo que haría para el resto de sus días. Hasta entonces, sólo quería ser psicóloga. Sus retratos son eso, una es
+- seccion: cultura
+  medio: La Vanguardia
+  titulo: Descubierto un enterramiento megalítico en los jardines de un castillo del siglo XVII en Francia
+  url: https://www.lavanguardia.com/cultura/20261130/11697091/descubierta-enterramiento-megalitico-jardines-castillo-siglo-xvii-francia.html
+  resumen: Los investigadores han hallado vestigios que abarcan casi cinco milenios en el municipio de Gagny
 - seccion: cultura
   medio: La Vanguardia
   titulo: Por qué somos hijos culturales de Malraux
@@ -561,20 +546,20 @@ titulares:
   url: https://www.lavanguardia.com/cultura/20261129/11695871/sandra-hueller-rose-oso-plata-berlin-comportarse-hombre-verdaderamente-agotador.html
   resumen: La actriz alemana da vida a una mujer del siglo XVII que se hace pasar por hombre en 'Rose', la película de Markus Schleinzer que le valió el Oso de Plata en Berlín
 - seccion: cultura
-  medio: La Vanguardia
-  titulo: Björk (★★★★✩), la voz humana es suficiente, y otros discos de la semana
-  url: https://www.lavanguardia.com/cultura/20261129/11695703/bjoerk-voz-humana-suficiente.html
-  resumen: El crítico musical de 'La Vanguardia' analiza también los últimos trabajos de Brad Mehldau, La Casa Azul y Los Punsetes
-- seccion: deportes
-  medio: Europa Press
-  titulo: 'Carlos Alcaraz: "Ganar la Davis es un sueño, los españoles siempre volvemos"'
-  url: https://www.europapress.es/deportes/tenis-00166/noticia-carlos-alcaraz-ganar-davis-sueno-espanoles-siempre-volvemos-20261130005728.html
-  resumen: El tenista español Carlos Alcaraz lamentó la derrota ante Italia en la final de la Copa Davis pero lo hizo con la "cabeza alta" y orgulloso del equipo, dejando claro que volverán a por el título, mientras que el capitán David Ferrer confió en lo mismo y se despidió después de "ser feliz" haciendo su
-- seccion: deportes
-  medio: Europa Press
-  titulo: Los campeones olímpicos Ángela Pumariega y Cristian Toro entran en el Congreso con PP y Vox
-  url: https://www.europapress.es/deportes/noticia-campeones-olimpicos-angela-pumariega-cristian-toro-entran-congreso-pp-vox-20261130112449.html
-  resumen: La regatista Ángela Pumariega, medalla de oro en la clase Elliott 6m en los Juegos Olímpicos de Londres 2012, y el palista Cristian Toro, campeón olímpico en Río 2016, en la prueba de K2 200 m, han entrado en el Congreso de los Diputados, con Partido Popular y Vox, respectivamente, tras las eleccion
+  medio: El Confidencial
+  titulo: 'La cita que comparte Pérez Reverte tras los resultados de las elecciones: "Ruina de mi patria"'
+  url: https://www.elconfidencial.com/cultura/2026-11-30/cita-perez-reverte-ruina-patria-1qrt_4475514/
+  resumen: El escritor cartagenero ha recurrido a una tragedia de Esquilo para recuperar una reflexión sobre el poder y la responsabilidad
+- seccion: cultura
+  medio: El Confidencial
+  titulo: ¿Qué tienen en común Galileo, Newton y Curie? Ninguno escribía en su lengua materna
+  url: https://www.elconfidencial.com/cultura/2026-11-30/lenguas-sabias-historia-del-saber-_4463374/
+  resumen: 'Ninguna lengua nace apta o inepta para la ciencia: se vuelve sabia cuando una sociedad invierte en maestros, bibliotecas e imprentas'
+- seccion: cultura
+  medio: El Confidencial
+  titulo: La obsesión por llegar a China a través del Ártico que hace 430 años condenó a 17 hombres a un infierno de hielo y muerte
+  url: https://www.elconfidencial.com/cultura/2026-11-30/obsesion-llegar-china-artico-willem-barent-expedicion-siglo-xvi_4473148/
+  resumen: En 1596 el navegante Willem Barents y sus hombres quedaron atrapados durante meses en Nueva Zembla, con temperaturas de hasta 30 grados bajo cero. La escritora Andrea Pitzer reconstruye aquella locura en 'Prisioneros del hielo'
 - seccion: deportes
   medio: BBC Sport
   titulo: 'Sandpapergate: Can ball-tracking stats tell us what happened and when?'
@@ -587,14 +572,24 @@ titulares:
   resumen: The Nations Championship's first year was marked by a new structure and a fantastic final.
 - seccion: deportes
   medio: BBC Sport
+  titulo: Jordie Barrett named world player of the year
+  url: https://www.bbc.co.uk/sport/rugby-union/articles/c81dv0xnpl7wo?at_medium=RSS&at_campaign=rss
+  resumen: New Zealand centre Jordie Barrett is named World Rugby's men's 15s player of the year.
+- seccion: deportes
+  medio: BBC Sport
+  titulo: Seattle crossed line with wife insults - Juszczyk
+  url: https://www.bbc.co.uk/sport/american-football/articles/cqx2el3ez0rdo?at_medium=RSS&at_campaign=rss
+  resumen: San Francisco 49ers full-back Kyle Juszczyk says some Seattle Seahawks players "crossed the line" with derogatory comments about his wife.
+- seccion: deportes
+  medio: BBC Sport
   titulo: Trio shortlisted for Young Sports Personality of the Year
   url: https://www.bbc.co.uk/sport/articles/cqx2x73znn7do?at_medium=RSS&at_campaign=rss
   resumen: Erin Boothman, Mia Brookes and Filip Nowacki are shortlisted for BBC Young Sports Personality of the Year.
 - seccion: deportes
   medio: BBC Sport
-  titulo: Has Scotland got another three-team title race on its hands?
-  url: https://www.bbc.co.uk/sport/football/articles/c6y490y2j0vjo?at_medium=RSS&at_campaign=rss
-  resumen: Heart of Midlothian's 3-1 win over reigning champions Celtic leaves Rangers top of the Scottish Premiership, so do we have a three-team title race for a second year running?
+  titulo: Brazil legend Neymar passes 500 career goals
+  url: https://www.bbc.co.uk/sport/football/articles/ckge35g3945yo?at_medium=RSS&at_campaign=rss
+  resumen: Neymar says "500 goals for a winger or a midfielder is no easy feat" after scoring twice in a 3-2 win for Santos.
 - seccion: deportes
   medio: BBC Sport
   titulo: Flaky Scotland bookend year with soft moments
@@ -609,22 +604,12 @@ titulares:
   medio: BBC Sport
   titulo: Statement 49ers win puts Seahawks in trouble - NFL week 12
   url: https://www.bbc.co.uk/sport/american-football/articles/c6n907xq1x44o?at_medium=RSS&at_campaign=rss
-  resumen: The San Francisco 49ers produced a fine comeback to beat the Seattle Seahawks in week 12 and leave the Super Bowl champions in danger of missing the play-offs.
+  resumen: The San Francisco 49ers produce a fine comeback to beat the Seattle Seahawks in week 12 and leave the Super Bowl champions in danger of missing the play-offs.
 - seccion: deportes
   medio: BBC Sport
-  titulo: '''For my nation and my friends'' - Musetti leads Italy to fourth straight Davis Cup'
-  url: https://www.bbc.co.uk/sport/tennis/articles/c6174941dke1o?at_medium=RSS&at_campaign=rss
-  resumen: Italy extend their extraordinary recent Davis Cup dominance by beating Carlos Alcaraz's Spain in a deciding doubles match to win a fourth successive title.
-- seccion: deportes
-  medio: BBC Sport
-  titulo: Brazil legend Neymar passes 500 career goals
-  url: https://www.bbc.co.uk/sport/football/articles/ckge35g3945yo?at_medium=RSS&at_campaign=rss
-  resumen: Neymar says "500 goals for a winger or a midfielder is no easy feat" after scoring twice in a 3-2 win for Santos.
-- seccion: deportes
-  medio: BBC Sport
-  titulo: '''I am here to win'' - O''Sullivan targets ninth UK title'
-  url: https://www.bbc.co.uk/sport/snooker/articles/cm1wrl7e7g30o?at_medium=RSS&at_campaign=rss
-  resumen: Ronnie O'Sullivan delivers a statement of intent by advancing past Jack Lisowski 6-4 into the second round of the UK Championship.
+  titulo: Where are the British riders in MotoGP?
+  url: https://www.bbc.co.uk/sport/motorsport/articles/cqe9k3p974x4o?at_medium=RSS&at_campaign=rss
+  resumen: With no British riders set to compete in MotoGP next season, as has been the case since 2021, BBC Sport assesses why that is - and what is being done to change that.
 - seccion: deportes
   medio: BBC Sport
   titulo: Farrell eyes big 2027 after 'great year for growth'
@@ -632,9 +617,19 @@ titulares:
   resumen: Ireland head coach Andy Farrell challenges his team to come back ready for a big 2027 after ending a "great year for growth" with an impressive autumn campaign.
 - seccion: deportes
   medio: BBC Sport
-  titulo: Sawe's sub-two-hour marathon wins moment of year
-  url: https://www.bbc.co.uk/sport/athletics/articles/cje39x7y57n2o?at_medium=RSS&at_campaign=rss
-  resumen: Sabastian Sawe's extraordinary sub-two-hour world record time at the London Marathon in April is named World Athletics' Moment of the Year.
+  titulo: How captain Lake has led Wales through tough times
+  url: https://www.bbc.co.uk/sport/rugby-union/articles/c5vg24y10mkro?at_medium=RSS&at_campaign=rss
+  resumen: A leader on the field and the public face off it, Dewi Lake is among the most influential players of Wales' improved 2026.
+- seccion: deportes
+  medio: BBC Sport
+  titulo: Cuthbert seeks golf with Murray & relishing Scotland's underdog status
+  url: https://www.bbc.co.uk/sport/football/articles/cmd6136xyq19o?at_medium=RSS&at_campaign=rss
+  resumen: Erin Cuthbert has ambitions to reach the Women's World Cup with Scotland - and to play golf with Andy Murray.
+- seccion: deportes
+  medio: The Guardian
+  titulo: Meet the former shoe salesman who is inspiring Serie A’s surprise package
+  url: https://www.theguardian.com/football/2026/nov/30/frosinone-massimiliano-alvini-serie-a
+  resumen: 'Massimiliano Alvini used to plan sales trips so he could watch Italy’s best coaches and now his free-scoring Frosinone side are a revelation All eyes have been on Rome in Serie A this season . With a third of the campaign behind us, the top two teams in the standings both hail from Italy’s capital. '
 - seccion: deportes
   medio: The Guardian
   titulo: 'Premier League: 10 talking points from the weekend’s action'
@@ -642,49 +637,54 @@ titulares:
   resumen: Manchester City’s new midfield clicks into gear, Brentford race away from United and Bradley Barcola struggles Premier League table | Top scorers | Get Football Daily Manchester City left the Emirates feeling aggrieved after the big decisions went against them , but Enzo Maresca was pleased with his
 - seccion: deportes
   medio: The Guardian
-  titulo: 'European football: Barcelona thrash Deportivo, Dortmund slip to Leverkusen loss'
-  url: https://www.theguardian.com/football/2026/nov/29/european-football-barcelona-deportivo-juventus-como-napoli-dortmund
-  resumen: Deportivo 1-5 Barcelona, Dortmund 1-2 Leverkusen Como outclass Juventus, Napoli held at Sassuolo Raphinha hit a ⁠second-half hat-trick as Barcelona crushed ⁠ Deportivo A ⁠Coruña ​5-1 at Riazor on Sunday ⁠to move five points clear at ⁠the top of ​La Liga. Lamine Yamal and Dani Olmo also scored as the
-- seccion: general
-  medio: Europa Press
-  titulo: 'Sánchez admite la derrota y avanza una oposición dura: "No vamos a dejarles pasar ni una"'
-  url: https://www.europapress.es/nacional/noticia-sanchez-admite-derrota-avanza-oposicion-dura-no-vamos-dejarles-pasar-20261129235421.html
-  resumen: Apela a sus votantes para que resistan con "esperanza" y lamenta que "el bloque progresista" no ha sido lo "suficientemente fuerte"
+  titulo: Inter Miami failed to build effectively around Messi. Now their 2026 is over
+  url: https://www.theguardian.com/football/2026/nov/30/inter-miami-lionel-messi-mls-playoffs-recap
+  resumen: The defending champs’ ouster was the highlight of a wild weekend of action in the MLS playoffs Recounting all of the errors that brought mighty Inter Miami’s MLS Cup title defense to a swift end would be quite a task. So let’s focus on what they did right, before Columbus’s 1-0 win on Friday ended t
+- seccion: deportes
+  medio: The Guardian
+  titulo: Hamburg ‘zombie’ Mario Vuskovic finally returns from doping ban to deny Bayern
+  url: https://www.theguardian.com/football/2026/nov/30/bundesliga-hamburg-mario-vuskovic-doping-ban-return-bayern-munich
+  resumen: Croatian defender spent four years out after testing positive for EPO and said the Bayern game was biggest of his life As the final whistle went an overwhelming wave of tiredness, relief and happiness washed over Mario Vuskovic. That might be considered normal when securing a goalless draw against B
+- seccion: deportes
+  medio: The Guardian
+  titulo: 'Arsenal and Manchester City deliver a breathless and controversial cracker: Football Weekly – podcast'
+  url: https://www.theguardian.com/football/audio/2026/nov/30/arsenal-and-manchester-city-deliver-breathless-controversial-cracker-football-weekly-podcast
+  resumen: 'Max Rushden is joined by Barry Glendenning , Jonathan Wilson and Dan Bardell as Arsenal and Manchester City play out a 2-2 draw that ended with a controversial late decision Rate, review, share on Apple Podcasts and join the conversation on email . On the podcast today: we begin at the Emirates and '
 - seccion: general
   medio: El Mundo
-  titulo: Pedro Sánchez dimite como secretario general del PSOE tras la derrota electoral del 29-N
+  titulo: Pedro Sánchez dimite como secretario general del PSOE tras la derrota electoral del 29-N y no recogerá su acta de diputado
   url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0d51abfdddff9b428b4583.html
-  resumen: El partido estará dirigido por una gestora Leer
+  resumen: Tomó la decisión la misma noche electoral. No ejercerá como líder de la oposición. El partido estará dirigido por una gestora Leer
 - seccion: general
   medio: El Mundo
   titulo: Cargos del PSOE piden ya "autocrítica" y "repensar" el partido tras perder las elecciones generales del 29-N
   url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0d432ce4d4d8587f8b459e.html
-  resumen: Pedro Sánchez no consigue la "remontada" que alentó durante la campaña electoral. El PSOE pierde La Moncloa y el líder socialista no despeja las dudas sobre su futuro Leer
+  resumen: Pedro Sánchez no consigue la "remontada" que alentó durante la campaña electoral. El PSOE pierde La Moncloa Leer
 - seccion: general
   medio: El Mundo
-  titulo: El gran desquite de Feijóo
-  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0c64f2e9cf4ae0338b457c.html
-  resumen: Los 'populares' suman 186 diputados con Vox y el 49% del voto, en un mandato inapelable de cambio que los lleva directos a La Moncloa Leer
+  titulo: Los resultados de las elecciones del 29-N, calle a calle
+  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0c9dfcfc6c83610c8b458f.html
+  resumen: 'Consulte aquí los ganadores y resultados de las elecciones generales calle a calle. Unos comicios que han registrado una participación del 79,5%, la segunda más alta de la historia, y que han cambiado el panorama político en España: el bloque de derechas suma 187 escaños, frente a una izquierda que '
 - seccion: general
   medio: El Mundo
-  titulo: 'Hacia la formación del nuevo Gobierno: todas las fechas, todos los trámites'
+  titulo: 'Feijóo evita ensañarse con Sánchez tras su dimisión: "España pasa página, se acabaron los muros"'
+  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0d5f74fdddff596a8b458d.html
+  resumen: 'La cuenta oficial del PP despide al presidente con un mensaje suyo de 2012: "A casa, que ya es hora" Leer'
+- seccion: general
+  medio: El Mundo
+  titulo: 'Hacia la formación del nuevo Gobierno: todas las fechas, todos los trámites y un presidente en funciones dimitido como líder del PSOE'
   url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0d4a07e9cf4ae2038b459b.html
-  resumen: La primera parada en el calendario será el próximo 4 de diciembre cuando se realice el escrutinio general de los votos en las juntas electorales provinciales y se tenga en cuenta, ya sí, el voto de los residentes en el extranjero Leer
+  resumen: La primera parada en el calendario será el 4 de diciembre cuando se realice el escrutinio general de los votos en las juntas provinciales y se tenga en cuenta el voto de los residentes en el extranjero Leer
 - seccion: general
   medio: El Mundo
-  titulo: Abascal decidirá el rumbo político de España por primera vez y coloca la "prioridad nacional" en el horizonte del país
-  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0c6596e9cf4a4b378b4570.html
-  resumen: Con más de 4,5 millones de votantes, Vox bate su récord histórico de apoyo e iguala su mejor marca en diputados, pero con la gobernabilidad en sus manos Leer
+  titulo: 'Abascal guarda silencio sobre las "fórmulas" para cambiar el signo de La Moncloa pero avisa: "Vamos a hacer valer los votos"'
+  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0d5d54fdddff93258b45a9.html
+  resumen: El líder de Vox ya ha intercambiado mensajes con Feijóo y se han emplazado a hablar "más adelante" Leer
 - seccion: general
   medio: El Mundo
-  titulo: 'Los 18 lugares clave en el ''sorpasso'' de la derecha: del inmovilismo de Extremadura a la subida en Asturias'
-  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0c67e6e85ece1d178b4575.html
-  resumen: Los resultados en los territorios donde se jugaba el 29-N plasman el viraje ideológico del país Leer
-- seccion: general
-  medio: El Mundo
-  titulo: 'La traca final del CIS de Tezanos: fue la peor encuesta de España y volvió a fallar por 66 escaños y más de 15 puntos'
-  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0c780be85ece685e8b4588.html
-  resumen: El instituto público cierra una época negra que empezó en Andalucía en 2018 y termina este 29-N sin que por el camino haya cambiado nada Leer
+  titulo: 'La muerte en tres actos de Podemos hasta el 29-N: de la "ilusión" a la deriva "tóxica" y empresarial de una "minoría"'
+  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/30/6b0d76bce85ecec6538b45a2.html
+  resumen: El partido que sacó 5,2 millones de votos en 2015 se hunde a los 91.900 votos y certifica el final de una era Leer
 - seccion: general
   medio: El Mundo
   titulo: 'Le Pen: "Una ola patriótica sacude Europa"'
@@ -692,114 +692,114 @@ titulares:
   resumen: Fuerte impacto de las elecciones en España en las presidenciales francesas Leer
 - seccion: general
   medio: El Mundo
-  titulo: Irene Montero deja la política con un ridículo 1% en Madrid en la noche mágica de Adelante Andalucía, escisión de Podemos
-  url: https://www.elmundo.es/elecciones/elecciones-generales/2026/11/29/6b0c72e1e85eceb27d8b4589.html
-  resumen: Deja el acta de eurodiputada tras lograr el 0,32% nacional, a la par del Frente Obrero / En Andalucía, el partido fundado de Teresa Rodríguez se queda el espacio de Sumar-IU-Podemos Leer
-- seccion: general
-  medio: El Mundo
-  titulo: Las hijas de Zapatero declaran en la Audiencia Nacional por el 'caso Plus Ultra'
+  titulo: Las hijas de Zapatero defienden que su empresa realizaba "trabajos reales" y que cobraban "a precio de mercado"
   url: https://www.elmundo.es/espana/2026/11/30/6b0d31cce85ece0e4b8b4584.html
-  resumen: Laura y Alba Rodríguez Espinosa figuran como administradoras de Whathefav, una sociedad "instrumental" destinada a recibir los fondos pagados al ex presidente Leer
+  resumen: Laura Rodríguez Espinosa afirma que se transfería dinero de Whathefav a sus cuentas porque eran sus beneficios y niega transferencias de dinero al ex presidente. La pequeña, Alba, no declara Leer
 - seccion: general
   medio: El Mundo
-  titulo: 'España en la derrota, de las lágrimas de Granollers al europop y la proclama de Alcaraz: "A los españoles nos tiran piedras, pero al final siempre volvemos"'
-  url: https://www.elmundo.es/deportes/tenis/copa-davis/2026/11/30/6b0cb3c1e9cf4a7c228b4588.html
-  resumen: El líder del equipo admite que perder la final de la Copa Davis le duele más que cualquier derrota individual y David Ferrer se despide de la capitanía reivindicando el valor del grupo. Leer
+  titulo: La Audiencia Nacional condena por fraude fiscal a 16 años de cárcel a Jordi Pujol Ferrusola, a dos años y ocho meses a Josep y absuelve al resto de hermanos
+  url: https://www.elmundo.es/espana/2026/11/30/6b0d76ebfc6c83d4518b45a7.html
+  resumen: El tribunal rechaza aplicar el delito de asociación ilícita y solo atribuye blanqueo al primogénito Leer
 - seccion: general
   medio: El Mundo
-  titulo: 'Hong Kong, anatomía de una ciudad silenciada: "En apenas una década, se ha convertido en uno de los Estados policiales más represivos del continente"'
-  url: https://www.elmundo.es/internacional/2026/11/30/6b063ea4e9cf4af96f8b458e.html
-  resumen: Seis años después de que Pekín impusiera su ley de seguridad nacional, recorremos una antigua colonia británica donde han desaparecido periódicos, se detiene a libreros por vender biografías y las comisarías ofrecen recompensas millonarias por la captura de activistas exiliados Leer
+  titulo: España financiará el fármaco antiobesidad Mounjaro pero sólo para tratar la diabetes
+  url: https://www.elmundo.es/salud/2026/11/30/6b0d7a79e9cf4a8c4b8b4576.html
+  resumen: Para perder el exceso de peso, su uso que seguirá siendo sufragado íntegramente por el paciente. Leer
 - seccion: general
   medio: El Mundo
-  titulo: 'De la lucha de Leo al ''sí'' de Sanidad: luz verde a la financiación de la terapia génica para la ''piel de mariposa'''
-  url: https://www.elmundo.es/salud/2026/11/30/6b0d50c5e85ece0d1d8b4599.html
-  resumen: La CIPM acuerda la financiación de Vyjuvek tras 19 meses de espera desde su autorización europea. Los pacientes celebran el hito, pero reclaman un acceso equitativo y sin restricciones que dejen fuera a quienes puedan beneficiarse del tratamiento Leer
+  titulo: Herido grave un hombre tras recibir varios disparos de la Policía al intentar agredir a los agentes con un cuchillo en Latina
+  url: https://www.elmundo.es/madrid/2026/11/30/6b0d5218fdddff27498b45a1.html
+  resumen: Los agentes utilizaron inicialmente una pistola táser para intentar reducir al hombre, de 48 años, sin éxito. Leer
 - seccion: general
   medio: El Mundo
-  titulo: La Agencia Española del Medicamento alerta de un posible riesgo de complicaciones neurológicas graves con el anestésico sevoflurano en pacientes con ascendencia venezolana
-  url: https://www.elmundo.es/salud/2026/11/30/6b0d39b0e4d4d8027d8b459c.html
-  resumen: Se investiga la posible relación del fármaco de uso hospitalario con la aparición de complicaciones graves. Los casos se han notificado en niños y adultos con ascendencia venezolana por línea materna y portadores de una variante genética concreta Leer
+  titulo: 'Descubren en Mallorca una cueva sellada durante 800 años con restos de antiguas civilizaciones: "Es como una cápsula del tiempo"'
+  url: https://www.elmundo.es/baleares/2026/11/30/6b073e92fdddffeb648b456d.html
+  resumen: La cavidad tiene 124 metros. Fue descubierta casualmente bajo un polígono industrial. Se han encontrado huesos humanos de la Edad del Bronce, vasijas romanas, púnicas y almohades y un cráneo de la especie balear ya extinta 'myotragus' Leer
 - seccion: general
   medio: El Mundo
-  titulo: Duterte, el presidente que sembró Filipinas de cadáveres, se sienta en el banquillo de La Haya acusado de crímenes de lesa humanidad
-  url: https://www.elmundo.es/internacional/2026/11/30/6b0cc17afc6c83a0038b4599.html
-  resumen: El ex líder filipino se convierte este lunes en el primer dirigente asiático juzgado por la Corte Penal Internacional. Su cruzada antidroga dejó miles de muertos, entre ellos el español Diego Bello Lafuente Leer
+  titulo: Sarkozy elude la cárcel tras el fallo del Tribunal de Apelación sobre la conexión libia
+  url: https://www.elmundo.es/internacional/2026/11/30/6b0d7189e9cf4a38458b4577.html
+  resumen: El ex presidente galo está inmerso en el proceso sobre la financiación ilegal de su campaña del 2007 con fondos del régimen de Muamar Gadafi en Libia Leer
+- seccion: general
+  medio: El Mundo
+  titulo: Condenada la eurodiputada de la Francia Insumisa Rima Hassan por apología del terrorismo
+  url: https://www.elmundo.es/internacional/2026/11/30/6b0d6086e9cf4ad34e8b458a.html
+  resumen: Se le impone una pena de seis meses de prisión por la difusión en redes de mensajes de uno de los autores del atentado en el aeropuerto de Tel Aviv de 1972 Leer
 - seccion: general
   medio: ABC
-  titulo: 'Última hora de la dimisión de Pedro Sánchez tras los resultados de las elecciones, en directo: ganador, escaños de PP, PSOE, Vox, Frente Amplio, última hora del 29N en España hoy'
-  url: https://www.abc.es/espana/resultados-elecciones-generales-2026-directo-ganador-escanos-20261130082414-di.html
-  resumen: Sigue en directo los resultados de las elecciones generales 2026 en España hoy, con el reparto de escaños desglosado para PP, PSOE, Vox, Frente Amplio y el resto de partidos y la última hora de Feijóo, Sánchez y el resto de líderes tras la jornada del 29N hoy.
+  titulo: El debate del gol no es tan así
+  url: https://www.abc.es/deportes/orgullodenervion/opinion/fran-montes-de-oca-debate-gol-20261130143830-nts.html
+  resumen: 'Como esto siga sí, el debate de la falta de gol del Sevilla va para meme. El equipo suma 22 dianas , una más que el Betis, cuarto clasificado. Sólo es superado en el apartado anotador por los tres grandes, Barça, Madrid y Atlético, aparte de Real Sociedad y Racing, a los que deja atrás en la tabla. '
 - seccion: general
   medio: ABC
-  titulo: 'Pedro Sánchez dimite tras los resultados de las elecciones y la victoria de PP y Vox en España, en directo: reacciones a su decisión y última hora en el PSOE hoy'
-  url: https://www.abc.es/espana/pedro-sanchez-dimite-tras-resultados-elecciones-victoria-20261130113904-di.html
-  resumen: Sigue en directo la última hora de la dimisión de Pedro Sánchez tras los resultados de las elecciones generales en España, con las reacciones a su decisión, el reparto de escaños desglosado para PP, PSOE, Vox, Frente Amplio y el resto de partidos y la última hora de Feijóo y el resto de líderes tras
+  titulo: EH Bildu supera al PNV en País Vasco gracias a captar el voto de Sumar mientras los jeltzales no rentabilizan la mayor participación
+  url: https://www.abc.es/espana/bildu-supera-pnv-lidera-voto-vasco-tras-20261130143509-nt.html
+  resumen: «Sin paliativos, es un mal resultado para el Partido Nacionalista Vasco», reconocía Aitor Esteban ante sus militantes tras conocer los resultados de su formación este 29N. No en vano, la formación nacionalista ha cosechado su peor resultado histórico en unas elecciones generales, con un 18,78% del s
 - seccion: general
   medio: ABC
-  titulo: Sánchez dimite como líder del PSOE
-  url: https://www.abc.es/espana/sanchez-dimite-lider-psoe-20261130113604-nt.html
-  resumen: El secretario general del PSOE ha anunciado en la Ejecutiva de su partido que presenta su dimisión y abre un periodo de interinidad con una gestora. Las dudas sobre su continuidad comenzaron en la misma noche del 29 de noviembre en la que muchos cargos no veían su continuidad hasta las municipales y
+  titulo: 'El sueldo de Sánchez tras dejar la política: recibirá una pensión vitalicia'
+  url: https://www.abc.es/espana/sueldo-sanchez-tras-dejar-politica-recibira-pension-20261130143058-nt.html
+  resumen: Apenas unas horas ha tardado Pedro Sánchez en decir adiós a la política tras la derrota en las elecciones generales. Un cambio de ciclo que comienza con el postsanchismo después del triunfo del Partido Popular de Alberto Núñez Feijóo, que podrá formar gobierno junto a Vox. Sánchez renuncia a todos s
 - seccion: general
   medio: ABC
-  titulo: Una de las hijas de Zapatero defiende sus trabajos para la empresa de Julio Martínez y niega que su padre cobrase por ello
-  url: https://www.abc.es/espana/hijas-zapatero-defiende-trabajos-empresa-julio-martinez-20261130113418-nt.html
-  resumen: Laura Rodríguez Espinosa, una de las hijas del expresidente del gobierno José Luis Rodríguez Zapatero, ha defendido los trabajos de maquetación y 'branding' que realizó para Análisis Relevante, la empresa de Julio Martínez, por los que percibió 250.000 euros al tiempo que ha negado que su padre cobr
+  titulo: Rescatan a un menor de 14 años tras sufrir una caída en la sierra de Guara
+  url: https://www.abc.es/espana/aragon/rescatan-menor-anos-tras-sufrir-caida-sierra-20261130142857-nt.html
+  resumen: Un menor de 14 años, vecino de Zaragoza, fue rescatado el pasado fin de semana por agentes de la Guardia Civil y evacuado en helicóptero al Hospital San Jorge de Huesca tras sufrir una caída cuando practicaba senderismo en el Parque Natural de la Sierra y los Cañones de Guara. Según informa la Guard
 - seccion: general
   medio: ABC
-  titulo: La prensa internacional destaca la «ola derechista» en España y el fin de los ocho años de Sánchez en La Moncloa
-  url: https://www.abc.es/espana/prensa-internacional-destaca-ola-derechista-espana-fin-20261130113320-nt.html
-  resumen: 'El vuelco político registrado en las urnas españolas este 29 de noviembre ocupa este lunes los espacios principales de las portadas y ediciones digitales de los grandes medios de comunicación internacionales. La mayoría absoluta lograda por la suma del Partido Popular de Alberto Núñez Feijóo y Vox, '
+  titulo: Los conservadores reeditan el gobierno en Suecia tras el fracaso socialdemócrata
+  url: https://www.abc.es/internacional/conservadores-reeditan-gobierno-suecia-tras-fracaso-socialdemocrata-20261130142806-nt.html
+  resumen: El Parlamento sueco ha aprobado este lunes un Gobierno de centroderecha, lo que pondrá fin a más de dos meses de estancamiento tras las elecciones generales y otorgará al primer ministro Ulf Kristersson un segundo mandato. Este gobernará en una coalición minoritaria integrada por su partido, los Mod
 - seccion: general
   medio: ABC
-  titulo: 'Podemos se queda sin su último filón electoral: Irene de Miguel y su directiva dejan el partido en Extremadura'
-  url: https://www.abc.es/espana/extremadura/podemos-queda-ultimo-filon-electoral-irene-miguel-20261130113118-nt.html
-  resumen: La debacle electoral de la izquierda alternativa el 29-N ya tiene sus primeras consecuencias políticas en Extremadura. Irene de Miguel, líder de Unidas por Extremadura y hasta ahora coordinadora autonómica de Podemos, ha anunciado su ruptura con la formación morada y la dimisión en bloque de toda la
+  titulo: Cupón LG
+  url: https://www.abc.es/favorito/hogar/cupon-lg-20260923174230-nt.html
+  resumen: 1. Descuentos LG Cyber Week de hasta 50% ya activos 2. Cyber Week para frigoríficos con 50% de descuento 3. Cyber Week para televisores con un 10% de descuento directo en el pago y hasta 600€ de regalo 4. Descuentos Cyber Week para ordenadores y monitores con 5% de descuento extra al aplicar cupón 5
 - seccion: general
   medio: ABC
-  titulo: Vox en Canarias celebra su gran salto, pasando de 76.982 a 235.740 votos con un crecimiento de 19% este 29N
-  url: https://www.abc.es/espana/canarias/vox-canarias-celebra-gran-salto-pasando-76982-20261130113040-nt.html
-  resumen: El cabeza de lista de Vox al Congreso por la provincia de Las Palmas, Alberto Rodríguez, ha celebrado que Vox haya triplicado el número de diputados en Canarias, por lo que expuso que se tienen «muchas razones para estar muy contento». «Sánchez es por fin el pasado», ha dicho en su intervención. «Mi
+  titulo: Matan a un hombre apuñalado en San Juan de Aznalfarache
+  url: https://www.abc.es/sevilla/provincia/aljarafe/matan-hombre-apunalado-san-juan-aznalfarache-20261130142214-nts.html
+  resumen: 'La Policía Nacional está investigando la muerte violenta de un hombre en el municipio sevillano de San Juan de Aznalfarache durante la madrugada de este lunes, quien presenta heridas por arma blanca. Fuentes de la Agencia de Emergencias de Andalucía 112 ha detallado que sobre las tres menos diez de '
 - seccion: general
   medio: ABC
-  titulo: Dyson rebaja hasta 150 euros sus Airwrap, Supersonic y Airstrait por Black Friday, y el más barato se queda en 299
-  url: https://www.abc.es/favorito/dyson-rebaja-hasta-150-euros-sus-airwrap-supersonic-y-airstrait-por-black-friday-y-el-mas-barato-se-20261130113001-nt.html
-  resumen: El Black Friday ya ha llegado a dyson.es y esta vez el cuidado del cabello entra de lleno en la campaña. Dyson ha bajado el precio de sus moldeadores Airwrap , del secador Supersonic Nural y de la plancha secador Airstrait. Las rebajas van de los 100 a los 150 euros según el modelo, y los más barato
+  titulo: El Ayuntamiento de Toledo asfalta este jueves la rotonda de Los Conejos en el Polígono
+  url: https://www.abc.es/espana/castilla-la-mancha/toledo/ayuntamiento-toledo-asfalta-jueves-rotonda-conejos-poligono-20261130141632-nt.html
+  resumen: El próximo jueves 3 de diciembre comenzarán las actuaciones de mejora y refuerzo del firme en la rotonda de Los Conejos , en el barrio de Santa María de Benquerencia, donde confluyen las calles Río Arlés y Río Guadiana. Los trabajos comenzarán a la 01.00 horas de la madrugada del miércoles al jueves
 - seccion: general
   medio: ABC
-  titulo: 'Jon Echeverría dice a Aitor Esteban lo que muchos vascos piensan tras el hundimiento del PNV en las elecciones generales 29N: «Por listo te vas al grupo mixto»'
-  url: https://www.abc.es/espana/jon-echeverria-dice-aitor-esteban-vascos-piensan-20261130112658-nt.html
-  resumen: 'El candidato del PP al Congreso por Guipúzcoa, Jon Echeverría (San Sebastián, 2004), se ha quedado fuera del Congreso de los Diputados al no conseguir recuperar el escaño por la provincia vasca en las elecciones generales celebradas el domingo. El político popular de 22 años, el más joven que podía '
+  titulo: Código promocional Trip.com
+  url: https://www.abc.es/favorito/codigo-promocional-trip-com-20260907163905-nt.html
+  resumen: '1. Descuentos de Cyber Monday de Trip.com de 30€ en vuelos y hoteles hasta el 1 de diciembre 2. Vuelos entre semana con descuentos del 20% 3. Cupones descuento Trip.com hasta 25€ : los mejores descuentos para invierno 4. Promo Trip.com : hasta 20% en hoteles nuevos 5. Trip.com Rewards : descubre las'
 - seccion: general
   medio: ABC
-  titulo: Una avería paraliza durante horas el tráfico ferroviario en Orense y afecta a cinco trenes
-  url: https://www.abc.es/espana/galicia/averia-paraliza-horas-trafico-ferroviario-orense-afecta-20261130112445-nt.html
-  resumen: Una incidencia técnica ha obligado a interrumpir temporalmente la circulación de trenes a su paso por Orense, aunque dicha incidencia ya ha sido solucionada y el tráfico ferroviario ha empezado a normalizarse «de manera gradual». Así lo ha informado Adif, que ha explicado, según ha recogido Ep, que,
+  titulo: La Audiencia Nacional condena a 16 años de prisión a Jordi Pujol Ferrusola por cinco delitos fiscales y descarta la corrupción del clan
+  url: https://www.abc.es/espana/cataluna/audiencia-nacional-condena-anos-prision-jordi-pujol-20261130141351-nt.html
+  resumen: 'Seis meses después de que el juicio quedase visto para sentencia , la Audiencia Nacional ha impuesto 16 años de cárcel a Jordi Pujol Ferrusola , primogénito del ''expresident'' Jordi Pujol, por cinco delitos fiscales entre 2007 y 2012, al considerar probado que cobró facturas por servicios ficticios; '
 - seccion: general
   medio: ABC
-  titulo: 'Castillo piromusical y cremà hoy en Valencia: horario y ubicación'
-  url: https://www.abc.es/espana/comunidad-valenciana/castillo-piromusical-crema-hoy-valencia-horario-ubicacion-20261130112232-nt.html
-  resumen: Se cumplen diez años de la declaración de las Fallas de Valencia como Patrimonio Inmaterial de la Humanidad, el reconocimiento que la UNESCO otorgó a la fiesta identitaria del pueblo valenciano por sus valores culturales, históricos, sociales y artísticos. Y, con este motivo, el Ayuntamiento de Vale
+  titulo: Carlos Martínez pide al PSOE «alejarse de los personalismos para rearmar el partido»
+  url: https://www.abc.es/espana/castilla-leon/carlos-martinez-pide-psoe-alejarse-personalismos-rearmar-20261130141250-nt.html
+  resumen: El secretario general del PSOE en Castilla y León, Carlos Martínez, ha apelado este lunes, tras la dimisión de Pedro Sánchez como líder de la formación, a «levantar un proyecto político y elegir un equipo humano que lo lidere» alejándose de «los personalismos». Martínez ha insistido en que el PSOE «
 - seccion: general
   medio: ABC
-  titulo: Israel aprueba el despliegue piloto de la fuerza de estabilización de Gaza
-  url: https://www.abc.es/internacional/israel-aprueba-despliegue-piloto-fuerza-estabilizacion-gaza-20261130112156-nt.html
-  resumen: Israel anunció el domingo la autorización para un despliegue piloto inicial de una fuerza multinacional de mantenimiento de la paz en Gaza , con el objetivo de desarmar a Hamás. La Fuerza Internacional de Estabilización (FIE), que forma parte del acuerdo de alto el fuego negociado por Estados Unidos
+  titulo: 'El pueblo de Ada Colau en Huesca no la quiere ''calladita'': le da 143 votos'
+  url: https://www.abc.es/espana/aragon/pueblo-ada-colau-huesca-quiere-calladita-143-20261130140957-nt.html
+  resumen: Ada Colau reivindicó en sus dos últimas visitas a Zaragoza que su abuelo Ramón procedía de un pueblo de cuatro caseríos dispersos en la Ribagorza oscense, Güel (o Güell en aragonés), que otrora fue municipio independiente pero en la actualidad está integrado en Graus. La localidad es muy conocida po
 - seccion: general
   medio: ABC
-  titulo: 'El PNV carga la presión al PSOE de Sánchez para que Vox no entre en el Gobierno: «Su abstención sería suficiente»'
-  url: https://www.abc.es/espana/pais-vasco/pnv-carga-presion-psoe-sanchez-vox-gobierno-20261130111838-nt.html
-  resumen: «Si tanto les preocupa a Pedro Sánchez la llegada de Abascal al Gobierno, ahora su abstención sería suficiente para evitar que sea vicepresidente». El Partido Nacionalista Vasco marca posición tras la debacle sufrida en las elecciones generales de este domingo, en las que retrocedió tres escaños y p
+  titulo: El Tribunal de Apelación de París declara culpable de conspiración criminal al expresidente Nicolas Sarkozy
+  url: https://www.abc.es/internacional/tribunal-apelacion-paris-declara-culpable-conspiracion-criminal-20261130140937-nt.html
+  resumen: El Tribunal de Apelación de París ha declarado culpable de conspiración criminal al expresidente Nicolas Sarkozy (71). El exmandatario fue condenado a cinco años de prisión por intentar obtener financiación ilegal libia para su campaña electoral de 2007. El político de derecha, que gobernó Francia e
 - seccion: general
   medio: ABC
-  titulo: 'Sanitas sufre un ciberataque que deja al descubierto los DNI y datos médicos de sus clientes: así te afecta la filtración'
-  url: https://www.abc.es/tecnologia/sanitas-sufre-ciberataque-deja-descubierto-dni-datos-20261130111703-nt.html
-  resumen: Internet es un polvorín. Especialmente ahora, en estos nuevos tiempos de la inteligencia artificial generativa en los que casi cualquiera con algo de maña puede lanzar ciberataques de gran impacto. Sanitas ha anunciado a sus clientes que ha sido víctima de un ciberataque que ha permitido a los ciber
+  titulo: Díaz Pico (Vox) espera que la «sensatez» entre en las ayudas al cine con el nuevo Gobierno de España
+  url: https://www.abc.es/espana/castilla-leon/diaz-pico-vox-espera-sensatez-ayudas-cine-20261130140752-nt.html
+  resumen: El consejero de Cultura, Turismo y Deporte, Alberto Díaz Pico, ha mostrado su confianza este lunes en que «entre la sensatez en las ayudas al cine en el Gobierno de España», tras los resultados logrados por PP y Vox en las elecciones generales de este domingo, que augura un cambio de ejecutivo en Es
 - seccion: general
   medio: ABC
-  titulo: Aejandro Alonso conquista el Ciudad de La Coruña de Optimist
-  url: https://www.abc.es/deportes/vela/vela-ligera/aejandro-alonso-conquista-ciudad-coruna-optimist-20261130111611-nt.html
-  resumen: El A Coruña Nautical Festival 2026 puso este domingo el punto final a su tercera edición con la disputa de la segunda jornada del Ciudad de La Coruña de Optimist, en la que Alejandro Alonso, del Monte Real Club de Yates de Baiona, se proclamó vencedor del grupo oro. Emma Pérez-Roig, del Real Club Ná
+  titulo: 'El Córdoba CF despierta la ilusión de una afición que se abona a soñar en grande: «¿Por qué no vamos a confiar?»'
+  url: https://www.abc.es/espana/andalucia/cordoba/cordoba-cf/cordoba-despierta-ilusion-aficion-abona-sonar-grande-20261130140922-nts.html
+  resumen: El Córdoba CF ha dado a sus aficionados motivos para desatapar el frasco de la ilusión. La victoria en el Nuevo Mirandilla, la quinta en las últimas siete jornadas, ha alimentado la ilusión de un cordobesismo que este lunes ha podido disfrutar de cerca del buen momento de su equipo. En el marco de l
 - seccion: general
   medio: elDiario.es
   titulo: Sánchez anuncia su dimisión como líder del PSOE tras la derrota electoral
@@ -807,29 +807,29 @@ titulares:
   resumen: 'El presidente comunica su decisión en la Ejecutiva Federal del partido y da paso a un proceso de sucesión en la secretaría general socialista Pedro Sánchez pierde el Gobierno y evita aclarar si dimitirá: “Este final también será un nuevo principio” Pedro Sánchez deja atrás ocho años como presidente '
 - seccion: general
   medio: elDiario.es
-  titulo: Ninguna mayoría dura para siempre
-  url: https://www.eldiario.es/escolar/mayoria-dura_132_13704235.html
-  resumen: 'Empieza un nuevo ciclo: uno reaccionario. La victoria de PP y Vox es tan amplia que tendrá consecuencias, incluso para sus propios votantes España cambia de ciclo: Feijóo gana y podrá ser presidente con Vox La victoria de PP y de Vox es indiscutible . En votos y en escaños, con una participación de '
+  titulo: 'Lee el discurso completo de Pedro Sánchez para anunciar su dimisión: "España sabrá encontrar otra vez el camino del progreso"'
+  url: https://www.eldiario.es/politica/lee-discurso-completo-pedro-sanchez-anunciar-dimision-espana-sabra-encontrar-vez-camino-progreso_1_13705082.html
+  resumen: 'El aún presidente del Gobierno en funciones ha anunciado su dimisión como secretario general del PSOE, presidente de la Internacional Socialista y la renuncia a su acta de diputado Minuto a minuto - Sigue aquí las reacciones a la dimisión de Sánchez en directo Sánchez anuncia su dimisión como líder '
 - seccion: general
   medio: elDiario.es
-  titulo: MAPA | ¿Qué votaron tus vecinos el 29N? Los resultados de las elecciones generales de 2026, calle a calle
-  url: https://www.eldiario.es/politica/mapa-votaron-vecinos-29n-resultados-elecciones-generales-2026-calle-calle_1_13701304.html
-  resumen: Consulta en este mapa qué partido fue el primero, segundo o tercero en cada manzana y en qué calles cambió el ganador respecto a las anteriores Mapa - Los resultados de las elecciones generales de 2026, municipio a municipio ChartsGenerales.initBarras(); ChartsGenerales.initMapaCensales(); ChartsGen
+  titulo: 'Última hora de la dimisión de Pedro Sánchez en directo: el PSOE aprobará este sábado la gestora'
+  url: https://www.eldiario.es/politica/ultima-hora-dimision-pedro-sanchez-directo_133_13704944.html
+  resumen: Pedro Sánchez ha dimitido esta mañana tras los resultados de las elecciones del domingo. La decisión afecta a su puesto como secretario general y como presidente de la Internacional Socialista. Tampoco recogerá su acta de diputado por Madrid, que pasará a Vicente Montávez , número 11 en la lista. El
 - seccion: general
   medio: elDiario.es
-  titulo: Feijóo quiere ahora paz social, la misma que le negó a Sánchez
-  url: https://www.eldiario.es/politica/feijoo-quiere-ahora-paz-social-le-nego-sanchez_129_13703660.html
-  resumen: Alberto Núñez Feijóo será el octavo presidente desde la vuelta de la democracia gracias al crecimiento de Vox, no al de su partido. En el discurso de la victoria, dice a sus seguidores que es hora de cerrar heridas y no de elegir la revancha MAPA | Los resultados de las elecciones generales de 2026,
+  titulo: 'El PP se felicita por la dimisión de Pedro Sánchez mientras Feijóo pide "respeto": "España pasa página"'
+  url: https://www.eldiario.es/politica/pp-felicita-dimision-pedro-sanchez-feijoo-pide-respeto-espana-pasa-pagina_1_13705071.html
+  resumen: La derrota del PSOE en las elecciones de este domingo se ha cobrado el liderazgo del partido, que arranca ahora un incierto proceso congresual con la mirada puesta en las municipales y autonómicas del próximo mes de mayo Sánchez anuncia su dimisión como líder del PSOE tras la derrota electoral El lí
 - seccion: general
   medio: elDiario.es
-  titulo: Vox crece hasta los 52 escaños y será clave para gobernar junto al PP
-  url: https://www.eldiario.es/politica/abascal-crece-52-escanos-sera-clave-gobernar-pp_1_13703203.html
-  resumen: '“Misión cumplida. Se va porque le hemos echado todos juntos”, dice Abascal mientras sus militantes corean “¡Pedro Sánchez, hijo de puta!” en una eufórica celebración en su sede nacional España cambia de ciclo: Feijóo gana y podrá ser presidente con Vox La extrema derecha puede gobernar en España. Vo'
+  titulo: El PNV plantea una abstención de Sánchez que permita a Núñez Feijóo gobernar sin Vox
+  url: https://www.eldiario.es/euskadi/pnv-pide-abstencion-sanchez-permita-nunez-feijoo-gobernar-vox_1_13704839.html
+  resumen: '"En su mano está evitar que suceda. Se tienen que entender. Si le preocupa tanto como a nosotros que Vox pueda entrar en el Gobierno español tiene la capacidad y la llave para ello", sostiene el dirigente Joseba Díez Antxustegi El naufragio del PNV: el peor resultado desde tiempos de Alfonso XIII en'
 - seccion: general
   medio: elDiario.es
-  titulo: Irene de Miguel rompe con Podemos tras el fracaso electoral y dimite toda la dirección en Extremadura
-  url: https://www.eldiario.es/extremadura/politica/irene-miguel-rompe-fracaso-electoral-dimite-direccion-regional_1_13704697.html
-  resumen: Unidas por Extremadura, la coalición con Izquierda Unida y Alianza Verde, abrirá una nueva etapa con la incorporación de un nuevo espacio politico El PSOE gana la provincia de Cáceres por apenas 339 votos mientras el PP da el vuelco en Badajoz Irene de Miguel abandona Podemos. La líder del partido e
+  titulo: Abascal evita desvelar si pedirá entrar en el Gobierno, pero reclama a Feijóo “prioridad nacional, remigración y rebajas fiscales”
+  url: https://www.eldiario.es/politica/abascal-evita-desvelar-si-pedira-entrar-gobierno-reclama-feijoo-prioridad-nacional-remigracion-rebajas-fiscales_1_13705192.html
+  resumen: El líder de Vox dice que “son muchas las fórmulas posibles” para la gobernabilidad y exige que no haya “impunidad” para Pedro Sánchez Vox crece hasta los 52 escaños y será clave para gobernar junto al PP La extrema derecha no desvela si pedirá entrar en el Gobierno de Alberto Núñez Feijóo , aunque h
 - seccion: general
   medio: elDiario.es
   titulo: 'Qué plazos hay para la investidura de Feijóo y las negociaciones: estas son las fechas clave'
@@ -837,19 +837,29 @@ titulares:
   resumen: El rey convocará en Zarzuela a los representantes de los distintos partidos para decidir a quién encarga someterse a la sesión de investidura. Dadas las fechas, podría ser ya en enero Mapa - ¿Qué votaron tus vecinos el 29N? Los resultados de las elecciones generales de 2026, calle a calle La jornada
 - seccion: general
   medio: elDiario.es
-  titulo: 'EH Bildu hace de frente amplio, pulveriza récords y supera los 500.000 votos: "Frente a su invierno, la primavera vasca"'
-  url: https://www.eldiario.es/euskadi/eh-bildu-frente-amplio-pulveriza-records-supera-500-000-votos-frente-invierno-primavera-vasca_1_13703422.html
-  resumen: 'La coalición abertzale duplica al PNV en lo que considera una "primera vuelta" antes de las elecciones forales y municipales de 2027 Elecciones 2026 en Euskadi: el mapa de los resultados de las generales, municipio a municipio La coalición EH Bildu ha pulverizado todos los registros en las eleccione'
+  titulo: Frente Amplio revisará todas las actas en Asturias al detectar posibles confusiones con Frente Obrero
+  url: https://www.eldiario.es/asturias/frente-ampliu-peleara-voto-revisara-actas-posibles-confusiones-frente_1_13705327.html
+  resumen: La secretaria de organización de IU de Asturias, María Miranda, sostiene que pudo haber errores en el recuento entre papeletas que "podría haberse trasladado a las actas de escrutinio" PP y PSOE empatan a tres escaños, Vox mantiene su escaño y Frente Ampliu se queda sin representación en Asturias La
 - seccion: general
   medio: elDiario.es
-  titulo: 'Los medios internacionales destacan "el fin de una era" con la victoria de Feijóo: "Provocará conmociones en toda Europa"'
-  url: https://www.eldiario.es/rastreador/medios-internacionales-destacan-victoria-feijoo-provocara-conmociones-europa_132_13704455.html
-  resumen: 'Los medios extranjeros alertan de las consecuencias que tendrá el giro político español y el auge de la ultraderecha España cambia de ciclo: Feijóo gana y podrá ser presidente con Vox La prensa internacional ha seguido de cerca las elecciones de España y ha alertado de un cambio político que tendrá '
+  titulo: MAPA | ¿Qué votaron tus vecinos el 29N? Los resultados de las elecciones generales de 2026, calle a calle
+  url: https://www.eldiario.es/politica/mapa-votaron-vecinos-29n-resultados-elecciones-generales-2026-calle-calle_1_13701304.html
+  resumen: 'Consulta en este mapa qué partido fue el primero, segundo o tercero en cada manzana y en qué calles cambió el ganador respecto a las anteriores Mapa - Los resultados de las elecciones generales de 2026, municipio a municipio Pedro Sánchez dimite: última hora en directo ChartsGenerales.initBarras(); '
 - seccion: general
   medio: elDiario.es
-  titulo: El PP revalida su mayoría absoluta en el Senado sin llegar a los tres quintos para controlar el Constitucional
-  url: https://www.eldiario.es/politica/pp-revalida-mayoria-absoluta-senado-llegar-tres-quintos-controlar-constitucional_1_13703299.html
-  resumen: 'Los socialistas pierden 21 escaños a pesar de su candidatura unitaria con el Frente Amplio y otras candidaturas de la izquierda Los resultados del Senado en las elecciones de 2026: quién tiene la mayoría en la Cámara Alta El Partido Popular conserva su hegemonía en el Senado y revalida la mayoría ab'
+  titulo: Irene de Miguel rompe con Podemos tras el fracaso electoral y dimite toda la dirección en Extremadura
+  url: https://www.eldiario.es/extremadura/politica/irene-miguel-rompe-fracaso-electoral-dimite-direccion-regional_1_13704697.html
+  resumen: Unidas por Extremadura, la coalición con Izquierda Unida y Alianza Verde, abrirá una nueva etapa con la incorporación de un nuevo espacio politico El PSOE gana la provincia de Cáceres por apenas 339 votos mientras el PP da el vuelco en Badajoz Irene de Miguel abandona Podemos. La líder del partido e
+- seccion: general
+  medio: elDiario.es
+  titulo: 'Aragón es menos Ohio tras el 29-N: los cuatro municipios que rompen la dinámica al no ganar el PP'
+  url: https://www.eldiario.es/aragon/politica/aragon-ohio-29-n-cuatro-municipios-rompen-dinamica-no-ganar-pp_1_13705648.html
+  resumen: Ayerbe, Biescas y Jarque de Moncayo han votado al PSOE pese a la victoria de Feijóo en España y han salido de la lista de ayuntamientos que habían acertado siempre el vencedor de las generales. La Cañada de Verich ha caído por un empate y Jaca resiste por ahora por un voto de diferencia El pueblo de
+- seccion: general
+  medio: elDiario.es
+  titulo: '🎙 PODCAST | La ''Misión España'' de PP y Vox: claves y sorpresas del resultado electoral'
+  url: https://www.eldiario.es/un-tema-al-dia/podcast-mision-espana-pp-vox-claves-sorpresas-resultado-electoral_132_13704199.html
+  resumen: Es el nuevo retrato de un país que cierra el libro de la Historia, que decreta el fin de una era en la izquierda. Es el precio del desgaste, o de la división, o simplemente el reventón de un muro de resistencia… construido con demasiadas piezas CAPÍTULO EXTRA - Entrevistadores y entrevistados, con J
 - seccion: general
   medio: elDiario.es
   titulo: Los barrios acomodados de Barcelona aúpan al PP hasta un inédito segundo puesto en la capital catalana
@@ -857,99 +867,94 @@ titulares:
   resumen: La candidatura de Feijóo y Albiol se impone en las zonas más acomodadas de Sant Gervasi y Les Corts y logra penetrar como primera fuerza en diversas secciones censales del Eixample Mapa - ¿Qué votaron tus vecinos el 29N? Los resultados de las elecciones generales de 2026, calle a calle Los barrios m
 - seccion: general
   medio: elDiario.es
-  titulo: El PSC gana pero las derechas consiguen saltar el muro catalán que les impidió gobernar en 2023
-  url: https://www.eldiario.es/catalunya/psc-gana-derechas-saltar-muro-catalan-les-impidio-gobernar-2023_129_13703849.html
-  resumen: 'Los socialistas logran ser primera fuerza pero pierden fuerza mientras que el avance de PP y Vox refuerza la victoria de las derechas en la comunidad que, junto a Euskadi, hasta ahora más se les resistía España cambia de ciclo: Feijóo gana y podrá ser presidente con Vox En el mapa de estas eleccione'
+  titulo: ¿Acertaron las encuestas este 29N? Clavaron al Frente Amplio, inflaron a Vox y vieron la subida final del PSOE
+  url: https://www.eldiario.es/politica/acertaron-encuestas-29n-clavaron-frente-amplio-inflaron-vox-vieron-subida-final-psoe_1_13704859.html
+  resumen: Los sondeos han mejorado, y mucho, las previsiones en esta campaña electoral. Sigue resultándoles difícil calcular las opciones electorales de Vox aunque se han acercado más a los resultados definitivos de PP y PSOE pese al incremento récord de la participación, la más alta desde 1982 Mapa - ¿Qué vo
 - seccion: general
   medio: elDiario.es
-  titulo: Sin discusión
-  url: https://www.eldiario.es/opinion/zona-critica/discusion_129_13704000.html
-  resumen: La impecable comparecencia de Sánchez asumiendo su derrota sin excusas es el principio del fin del antisanchismo, por paradójico que parezca. El Pedro Sánchez hijo de... no va a durar toda la vida. La victoria del Partido Popular y Vox no tiene discusión. La mayoría absoluta resulta incontestable, A
-- seccion: general
-  medio: elDiario.es
-  titulo: Las apariencias engañan
-  url: https://www.eldiario.es/andalucia/desdeelsur/apariencias-enganan_132_13704462.html
-  resumen: El PSOE no ha perdido demasiado pero ha sido víctima de su propia estrategia de no dejar nada a su izquierda que le moleste Las apariencias engañan y las estadísticas son para romperlas, así suenan esas frases a las que todos solemos recurrir en tiempos de zozobra y de falta de realismo. Por la maña
-- seccion: general
-  medio: elDiario.es
-  titulo: CEOE da por hecho un gobierno de Feijóo "junto a Vox" y espera recuperar "el prestigio de nuestras instituciones"
-  url: https://www.eldiario.es/economia/ceoe-da-hecho-gobierno-feijoo-vox-espera-recuperar-prestigio-instituciones_1_13704844.html
-  resumen: 'La gran patronal felicita al líder del PP, tiende la mano al próximo gobierno para trabajar con "diálogo" y generar "un clima de confianza, estabilidad y moderación" CCOO, tras la victoria de las derechas en las elecciones: “Nos tendrán enfrente, ni un paso atrás” UGT felicita a Feijóo y ofrece “ple'
+  titulo: La dimisión de Pedro Sánchez en perspectiva histórica
+  url: https://www.eldiario.es/contracorriente/dimision-pedro-sanchez-perspectiva-historica_132_13705588.html
+  resumen: Estas elecciones son unas elecciones de cambio de ciclo o de cambio de época porque la derecha española, con una presencia muy decisiva de la extrema derecha de Vox, ha conseguido imponerse a toda la izquierda y al nacionalismo catalán y vasco, cuya ejecutoria había sido decisiva en la configuración
 - seccion: general
   medio: OKDiario
-  titulo: 'Disney fracasa con ‘Hechizo: Bienvenidos a Hexe’: recauda 57 millones y asevera la crisis del estudio con el contenido original'
-  url: https://okdiario.com/cool/television/disney-fracasa-hechizo-bienvenidos-hexe-recauda-57-millones-asevera-crisis-del-estudio-contenido-original-21306091
-  resumen: 'A través de Pixar con Toy Story 5, con El diablo viste de Prada 2, y seguramente con el inminente estreno de Vengadores: Doomsday, Disney será otro año más uno de los estudios más exitosos de la taquilla mundial. Pero todas estas producciones pertenecen a propiedades intelectuales ya consolidadas qu'
+  titulo: Detenido en Colombia el conductor que mató a un médico en el 2021 durante un pique a más de 170 km/h en la M-30
+  url: https://okdiario.com/sucesos/detenido-colombia-conductor-que-mato-medico-2021-durante-pique-mas-170-km-h-m-30-21309503
+  resumen: La Policía ha detenido en Colombia a uno de los dos acusados que mataron a un joven médico en la M-30 de Madrid durante un pique a más de 170 km/h en el año 2021. El arrestado huyó de España y ha sido detenido por la Policía colombiana en la localidad de Pereira, donde se … Continuar leyendo "Deteni
 - seccion: general
   medio: OKDiario
-  titulo: 'El Congreso tendrá dos diputados que son campeones olímpicos: Ángela Pumariega del PP y Cristian Toro de Vox'
-  url: https://okdiario.com/deportes/congreso-tendra-dos-diputados-que-son-campeones-olimpicos-angela-pumariega-del-pp-cristian-toro-vox-21307025
-  resumen: El deporte olímpico español estará en el Congreso de los Diputados. Después de conocerse los resultados electorales del 29-N, la regatista Ángela Pumariega, medalla de oro en la clase Elliott 6 m en los Juegos Olímpicos de Londres 2012, y el palista Cristian Toro, campeón olímpico en Río 2016, en la
+  titulo: 'TVE reformula la programación del ‘prime time’ con estrenos tras la derrota de Sánchez: lo nuevo de Grison, memoria histórica y bebés robados'
+  url: https://okdiario.com/cool/television/tve-reformula-programacion-del-prime-time-estrenos-derrota-sanchez-lo-nuevo-grison-memoria-historica-bebes-robados-21309326
+  resumen: Apenas veinticuatro horas después de que las urnas hayan cerrado la etapa de Pedro Sánchez en La Moncloa, TVE ha activado una profunda reestructuración de su horario de máxima audiencia. Con el inicio de diciembre, la cadena pública abandona la parrilla volcada en la campaña electoral para desplegar
 - seccion: general
   medio: OKDiario
-  titulo: 'Bertrand Ndongo, desatado, abre una botella de champán en Ferraz tras la caída de Sánchez: «Uno de los días más felices de mi vida»'
-  url: https://okdiario.com/espana/bertrand-ndongo-desatado-abre-botella-champan-ferraz-caida-sanchez-uno-dias-mas-felices-vida-21306474
-  resumen: 'Bertrand Ndongo enloqueció en la noche de ayer tras la derrota de Pedro Sánchez en las elecciones del 29 de noviembre. El comunicador acudió a la sede del PSOE, en la calle Ferraz de Madrid, y abrió una botella de champán entre los socialistas que se encontraban en el lugar: «Uno de los días más … C'
-- seccion: general
-  medio: OKDiario
-  titulo: 'Resultados elecciones generales 29N, en directo: dimisión de Pedro Sánchez, reacciones y última hora de los escaños del PP, PSOE, Vox y Frente Amplio hoy'
+  titulo: 'Dimite Pedro Sánchez y resultados elecciones generales 29N, en directo: comicios, voto por correo, CERA, reacciones y última hora del PP, PSOE, Vox y Frente Amplio hoy'
   url: https://okdiario.com/espana/resultado-elecciones-generales-2026-directo-ganadores-pactos-escanos-del-pp-psoe-vox-frente-amplio-ultimas-noticias-hoy-vivo-online-21305365
   resumen: Este lunes 30 de noviembre es el primer día del cambio en España tras los resultados de anoche en las elecciones con la mayor participación de la democracia en este país. Los españoles se pronunciaron en las urnas de forma incontestable en contra del sanchismo y a favor de la regeneración a todos lo
 - seccion: general
   medio: OKDiario
-  titulo: Sánchez dimite tras el batacazo del PSOE
-  url: https://okdiario.com/espana/sanchez-dimite-descalabro-electoral-21307068
-  resumen: El presidente del Gobierno en funciones, Pedro Sánchez, dimite como líder del PSOE tras la Ejecutiva de este lunes en Ferraz y después del batacazo electoral de este domingo. Así lo ha comunicado a la cúpula de su partido en la reunión en la que se han analizado los resultados de este 29 de noviembr
+  titulo: 'Los cocineros coinciden: «Para hacer el mejor postre de la Navidad 2026 sólo necesitas mezclar estos ingredientes»'
+  url: https://okdiario.com/recetas/cocineros-coinciden-hacer-mejor-postre-navidad-2026-solo-necesitas-mezclar-estos-ingredientes-21309489
+  resumen: Para muchos, la Navidad es sinónimo de estrés, nervios y una larga lista de tareas pendientes. Entre las compras, las celebraciones y la preparación de los menús, sorprender a los invitados puede convertirse en un quebradero de cabeza, especialmente cuando falta tiempo para organizarlo todo. Sin emb
 - seccion: general
   medio: OKDiario
-  titulo: 'El motivo por el que Fernando Fernán Gómez abandonó sus estudios: «No tenía temperamento heroico y me resultaba más fácil lo del teatro»'
-  url: https://okdiario.com/curiosidades/motivo-que-fernando-fernan-gomez-abandono-sus-estudios-no-tenia-temperamento-heroico-resultaba-mas-facil-lo-del-teatro-21304918
-  resumen: Fernando Fernán Gómez fue mucho más que uno de los actores más reconocidos del cine español. También destacó como dramaturgo, escritor, director y guionista, aunque su camino hacia el mundo artístico comenzó mucho antes de alcanzar la fama. Nacido en Lima en 1921, pasó prácticamente toda su infancia
+  titulo: 'La televisión internacional sentencia la salida de Pedro Sánchez de La Moncloa: «Deja un país profundamente polarizado»'
+  url: https://okdiario.com/cool/television/television-internacional-sentencia-salida-pedro-sanchez-moncloa-deja-pais-profundamente-polarizado-21307773
+  resumen: Las elecciones generales del 29 de noviembre de 2026 no sólo han reconfigurado el Congreso de los Diputados, sino que han acaparado los informativos de las principales cadenas de televisión internacionales. La fuerza de la derecha, el desgaste del PSOE de Pedro Sánchez -que ha dimitido este lunes- y
 - seccion: general
   medio: OKDiario
-  titulo: Loli Dominguez, cocinera, para hacer un buen flan casero cremoso se necesita «leche condensada porque le aporta sabor y dulzor»
-  url: https://okdiario.com/recetas/loli-dominguez-cocinera-hacer-buen-flan-casero-cremoso-necesita-leche-condensada-porque-aporta-sabor-dulzor-21302273
-  resumen: La cocinera Loli Domínguez conoce bien los secretos de uno de los postres más tradicionales de nuestra gastronomía y comparte algunas recomendaciones para conseguir un flan casero delicioso. Entre los ingredientes que considera esenciales destaca la leche condensada, ya que, según explica, «le aport
+  titulo: 'Psicólogos coinciden: las personas que tienen la casa desordenada suelen no tener ninguna rutina y evitan la responsabilidad'
+  url: https://okdiario.com/actualidad/psicologos-coinciden-personas-que-tienen-casa-desordenada-suelen-no-tener-ninguna-rutina-evitan-responsabilidad-21278440
+  resumen: ¿Por qué algunas personas aparentan ser muy organizadas pero tienen la casa hecha un auténtico desastre? Aunque este comportamiento puede parecer una simple cuestión de dejadez, los psicólogos consideran que también puede estar relacionado con aspectos de la personalidad y la forma de afrontar las r
 - seccion: general
   medio: OKDiario
-  titulo: 'Hallazgo excepcional: los arqueólogos encuentran en Macedonia del Norte una piscina romana de mármol de 11 m2 enterrada 7 metros bajo tierra'
-  url: https://okdiario.com/historia/hallazgo-excepcional-arqueologos-encuentran-macedonia-del-norte-piscina-romana-marmol-11-m2-enterrada-7-metros-bajo-tierra-21274524
-  resumen: Un equipo de arqueólogos encontró en Macedonia del Norte una piscina romana revestida con más de ocho tipos de mármol. La estructura mide más de 4,5 metros de largo por 2,5 de ancho, lo que equivale a una superficie de algo más de 11 metros cuadrados. Además, tiene una profundidad que supera el metr
+  titulo: Cae una trama de narcos colombianos que traía inmigrantes para esclavizarlos en plantaciones de marihuana de Murcia
+  url: https://okdiario.com/sucesos/cae-trama-narcos-colombianos-que-traia-inmigrantes-esclavizarlos-plantaciones-marihuana-murcia-21308891
+  resumen: La Policía Nacional ha liberado a 19 inmigrantes ilegales colombianos traídos desde su país para emplearlos como mano de obra esclava en plantaciones de marihuana de Murcia. Los tenían encerrados en turnos de 15 días consecutivos, sin cobrar, y bajo la exigencia de una deuda de 3.000 euros. Los agen
 - seccion: general
   medio: OKDiario
-  titulo: 'Las joyas de Eva Cárdenas el día de la victoria de Alberto Núñez Feijóo: anillos verdes, estrellas y sello español'
-  url: https://okdiario.com/cool/moda/joyas-eva-cardenas-dia-victoria-alberto-nunez-feijoo-anillos-verdes-estrellas-sello-espanol-21306793
-  resumen: En la mañana del 29 de noviembre, Eva Cárdenas acompañó a Alberto Núñez Feijóo a votar en el colegio Ramiro de Maeztu, en Madrid. Horas después, con el resultado ya conocido, el líder del PP le dedicaría unas palabras desde el balcón de Génova. En las imágenes de aquella mañana, el detalle de moda e
+  titulo: La Audiencia Nacional condena a 16 años de cárcel al primogénito de Jordi Pujol por cinco delitos fiscales
+  url: https://okdiario.com/espana/audiencia-nacional-condena-16-anos-carcel-primogenito-jordi-pujol-cinco-delitos-fiscales-21309371
+  resumen: La Audiencia Nacional (AN) ha condenado a 16 años de cárcel a Jordi Pujol Ferrasola, el primogénito del ex presidente autonómico catalán Jordi Pujol, por cinco delitos fiscales entre 2007 y 2012. Por haber cobrado facturas por servicios ficticios que eran declarados a Hacienda en el Impuesto de Soci
 - seccion: general
   medio: OKDiario
-  titulo: ¿Hasta cuándo seguirá Pedro Sánchez como presidente en funciones? La fecha en la que abandonará La Moncloa y entra el nuevo Gobierno
-  url: https://okdiario.com/espana/hasta-cuando-seguira-pedro-sanchez-como-presidente-funciones-fecha-que-abandonara-moncloa-entra-nuevo-gobierno-21306385
-  resumen: El resultado de las elecciones generales del 29 de noviembre ha dejado al PSOE de Pedro Sánchez sin opciones de mantener el Gobierno frente a la mayoría parlamentaria que reúnen PP y Vox. Los populares han obtenido 132 diputados y la formación de Santiago Abascal, 52, lo que sitúa a ambos partidos c
+  titulo: Andalucía ya no cree en palabras, sino en hechos
+  url: https://okdiario.com/opinion/andalucia-ya-no-cree-palabras-sino-hechos-21308278
+  resumen: Hay imperios que caen cuando sus dirigentes todavía creen que son invencibles. Durante casi cuatro décadas, el PSOE gobernó Andalucía convencido de que esta comunidad era su gran reserva electoral, el territorio al que siempre podía regresar para compensar sus derrotas en otros lugares de España. Pe
 - seccion: general
   medio: OKDiario
-  titulo: 'Pepe Reina celebra el triunfo de PP y Vox en las elecciones: «Que España vuelva a ser España»'
-  url: https://okdiario.com/deportes/pepe-reina-celebra-triunfo-pp-vox-elecciones-que-espana-vuelva-ser-espana-21306478
-  resumen: 'Pepe Reina ha querido mostrar su opinión después de conocer los resultados de las elecciones generales. El PP y Vox lograron una holgada victoria con 186 escaños. Varias personalidades del deporte han reaccionado en sus redes sociales y el campeón del mundo de 2010 no iba a ser menos. El guardameta '
+  titulo: Sánchez no informó a Page de su dimisión como líder del PSOE y algunos barones se enteraron por la prensa
+  url: https://okdiario.com/espana/sanchez-no-informo-page-dimision-como-lider-del-psoe-algunos-barones-enteraron-prensa-21308751
+  resumen: El presidente del Gobierno, Pedro Sánchez, no ha informado al barón crítico socialista y presidente de Castilla-La Mancha, Emiliano García-Page, de su dimisión como líder del PSOE. Tanto es así que algunos barones del partido, incluido el propio político castellanomanchego, se enteraron de la decisi
 - seccion: general
   medio: OKDiario
-  titulo: 'La foto que retrata al pitoniso Iván Redondo: pronosticó 109 escaños para el PP y 133 para el PSOE'
-  url: https://okdiario.com/espana/foto-que-retrata-pitoniso-ivan-redondo-pronostico-109-escanos-pp-133-psoe-21306493
-  resumen: Iván Redondo, consultor político y director del Gabinete de la Presidencia del Gobierno de Pedro Sánchez entre 2018 y 2021, se ha pasado la campaña electoral vaticinando una potencial victoria del PSOE con datos sólo a la altura de los previstos por el CIS de Tezanos. Una vez confirmada, el 29-N, la
+  titulo: Una empresa de aguas tendió en 1882 una línea telefónica de 68,6 kilómetros entre la presa de El Villar, en el río Lozoya, y un depósito ya dentro de Madrid
+  url: https://okdiario.com/techy/linea-telefonica-1882-canal-isabel-ii-presa-villar-campo-guardias-madrid-21305533
+  resumen: En 1882 quedó terminada en España una línea telefónica de 68,6 kilómetros. La tendió una empresa de aguas. La línea unía dos puntos muy concretos del abastecimiento de Madrid. En un extremo, la presa de El Villar, sobre el río Lozoya. En el otro, el depósito del Campo de Guardias, ya dentro de la ci
 - seccion: general
   medio: OKDiario
-  titulo: 'Feliciano López se suma a la celebración por el cambio político en España: «Enhorabuena Feijóo»'
-  url: https://okdiario.com/deportes/feliciano-lopez-suma-celebracion-cambio-politico-espana-enhorabuena-feijoo-21306518
-  resumen: Feliciano López, uno de los tenistas más relevantes que ha habido en España en los últimos años, ha celebrado los resultados de las elecciones de este domingo. Uniendo esos resultados a la final de la Copa Davis, que Italia ganó a España también este domingo, López ha felicitado tanto a los italiano
+  titulo: 'La lección que dejó el filósofo Francesc Torralba: «Un hijo puede ser un motivo infinito de felicidad, pero también un motivo infinito de sufrimiento»'
+  url: https://okdiario.com/curiosidades/leccion-que-dejo-filosofo-francesc-torralba-hijo-puede-ser-motivo-infinito-felicidad-pero-tambien-motivo-infinito-sufrimiento-20442490
+  resumen: Tener hijos puede traer la mayor de las alegrías y también el mayor de los pesares. Así lo plantea el filósofo Francesc Torralba, que en una conversación reciente reflexionó sobre las dudas que genera hoy la decisión de ser padre o madre. «Un hijo puede ser un motivo infinito de felicidad, pero tamb
 - seccion: general
   medio: OKDiario
-  titulo: 'La patente ponía el récord del ferrocarril en 193 kilómetros por hora y apuntaba a 250: así era el sistema de rodadura elevada que Alejandro de Goicoechea firmó en febrero de 1936'
-  url: https://okdiario.com/techy/patente-141056-1936-rodadura-elevada-goicoechea-oepm-cajas-ruedas-goma-carriles-elevados-21305421
-  resumen: 'La memoria enumera primero lo que persigue la técnica de los transportes modernos: grandes velocidades, máxima seguridad, comodidad y economía. Después ordena los métodos terrestres de locomoción en cinco peldaños. El quinto y último dice así: «Caminos estratosféricos: Todavia impracticables». Es el'
+  titulo: ¿Quién gobierna en Italia, Alemania, Portugal y Francia en 2026? Los presidentes y primeros ministros de los países vecinos
+  url: https://okdiario.com/internacional/quien-gobierna-italia-alemania-portugal-francia-2026-presidentes-primeros-ministros-paises-vecinos-21307146
+  resumen: Las elecciones generales del 29-N han cambiado radicalmente el rumbo político en España. Tras una victoria holgada del bloque de la derecha, que suma 186 diputados, Pedro Sánchez ha decidido dimitir como líder del PSOE. Un Sánchez que es ya ex presidente y que acaba su mandato de una forma que no im
 - seccion: general
   medio: OKDiario
-  titulo: 'Los expertos en alimentación advierten en Navidad: «Jamás descongeles el pulpo con agua caliente, puede afectar a su textura y sabor»'
-  url: https://okdiario.com/curiosidades/expertos-alimentacion-advierten-navidad-jamas-descongeles-pulpo-agua-caliente-puede-afectar-textura-sabor-21267423
-  resumen: En la cena de Navidad, el pulpo es uno de los platos que se repiten en muchas casas y suele estar congelado desde días antes. Pero, cuando llega el día y aprietan las prisas, hay quien lo mete en agua caliente. Sin embargo, aunque falten pocas horas para la cena, lo ideal no es ponerlo … Continuar l
+  titulo: 'Saint-Exupéry lanza una reflexión en el ‘El Principito’ sobre el amor: «Al primer amor se le quiere más, al resto se le quiere mejor»'
+  url: https://okdiario.com/curiosidades/saint-exupery-lanza-reflexion-principito-sobre-amor-primer-amor-quiere-mas-resto-quiere-mejor-18800588
+  resumen: Hay frases que detienen el ritmo ajetreado de nuestra vida. Que obligan a releer. Que uno guarda en algún rincón de la memoria sin saber muy bien por qué. «Al primer amor se le quiere más, al resto se le quiere mejor» es una de ellas. Circula desde hace años por internet atribuida a El … Continuar l
+- seccion: general
+  medio: OKDiario
+  titulo: 'El Xokas se mofa de Podemos tras su fracaso en las elecciones: “Tengo más viewers que votantes Irene Montero”'
+  url: https://okdiario.com/espana/xokas-mofa-podemos-fracaso-elecciones-tengo-mas-viewers-que-votantes-irene-montero-21306723
+  resumen: El streamer y creador de contenido, ElXokas, se ha reído públicamente de Irene Montero en el directo que hizo este domingo reaccionando a las votaciones de las Elecciones Generales 29-N. En un momento del stream se enteró de que tenía más espectadores en directo que votos Podemos. «Tengo más viewers
+- seccion: general
+  medio: La Vanguardia
+  titulo: Sánchez dimite como secretario general del PSOE tras la derrota electoral
+  url: https://www.lavanguardia.com/politica/20261130/11696893/sanchez-dimite-deja-psoe-manos-gestora-convocara-congreso-mayo.html
+  resumen: El presidente del Gobierno anuncia ante la ejecutiva de Ferraz su dimisión como secretario general del partido y tampoco recogerá su acta de diputado en el Congreso
 - seccion: general
   medio: La Vanguardia
   titulo: La amplia mayoría de PP y Vox impulsa a Feijóo a la presidencia
@@ -957,19 +962,14 @@ titulares:
   resumen: Clara victoria del bloque PP-Vox, gracias a los 52 escaños del partido de Abascal
 - seccion: general
   medio: La Vanguardia
-  titulo: Feijóo logra la victoria y podrá gobernar en su segundo intento
-  url: https://www.lavanguardia.com/politica/20261130/11696486/feijoo-logra-victoria-millon-votos-mas-podra-gobernar-segundo-intento.html
-  resumen: El líder del PP felicita a Abascal y promete “gobernar para todos” tras conseguir un millón de votos más en las elecciones
+  titulo: El PP da por hecho que en enero habrá gobierno de Feijóo “sin duda”
+  url: https://www.lavanguardia.com/politica/20261130/11696899/pp-da-hecho-enero-habra-gobierno-duda.html
+  resumen: 'Ester Muñoz rechaza que el líder de los populares vaya a aplicar un “rodillo” tras la mayoría absoluta junto a Vox y recuerda su etapa en Galicia: “No fue una persona que hacía cosas radicales”'
 - seccion: general
   medio: La Vanguardia
-  titulo: La fiesta del fin del sanchismo
-  url: https://www.lavanguardia.com/politica/20261130/11696462/fiesta-sanchismo.html
-  resumen: ''
-- seccion: general
-  medio: La Vanguardia
-  titulo: El PP arrasa en el Senado de la mano de Vox pero sin aplastar a la izquierda
-  url: https://www.lavanguardia.com/politica/20261130/11696492/pp-arrasa-senado-mano-vox-aplastar-izquierda.html
-  resumen: Los de Feijóo no alcanzaban anoche su objetivo de los tres quintos de la Cámara
+  titulo: Feijóo celebra el triuno con Aznar, Rajoy y la bufanda fetiche del “cambio”
+  url: https://www.lavanguardia.com/politica/20261130/11697146/feijoo-celebra-triuno-aznar-rajoy-bufanda-fetiche-cambio.html
+  resumen: Los expresidentes del PP estarán este martes en la reunión de la junta directiva nacional invitados por Feijóo
 - seccion: general
   medio: La Vanguardia
   titulo: España gira a la derecha
@@ -977,24 +977,39 @@ titulares:
   resumen: El mensaje de Feijóo de que gobernará para todos es un buen inicio
 - seccion: general
   medio: La Vanguardia
+  titulo: Sánchez desaparece
+  url: https://www.lavanguardia.com/politica/20261130/11697170/sanchez-desaparece.html
+  resumen: La dimisión del secretario general del PSOE da una mayor profundidad al resultado electoral
+- seccion: general
+  medio: La Vanguardia
+  titulo: El segundo adiós de Pedro Sánchez... diez años después
+  url: https://www.lavanguardia.com/politica/20261130/11697148/segundo-adios-pedro-sanchez-diez-anos.html
+  resumen: El hasta ahora líder del PSOE pone fin por sorpresa a una acelerada trayectoria política, siempre contra corriente, tras la derrota electoral del 29-N frente al PP y la ultraderecha de Vox
+- seccion: general
+  medio: La Vanguardia
   titulo: Un mapa (casi) todo azul
   url: https://www.lavanguardia.com/politica/20261130/11696459/mapa-azul.html
   resumen: ''
 - seccion: general
   medio: La Vanguardia
-  titulo: 'Sánchez transmite ánimo al PSOE: “Este final será un nuevo principio”'
-  url: https://www.lavanguardia.com/politica/20261130/11696475/sanchez-transmite-animo-psoe-derrota-electoral-final-sera-nuevo-principio.html
-  resumen: La caída del presidente del Gobierno en las urnas abre la incógnita sobre su relevo en el liderazgo del partido
+  titulo: Feijóo pide “pasar página” ante la dimisión de Sánchez y Abascal, “un juicio justo”
+  url: https://www.lavanguardia.com/politica/20261130/11696963/feijoo-pide-respeto-dimision-sanchez-espana-pasa-pagina.html
+  resumen: “Ahora solo hay que pensar en el pasado para no repetirlo. Se acabaron los muros”, dice el presidente del PP en un mensaje en redes sociales
 - seccion: general
   medio: La Vanguardia
-  titulo: Melodrama y fin de ciclo en Ferraz
-  url: https://www.lavanguardia.com/politica/20261130/11696461/melodrama-ciclo-ferraz.html
+  titulo: Catalunya pierde el poder
+  url: https://www.lavanguardia.com/opinion/20261129/11696442/catalunya-pierde.html
   resumen: ''
 - seccion: general
   medio: La Vanguardia
-  titulo: El PSOE descarrila
-  url: https://www.lavanguardia.com/politica/20261130/11696469/psoe-descarrila.html
-  resumen: ''
+  titulo: ERC seguirá “ayudando” al Govern de Illa pero descarta un Executiu de concentración
+  url: https://www.lavanguardia.com/politica/20261130/11697121/erc-seguira-ayudando-gobernabilidad-catalunya-descarta-executiu-concentracion.html
+  resumen: Junqueras afirma que “la hora es grave”, que es el momento de “defender Catalunya” y que “no conviene estresar al país con una convocatoria electoral anticipada”
+- seccion: general
+  medio: La Vanguardia
+  titulo: Esta vez Catalunya no rescató a Sánchez
+  url: https://www.lavanguardia.com/politica/20261130/11696488/vez-catalunya-rescato-sanchez.html
+  resumen: Los malos resultados del PSC respecto al 2023 no logran impulsar al PSOE
 - seccion: general
   medio: La Vanguardia
   titulo: 10 escaños y un penalti
@@ -1002,26 +1017,11 @@ titulares:
   resumen: ''
 - seccion: general
   medio: La Vanguardia
-  titulo: Vox es determinante en la gobernabilidad de España y marca a Feijóo
-  url: https://www.lavanguardia.com/politica/20261130/11696454/vox-logra-determinante-gobernabilidad-espana-marcar-feijoo.html
-  resumen: Abascal señala el mandato “inequívoco” de la ciudanía por el cambio y subraya que es gracias al crecimiento de Vox
-- seccion: general
-  medio: La Vanguardia
-  titulo: Esta noche no se le atraganta a “Santi”
-  url: https://www.lavanguardia.com/politica/20261130/11696463/noche-le-atraganta-santi.html
-  resumen: ''
-- seccion: general
-  medio: La Vanguardia
-  titulo: El Frente Amplio se hunde y pierde dos tercios de su representación
-  url: https://www.lavanguardia.com/politica/20261130/11696465/frente-amplio-hunde-elecciones-colau-pierde-dos-tercios-representacion.html
-  resumen: El desempeño de Colau en el debate no basta para frenar un descalabro anunciado
+  titulo: Colau pide un nuevo liderazgo compartido en la izquierda
+  url: https://www.lavanguardia.com/politica/20261130/11696959/frente-amplio-reclama-nuevo-liderazgo-compartido-izquierda-batacazo.html
+  resumen: Colau reprocha al PSOE su estrategia de voto útil y Delgado evita los ajustes de cuentas en caliente
 - seccion: general
   medio: La Vanguardia
   titulo: El trap electoral de ‘Adalargacara’
   url: https://www.lavanguardia.com/politica/20261130/11696470/trap-electoral-adalargacara.html
   resumen: ''
-- seccion: general
-  medio: La Vanguardia
-  titulo: Esta vez Catalunya no rescató a Sánchez
-  url: https://www.lavanguardia.com/politica/20261130/11696488/vez-catalunya-rescato-sanchez.html
-  resumen: Los malos resultados del PSC respecto al 2023 no logran impulsar al PSOE
