@@ -28,11 +28,7 @@ fuentes:
   titulo: 'El sondeo de RTVE deja todo en el aire: la suma PP-Vox se quedaría por debajo de la mayoría absoluta en su horquilla más baja'
   url: https://www.eldiario.es/politica/sondeo-rtve-deja-aire-suma-pp-vox-quedaria-debajo-mayoria-absoluta-horquilla-baja_1_13702188.html
 imagenes:
-- buscar:
-  - Alberto Núñez Feijóo
-  - Feijóo
-  alt: Alberto Núñez Feijóo, líder del Partido Popular
-  pie: Imagen de archivo de Alberto Núñez Feijóo.
+- url: https://img.rtve.es/n/2454429/
 ---
 
 El estudio ofrece horquillas, no cifras cerradas, y de ellas depende que la derecha llegue o no a la mayoría. Para el PP sitúa entre 129 y 134 escaños en una de las versiones publicadas, y entre 131 y 136 en otra. Vox obtendría entre 44 y 48. Con esos rangos, la suma de ambos partidos iría de 173 a 184 escaños, según la lectura que se haga de las horquillas, y el sondeo deja abierta la posibilidad de que en el extremo inferior no alcance los 176.
