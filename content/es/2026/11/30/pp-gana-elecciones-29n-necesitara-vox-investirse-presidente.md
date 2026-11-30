@@ -28,7 +28,6 @@ fuentes:
 lugar: Madrid
 imagenes:
 - url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZURy-YHHhyla0zfaKvNnnz7EF5jb2NQpuQMCmGz9EONx826wzFt26u3RJ&s=10
-- url: https://www.ecoavant.com/uploads/s1/27/51/02/resultados-de-las-elecciones-generales-del-23-de-julio-de-2023-1.webp
 - url: https://newtimes.news/img/n/607d0c892d0fd906-1200.jpg
 ---
 
