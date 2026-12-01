@@ -10,11 +10,9 @@ etiquetas:
 - golf
 - Hero World Challenge
 imagen:
-  buscar:
-  - Tiger Woods portrait
-  - Tiger Woods golf
   alt: Tiger Woods durante una partida de golf
   pie: Imagen de archivo de Tiger Woods.
+  url: https://imagenes2.eltiempo.com/files/image_1200_535/files/fp/uploads/2026/03/31/69cc665fec4d7.r_d.1506-745-4000.jpeg
 fuentes:
 - medio: El País
   titulo: 'La última resurrección de Tiger Woods: “Todavía siento el fuego”'
