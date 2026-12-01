@@ -1,2 +1,21 @@
-fecha: 2026-11-30
-temas: []
+fecha: 2026-12-01
+temas:
+  - seccion: tecnologia
+    tema: "NVIDIA RTX Spark llega a mini PC de hasta 128 GB de memoria, pensados para editar vídeo, 3D e IA en local; Xataka lo ha probado en el MSI EdgeMesa N1X."
+    interes: "Quien busca un equipo para IA en local quiere saber qué es y cuánto cuesta; el precio no aparece en los titulares comprobados, así que debe confirmarse en las fuentes."
+    formato: "producto"
+    fuentes:
+      - medio: HardZone
+        titulo: "NVIDIA RTX Spark en un mini PC: hasta 128 GB para editar vídeo, 3D e IA en algo del tamaño de un libro"
+        url: https://hardzone.es/noticias/inteligencia-artificial/editar-video-trabajar-3d-generar-contenido-ia-nvidia-rtx-spark/
+      - medio: Xataka
+        titulo: "He vivido en el futuro de la IA para todos gracias al MSI EdgeMesa con la RTX Spark de Nvidia y 128 GB de memoria"
+        url: https://www.xataka.com/analisis/msi-edgemesa-n1x-nvidia-rtx-spark-analisis-caracteristicas-precio-especificaciones
+  - seccion: sociedad
+    tema: "España registra un saldo migratorio positivo de 612.770 personas en 2025, el cuarto mayor de la última década, pero a la baja."
+    interes: "Es un dato de alcance general que explica cuánta población llega y se queda en España; el texto debe aclarar qué significa el saldo migratorio (llegadas menos salidas)."
+    formato: "noticia"
+    fuentes:
+      - medio: Europa Press
+        titulo: "España registra un saldo migratorio positivo de 612.770 de personas en 2025, el cuarto mayor en 10 años pero a la baja"
+        url: https://www.europapress.es/epsocial/migracion/noticia-espana-registra-saldo-migratorio-positivo-612770-personas-2025-cuarto-mayor-10-anos-baja-20261130115430.html
