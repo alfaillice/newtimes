@@ -11,11 +11,9 @@ etiquetas:
 - ECA
 - franquicias
 imagen:
-  buscar:
-  - EuroLeague basketball game
-  - basketball game Europe
   alt: Partido de baloncesto en un pabellón europeo
   pie: Imagen de archivo de un partido de baloncesto de la Euroliga.
+  url: https://imagenes.elpais.com/resizer/v2/Z7SR6T2KRFLPBEXCVBXOUTZLFY.jpg?auth=4e91e7c8c9547f0519b56fbc1941c43cadba745a75744d4b382604453d3fa492
 fuentes:
 - medio: Europa Press
   titulo: La Euroliga desvela que habrá 24 equipos repartidos en dos conferencias a partir de la temporada 2027-28
