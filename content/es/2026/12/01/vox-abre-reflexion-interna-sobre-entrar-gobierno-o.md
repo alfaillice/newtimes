@@ -26,11 +26,8 @@ fuentes:
   url: https://www.eldiario.es/politica/pp-apunta-gobierno-coalicion-vox-abascal-marca-lineas-rojas-feijoo_1_13706423.html
 lugar: Madrid
 imagenes:
-- buscar:
-  - Congress of Deputies Madrid
-  - Congreso de los Diputados Madrid
-  alt: Fachada del Congreso de los Diputados en Madrid
-  pie: Imagen de archivo del Congreso de los Diputados, en Madrid.
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD7dHWQWAtaRWymcDfnHbv1VOMVrA2V4GaZGFDsVNsSuG6fMlVIH9nflKR
+- url: https://img.rtve.es/v/pp-se-abre-pactar-vox-despues-aragon-extremadura_16932670.png
 ---
 
 Vox no ha decidido todavía si quiere entrar en el Gobierno que encabece Alberto Núñez Feijóo o si prefiere limitarse a acordar con el PP una gran hoja de ruta desde fuera del Ejecutivo. Así lo reconoció el partido tras la reunión de su cúpula política celebrada el lunes en Madrid, a la que asistieron Santiago Abascal, sus números dos y tres, Ignacio Garriga y Montserrat Lluis, y otra decena de miembros de la formación.
