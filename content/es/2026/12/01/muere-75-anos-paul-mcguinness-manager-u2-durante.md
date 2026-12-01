@@ -11,11 +11,9 @@ etiquetas:
 - música
 - fallecimientos
 imagen:
-  buscar:
-  - U2 band live concert
-  - U2 band
   alt: Miembros del grupo U2 durante un concierto
   pie: Imagen de archivo de la banda irlandesa U2.
+  url: https://statics.uniradioinforma.com/2026/11/crop/6b0e0154853b0__940x492.webp
 fuentes:
 - medio: BBC
   titulo: U2 say death of ex-manager Paul McGuinness is 'incalculable loss'
