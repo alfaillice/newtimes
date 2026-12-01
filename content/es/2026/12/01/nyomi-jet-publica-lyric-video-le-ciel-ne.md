@@ -24,7 +24,12 @@ fuentes:
 - medio: Nyomi Jet (canal oficial en YouTube)
   titulo: Vídeos anteriores del canal
   url: https://www.youtube.com/@nyomijet
-imagenes: []
+imagenes:
+- buscar:
+  - dance music crowd concert
+  - nightclub dance floor
+  alt: Público bailando en la pista de un concierto con luces de colores
+  pie: Imagen de archivo de un público bailando en un concierto.
 video: lmYuAKNiXaU
 ---
 
