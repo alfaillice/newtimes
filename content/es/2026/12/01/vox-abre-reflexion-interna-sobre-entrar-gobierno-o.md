@@ -14,7 +14,7 @@ etiquetas:
 imagen:
   alt: Retrato de Santiago Abascal, líder de Vox
   pie: Imagen de archivo de Santiago Abascal, líder de Vox.
-  url: https://img.rtve.es/n/16951242/?w=1600
+  url: https://img.rtve.es/n/1695124
 fuentes:
 - medio: El Mundo
   titulo: 'Vox se emplaza a una "reflexión interna" para definir "cuál es el camino": ¿entrar al gobierno o "acordar una gran hoja de ruta"?'
