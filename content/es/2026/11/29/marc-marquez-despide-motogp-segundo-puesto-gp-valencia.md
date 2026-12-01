@@ -35,6 +35,10 @@ imagenes:
   - Ricardo Tormo circuit
   alt: Vista del trazado del Circuit Ricardo Tormo de Cheste
   pie: Imagen de archivo del Circuit Ricardo Tormo, en Cheste (Valencia), sede del GP de Valencia.
+video:
+  id: SR0vHJPKx-I
+  autor: "MotoGP"
+  titulo: "Última vuelta de Marc Márquez como piloto de MotoGP en Valencia"
 ---
 
 Marc Márquez se despidió de MotoGP este domingo con un segundo puesto en el Gran Premio de Valencia, disputado en el Circuit Ricardo Tormo de Cheste. La victoria fue para Raúl Fernández, del equipo Trackhouse, y Pedro Acosta completó un podio totalmente español. Márquez, de 33 años, había anunciado su retirada el viernes, una semana después de conquistar su octavo título mundial de MotoGP, con el que igualó el récord de Giacomo Agostini.

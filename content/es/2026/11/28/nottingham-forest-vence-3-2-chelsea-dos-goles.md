@@ -32,6 +32,10 @@ imagenes:
   - Chelsea F.C. Stamford Bridge
   alt: Vista del estadio Stamford Bridge de Londres
   pie: Imagen de archivo del estadio Stamford Bridge, sede del Chelsea.
+video:
+  id: jKmUSSkYVYk
+  autor: "Chelsea FC"
+  titulo: "Resumen extendido del Nottingham Forest 3-2 Chelsea"
 ---
 
 El Nottingham Forest derrotó este viernes por 3-2 al Chelsea en el City Ground, en un partido disputado bajo la lluvia y el frío. Igor Jesus adelantó a los locales a los cinco minutos con un disparo de volea, y Morgan Gibbs-White, autor de dos goles, firmó los otros dos tantos del equipo de Oliver Glasner. Emmanuel Emegha, que saltó al césped en la segunda parte, anotó los dos goles visitantes. Es la primera victoria del Forest sobre el Chelsea en este estadio desde 1997 y su segundo triunfo consecutivo como local.

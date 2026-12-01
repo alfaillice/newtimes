@@ -31,6 +31,10 @@ imagenes:
   - Ricardo Tormo circuit Cheste
   alt: Ricardo Tormo circuit, the track where the Valencia Grand Prix is held
   pie: File image of the Ricardo Tormo circuit in Cheste, near Valencia, where the race was held.
+video:
+  id: SR0vHJPKx-I
+  autor: "MotoGP"
+  titulo: "Marc Márquez's final lap as a MotoGP rider"
 ---
 
 Marc Márquez finished second behind Raúl Fernández in the season-ending Valencia Grand Prix on Sunday, in the last race of a MotoGP career he had announced on Friday he would end. The 33-year-old Spaniard, riding for Ducati, pushed for victory for much of the race but was forced to back off in the closing laps because his tyres were failing.

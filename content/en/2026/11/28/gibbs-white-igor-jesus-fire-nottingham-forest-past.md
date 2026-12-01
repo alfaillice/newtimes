@@ -33,6 +33,10 @@ imagenes:
   - Xabi Alonso football manager
   alt: Portrait of Xabi Alonso, the Spanish former footballer who coaches Chelsea
   pie: File image of Xabi Alonso, Chelsea's head coach.
+video:
+  id: jKmUSSkYVYk
+  autor: "Chelsea FC"
+  titulo: "Nottingham Forest 3-2 Chelsea: extended highlights"
 ---
 
 Morgan Gibbs-White scored twice as Nottingham Forest beat Chelsea 3-2 at the City Ground on Friday night in the Premier League, England's top flight. Igor Jesus gave the home side the lead inside the first five minutes with a first-time volley into the top corner, and Emmanuel Emegha twice pulled a goal back for the visitors.
