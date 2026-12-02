@@ -27,6 +27,7 @@ fuentes:
 imagenes:
 - url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCZY5973VzoU1y09s3unb5eb3JMyKRgyx2hn_Ddr4o7NtfE-lFRoXwbcJG
 - url: https://static.eldiario.es/clip/ffb83ceb-2de5-4d0e-9037-8e72d500e74d_16-9-aspect-ratio_default_0_x450y261.jpg
+- url: https://www.elboletin.com/wp-content/uploads/2026/11/pedro-sanchez-ante-podios-y-microfonos-del-psoe-768x512.jpg
 ---
 
 La Unidad Central Operativa (UCO) de la Guardia Civil ha pedido al juez de la Audiencia Nacional Santiago Pedraz que investigue la relación de la trama conocida como caso Leire Díez con el presidente del Gobierno en funciones, Pedro Sánchez. Así consta en un informe de la UCO fechado este miércoles, en el que los agentes sostienen que el presidente adquiere un «papel relevante y de responsabilidad» en su relación con la organización criminal investigada.
