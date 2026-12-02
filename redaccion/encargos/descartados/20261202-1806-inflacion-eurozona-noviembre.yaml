@@ -1,0 +1,12 @@
+seccion: economia
+tema: La inflación de la zona euro baja al 3,7 % en noviembre, su primer retroceso en cinco meses, según Eurostat.
+destacado: false
+fuentes:
+- medio: El País
+  titulo: La inflación en la zona euro baja al 3,7% en noviembre, el primer retroceso en cinco meses
+  url: https://elpais.com/economia/2026-12-01/la-inflacion-en-la-zona-euro-baja-al-37-en-noviembre-el-primer-retroceso-en-cinco-meses.html
+- medio: Eurostat
+  titulo: Euro area annual inflation down to 3.7%
+  url: https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap
+motivo: 'la verificación encontró datos sin sostén: "cuatro décimas menos que en octubre": la cifra es incorrecta. Según las fuentes, la inflación baja del 4,0 % al 3,7 %, es decir, tres décimas (El País también habla de "tres décimas").; "Según el mismo analista, la incertidumbre sobre el golfo Pérsico... sigue presente": la atribución es errónea. En El País, la incertidumbre sobre el golfo Pérsico es una afirmación del propio periodista, no una cita ni una opinión de Bert Colijn.; "atribuye la moderación sobre todo a la bajada de los precios del petróleo": la fuente dice que el descenso "no solo se debió" al petróleo y que la inflación subyac'
+descartado: '2026-12-02T18:10:35+01:00'
