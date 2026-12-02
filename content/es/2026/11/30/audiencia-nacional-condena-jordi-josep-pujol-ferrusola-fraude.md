@@ -12,11 +12,9 @@ etiquetas:
 - Andorra
 - corrupción
 imagen:
-  buscar:
-  - Audiencia Nacional building
-  - Audiencia Nacional Spain
   alt: Edificio de la Audiencia Nacional
   pie: Imagen de archivo de la sede de la Audiencia Nacional.
+  url: https://img.rtve.es/n/17337377
 fuentes:
 - medio: El Mundo
   titulo: La Audiencia ve "sospechas de corrupción" en las cuentas de los Pujol en Andorra pero rechaza la asociación ilícita y solo condena a dos de ellos por fraude fiscal
