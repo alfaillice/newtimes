@@ -25,11 +25,8 @@ fuentes:
   url: https://okdiario.com/espana/policia-nacional-detiene-malaga-hombre-amenazar-muerte-abascal-familia-21324608
 lugar: Málaga
 imagenes:
-- buscar:
-  - Málaga city center
-  - Malaga Spain cityscape
-  alt: Vista del centro urbano de Málaga
-  pie: Imagen de archivo de la ciudad de Málaga.
+- url: https://okdiario.com/img/2026/12/02/composicion-4.jpg
+- url: https://newtimes.news/img/n/db8b2f2bd0ab6141-1200.jpg
 ---
 
 La Policía Nacional detuvo el pasado martes, 1 de diciembre, en Málaga a un hombre de 49 años por presuntas amenazas de muerte al líder de Vox, Santiago Abascal, y a su familia. Según fuentes cercanas al caso, el arrestado está siendo investigado por los delitos de amenazas, promoción o incitación pública al odio, hostilidad y discriminación.
