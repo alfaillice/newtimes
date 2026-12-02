@@ -13,7 +13,7 @@ etiquetas:
 imagen:
   alt: Retrato de Pedro Sánchez, presidente del Gobierno
   pie: Imagen de archivo de Pedro Sánchez, presidente del Gobierno en funciones.
-  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCZY5973VzoU1y09s3unb5eb3JMyKRgyx2hn_Ddr4o7NtfE-lFRoXwbcJG&s=10
+  url: https://static.eldiario.es/clip/ffb83ceb-2de5-4d0e-9037-8e72d500e74d_16-9-aspect-ratio_default_0_x450y261.jpg
 fuentes:
 - medio: El País
   titulo: La UCO pide al juez investigar la “relación” de Pedro Sánchez con la trama del ‘caso Leire Díez’
@@ -25,11 +25,8 @@ fuentes:
   titulo: La UCO pide investigar a Pedro Sánchez por su «papel relevante» en la «organización criminal» de las cloacas del PSOE
   url: https://www.abc.es/espana/uco-responsabilidad-directa-sanchez-cloacas-pide-juez-20261202135248-nt.html
 imagenes:
-- buscar:
-  - Audiencia Nacional Madrid building
-  - Guardia Civil UCO
-  alt: Fachada del edificio de la Audiencia Nacional en Madrid
-  pie: Imagen de archivo de la sede de la Audiencia Nacional, en Madrid.
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCZY5973VzoU1y09s3unb5eb3JMyKRgyx2hn_Ddr4o7NtfE-lFRoXwbcJG
+- url: https://static.eldiario.es/clip/ffb83ceb-2de5-4d0e-9037-8e72d500e74d_16-9-aspect-ratio_default_0_x450y261.jpg
 ---
 
 La Unidad Central Operativa (UCO) de la Guardia Civil ha pedido al juez de la Audiencia Nacional Santiago Pedraz que investigue la relación de la trama conocida como caso Leire Díez con el presidente del Gobierno en funciones, Pedro Sánchez. Así consta en un informe de la UCO fechado este miércoles, en el que los agentes sostienen que el presidente adquiere un «papel relevante y de responsabilidad» en su relación con la organización criminal investigada.
