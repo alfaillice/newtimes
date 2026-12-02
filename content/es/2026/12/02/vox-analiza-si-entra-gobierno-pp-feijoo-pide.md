@@ -12,11 +12,9 @@ etiquetas:
 - Gobierno
 - elecciones generales
 imagen:
-  buscar:
-  - Moncloa Palace Madrid
-  - Palacio de la Moncloa
   alt: Fachada del Palacio de La Moncloa, sede del Gobierno de España, en Madrid
   pie: Imagen de archivo del Palacio de La Moncloa.
+  url: https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/01/6b0eb8c4105de.jpeg
 fuentes:
 - medio: La Vanguardia
   titulo: Vox analizará a fondo los resultados para decidir si entra en el gobierno
