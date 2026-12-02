@@ -11,11 +11,9 @@ etiquetas:
 - Pedro Sánchez
 - cloacas del PSOE
 imagen:
-  buscar:
-  - Pedro Sánchez Spanish prime minister
-  - Pedro Sánchez
   alt: Retrato de Pedro Sánchez, presidente del Gobierno
   pie: Imagen de archivo de Pedro Sánchez, presidente del Gobierno en funciones.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCZY5973VzoU1y09s3unb5eb3JMyKRgyx2hn_Ddr4o7NtfE-lFRoXwbcJG&s=10
 fuentes:
 - medio: El País
   titulo: La UCO pide al juez investigar la “relación” de Pedro Sánchez con la trama del ‘caso Leire Díez’
