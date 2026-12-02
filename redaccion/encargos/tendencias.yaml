@@ -1,21 +1,57 @@
-fecha: 2026-12-01
+fecha: 2026-12-02
 temas:
+  - seccion: economia
+    tema: "La inflación de la zona euro baja al 3,7 % en noviembre, su primer retroceso en cinco meses, según los datos de Eurostat."
+    interes: "Quien tiene hipoteca, compra o sigue los precios quiere saber qué significa la cifra para el BCE y para su bolsillo."
+    formato: "noticia"
+    fuentes:
+      - medio: El País
+        titulo: "La inflación en la zona euro baja al 3,7% en noviembre, el primer retroceso en cinco meses"
+        url: https://elpais.com/economia/2026-12-01/la-inflacion-en-la-zona-euro-baja-al-37-en-noviembre-el-primer-retroceso-en-cinco-meses.html
+      - medio: Eurostat
+        titulo: "Euro area annual inflation down to 3.7%"
+        url: https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap
+  - seccion: sociedad
+    tema: "Varias comunidades trasladan al lunes 7 de diciembre el festivo del Día de la Constitución, que cae en domingo, y tendrán puente de cuatro días."
+    interes: "Es un puente de cuatro días: quien planea viajes o días libres necesita saber si su comunidad lo tiene y qué festivos quedan hasta fin de año."
+    formato: "explicador"
+    fuentes:
+      - medio: El Mundo
+        titulo: "¿Dónde será festivo el lunes 7 de diciembre en España?"
+        url: https://www.elmundo.es/como/2026/12/01/6b0e901f21efa068188b4599.html
+      - medio: El Confidencial
+        titulo: "Calendario laboral 2026: qué festivos quedan hasta fin de año y en qué comunidades hay puente en diciembre"
+        url: https://www.elconfidencial.com/espana/2026-12-01/calendario-laboral-festivos-quedan-fin-ano-comunidades_4476337/
   - seccion: tecnologia
-    tema: "NVIDIA RTX Spark llega a mini PC de hasta 128 GB de memoria, pensados para editar vídeo, 3D e IA en local; Xataka lo ha probado en el MSI EdgeMesa N1X."
-    interes: "Quien busca un equipo para IA en local quiere saber qué es y cuánto cuesta; el precio no aparece en los titulares comprobados, así que debe confirmarse en las fuentes."
+    tema: "Análisis del MacBook Neo, el portátil de entrada de Apple, con precios de 699 y 799 euros, como posible regalo de Navidad."
+    interes: "Quien busca un portátil de Apple de precio contenido para Navidad quiere saber qué ofrece y si compensa frente a otras opciones."
     formato: "producto"
     fuentes:
       - medio: HardZone
-        titulo: "NVIDIA RTX Spark en un mini PC: hasta 128 GB para editar vídeo, 3D e IA en algo del tamaño de un libro"
-        url: https://hardzone.es/noticias/inteligencia-artificial/editar-video-trabajar-3d-generar-contenido-ia-nvidia-rtx-spark/
+        titulo: "¿Es el MacBook Neo una buena compra para Navidad? Lo analizamos en profundidad"
+        url: https://hardzone.es/noticias/equipos/macbook-neo-compra-navidad-analisis/
       - medio: Xataka
-        titulo: "He vivido en el futuro de la IA para todos gracias al MSI EdgeMesa con la RTX Spark de Nvidia y 128 GB de memoria"
-        url: https://www.xataka.com/analisis/msi-edgemesa-n1x-nvidia-rtx-spark-analisis-caracteristicas-precio-especificaciones
-  - seccion: sociedad
-    tema: "España registra un saldo migratorio positivo de 612.770 personas en 2025, el cuarto mayor de la última década, pero a la baja."
-    interes: "Es un dato de alcance general que explica cuánta población llega y se queda en España; el texto debe aclarar qué significa el saldo migratorio (llegadas menos salidas)."
+        titulo: "Apple MacBook neo, análisis: review con características, precio, especificaciones"
+        url: https://www.xataka.com/analisis/apple-macbook-neo-analisis-caracteristicas-precio-especificaciones
+  - seccion: tecnologia
+    tema: "Character.AI, en quiebra, quiere subastar las conversaciones privadas de más de 21 millones de usuarios, y fiscales estatales intentan frenar la venta."
+    interes: "Quien ha usado un chatbot quiere saber si sus conversaciones pueden acabar a la venta y qué puede hacer para protegerlas."
+    formato: "explicador"
+    fuentes:
+      - medio: Xataka
+        titulo: "Character AI está en quiebra y se le ha ocurrido la genial idea de subastar las conversaciones privadas de más de 21 millones de usuarios"
+        url: https://www.xataka.com/empresas-y-economia/character-ai-esta-quiebra-se-le-ha-ocurrido-genial-idea-subastar-conversaciones-privadas-21-millones-usuarios
+      - medio: TechCrunch
+        titulo: "Character.AI's plan to auction off users' private chats challenged by state AGs"
+        url: https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/
+  - seccion: espana
+    tema: "La Guardia Civil y la Agencia Tributaria detienen a 19 personas por una trama que defraudó 153 millones de euros en impuestos de hidrocarburos en cuatro años."
+    interes: "Es una operación policial con cifras concretas de fraude fiscal en carburantes, de interés general."
     formato: "noticia"
     fuentes:
-      - medio: Europa Press
-        titulo: "España registra un saldo migratorio positivo de 612.770 de personas en 2025, el cuarto mayor en 10 años pero a la baja"
-        url: https://www.europapress.es/epsocial/migracion/noticia-espana-registra-saldo-migratorio-positivo-612770-personas-2025-cuarto-mayor-10-anos-baja-20261130115430.html
+      - medio: El País
+        titulo: "Detenidos 19 integrantes de una trama que defraudó 153 millones en impuestos de hidrocarburos en cuatro años"
+        url: https://elpais.com/espana/2026-12-01/detenidos-19-integrantes-de-una-trama-que-eludio-el-pago-de-153-millones-en-impuestos-de-hidrocarburos-en-cuatro-anos.html
+      - medio: El Economista
+        titulo: "La Guardia Civil se une a la Agencia Tributaria y desarticula una trama en el sector de hidrocarburos por un fraude de 153 millones de euros"
+        url: https://www.eleconomista.es/economia/noticias/14032581/12/26/la-guardia-civil-se-une-a-la-agencia-tributaria-y-desarticula-una-trama-en-el-sector-de-hidrocarburos-por-un-fraude-de-153-millones-de-euros.html
