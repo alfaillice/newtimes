@@ -14,7 +14,7 @@ etiquetas:
 imagen:
   alt: Fachada del Palacio de La Moncloa, sede del Gobierno de España, en Madrid
   pie: Imagen de archivo del Palacio de La Moncloa.
-  url: https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/01/6b0eb8c4105de.jpeg
+  url: https://okdiario.com/img/2026/12/02/requisitos-vox-entrar-gobierno-interior.jpg
 fuentes:
 - medio: La Vanguardia
   titulo: Vox analizará a fondo los resultados para decidir si entra en el gobierno
@@ -27,11 +27,8 @@ fuentes:
   url: https://www.elmundo.es/elecciones/elecciones-generales/2026/12/02/6b0f307dfc6c83261f8b457b.html
 lugar: Madrid
 imagenes:
-- buscar:
-  - Alberto Núñez Feijóo
-  - Alberto Nuñez Feijoo
-  alt: Alberto Núñez Feijóo, presidente del PP
-  pie: Imagen de archivo de Alberto Núñez Feijóo.
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ47CMd-HALvSXrRFnN3nKIPR-se4Uq2HwjIm4ncxcCxofGDpYtvwiVqGk&s=10
+- url: https://www.lavanguardia.com/files/og_thumbnail/uploads/2026/12/01/6b0eb8c4105de.jpeg
 ---
 
 Vox abrirá una reflexión interna antes de decidir si entra en el Gobierno que pueda formar el PP. Así lo anunció el pasado martes su secretario general, Ignacio Garriga, que pidió «una reflexión interna que requiere de tiempo y serenidad». Con 52 escaños, el 16,1 % de los votos y más de cuatro millones y medio de papeletas, el partido de Santiago Abascal es clave para la gobernabilidad de España con el PP. Abascal ya había evitado el lunes concretar su postura y habló de «muchas fórmulas posibles».
