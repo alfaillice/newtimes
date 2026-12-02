@@ -25,6 +25,7 @@ fuentes:
 imagenes:
 - url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM1dsrR0U8J6h_2hJVnty-VOX7td1Z79Q2vhbyTWQQtm53g6Z6BEorBHw
 - url: https://img.rtve.es/n/17337377
+- url: https://img.rtve.es/n/17064020
 ---
 
 La Audiencia Nacional ha condenado a Jordi Pujol Ferrusola a 16 años de prisión en total por cinco delitos fiscales y otras actuaciones, aunque ninguna de las penas individuales supera los dos años, por lo que podrá pedir al tribunal que suspenda el ingreso en prisión. La sentencia, de 341 páginas, condena también a su hermano Josep Pujol Ferrusola a dos años por un delito fiscal, y a Mercè Gironès, exmujer de Jordi, a tres años y medio por falsedad documental y por maniobras para ocultar fondos a la Justicia. Los tres podrán eludir la entrada en la cárcel. El resto de hermanos juzgados queda absuelto.
