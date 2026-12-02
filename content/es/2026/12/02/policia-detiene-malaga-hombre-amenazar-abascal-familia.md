@@ -13,11 +13,9 @@ etiquetas:
 - Málaga
 - discurso de odio
 imagen:
-  buscar:
-  - Santiago Abascal
-  - Santiago Abascal Vox
   alt: Retrato del líder de Vox, Santiago Abascal
   pie: Imagen de archivo de Santiago Abascal, líder de Vox.
+  url: https://estaticos-cdn.prensaiberica.es/clip/dd9cc6ca-5b1d-4813-83b4-2b14ed4db923_16-9-discover-aspect-ratio_default_0_x330y146.jpg
 fuentes:
 - medio: El Confidencial
   titulo: Detenido en Málaga un hombre por amenazas al líder de Vox, Santiago Abascal
