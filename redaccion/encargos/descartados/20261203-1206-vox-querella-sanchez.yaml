@@ -1,0 +1,18 @@
+seccion: espana
+tema: 'Vox presenta ante el Tribunal Supremo una querella contra Pedro Sánchez y Félix Bolaños tras el informe de la UCO sobre el caso Leire Díez: qué delitos les atribuye, qué pide, la posición de Sánchez y la situación procesal.'
+destacado: true
+fuentes:
+- medio: elDiario.es
+  titulo: Vox se querella en el Supremo contra Sánchez y Bolaños tras el informe de la UCO
+  url: https://www.eldiario.es/politica/vox-querella-supremo-sanchez-bolanos-informe-uco_1_13713557.html
+- medio: OKDiario
+  titulo: Vox se querella contra Sánchez y Bolaños tras el informe de la UCO y pide al juez que registre la Moncloa
+  url: https://okdiario.com/espana/vox-querella-contra-sanchez-bolanos-informe-uco-pide-juez-que-registre-moncloa-21333751
+motivo: 'no pasa build.py --check: 1/22/paolo-bulgari-who-built-bvlgari-into-global-luxury.md: cuerpo corto (60 palabras); se publica sin indexar
+
+  ERROR: content/es/2026/12/03/vox-pide-supremo-investigar-sanchez-bolanos-caso-leire.md: titular casi igual a content/es/2026/12/02/uco-pide-investigar-relacion-sanchez-trama-caso-leire.md (60%); si hay novedades, cuenta el desarrollo con otro enfoque
+
+  1154 artículos válidos, 1 con errores
+
+  '
+descartado: '2026-12-03T12:28:21+01:00'
