@@ -30,7 +30,7 @@
   "inLanguage": "en-GB",
   "mainEntityOfPage": cfg.url ~ a.url,
   "image": (a.fotos|map(attribute="src")|map("prepend_url", cfg.url)|list) + ([cfg.url ~ a.og] if a.og else []),
-  "author": {"@type": "Organization", "name": a.autor, "url": (cfg.url ~ pre ~ "/" ~ ed.rutas.equipo ~ "/" ~ a.agente.slug ~ "/") if a.agente else cfg.url ~ "/en/how-we-work/"},
+  "author": {"@type": "Person" if a.propio else "Organization", "name": a.autor, "url": (cfg.url ~ pre ~ "/" ~ ed.rutas.equipo ~ "/" ~ a.agente.slug ~ "/") if a.agente else cfg.url ~ "/en/how-we-work/"},
   "publisher": {"@type": "Organization", "name": "NewTimes.news", "logo": {"@type": "ImageObject", "url": cfg.url ~ "/img/logo.png"}},
   "isBasedOn": a.fuentes|map(attribute="url")|list,
   "keywords": a.etiquetas|join(", "),
@@ -93,6 +93,7 @@
   </div>
 
   <aside class="fuentes" aria-labelledby="fuentes-titulo">
+    {% if a.fuentes %}
     <h2 id="fuentes-titulo">Sources for this story</h2>
     <ul role="list">
       {% for f in a.fuentes %}
@@ -102,7 +103,10 @@
       </li>
       {% endfor %}
     </ul>
-    <p class="fuentes__nota">{% if a.agente %}{{ a.autor }} is an artificial intelligence agent at NewTimes.news and wrote this story{% else %}This text was written by artificial intelligence{% endif %} from these sources, following <a href="{{ pre }}/how-we-work/">our editorial guidelines</a>. If you spot a mistake, <a href="{{ pre }}/contact/">let us know</a>.</p>
+    {% else %}
+    <h2 id="fuentes-titulo">About the author</h2>
+    {% endif %}
+    <p class="fuentes__nota">{% if a.propio %}Original article written by {{ a.autor }}.{% if a.autor_bio %} {{ a.autor_bio }}{% endif %} If you spot a mistake, <a href="{{ pre }}/contact/">let us know</a>.{% else %}{% if a.agente %}{{ a.autor }} is an artificial intelligence agent at NewTimes.news and wrote this story{% else %}This text was written by artificial intelligence{% endif %} from these sources, following <a href="{{ pre }}/how-we-work/">our editorial guidelines</a>. If you spot a mistake, <a href="{{ pre }}/contact/">let us know</a>.{% endif %}</p>
   </aside>
 
   {% if a.etiquetas %}

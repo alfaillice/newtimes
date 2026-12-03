@@ -240,6 +240,8 @@ class Articulo:
     @property
     def fotos(self) -> list:
         return ([self.foto] if self.foto else []) + self.fotos_extra
+    propio: bool = False       # escrito por una persona, no por un agente de IA
+    autor_bio: str = ""
     ruta_fuente: str = ""
     url: str = ""          # ruta relativa al sitio, empieza y acaba en /
     og: str = ""           # ruta de la imagen para compartir
@@ -277,6 +279,8 @@ def es_indexable(a) -> bool:
     y no está en la lista temporal de noindex (config/noindex_temporal.yaml)."""
     if f"{a.edicion}/{a.slug}" in _noindex_temporal():
         return False
+    if a.propio:  # artículo escrito por una persona (panel de supervisión): las fuentes son opcionales
+        return a.palabras >= PALABRAS_MINIMAS_INDEXAR
     return a.palabras >= PALABRAS_MINIMAS_INDEXAR and fuentes_distintas(a.fuentes) >= FUENTES_MINIMAS_INDEXAR
 
 
@@ -347,7 +351,10 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
         rel = ruta.relative_to(RAIZ).as_posix()
         try:
             meta, cuerpo = leer_markdown(ruta)
-            faltan = [c for c in CAMPOS_OBLIGATORIOS if not meta.get(c)]
+            propio = meta.get("propio") is True
+            faltan = [c for c in CAMPOS_OBLIGATORIOS if not meta.get(c) and not (propio and c == "fuentes")]
+            if propio and (not meta.get("autor") or meta.get("agente")):
+                faltan.append("'autor' (los artículos propios llevan 'autor' y no llevan 'agente')")
             if faltan:
                 raise ValueError("faltan campos: " + ", ".join(faltan))
             slug = ruta.stem
@@ -376,8 +383,8 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
                 act = (act if act.tzinfo else act.replace(tzinfo=tz)).astimezone(tz)
             else:
                 act = None
-            fuentes = meta["fuentes"]
-            if not isinstance(fuentes, list) or not fuentes:
+            fuentes = meta.get("fuentes") or []
+            if not isinstance(fuentes, list) or (not fuentes and not propio):
                 raise ValueError("'fuentes' debe ser una lista con al menos una fuente")
             for f in fuentes:
                 if not isinstance(f, dict) or not f.get("medio") or not str(f.get("url", "")).startswith("https://"):
@@ -403,7 +410,7 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
             if imagen and not extras and fecha > datetime.now(tz) - timedelta(hours=6):
                 avisos.append(f"{rel}: una sola imagen; la guía pide al menos dos cuando haya material (apartado 5)")
             agente = por_slug.get(str(meta.get("agente") or ""))
-            if agentes:
+            if agentes and not propio:
                 esperado = por_seccion.get(meta["seccion"])
                 if not meta.get("agente"):
                     raise ValueError(f"falta la firma: 'agente: {esperado['slug'] if esperado else '?'}'")
@@ -442,6 +449,7 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
                 destacado=bool(meta.get("destacado")), lugar=str(meta.get("lugar") or ""),
                 imagen=imagen or None, agente=agente, video=video, imagenes=extras,
                 autor=agente["nombre"] if agente else str(meta.get("autor") or "JM Triviño"),
+                propio=propio, autor_bio=str(meta.get("autor_bio") or "") if propio else "",
                 ruta_fuente=rel, url=url,
             ))
         except Exception as e:  # noqa: BLE001 — un artículo roto no debe tirar la web

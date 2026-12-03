@@ -24,7 +24,9 @@
 <p class="meta">
   {% if seccion %}<a class="meta__seccion" href="{{ pre }}/seccion/{{ a.seccion.slug }}/" style="--c: {{ a.seccion.color }}">{{ a.seccion.nombre }}</a>{% endif %}
   {{ hora(a) }}
+  {% if a.fuentes %}
   <span class="meta__fuentes">{{ a.fuentes|length }} {{ 'fuente' if a.fuentes|length == 1 else 'fuentes' }}</span>
+  {% endif %}
 </p>
 {%- endmacro %}
 

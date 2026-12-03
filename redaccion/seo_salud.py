@@ -67,7 +67,7 @@ def indexable(meta):
     if f"{edicion}/{ruta.stem}" in build._noindex_temporal():  # pausadas a mano (config/noindex_temporal.yaml)
         return False
     palabras = len(build.texto_plano(build.md_a_html(cuerpo)).split())
-    return palabras >= build.PALABRAS_MINIMAS_INDEXAR and build.fuentes_distintas(meta.get("fuentes") or []) >= build.FUENTES_MINIMAS_INDEXAR
+    return palabras >= build.PALABRAS_MINIMAS_INDEXAR and (meta.get("propio") is True or build.fuentes_distintas(meta.get("fuentes") or []) >= build.FUENTES_MINIMAS_INDEXAR)
 
 
 def mayor_hueco(arts, desde, hasta):

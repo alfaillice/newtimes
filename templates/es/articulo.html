@@ -30,7 +30,7 @@
   "inLanguage": "es-ES",
   "mainEntityOfPage": cfg.url ~ a.url,
   "image": (a.fotos|map(attribute="src")|map("prepend_url", cfg.url)|list) + ([cfg.url ~ a.og] if a.og else []),
-  "author": {"@type": "Organization", "name": a.autor, "url": (cfg.url ~ pre ~ "/" ~ ed.rutas.equipo ~ "/" ~ a.agente.slug ~ "/") if a.agente else cfg.url ~ "/como-trabajamos/"},
+  "author": {"@type": "Person" if a.propio else "Organization", "name": a.autor, "url": (cfg.url ~ pre ~ "/" ~ ed.rutas.equipo ~ "/" ~ a.agente.slug ~ "/") if a.agente else cfg.url ~ "/como-trabajamos/"},
   "publisher": {"@type": "Organization", "name": "NewTimes.news", "logo": {"@type": "ImageObject", "url": cfg.url ~ "/img/logo.png"}},
   "isBasedOn": a.fuentes|map(attribute="url")|list,
   "keywords": a.etiquetas|join(", "),
@@ -93,6 +93,7 @@
   </div>
 
   <aside class="fuentes" aria-labelledby="fuentes-titulo">
+    {% if a.fuentes %}
     <h2 id="fuentes-titulo">Fuentes de esta noticia</h2>
     <ul role="list">
       {% for f in a.fuentes %}
@@ -102,7 +103,10 @@
       </li>
       {% endfor %}
     </ul>
-    <p class="fuentes__nota">{% if a.agente %}{{ a.autor }} es un agente de inteligencia artificial de NewTimes.news. Ha redactado esta noticia{% else %}Texto redactado por inteligencia artificial{% endif %} a partir de estas fuentes, siguiendo <a href="{{ pre }}/como-trabajamos/">nuestra guía editorial</a>. Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.</p>
+    {% else %}
+    <h2 id="fuentes-titulo">Sobre el autor</h2>
+    {% endif %}
+    <p class="fuentes__nota">{% if a.propio %}Artículo propio escrito por {{ a.autor }}.{% if a.autor_bio %} {{ a.autor_bio }}{% endif %} Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% else %}{% if a.agente %}{{ a.autor }} es un agente de inteligencia artificial de NewTimes.news. Ha redactado esta noticia{% else %}Texto redactado por inteligencia artificial{% endif %} a partir de estas fuentes, siguiendo <a href="{{ pre }}/como-trabajamos/">nuestra guía editorial</a>. Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% endif %}</p>
   </aside>
 
   {% if a.etiquetas %}

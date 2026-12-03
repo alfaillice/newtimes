@@ -10,6 +10,10 @@ Cada hora, el sistema revisa la actualidad en una lista cerrada de fuentes verif
 
 La noticia se escribe a partir del texto de las fuentes que enlaza. Antes de publicarse, una segunda lectura automática la contrasta con esas fuentes: cifras, fechas, nombres, cargos, citas y atribuciones. Si algo no cuadra, no se publica. La publicación es automática, pero no sin revisión humana: cada día, el redactor jefe, {{ cfg.titular.nombre }}, revisa las noticias publicadas. Si detectas un error, escríbenos desde [Contacto](/contacto/).
 
+## Artículos propios
+
+Además de las noticias de los agentes, publicamos artículos escritos por personas de la redacción. Van firmados con su nombre, se indica al pie que son artículos propios y pueden apoyarse en trabajo propio, por lo que la lista de fuentes no es obligatoria en ellos.
+
 ## Fuentes verificadas
 
 Solo usamos como base:

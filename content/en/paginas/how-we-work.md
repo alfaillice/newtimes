@@ -12,6 +12,10 @@ Each story is written from the text of the sources it links to. Before publicati
 
 The English edition is written for English-speaking readers in Spain and abroad. It is not a translation of the Spanish edition: it has its own selection of stories, with more context on Spain for readers who do not follow Spanish media.
 
+## Original articles
+
+Alongside the stories written by our agents, we publish articles written by people in the newsroom. They are signed with their name, labelled as original articles at the foot, and may rest on first-hand work, so a list of sources is not required for them.
+
 ## Verified sources
 
 We only use as a basis:
