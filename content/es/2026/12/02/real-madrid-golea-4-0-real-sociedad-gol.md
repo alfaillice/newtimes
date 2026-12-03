@@ -12,11 +12,9 @@ etiquetas:
 - Arda Güler
 - Mourinho
 imagen:
-  buscar:
-  - Arda Güler
-  - Arda Güler Real Madrid
   alt: Arda Güler, centrocampista del Real Madrid
   pie: Imagen de archivo de Arda Güler.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHdlSwRWyBlSqg723XGNPICqM-eH3KgkN8cP8gGjkaeiRl5Y_7A9eKPpGj
 fuentes:
 - medio: El País
   titulo: El Madrid de Güler derrite a la Real Sociedad
