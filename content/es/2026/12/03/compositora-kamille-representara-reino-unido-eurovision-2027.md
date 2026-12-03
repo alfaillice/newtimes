@@ -11,11 +11,9 @@ etiquetas:
 - Kamille
 - música pop
 imagen:
-  buscar:
-  - Eurovision Song Contest stage
-  - Eurovision Song Contest
   alt: Escenario del Festival de Eurovisión
   pie: Imagen de archivo de un escenario del Festival de Eurovisión.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn5LP3vCWIVS9oTXpK2JecSS7yQ3dTu4AcsIx5jCQ0AKqhB6ZQIzdhgyiw&s=10
 fuentes:
 - medio: BBC
   titulo: Hit songwriter Kamille to represent UK at Eurovision 2027
