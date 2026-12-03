@@ -13,7 +13,7 @@ etiquetas:
 imagen:
   alt: Maceo Parker con su saxofón
   pie: Imagen de archivo del saxofonista Maceo Parker.
-  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk-GlOQXmyDbbZATC87pGgu6ugzK9k7Yw-St0KP5HDkFWMergswU173NYa&s=10
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTk-GlOQXmyDbbZATC87pGgu6ugzK9k7Yw-St0KP5HDkFWMergswU173NYa
 fuentes:
 - medio: El País
   titulo: Muere a los 83 años Maceo Parker, saxofonista fundamental del funk y músico de James Brown
@@ -25,7 +25,7 @@ fuentes:
   titulo: Muere Maceo Parker, sumo sacerdote del saxofón funk
   url: https://www.abc.es/cultura/musica/muere-maceo-parker-sumo-sacerdote-saxofon-funk-20261202173351-nt.html
 imagenes:
-- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSInp4Gm8AjHBKTE73Ka5ANSaIWP7JCE3GYfIo3hLoONWx2BHARVcalhITm&s=10
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSInp4Gm8AjHBKTE73Ka5ANSaIWP7JCE3GYfIo3hLoONWx2BHARVcalhITm
 ---
 
 El saxofonista estadounidense Maceo Parker ha muerto a los 83 años, según anunció este miércoles, 2 de diciembre, su perfil oficial de Facebook. El mensaje decía: «Nuestra querida luz radiante, nuestro hermoso Maceo, nos ha dejado. Todos somos un poco más pobres».
