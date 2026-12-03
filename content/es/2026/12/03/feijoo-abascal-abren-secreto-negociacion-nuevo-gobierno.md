@@ -14,7 +14,7 @@ etiquetas:
 imagen:
   alt: Alberto Núñez Feijóo, presidente del Partido Popular
   pie: Imagen de archivo de Alberto Núñez Feijóo, presidente del Partido Popular.
-  url: https://imagenes.elpais.com/resizer/v2/YDBARNZ4VZES5NCK76JYQ2ULQE.jpg?auth=1662d680fcbad9cc78c771681d5e0b7264107db2109755e87c4bf502703e6e90&width=980&height=980&smart=true
+  url: https://imagenes.elpais.com/resizer/v2/YDBARNZ4VZES5NCK76JYQ2ULQE.jpg?auth=1662d680fcbad9cc78c771681d5e0b7264107db2109755e87c4bf502703e6e90
 fuentes:
 - medio: El Confidencial
   titulo: Feijóo y Abascal acuerdan en un hotel las bases para pactar su Gobierno y ocultarán el nombre de los negociadores
