@@ -11,11 +11,9 @@ etiquetas:
 - lesiones
 - Liga de Campeones
 imagen:
-  buscar:
-  - Lamine Yamal FC Barcelona
-  - Lamine Yamal
   alt: Lamine Yamal con la camiseta del FC Barcelona
   pie: Imagen de archivo de Lamine Yamal, jugador del FC Barcelona.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDu5wTyiA7VtkdNo0PHMjm_5OYzqWJ4wHPCR73q_AMuJXIXdtSIIelD8Ae&s=10
 fuentes:
 - medio: BBC Sport
   titulo: Lamine Yamal out for a month & will miss Man City Champions League game
