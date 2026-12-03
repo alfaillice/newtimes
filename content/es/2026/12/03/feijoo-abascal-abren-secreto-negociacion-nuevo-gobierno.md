@@ -27,11 +27,7 @@ fuentes:
   url: https://okdiario.com/espana/feijoo-abascal-reunen-privado-hotel-madrid-pactan-equipo-reducido-negociar-acuerdo-21333251
 lugar: Madrid
 imagenes:
-- buscar:
-  - Santiago Abascal
-  - Abascal Vox
-  alt: Santiago Abascal, líder de Vox
-  pie: Imagen de archivo de Santiago Abascal, líder de Vox.
+- url: https://estaticos-cdn.prensaiberica.es/clip/c908d7b7-8804-44ce-912c-329069a5d09a_16-9-discover-aspect-ratio_default_0_x1200y532.jpg
 ---
 
 Los presidentes del PP, Alberto Núñez Feijóo, y de Vox, Santiago Abascal, se reunieron este miércoles por la mañana en un hotel de Madrid para empezar a orientar las conversaciones de cara a la formación de un nuevo Gobierno. Según un comunicado conjunto de ambos partidos, es su primer encuentro presencial, aunque antes ya habían mantenido contactos informales. La cita marca el inicio oficial de las negociaciones.
