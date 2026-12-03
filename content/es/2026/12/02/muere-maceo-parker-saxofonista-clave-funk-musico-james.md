@@ -25,11 +25,7 @@ fuentes:
   titulo: Muere Maceo Parker, sumo sacerdote del saxofón funk
   url: https://www.abc.es/cultura/musica/muere-maceo-parker-sumo-sacerdote-saxofon-funk-20261202173351-nt.html
 imagenes:
-- buscar:
-  - Kinston North Carolina
-  - Kinston North Carolina downtown
-  alt: Vista de Kinston, Carolina del Norte, ciudad natal de Parker
-  pie: Imagen de archivo de Kinston, Carolina del Norte, ciudad natal de Parker.
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSInp4Gm8AjHBKTE73Ka5ANSaIWP7JCE3GYfIo3hLoONWx2BHARVcalhITm&s=10
 ---
 
 El saxofonista estadounidense Maceo Parker ha muerto a los 83 años, según anunció este miércoles, 2 de diciembre, su perfil oficial de Facebook. El mensaje decía: «Nuestra querida luz radiante, nuestro hermoso Maceo, nos ha dejado. Todos somos un poco más pobres».
