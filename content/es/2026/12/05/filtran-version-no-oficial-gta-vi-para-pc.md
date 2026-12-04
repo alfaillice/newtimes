@@ -1,7 +1,7 @@
 ---
 titulo: 'Filtran una versión no oficial de GTA VI para PC de 147 GB: sufre graves fallos gráficos y funciona a menos de 30 FPS'
 entradilla: Un paquete no oficial de Grand Theft Auto VI para PC de 147,4 GB circula en internet con graves fallos de rendimiento. Mientras tanto, las reclamaciones de Take-Two en GitHub revelan la primera mención pública a una futura edición para Windows.
-seccion: espana
+seccion: tecnologia
 propio: true
 autor: JM Triviño
 fecha: '2026-12-05T00:37:24+01:00'
@@ -21,7 +21,7 @@ imagen:
   alt: Imagen ilustrativa
 video:
   id: oX8mZIa9K8w
-actualizado: '2026-12-05T00:39:05+01:00'
+actualizado: '2026-12-05T00:39:26+01:00'
 ---
 
 Un paquete comprimido que arrastra graves fallos técnicos
