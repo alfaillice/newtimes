@@ -31,6 +31,11 @@ imagenes:
   - Nasa Johnson Space Center
   alt: Buildings and grounds of the Johnson Space Center in Houston, Texas
   pie: File image of the Johnson Space Center in Houston, Texas, where the case was reported.
+video:
+  id: 8ySMdUIF3cY
+  autor: SpaceX
+  titulo: Starship
+actualizado: '2026-12-04T18:05:16+01:00'
 ---
 
 A former Nasa contractor has pleaded guilty to stealing a wheel from a lunar rover and trying to sell it online, the US Attorney's Office for the Southern District of Texas said in a news release on Thursday.
