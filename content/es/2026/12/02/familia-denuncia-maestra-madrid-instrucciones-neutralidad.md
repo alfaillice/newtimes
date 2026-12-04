@@ -13,7 +13,7 @@ etiquetas:
 imagen:
   alt: Aula de un colegio con pupitres vacíos
   pie: Imagen de archivo de un aula de colegio.
-  url: https://imagenes.elpais.com/resizer/v2/UBYA6XBRZ5DXFFEH2L6I3YJC6I.jpg?auth=6336ff1ac8439d41085ecf40c1338a87e49679e1f8463e040da287b807a52bb7&width=980&height=980&smart=true
+  url: https://imagenes.elpais.com/resizer/v2/UBYA6XBRZ5DXFFEH2L6I3YJC6I.jpg?auth=6336ff1ac8439d41085ecf40c1338a87e49679e1f8463e040da287b807a52bb7&width=980&height=980
 fuentes:
 - medio: El País
   titulo: Unos padres denuncian a una maestra de Madrid con las polémicas instrucciones de neutralidad ideológica
@@ -28,7 +28,7 @@ imagenes:
   - Puerta del Sol Madrid
   alt: Fachada de un edificio histórico del centro de Madrid
   pie: Imagen de archivo de la Real Casa de Correos, en Madrid.
-actualizado: '2026-12-04T13:45:47+01:00'
+actualizado: '2026-12-04T13:46:15+01:00'
 ---
 
 Una familia ha denunciado a una maestra de un colegio público de San Lorenzo del Escorial, en la sierra oeste de Madrid, por presuntos incumplimientos de las instrucciones de neutralidad ideológica aprobadas por la Consejería de Educación de la Comunidad de Madrid. Según fuentes sindicales, se trata de la primera docente denunciada con esa normativa como base.
