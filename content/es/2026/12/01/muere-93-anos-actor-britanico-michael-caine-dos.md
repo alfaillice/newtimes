@@ -33,6 +33,10 @@ imagenes:
   - Pinewood Studios
   alt: Entrada de los estudios de Pinewood, donde Caine rodó varias de sus películas
   pie: Imagen de archivo de los estudios de Pinewood, en Inglaterra.
+video:
+  id: "95bH4YNDqq0"
+  autor: "RTVE Noticias"
+  titulo: "Muere Michael Caine a los 93 años"
 ---
 
 El actor británico Michael Caine ha muerto este martes, 1 de diciembre, a los 93 años. En un comunicado, su familia explica que falleció por la mañana, de forma apacible, en su casa y rodeado de los suyos, entre ellos su esposa, Shakira, y sus hijos y nietos.

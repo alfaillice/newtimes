@@ -28,6 +28,10 @@ lugar: Bolonia
 imagenes:
 - url: https://okdiario.com/img/2026/11/29/cronica-2026-tenis-espana-italia-interior-1-2.png
 - url: https://okdiario.com/img/2026/11/29/dobles-2.jpg
+video:
+  id: "2WZ7nM-sgF4"
+  autor: "World Tennis"
+  titulo: "Final de la Copa Davis 2026: el partido de dobles decisivo, Italia contra España"
 ---
 
 Italia se proclamó campeona de la Copa Davis por cuarto año consecutivo tras imponerse a España por 2-1 en la final disputada en Bolonia. El punto decisivo llegó en el dobles, donde Lorenzo Musetti y Andrea Vavassori derrotaron a Carlos Alcaraz y Marcel Granollers por 6-2 y 7-5.

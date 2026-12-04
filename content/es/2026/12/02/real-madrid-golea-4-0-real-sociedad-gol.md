@@ -29,6 +29,10 @@ lugar: San Sebastián
 imagenes:
 - url: https://img.lavdg.com/sc/8dMaLWDJJHi0igaMRvJZmIM2kEI=/480x/2026/12/02/00121796245622703664972/Foto/efe_20261202_194448920.jpg
 - url: https://www.youtube.com/watch?v=FR5aPct32to&themeRefresh=1
+video:
+  id: "qqE2spMQXY8"
+  autor: "Real Madrid"
+  titulo: "Resumen del Real Madrid 4-0 a la Real Sociedad, con el gol de falta de Güler"
 ---
 
 El Real Madrid goleó este miércoles a la Real Sociedad por 4-0 en Anoeta, en un partido decidido después del descanso y con Arda Güler como protagonista: el turco dio dos asistencias y marcó un gol de falta directa que sirvió para cerrar el resultado.

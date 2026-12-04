@@ -33,6 +33,10 @@ imagenes:
   - Circuit Ricardo Tormo Cheste
   alt: Vista del circuito Ricardo Tormo de Cheste
   pie: Imagen de archivo del circuito Ricardo Tormo, en Cheste.
+video:
+  id: "aYdenQnMfuY"
+  autor: "RTVE Noticias"
+  titulo: "Marc Márquez anuncia su retirada de MotoGP al final de la temporada"
 ---
 
 Marc Márquez anunció este viernes que se retira de MotoGP al término de la temporada. El Gran Premio de Valencia, que se disputa este fin de semana en el circuito Ricardo Tormo de Cheste, será su última carrera como piloto profesional y con el equipo Ducati Lenovo. El comunicado, redactado en inglés, lo difundieron la escudería y el propio piloto antes de los entrenamientos libres.

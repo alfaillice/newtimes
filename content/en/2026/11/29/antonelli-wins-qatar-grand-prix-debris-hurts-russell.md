@@ -31,6 +31,10 @@ imagenes:
   - Lusail circuit Qatar
   alt: A wide view of a motor racing circuit with grandstands and floodlights
   pie: File image of the Lusail International Circuit in Qatar, where the race was held.
+video:
+  id: "G_FfByX4QBI"
+  autor: "Formula 1"
+  titulo: "Qatar Grand Prix 2026: race highlights"
 ---
 
 Italian driver Kimi Antonelli won the Qatar Grand Prix on Sunday, the tenth victory of his season, after his Mercedes teammate George Russell was held up by debris on his car at the Lusail International Circuit.

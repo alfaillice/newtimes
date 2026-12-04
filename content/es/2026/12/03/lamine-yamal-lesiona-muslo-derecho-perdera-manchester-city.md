@@ -27,6 +27,10 @@ imagenes:
   - Camp Nou
   alt: Vista del estadio Camp Nou de Barcelona
   pie: Imagen de archivo del estadio Camp Nou, sede del FC Barcelona.
+video:
+  id: "tctBcRGb-7Q"
+  autor: "20minutos"
+  titulo: "La lesión de Lamine Yamal en el muslo derecho, tras el partido contra el Atlético"
 ---
 
 El FC Barcelona ha informado de que Lamine Yamal sufre una lesión en el bíceps femoral del muslo derecho que le obligará a estar varias semanas de baja. El extremo no jugará el partido de Liga de Campeones contra el Manchester City, previsto para el martes, ni los encuentros de Liga contra el Málaga, el 12 de diciembre, y la Real Sociedad, el 19 de diciembre.

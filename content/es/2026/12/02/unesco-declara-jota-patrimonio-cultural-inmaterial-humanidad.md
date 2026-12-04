@@ -31,6 +31,10 @@ imagenes:
   - Xiamen
   alt: Vista de la ciudad china de Xiamen
   pie: Imagen de archivo de la ciudad china de Xiamen, sede de la reunión del comité.
+video:
+  id: "XXQi3ECMzqU"
+  autor: "RTVE Noticias"
+  titulo: "La Unesco declara la jota Patrimonio Cultural Inmaterial de la Humanidad"
 ---
 
 La jota, género tradicional de cante y baile de España, con especial arraigo en Aragón, ha sido reconocida como Patrimonio Cultural Inmaterial de la Humanidad. La decisión se conoció a las ocho de la mañana, hora española, de este miércoles, durante la vigésima primera sesión del Comité Intergubernamental para la Salvaguardia del Patrimonio Cultural Inmaterial, celebrada en la ciudad china de Xiamen.

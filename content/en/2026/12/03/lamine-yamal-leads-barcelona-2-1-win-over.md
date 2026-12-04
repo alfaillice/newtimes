@@ -32,6 +32,10 @@ imagenes:
   - Camp Nou
   alt: The Camp Nou stadium in Barcelona
   pie: File image of the Camp Nou stadium in Barcelona.
+video:
+  id: "lajmOdxotDQ"
+  autor: "FC Barcelona"
+  titulo: "Barcelona 2-1 Atlético: highlights, with Lamine Yamal's goal"
 ---
 
 Lamine Yamal led Barcelona to a 2-1 win over Atlético Madrid at the Camp Nou on Wednesday, moving his side six points clear at the top of La Liga, Spain's top division. The 2-1 scoreline was enough to hold off a late Atlético push, but the winger left the pitch early with a problem that could matter for the weeks ahead.

@@ -33,6 +33,10 @@ imagenes:
   - Ernest Urtasun minister
   alt: Ernest Urtasun, ministro de Cultura en funciones
   pie: Imagen de archivo de Ernest Urtasun.
+video:
+  id: "B9UEF_5Cd_8"
+  autor: "AGENCIA EFE"
+  titulo: "Granada, elegida Capital Europea de la Cultura 2031"
 ---
 
 La Comisión Europea ha elegido a Granada como Capital Europea de la Cultura 2031. El anuncio se hizo este jueves en el Museo Arqueológico Nacional de Madrid, en un acto con Tanja Mlaker, presidenta del Comité de Expertos; Nikos Isaris, director adjunto de la Representación de la Comisión Europea en España, y el ministro de Cultura en funciones, Ernest Urtasun. La ciudad andaluza compartirá el título con Victoria, en Malta, y se ha impuesto en la fase final a Cáceres, Las Palmas de Gran Canaria y Oviedo.

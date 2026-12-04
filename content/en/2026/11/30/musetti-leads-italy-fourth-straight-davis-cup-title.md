@@ -32,6 +32,10 @@ imagenes:
   - Piazza Maggiore Bologna
   alt: Historic centre of Bologna, the Italian city where the final was played
   pie: File image of Bologna, the city that hosted the Davis Cup final.
+video:
+  id: "2WZ7nM-sgF4"
+  autor: "World Tennis"
+  titulo: "Davis Cup final 2026: the decisive doubles match, Italy against Spain"
 ---
 
 Lorenzo Musetti won all five of his matches in Bologna this week, including two on Sunday, as Italy beat Spain 2-1 in the Davis Cup final. The result gives the hosts a fourth consecutive title in the men's team competition.

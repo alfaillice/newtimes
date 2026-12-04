@@ -34,6 +34,10 @@ imagenes:
   - Rorke's Drift
   alt: The former mission station at Rorke's Drift in South Africa, the setting of the 1879 battle portrayed in Zulu
   pie: File image of Rorke's Drift, the site of the 1879 British defence depicted in the 1964 film Zulu.
+video:
+  id: "95bH4YNDqq0"
+  autor: "RTVE Noticias"
+  titulo: "Michael Caine dies aged 93"
 ---
 
 Sir Michael Caine, one of the most recognisable actors in British film, has died at the age of 93. In a statement, his family said he died peacefully on Tuesday morning at home, surrounded by his wife, Shakira, their children and grandchildren.

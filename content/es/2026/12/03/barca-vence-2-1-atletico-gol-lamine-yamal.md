@@ -35,6 +35,10 @@ imagenes:
   - Camp Nou
   alt: Vista del estadio Camp Nou de Barcelona
   pie: Imagen de archivo del estadio Camp Nou, en Barcelona.
+video:
+  id: "lajmOdxotDQ"
+  autor: "FC Barcelona"
+  titulo: "Resumen del Barça 2-1 al Atlético, con gol de Lamine Yamal"
 ---
 
 El FC Barcelona venció por 2-1 al Atlético de Madrid el pasado miércoles en el Camp Nou, en un partido de la Liga en el que Lamine Yamal fue el protagonista de las dos jugadas que decidieron el encuentro. Con este triunfo, el equipo azulgrana se situó seis puntos por delante del Real Madrid en la clasificación.

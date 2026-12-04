@@ -34,6 +34,10 @@ imagenes:
   - Losail circuit
   alt: Circuito Internacional de Losail, en Catar
   pie: Imagen de archivo del Circuito Internacional de Losail.
+video:
+  id: "G_FfByX4QBI"
+  autor: "Formula 1"
+  titulo: "Resumen de la carrera del Gran Premio de Catar 2026"
 ---
 
 Kimi Antonelli se impuso este domingo en el Gran Premio de Catar, disputado en el Circuito Internacional de Losail, por delante de su compañero de equipo en Mercedes, George Russell. Fue la décima victoria de la temporada para el campeón del mundo, que cruzó la meta con unos 30 segundos de ventaja sobre el británico.
