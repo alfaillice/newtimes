@@ -12,12 +12,9 @@ etiquetas:
 - indulto
 - impuestos
 imagen:
-  buscar:
-  - Joe Louis boxer
-  - Joe Louis heavyweight
-  - boxing heavyweight champion 1940s
   alt: Retrato del boxeador Joe Louis
   pie: Imagen de archivo del boxeador Joe Louis.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDoxwgYmrUJRBqjvFkfuw--cBrlSzbLIZfkG4PXhaH5cMKjau42c7xruoR
 fuentes:
 - medio: Al Jazeera
   titulo: Trump pardons boxing legend Joe Louis over tax issues
@@ -31,6 +28,7 @@ imagenes:
   - Donald Trump White House
   alt: Retrato oficial de Donald Trump, presidente de Estados Unidos
   pie: Imagen de archivo de Donald Trump.
+actualizado: '2026-12-04T13:44:13+01:00'
 ---
 
 El presidente de Estados Unidos, Donald Trump, ha concedido un indulto póstumo al boxeador Joe Louis, campeón mundial de los pesos pesados, por las infracciones fiscales que marcaron los últimos años de su carrera. Trump lo anunció el pasado miércoles en su cuenta de Truth Social. Louis murió en 1981, a los 66 años.
