@@ -14,11 +14,9 @@ etiquetas:
 - immigration
 - elections
 imagen:
-  buscar:
-  - Alberto Núñez Feijóo
-  - Feijóo Congress of Deputies
   alt: Alberto Núñez Feijóo, leader of Spain's conservative People's Party, speaking at a public event
   pie: File image of Alberto Núñez Feijóo, leader of the conservative People's Party (PP).
+  url: https://images.ctfassets.net/pjshm78m9jt4/22a23304e0584b92b46df84dbc00969d/232fe09d91db37fd7c6dec58c133cccb/22a23304e0584b92b46df84dbc00969d
 fuentes:
 - medio: The Guardian
   titulo: The Sánchez era is over as Spain tilts to the right – but no one knows quite how far
@@ -33,6 +31,7 @@ imagenes:
   - Spanish Congress of Deputies Madrid
   alt: Santiago Abascal, leader of the far-right Vox party, at a political event
   pie: File image of Santiago Abascal, leader of the anti-immigration Vox party.
+actualizado: '2026-12-05T00:18:32+01:00'
 ---
 
 Spanish voters went to the polls on Sunday in a snap general election that ended eight years of Socialist-led government under the outgoing prime minister, Pedro Sánchez. Supporters and critics describe his time in office very differently. For some it was a period of progressive social advances and a firm defence of immigration and basic rights. For others it was a damaging era of political polarisation.
