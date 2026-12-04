@@ -16,6 +16,11 @@ etiquetas:
 - filtración GTA VI
 - GTA 6 Windows
 fuentes: []
+imagen:
+  url: https://imagenes.computerhoy.20minutos.es/files/image_640_360/uploads/imagenes/2026/11/26/6b081b94c8e4d0-87564628.jpeg
+video:
+  id: oX8mZIa9K8w
+actualizado: '2026-12-05T00:38:50+01:00'
 ---
 
 Un paquete comprimido que arrastra graves fallos técnicos
