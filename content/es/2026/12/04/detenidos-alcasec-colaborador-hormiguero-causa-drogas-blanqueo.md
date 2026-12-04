@@ -12,11 +12,9 @@ etiquetas:
 - blanqueo de capitales
 - tráfico de drogas
 imagen:
-  buscar:
-  - Audiencia Nacional Madrid building
-  - Audiencia Nacional
   alt: Edificio de la Audiencia Nacional en Madrid
   pie: Imagen de archivo de la sede de la Audiencia Nacional en Madrid.
+  url: https://pbs.twimg.com/card_img/2128823757284274177/4S8ip6qF?format=jpg
 fuentes:
 - medio: El País
   titulo: Detenidos el ‘hacker’ Alcasec y un colaborador de ‘El hormiguero’ en una operación por blanqueo y drogas
@@ -31,6 +29,7 @@ imagenes:
   - Prisión de Estremera
   alt: Vista de la prisión de Estremera, en la Comunidad de Madrid
   pie: Imagen de archivo de la prisión de Estremera, donde se encuentra el hacker José Luis Huertas.
+actualizado: '2026-12-05T00:16:06+01:00'
 ---
 
 Según fuentes de la investigación, la madre de Huertas también ha sido detenida, y una de las versiones consultadas añade a su novia. El número total de detenidos tampoco está cerrado: las cifras difieren entre cinco y siete personas, según las fuentes consultadas. Los agentes de la Unidad de Ciberseguridad de la Comisaría General de Información, con la colaboración de la Unidad de Delincuencia y Crimen Organizado, han intervenido armas de fogueo y uniformes policiales. Los investigadores sospechan que la trama podría haber contado con colaboradores dedicados a introducir droga en prisión.
