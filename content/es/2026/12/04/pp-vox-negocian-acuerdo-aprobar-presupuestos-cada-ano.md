@@ -11,11 +11,9 @@ etiquetas:
 - Presupuestos Generales del Estado
 - pacto de legislatura
 imagen:
-  buscar:
-  - Alberto Núñez Feijóo
-  - Santiago Abascal
   alt: Alberto Núñez Feijóo y Santiago Abascal, líderes del PP y de Vox
   pie: Imagen de archivo de Alberto Núñez Feijóo y Santiago Abascal.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwTBXna0rkNclapLUwYtB4B6FTS2qNOalRpaKEXRKy9TjRtfFgkQCBAyM&s=10
 fuentes:
 - medio: La Vanguardia
   titulo: PP y Vox negocian un acuerdo para aprobar todos los presupuestos de la legislatura
@@ -30,6 +28,7 @@ imagenes:
   - Spanish Parliament building Madrid
   alt: Fachada del Congreso de los Diputados en Madrid
   pie: Imagen de archivo del Congreso de los Diputados.
+actualizado: '2026-12-04T13:40:55+01:00'
 ---
 
 El PP quiere acordar con Vox que España tenga Presupuestos Generales del Estado en todos los años de la legislatura. Así lo planteó este viernes la portavoz del PP, Ester Muñoz, en una entrevista televisiva, en la que habló de «Presupuestos Generales de Estado cada año». Según Muñoz, lo que los populares quieren negociar con Vox es estabilidad para el Gobierno y para el país.
