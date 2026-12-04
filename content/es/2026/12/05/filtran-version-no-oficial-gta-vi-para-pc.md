@@ -17,11 +17,14 @@ etiquetas:
 - GTA 6 Windows
 fuentes: []
 imagen:
-  url: https://imagenes.computerhoy.20minutos.es/files/image_640_360/uploads/imagenes/2026/11/26/6b081b94c8e4d0-87564628.jpeg
   alt: Imagen ilustrativa
+  archivo: subidas/2026/12/050042-coucher-soleil-neon-miami-ambiance-gta-pc-1.jpg
+  autor: JM TRIVINO
+  licencia: propia
+  historica: true
 video:
   id: oX8mZIa9K8w
-actualizado: '2026-12-05T00:39:26+01:00'
+actualizado: '2026-12-05T00:42:25+01:00'
 ---
 
 Un paquete comprimido que arrastra graves fallos técnicos
