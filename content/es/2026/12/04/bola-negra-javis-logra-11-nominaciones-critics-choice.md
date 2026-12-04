@@ -11,11 +11,9 @@ etiquetas:
 - cine español
 - premios de cine
 imagen:
-  buscar:
-  - Critics Choice Awards
-  - Critics Choice Association award
   alt: Logotipo o escenario de la ceremonia de los Critics Choice Awards
   pie: Imagen de archivo de los Critics Choice Awards.
+  url: https://i0.wp.com/efe.com/wp-content/uploads/2026/12/Los-cineastas-Javier-Calvo-y-Javier-Ambrossi.webp
 fuentes:
 - medio: elDiario.es
   titulo: ‘La bola negra’ planta cara a ‘La Odisea’ y triunfa en unas nominaciones de los Critics Choice que también encumbran a Penélope Cruz
@@ -29,6 +27,7 @@ imagenes:
   - Penelope Cruz Cannes
   alt: Penélope Cruz en un acto público
   pie: Imagen de archivo de Penélope Cruz, nominada a mejor actriz de reparto por La invitación.
+actualizado: '2026-12-04T22:02:05+01:00'
 ---
 
 La película de Javier Calvo y Javier Ambrossi, *La bola negra*, ha obtenido 11 nominaciones a los Critics Choice Awards, entre ellas la de mejor película. Con este número, la cinta queda como la segunda más nominada de la temporada, solo por detrás de *La Odisea*, de Christopher Nolan.
