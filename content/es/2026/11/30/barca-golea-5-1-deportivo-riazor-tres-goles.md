@@ -17,6 +17,10 @@ imagen:
   - Raphinha
   alt: Raphinha, jugador del FC Barcelona, durante un partido
   pie: Imagen de archivo de Raphinha.
+video:
+  id: "Oc5YPaVODYU"
+  autor: "FC Barcelona"
+  titulo: "Resumen del Deportivo 1-5 Barça en Riazor"
 fuentes:
 - medio: Europa Press
   titulo: El Barça y Raphinha afianzan el liderato en Riazor

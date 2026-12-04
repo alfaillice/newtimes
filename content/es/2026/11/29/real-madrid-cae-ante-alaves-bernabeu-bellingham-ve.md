@@ -18,6 +18,10 @@ imagen:
   - Bernabeu
   alt: Vista del estadio Santiago Bernabéu de Madrid
   pie: Imagen de archivo del estadio Santiago Bernabéu, en Madrid.
+video:
+  id: "QJ3Cj16Gl_U"
+  autor: "Real Madrid"
+  titulo: "Resumen del Real Madrid 1-2 Alavés en el Bernabéu"
 fuentes:
 - medio: The Guardian
   titulo: Jude Bellingham sent off for diving as Real Madrid slip to shock loss against Alavés

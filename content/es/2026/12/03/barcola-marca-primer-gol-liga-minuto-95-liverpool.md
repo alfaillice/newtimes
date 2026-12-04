@@ -17,6 +17,10 @@ imagen:
   - Barcola Paris Saint-Germain
   alt: Bradley Barcola, delantero del Liverpool, con la camiseta del club
   pie: Imagen de archivo de Bradley Barcola.
+video:
+  id: "VKA8pnZ0Mic"
+  autor: "Liverpool FC"
+  titulo: "Resumen del Liverpool 2-1 Sunderland, con el gol de Barcola en el minuto 95"
 fuentes:
 - medio: BBC Sport
   titulo: Barcola finally 'arrives' for Liverpool - but Sunderland furious at opener

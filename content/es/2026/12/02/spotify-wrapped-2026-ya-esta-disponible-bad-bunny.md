@@ -16,6 +16,10 @@ imagen:
   - Spotify
   alt: Logotipo de Spotify
   pie: Imagen de archivo del logotipo de Spotify.
+video:
+  id: "K3s3l3LMP68"
+  autor: "Spotify"
+  titulo: "Así se presenta Spotify Wrapped 2026"
 fuentes:
 - medio: Xataka
   titulo: 'Spotify Wrapped 2026: cómo ver ya tu resumen con lo más escuchado del año'

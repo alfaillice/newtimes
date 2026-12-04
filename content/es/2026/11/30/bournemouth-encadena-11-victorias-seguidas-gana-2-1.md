@@ -16,6 +16,10 @@ imagen:
   - Craven Cottage
   alt: Estadio Craven Cottage, sede del Fulham, en Londres
   pie: Imagen de archivo del estadio Craven Cottage, en Londres.
+video:
+  id: "OdkDzBWOl8Y"
+  autor: "AFC Bournemouth"
+  titulo: "Resumen del Fulham 1-2 Bournemouth, undécima victoria seguida"
 fuentes:
 - medio: BBC Sport
   titulo: Impressive Bournemouth emerging as Champions League contenders

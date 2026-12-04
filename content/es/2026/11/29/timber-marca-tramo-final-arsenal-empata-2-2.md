@@ -16,6 +16,10 @@ imagen:
   - Emirates Stadium
   alt: Estadio Emirates, sede del Arsenal en Londres
   pie: Imagen de archivo del estadio Emirates, en Londres.
+video:
+  id: "XDmHFmGl5zI"
+  autor: "Arsenal"
+  titulo: "Resumen del Arsenal 2-2 Manchester City, con el gol de Timber"
 fuentes:
 - medio: BBC Sport
   titulo: Brilliant Bouaddi and Anderson impress - Arsenal v Man City player ratings
