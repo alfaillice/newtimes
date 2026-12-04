@@ -23,12 +23,8 @@ fuentes:
   url: https://www.eldiario.es/sociedad/primera-denuncia-docentes-sienten-vigilados-instrucciones-ayuso-empiezan-surtir-efecto_1_13698698.html
 lugar: Madrid
 imagenes:
-- buscar:
-  - Real Casa de Correos Madrid
-  - Puerta del Sol Madrid
-  alt: Fachada de un edificio histórico del centro de Madrid
-  pie: Imagen de archivo de la Real Casa de Correos, en Madrid.
-actualizado: '2026-12-04T13:46:46+01:00'
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvXszJL6hGB0RdC6X5P5Frco7fRweolWyvnizK1HVxHw
+actualizado: '2026-12-04T17:26:02+01:00'
 ---
 
 Una familia ha denunciado a una maestra de un colegio público de San Lorenzo del Escorial, en la sierra oeste de Madrid, por presuntos incumplimientos de las instrucciones de neutralidad ideológica aprobadas por la Consejería de Educación de la Comunidad de Madrid. Según fuentes sindicales, se trata de la primera docente denunciada con esa normativa como base.
