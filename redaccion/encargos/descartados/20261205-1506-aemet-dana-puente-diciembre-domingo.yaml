@@ -1,0 +1,12 @@
+seccion: sociedad
+tema: 'El tiempo en el resto del puente de diciembre: la dana prevista desde el domingo, zonas con lluvias fuertes, nieve en montaña, nieblas y temperaturas hasta el martes.'
+destacado: false
+fuentes:
+- medio: elDiario.es
+  titulo: 'Previsión meteorológica en España este fin de semana: una dana dejará lluvias fuertes en el Mediterráneo y mantendrá las nieblas en el interior'
+  url: https://www.eldiario.es/sociedad/el-tiempo/prevision-meteorologica-espana-semana-dana-dejara-lluvias-fuertes-mediterraneo-mantendra-nieblas-interior-pm_1_13717920.html
+- medio: OKDiario
+  titulo: 'La AEMET avisa de lo que llega en el puente de diciembre: una posible DANA'
+  url: https://okdiario.com/sociedad/aemet-avisa-lo-que-llega-puente-diciembre-no-pinta-bien-posible-dana-hasta-12oc-estas-comunidades-21340844
+motivo: 'la verificación encontró datos sin sostén: "Hacia el mediodía, esas nieblas irán levantando": la fuente 1 dice solo que las nieblas levantarán "con el paso de las horas" y no fija una hora concreta. El "mediodía" no aparece en las fuentes.; "Las previsiones difieren algo en el momento de inicio de las precipitaciones": ninguna fuente compara previsiones distintas ni habla de discrepancias sobre el inicio de las lluvias. La fuente 2 solo describe una "previsión adelantada" de Rubén del Campo, sin contraste con otra.'
+descartado: '2026-12-05T15:15:32+01:00'
