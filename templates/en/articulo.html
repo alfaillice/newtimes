@@ -1,5 +1,5 @@
 {% extends "en/base.html" %}
-{% from "en/_macros.html" import tarjeta, cubierta, anuncio %}
+{% from "en/_macros.html" import tarjeta, cubierta, anuncio, widget %}
 {% set seccion_actual = a.seccion.slug %}
 {% block titulo %}{{ a.titulo }} | NewTimes.news{% endblock %}
 {% block descripcion %}{{ a.entradilla }}{% endblock %}
@@ -51,7 +51,8 @@
 </script>
 {% endblock %}
 {% block contenido %}
-<article class="articulo envoltura">
+<div class="pagina-articulo envoltura">
+<article class="articulo">
   <header class="articulo__cabecera">
     <p class="articulo__seccion"><a href="{{ pre }}/section/{{ a.seccion.slug }}/" style="--c: {{ a.seccion.color }}">{{ a.seccion.nombre }}</a></p>
     <h1 class="articulo__titulo">{{ a.titulo }}</h1>
@@ -126,6 +127,12 @@
   </div>
 </article>
 
+<aside class="lateral" aria-label="More stories">
+  {% if nacional %}{{ widget('Latest from Spain', nacional, pre ~ '/section/' ~ seccion_nacional.slug ~ '/') }}{% endif %}
+  {% if ultimas %}{{ widget('Latest news', ultimas) }}{% endif %}
+</aside>
+</div>
+
 {% if extension_suficiente %}<div class="envoltura">{{ anuncio(cfg, 'articulo_final') }}</div>{% endif %}
 
 {% if relacionados %}
@@ -135,7 +142,7 @@
     <a class="bloque__mas" href="{{ pre }}/section/{{ a.seccion.slug }}/">More in {{ a.seccion.nombre }}</a>
   </div>
   <div class="bloque__rejilla bloque__rejilla--iguales">
-    {% for r in relacionados %}{{ tarjeta(r, pre, con_cubierta=false, con_entradilla=false) }}{% endfor %}
+    {% for r in relacionados %}{{ tarjeta(r, pre, con_cubierta=true, con_entradilla=false) }}{% endfor %}
   </div>
 </section>
 {% endif %}

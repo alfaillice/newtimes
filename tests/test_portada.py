@@ -66,6 +66,13 @@ class PortadaTests(unittest.TestCase):
         elegidas = build.elegir_portada([art(1, "economia"), art(2, "sociedad"), futura], AHORA)
         self.assertIsNot(elegidas[0], futura)
 
+    def test_columna_lateral_sin_la_propia_noticia_ni_repetidas(self):
+        arts = [art(h, "espana") for h in range(1, 8)] + [art(h + 0.5, "deportes") for h in range(1, 8)]
+        nacional, ultimas = build.columna_lateral(arts[0], arts, {"slug": "espana"})
+        self.assertEqual((len(nacional), len(ultimas)), (5, 5))
+        self.assertNotIn(arts[0], nacional + ultimas)
+        self.assertFalse([a for a in ultimas if a in nacional])
+
 
 if __name__ == "__main__":
     unittest.main()

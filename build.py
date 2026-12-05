@@ -496,6 +496,14 @@ def relacionados_de(a, articulos, misma_seccion, veces_etiqueta, n: int = 4) -> 
     return lista
 
 
+def columna_lateral(a, articulos, seccion_nacional, n: int = 5) -> tuple[list, list]:
+    """Noticias de la columna derecha del artículo: las últimas de España y las últimas del resto, sin repetir."""
+    slug = (seccion_nacional or {}).get("slug")
+    nacional = [x for x in articulos if x is not a and x.seccion["slug"] == slug][:n]
+    ultimas = [x for x in articulos if x is not a and x not in nacional][:n]
+    return nacional, ultimas
+
+
 # ---------------------------------------------------------------- fotos
 
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
@@ -671,6 +679,15 @@ def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> Non
             art.fotos_extra.append(f)
 
 
+def asegurar_foto(a: Articulo, propia: dict | None, salida: Path, cache: Path, avisos: list) -> None:
+    """Ninguna noticia se queda sin imagen. Si no hay una nueva, se repite la propia
+    (aunque ya salga en otra noticia) y, en último caso, se genera una ilustración."""
+    if a.foto is None:
+        a.foto = propia or generar_imagen_articulo(a, salida, cache)
+        if a.foto is None:
+            avisos.append(f"{a.ruta_fuente}: la noticia se queda sin imagen")
+
+
 def _blanco_y_negro(datos: bytes) -> bool:
     """Foto sin color (o casi): se descarta, salvo que la noticia la marque como histórica."""
     from PIL import Image
@@ -828,8 +845,10 @@ def generar_imagen_articulo(art: Articulo, salida: Path, cache: Path) -> dict | 
     return {
         "src": f"/img/n/{clave}-1200.jpg", "src_peq": f"/img/n/{clave}-640.jpg",
         "ancho": tamanos[1200][0], "alto": tamanos[1200][1],
-        "alt": f"Ilustración gráfica de la sección {art.seccion['nombre']}", "pie": "",
-        "autor": "NewTimes.news", "licencia": "imagen generada por ordenador", "licencia_url": "", "fuente": "",
+        "alt": (f"Graphic illustration for the {art.seccion['nombre']} section" if art.edicion == "en"
+                else f"Ilustración gráfica de la sección {art.seccion['nombre']}"), "pie": "",
+        "autor": "NewTimes.news", "licencia": "computer-generated image" if art.edicion == "en" else "imagen generada por ordenador",
+        "licencia_url": "", "fuente": "",
         "original": original, "archivo": f"generada:{clave}",
     }
 
@@ -1043,10 +1062,11 @@ class Constructor:
             a.de_hoy = a.fecha.date() == hoy_local
             a.actualizada = bool(a.actualizado and a.actualizado > a.fecha + timedelta(minutes=10))
             preparar_foto(a, self.salida, RAIZ / ".cache" / "img", self.avisos)
+            propia = a.foto  # se guarda por si al final la noticia se queda sin ninguna otra
             # Una misma foto no se repite: se queda en la noticia más reciente (la lista va de más a menos reciente)
             if a.foto:
                 if a.foto["archivo"] in fotos_vistas:
-                    self.avisos.append(f"{a.ruta_fuente}: foto repetida en otra noticia más reciente; se muestra sin foto")
+                    self.avisos.append(f"{a.ruta_fuente}: foto repetida en otra noticia más reciente; se busca otra")
                     a.foto = None
                 else:
                     fotos_vistas.add(a.foto["archivo"])
@@ -1059,6 +1079,7 @@ class Constructor:
                     a.foto = vf
                     fotos_vistas.add(vf["archivo"])
             completar_imagenes(a, self.salida, RAIZ / ".cache" / "img", self.avisos, fotos_vistas)
+            asegurar_foto(a, propia, self.salida, RAIZ / ".cache" / "img", self.avisos)
             a.og = generar_og(a, self.salida, cache_og)
 
         ultimo = articulos[0].fecha if articulos else self.ahora
@@ -1107,6 +1128,8 @@ class Constructor:
                           sitemap=False, prioridad="0.6", lastmod=tema["lista"][0].fecha)
 
         # Artículos
+        mapa = BANNER_EN if codigo == "en" else BANNER_ES
+        seccion_nacional = next((s for s in ed["secciones"] if mapa.get(s["slug"]) == "espana"), None)
         veces_etiqueta = Counter(e.lower() for a in articulos for e in set(a.etiquetas))
         veces_todas = Counter(e.lower() for a in todos for e in set(a.etiquetas))
         for a in todos:
@@ -1114,7 +1137,9 @@ class Constructor:
             relacionados = relacionados_de(a, pool, por_seccion[a.seccion["slug"]],
                                            veces_todas if a.seccion.get("independiente") else veces_etiqueta)
             suficiente = es_indexable(a)
+            nacional, ultimas = columna_lateral(a, articulos, seccion_nacional)
             self.escribir(a.url, self.render(f"{t}/articulo.html", **base_ctx, a=a, relacionados=relacionados,
+                                             nacional=nacional, ultimas=ultimas, seccion_nacional=seccion_nacional,
                                              temas=self.temas, extension_suficiente=suficiente),
                           sitemap=suficiente, prioridad="0.8", lastmod=a.actualizado or a.fecha)
 

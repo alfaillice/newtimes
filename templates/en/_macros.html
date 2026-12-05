@@ -70,3 +70,19 @@
 </aside>
 {% endif %}
 {%- endmacro %}
+
+{% macro widget(titulo, lista, enlace=none) -%}
+<section class="widget">
+  <h2 class="widget__titulo">{% if enlace %}<a href="{{ enlace }}">{{ titulo }}</a>{% else %}{{ titulo }}{% endif %}</h2>
+  <ul role="list">
+    {% for a in lista %}
+    <li class="widget__item">
+      <a class="widget__enlace" href="{{ a.url }}">
+        {% if a.foto %}<img class="widget__foto" src="{{ a.foto.src_peq }}" alt="" width="{{ a.foto.ancho }}" height="{{ a.foto.alto }}" loading="lazy" decoding="async">{% endif %}
+        <span class="widget__texto">{{ a.titulo }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{%- endmacro %}

@@ -570,3 +570,19 @@ html { scroll-padding-top: 4rem; }
 @media (min-width: 760px) { .rejilla-tienda { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .rejilla-tienda .tarjeta .cubierta { aspect-ratio: 4 / 3; }
 .rejilla-tienda .tarjeta .cubierta img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Artículo con columna lateral (solo escritorio) */
+.lateral { display: none; }
+@media (min-width: 64rem) {
+  .pagina-articulo { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2.75rem; align-items: start; }
+  .pagina-articulo .articulo { min-width: 0; }
+  .pagina-articulo :is(.articulo__cabecera, .articulo__cuerpo, .fuentes, .etiquetas, .compartir, .articulo__foto) { max-width: 52rem; }
+  .lateral { display: grid; gap: 2.25rem; padding-top: clamp(1.75rem, 5vw, 3rem); }
+}
+.widget__titulo { font-family: var(--sans); font-size: 1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; padding-bottom: .55rem; border-bottom: 3px solid var(--azul); }
+.widget__titulo a { text-decoration: none; color: inherit; }
+.widget__item { border-bottom: 1px solid var(--linea); }
+.widget__enlace { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .8rem; align-items: start; padding-block: .8rem; text-decoration: none; }
+.widget__foto { width: 7rem; height: 4.75rem; object-fit: cover; border-radius: 4px; background: var(--linea); }
+.widget__texto { font-family: var(--sans); font-size: .875rem; font-weight: 700; line-height: 1.35; color: var(--azul); }
+.widget__enlace:hover .widget__texto { text-decoration: underline; }
