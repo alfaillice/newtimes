@@ -37,11 +37,20 @@ def cargar_build():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--salida", default="informe-imagenes.json")
+    ap.add_argument("--probar", default="", help="JSON con términos de Commons a probar uno a uno")
     args = ap.parse_args()
     b = cargar_build()
     tmp = pathlib.Path(tempfile.mkdtemp())
     salida, cache = tmp / "public", tmp / "cache"
     cache.mkdir(parents=True, exist_ok=True)
+    if args.probar:
+        art = SimpleNamespace(ruta_fuente="probar", edicion="es", titulo="probar",
+                              seccion={"nombre": "probar", "color": "#1f3a5f"}, fecha_iso="")
+        for termino in json.loads(args.probar):
+            avisos = []
+            foto = b._preparar_imagen(art, {"buscar": [termino], "alt": "prueba", "pie": "prueba"}, salida, cache, avisos)
+            print("PROBAR", json.dumps({"termino": termino, "ok": bool(foto), "motivo": " / ".join(avisos)}, ensure_ascii=False))
+        return 0
     informe = []
     for p in sorted((RAIZ / "content").glob("*/20*/**/*.md")):
         texto = p.read_text(encoding="utf-8")

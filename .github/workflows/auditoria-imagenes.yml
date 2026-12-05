@@ -1,10 +1,16 @@
 name: Auditoría de imágenes
 # Diagnóstico: qué noticias acaban con la ilustración genérica. Solo lee. Se lanza a mano.
+# Con 'probar' (JSON con términos) solo comprueba qué búsquedas en Wikimedia Commons dan una imagen válida.
 on:
   workflow_dispatch:
+    inputs:
+      probar:
+        description: 'JSON con términos de Commons a probar (opcional)'
+        required: false
+        default: ''
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   auditoria:
@@ -18,4 +24,11 @@ jobs:
       - name: Instalar dependencias
         run: pip install pillow pyyaml jinja2 markdown
       - name: Auditar imágenes
-        run: python3 redaccion/auditoria_imagenes.py --salida informe-imagenes.json
+        env:
+          PROBAR: ${{ inputs.probar }}
+        run: |
+          if [ -n "$PROBAR" ]; then
+            python3 redaccion/auditoria_imagenes.py --probar "$PROBAR"
+          else
+            python3 redaccion/auditoria_imagenes.py --salida informe-imagenes.json
+          fi
