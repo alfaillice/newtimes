@@ -18,9 +18,10 @@ fuentes:
 - medio: Europa Press
   titulo: BepiColombo alcanzará en una semana la órbita de Mercurio tras 8 años de viaje
   url: https://www.europapress.es/sociedad/noticia-bepicolombo-alcanzara-semana-orbita-mercurio-anos-viaje-20261114104447.html
-actualizado: '2026-12-05T20:20:31+01:00'
+actualizado: '2026-12-05T20:34:56+01:00'
 imagenes:
 - url: https://cdn.quasa.io/thumbs/seo-1x1/images/news/QgEqs6YEweslxjViTkQAFweNMxUKNK3UlzuOMEE8.jpg
+- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTt37JSixPhFTNQHEVW8xsHyPYF4eB03UMgZGwQtSJF-5Bi81g1wDjo-Ms
 ---
 
 La misión BepiColombo, desarrollada conjuntamente por la Agencia Espacial Europea (ESA) y la Agencia Japonesa de Exploración Aeroespacial (JAXA), alcanzará el próximo 21 de noviembre la órbita de Mercurio. Lo hará tras ocho años de viaje y 9.900 millones de kilómetros recorridos. Es la primera misión europea dedicada a este planeta.
