@@ -29,6 +29,7 @@ FM = re.compile(r"^---\n(.*?)\n---\n", re.S)
 def cargar_build():
     spec = importlib.util.spec_from_file_location("build", RAIZ / "build.py")
     mod = importlib.util.module_from_spec(spec)
+    sys.modules["build"] = mod  # las dataclasses de build.py necesitan registrar el módulo
     spec.loader.exec_module(mod)
     return mod
 
