@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Instalar dependencias
-        run: pip install pillow pyyaml jinja2
+        run: pip install pillow pyyaml jinja2 markdown
       - name: Auditar imágenes
         run: python3 redaccion/auditoria_imagenes.py --salida informe-imagenes.json
       - name: Guardar informe en la rama
