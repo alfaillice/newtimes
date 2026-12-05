@@ -11,11 +11,9 @@ etiquetas:
 - Gobierno en funciones
 - elecciones generales
 imagen:
-  buscar:
-  - Palacio de La Moncloa
-  - Moncloa Palace
   alt: Fachada del Palacio de La Moncloa, sede de la Presidencia del Gobierno
   pie: Imagen de archivo del Palacio de La Moncloa.
+  url: https://imagenes.diaridetarragona.com/files/image_media_main_tablet/uploads/2026/12/04/6b12f9b36e7af.jpeg
 fuentes:
 - medio: ABC
   titulo: El PP pide al Gobierno en funciones que no comprometa gasto ni haga nombramientos durante el traspaso de poderes
@@ -32,6 +30,7 @@ imagenes:
   - Feijóo
   alt: Retrato de Alberto Núñez Feijóo
   pie: Imagen de archivo de Alberto Núñez Feijóo.
+actualizado: '2026-12-05T15:33:22+01:00'
 ---
 
 Los equipos de Pedro Sánchez y Alberto Núñez Feijóo han vuelto a hablar este sábado para preparar el traspaso de poderes en La Moncloa. La conversación se ha producido entre Marta Varela, directora de gabinete de Feijóo, y Diego Rubio, responsable del traspaso designado por el Gobierno en funciones. Según fuentes del PP, el tono fue «correcto e institucional».
