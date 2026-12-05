@@ -12,9 +12,8 @@ etiquetas:
 - caso Koldo
 imagen:
   buscar:
-  - Tribunal de Cuentas Spain building
-  - Tribunal de Cuentas
-  alt: Edificio del Tribunal de Cuentas
+  - Tribunal de Cuentas Madrid
+  alt: Edificio del Tribunal de Cuentas en Madrid
   pie: Imagen de archivo de la sede del Tribunal de Cuentas.
 fuentes:
 - medio: Europa Press

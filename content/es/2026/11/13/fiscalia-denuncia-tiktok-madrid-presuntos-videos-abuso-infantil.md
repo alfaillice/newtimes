@@ -12,10 +12,9 @@ etiquetas:
 - Maldita.es
 imagen:
   buscar:
-  - TikTok logo
-  - smartphone social media app
-  alt: Logotipo de TikTok sobre una pantalla de teléfono móvil
-  pie: Imagen de archivo del logotipo de TikTok.
+  - TikTok app phone
+  alt: Aplicación TikTok en un teléfono móvil
+  pie: Imagen de archivo de la aplicación TikTok en un teléfono móvil.
 fuentes:
 - medio: Europa Press
   titulo: La Fiscal de Criminalidad Informática denuncia en el juzgado a TikTok por presuntos vídeos de abuso sexual
