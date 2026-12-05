@@ -49,7 +49,7 @@ def main():
         for termino in json.loads(args.probar):
             avisos = []
             foto = b._preparar_imagen(art, {"buscar": [termino], "alt": "prueba", "pie": "prueba"}, salida, cache, avisos)
-            print("PROBAR", json.dumps({"termino": termino, "ok": bool(foto), "motivo": " / ".join(avisos)}, ensure_ascii=False))
+            print("PROBAR", json.dumps({"termino": termino, "ok": bool(foto), "motivo": " / ".join(avisos), "archivo": foto and foto.get("archivo"), "autor": foto and foto.get("autor"), "licencia": foto and foto.get("licencia"), "alt": foto and foto.get("alt")}, ensure_ascii=False))
         return 0
     informe = []
     for p in sorted((RAIZ / "content").glob("*/20*/**/*.md")):

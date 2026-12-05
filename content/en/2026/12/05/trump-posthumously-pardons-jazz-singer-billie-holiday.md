@@ -13,9 +13,13 @@ etiquetas:
 - Strange Fruit
 - civil rights
 imagen:
+  buscar:
+  - Billie Holiday portrait
+  - Billie Holiday 1947
+  - Billie Holiday singer
+  historica: true
   alt: Black-and-white portrait of the jazz singer Billie Holiday
   pie: File image of the jazz singer Billie Holiday, who died in 1959.
-  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc9lQFxfFXPGUOp__hcYhF_K0P1zuPanVXncqrC6lnS6sjbGjjh0MB8Rw&s=10
 fuentes:
 - medio: BBC
   titulo: Trump posthumously pardons jazz legend Billie Holiday
