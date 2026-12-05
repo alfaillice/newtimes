@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -93,12 +94,51 @@ def claude_con_busqueda(sistema: str, usuario: str, max_tokens: int = 8000) -> s
     return "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
 
 
-def buscar_candidatas(n: int, ya_publicadas: list) -> list:
+CONFIG_CANAL = R.RAIZ / "config" / "curiosidades.yaml"
+
+
+def videos_del_canal() -> list:
+    """Vídeos recientes del canal de temas (config/curiosidades.yaml) que todavía no tienen artículo.
+    Si el canal no se puede leer, devuelve [] y la sección sigue con la búsqueda web."""
+    try:
+        cfg = (yaml.safe_load(CONFIG_CANAL.read_text(encoding="utf-8")) or {}).get("canal") or {}
+        if not cfg.get("canal_id"):
+            return []
+        usados = R._videos_publicados()
+        videos = [v for v in R.videos_canal({"nombre": cfg["nombre"], "canal": cfg["canal"],
+                                             "canal_id": cfg["canal_id"]}) if v["id"] not in usados]
+    except Exception as e:  # noqa: BLE001
+        R.log(f"AVISO no se pudo leer el canal de curiosidades: {e}")
+        return []
+    return videos[: int(cfg.get("maximo", 5))]
+
+
+def insertable(vid: str) -> bool:
+    """El vídeo del canal solo se inserta si YouTube deja insertarlo (oEmbed responde)."""
+    try:
+        json.loads(R.descargar("https://www.youtube.com/oembed?format=json&url="
+                               + urllib.parse.quote(f"https://www.youtube.com/watch?v={vid}"), 100_000))
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def buscar_candidatas(n: int, ya_publicadas: list, del_canal: list = None) -> list:
     ahora = datetime.now(R.TZ)
     evitar = "\n".join("- " + t for t in ya_publicadas) or "- (ninguno)"
     categorias = ", ".join(CATEGORIAS)
     cfg = R._admitidas()
     dominios = ", ".join(cfg["fuertes"])
+    bloque_canal = ""
+    if del_canal:
+        lista = "\n".join(f"[{v['id']}] «{v['titulo']}»" + (f" — {v['descripcion'][:300]}" if v.get("descripcion") else "")
+                          for v in del_canal)
+        bloque_canal = f"""
+Temas de partida: vídeos recientes del canal de la sección. Para cada uno, si el hecho que cuenta es real y comprobable,
+busca fuentes oficiales, científicas o de agencias que lo confirmen y propón la curiosidad con "video_canal" igual al id del vídeo.
+Si no encuentras fuentes que lo confirmen, no lo propongas. Vídeos:
+{lista}
+"""
     sistema = ("Eres el documentalista de la sección Curiosidades de NewTimes.news. Buscas hechos reales, "
                "comprobables y sorprendentes. Respondes solo con JSON válido.")
     usuario = f"""Hoy es {ahora:%d/%m/%Y}. Busca en la web {n * 3 + 2} hechos reales y curiosos, cada uno apoyado en fuentes
@@ -108,11 +148,11 @@ Reparte las categorías entre estas: {categorias}.
 No es noticia de actualidad: el hecho debe ser verdadero y seguir siéndolo, no una polémica ni una cifra de hoy.
 No repitas ninguno de estos temas ya publicados:
 {evitar}
-
+{bloque_canal}
 Las URL tienen que ser de estos dominios de fuentes oficiales, científicas o de agencias, y de ningún otro: {dominios}.
 Para cada hecho indica la URL exacta de cada página que hayas abierto en la búsqueda (1 a 3 por hecho) y el nombre del medio u organismo.
 Responde solo con este JSON:
-{{"candidatas": [{{"tema": "frase que describe el hecho", "categoria": "una de las categorías", "fuentes": [{{"medio": "nombre", "url": "https://..."}}]}}]}}"""
+{{"candidatas": [{{"tema": "frase que describe el hecho", "categoria": "una de las categorías", "video_canal": "id del vídeo del canal o vacío", "fuentes": [{{"medio": "nombre", "url": "https://..."}}]}}]}}"""
     datos = R.extraer_json(claude_con_busqueda(sistema, usuario, 8000))
     return datos.get("candidatas") or []
 
@@ -171,7 +211,7 @@ def dos_imagenes(ruta: Path) -> bool:
     return bool(cabecera.get("imagen", {}).get("buscar")) and len(cabecera.get("imagenes") or []) >= 1
 
 
-def escribir(candidata: dict, agente: dict, ahora: datetime):
+def escribir(candidata: dict, agente: dict, ahora: datetime, del_canal: list = None):
     tema = str(candidata.get("tema", "")).strip()
     if not tema:
         return None
@@ -180,6 +220,10 @@ def escribir(candidata: dict, agente: dict, ahora: datetime):
         R.log(f"descartada (sin fuente oficial, científica o de agencia legible): {tema}")
         return None
     videos = R.videos_fuentes(fuentes)
+    vid_canal = str(candidata.get("video_canal") or "").strip()
+    for v in del_canal or []:
+        if v["id"] == vid_canal and v["id"] not in {x["id"] for x in videos} and insertable(v["id"]):
+            videos.insert(0, {"id": v["id"], "titulo": v["titulo"], "autor": v["artista"]})
     sistema, usuario = prompts(agente, tema, fuentes, videos, ahora)
     # El mismo flujo que las noticias: texto, cifras frente a fuentes, verificación y build --check.
     ruta = R._escribir({"seccion": SECCION, "destacado": False, "videos": videos},
@@ -276,19 +320,23 @@ def main() -> None:
     config = yaml.safe_load((R.RAIZ / "config/agentes.yaml").read_text(encoding="utf-8"))
     agente = next(x for x in config["es"] if x["slug"] == AGENTE)
     agente_en = next(x for x in config["en"] if x["slug"] == AGENTE)
+    del_canal = videos_del_canal()
+    R.log(f"vídeos del canal de curiosidades sin artículo: {len(del_canal)}")
     try:
-        candidatas = buscar_candidatas(a.max, publicados_recientes())
+        candidatas = buscar_candidatas(a.max, publicados_recientes(), del_canal)
     except (R.ErrorAPI, R.Reintentar, ValueError) as e:
         R.log(f"no se pudo buscar candidatas: {e}")
         R.informar_gasto()
         return
+    # Primero los temas que salen de un vídeo del canal, después los de la búsqueda web.
+    candidatas.sort(key=lambda c: 0 if str(c.get("video_canal") or "").strip() else 1)
     pares = []
     for c in candidatas:
         if len(pares) >= a.max:
             break
         ruta = None
         try:
-            ruta = escribir(c, agente, datetime.now(R.TZ))
+            ruta = escribir(c, agente, datetime.now(R.TZ), del_canal)
             if not ruta:
                 continue
             ruta_en = traducir(ruta, agente_en, datetime.now(R.TZ))
