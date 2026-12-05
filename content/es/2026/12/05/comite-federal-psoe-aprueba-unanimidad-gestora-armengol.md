@@ -30,6 +30,10 @@ imagenes:
   - Calle de Ferraz Madrid
   alt: Sede federal del PSOE en la calle de Ferraz, en Madrid
   pie: Imagen de archivo de la sede del PSOE en la calle de Ferraz, en Madrid.
+video:
+  id: "ZKdH1IXfIBM"
+  autor: "La Vanguardia"
+  titulo: "Comité Federal del PSOE tras la dimisión de Pedro Sánchez, en directo"
 ---
 
 El Comité Federal del PSOE ha aprobado por unanimidad este sábado la comisión gestora que dirigirá el partido tras la dimisión de Pedro Sánchez, con la presidenta del Congreso de los Diputados en funciones, Francina Armengol, al frente. El órgano tiene 22 miembros, doce mujeres y diez hombres, y reúne a representantes de todas las federaciones y del PSC.

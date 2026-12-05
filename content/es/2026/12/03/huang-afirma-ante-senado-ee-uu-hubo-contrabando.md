@@ -33,6 +33,10 @@ imagenes:
   - Capitol building Washington DC
   alt: Edificio del Capitolio de Estados Unidos en Washington
   pie: Imagen de archivo del Capitolio de Estados Unidos.
+video:
+  id: "d-jQsrSTNhY"
+  autor: "Associated Press"
+  titulo: "Audiencia completa de Jensen Huang en el Senado de EE. UU."
 ---
 
 Jensen Huang, consejero delegado de Nvidia, ha afirmado ante el Comité Bancario del Senado de Estados Unidos que han circulado de forma ilegal equipos con chips de la compañía hacia China. Es la primera vez que lo dice públicamente desde que estalló la polémica. «Lamentablemente, sí creo que se están pasando de contrabando equipos con nuestros chips dentro», ha declarado durante su comparecencia de este jueves.

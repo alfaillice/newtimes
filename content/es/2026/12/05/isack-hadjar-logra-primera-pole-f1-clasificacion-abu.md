@@ -33,6 +33,10 @@ imagenes:
   - Yas Marina Circuit Abu Dhabi
   alt: Vista del circuito de Yas Marina, en Abu Dabi
   pie: Imagen de archivo del circuito de Yas Marina, en Abu Dabi.
+video:
+  id: "wPlUJwXB0fA"
+  autor: "Fórmula 1"
+  titulo: "Isack Hadjar logra su primera pole en Abu Dabi"
 ---
 
 El piloto francés de Red Bull Isack Hadjar ha logrado este sábado su primera pole position en la Fórmula 1, al firmar el mejor tiempo de la clasificación del Gran Premio de Abu Dabi, la última cita del Mundial 2026. Hadjar, de 22 años, marcó 1:23.956 en su primer intento de la sesión definitiva en el circuito de Yas Marina. Es el primer piloto de Red Bull distinto de Max Verstappen que consigue una pole desde Miami 2023, cuando la logró Sergio Pérez.

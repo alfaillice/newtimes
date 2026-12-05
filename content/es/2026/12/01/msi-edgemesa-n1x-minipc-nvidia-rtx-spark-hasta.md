@@ -30,6 +30,10 @@ imagenes:
   - NVIDIA headquarters Santa Clara
   alt: Chip de una tarjeta gráfica sobre una placa electrónica
   pie: Imagen de archivo de un chip de tarjeta gráfica.
+video:
+  id: "eODTvb856l8"
+  autor: "MSI Global"
+  titulo: "MSI EdgeMesa N AI+: presentación del miniPC con NVIDIA RTX Spark"
 ---
 
 El MSI EdgeMesa N1X es un miniPC, un ordenador de sobremesa muy compacto, que integra la plataforma NVIDIA RTX Spark. Está orientado a editar vídeo, trabajar en 3D y ejecutar herramientas de inteligencia artificial (IA) en local, es decir, en el propio equipo y sin depender de servicios en la nube.
