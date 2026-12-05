@@ -33,6 +33,10 @@ imagenes:
   - Circuit Ricardo Tormo
   alt: Vista del Circuito Ricardo Tormo de Cheste
   pie: Imagen de archivo del Circuito Ricardo Tormo de Cheste.
+video:
+  id: _AI6Y1wQVO8
+  autor: "MotoGP"
+  titulo: "Los momentos clave de la sprint del GP de Valencia"
 ---
 
 Marco Bezzecchi (Aprilia) ganó este sábado la carrera Sprint del Gran Premio de la Comunitat Valenciana, vigesimosegunda y última cita del Mundial de MotoGP, por delante de Jorge Martín (Aprilia). Marc Márquez, que disputaba su última Sprint antes de retirarse, terminó decimotercero tras un incidente en la salida.

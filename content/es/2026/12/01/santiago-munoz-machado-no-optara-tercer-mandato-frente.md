@@ -31,6 +31,10 @@ imagenes:
   - Real Academia Española headquarters
   alt: Fachada de la sede de la Real Academia Española
   pie: Imagen de archivo de la sede de la Real Academia Española.
+video:
+  id: FfFLJFs33zQ
+  autor: "ElConfidencial"
+  titulo: "Muñoz Machado anuncia que no optará a un tercer mandato en la RAE"
 ---
 
 Santiago Muñoz Machado no seguirá al frente de la Real Academia Española. El director de la institución anunció este martes que no optará a un tercer mandato, a dos días de la votación para elegir a su sucesor, prevista para el próximo jueves 3 de diciembre. Muñoz Machado, nacido en Pozoblanco (Córdoba) en 1949, dirige la RAE desde enero de 2019.
