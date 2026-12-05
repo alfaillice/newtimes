@@ -31,6 +31,10 @@ imagenes:
   - Bologna Fiere arena
   alt: Recinto ferial BolognaFiere en Bolonia
   pie: Imagen de archivo del recinto BolognaFiere de Bolonia.
+video:
+  id: EzmXsna3cMI
+  autor: "World Tennis"
+  titulo: "Resumen ampliado del Fery - Alcaraz en la semifinal de la Copa Davis"
 ---
 
 Carlos Alcaraz ha sellado el pase de España a la final de la Copa Davis tras derrotar este sábado a Arthur Fery por 6-2 y 6-1 en la semifinal ante Gran Bretaña, disputada en pista cubierta en el BolognaFiere de Bolonia (Italia). Antes, Rafa Jódar había abierto la eliminatoria con una victoria sobre Cameron Norrie por 6-2 y 7-5, de modo que España se aseguró la final sin necesidad de jugar el dobles.

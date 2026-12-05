@@ -34,6 +34,10 @@ imagenes:
   - Ferraz street Madrid building
   alt: The façade of a building in Madrid's Ferraz Street
   pie: File image of Ferraz Street in Madrid, where the Socialist Party (PSOE) has its headquarters.
+video:
+  id: cgmkR_9t2Tc
+  autor: "RTVE Noticias"
+  titulo: "Sánchez resigns as secretary general of the PSOE"
 ---
 
 Pedro Sánchez has stepped down as secretary general of the Spanish Socialist Workers' Party (PSOE), the centre-left party he has led for much of the past decade. The decision came a day after the PSOE finished second in Spain's general election held on Sunday 29 November. Party sources at its headquarters on Ferraz Street in Madrid confirmed the resignation, and Sánchez later confirmed it himself in a statement at the building that did not include questions.

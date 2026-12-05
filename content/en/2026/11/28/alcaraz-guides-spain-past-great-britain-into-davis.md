@@ -29,6 +29,10 @@ imagenes:
   - Bologna city centre
   alt: The Piazza Maggiore square in the centre of Bologna
   pie: File image of Piazza Maggiore in Bologna, the city hosting the tie.
+video:
+  id: EzmXsna3cMI
+  autor: "World Tennis"
+  titulo: "Extended highlights of Fery v Alcaraz, Davis Cup semi-final"
 ---
 
 Carlos Alcaraz beat Arthur Fery 6-2 6-1 in Bologna, giving Spain a 2-0 win over Great Britain in their Davis Cup semi-final and sending Spain into the final against Italy. The defeat ends Great Britain’s run in the competition.

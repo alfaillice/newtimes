@@ -22,6 +22,12 @@ imagen:
   autor: JM TRIVINO
   licencia: propia
   historica: true
+imagenes:
+- buscar:
+  - Gaming PC tower with graphics card
+  - Personal computer gaming setup
+  alt: Torre de ordenador para juegos con tarjeta gráfica a la vista
+  pie: Imagen de archivo de un equipo de juegos para PC.
 video:
   id: oX8mZIa9K8w
 actualizado: '2026-12-05T00:42:25+01:00'

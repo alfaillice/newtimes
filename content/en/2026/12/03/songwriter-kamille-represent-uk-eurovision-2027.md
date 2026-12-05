@@ -34,6 +34,10 @@ imagenes:
   - Eurovision Song Contest venue
   alt: A view of the Bulgarian Black Sea city of Burgas
   pie: File image of Burgas, the Bulgarian city that will host the 2027 Eurovision Song Contest.
+video:
+  id: RgW59QcRXsQ
+  autor: "BBC"
+  titulo: "Artist reveal: Kamille, UK entry for Eurovision 2027"
 ---
 
 The contest will be held in Burgas, Bulgaria, from 11 to 15 May 2027. Bulgaria won this year's competition for the first time with the song Bangaranga by Dara, and it will host the event next year.

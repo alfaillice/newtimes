@@ -33,6 +33,10 @@ imagenes:
   - Socialist Party headquarters Madrid
   alt: The Socialist Party (PSOE) headquarters building on Calle de Ferraz in Madrid
   pie: File image of the PSOE headquarters on Calle de Ferraz in Madrid.
+video:
+  id: cgmkR_9t2Tc
+  autor: "RTVE Noticias"
+  titulo: "Sánchez resigns as secretary general of the PSOE"
 ---
 
 Pedro Sánchez, Spain's acting prime minister, resigned on Monday as secretary general of the Spanish Socialist Workers' Party (PSOE), a day after the general election of 29 November. The party came second, losing five seats. An interim management committee, known in Spanish as a *gestora*, will now run the party until a new leader is chosen.

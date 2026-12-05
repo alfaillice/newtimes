@@ -30,6 +30,10 @@ imagenes:
   - Bologna exhibition centre
   alt: Recinto ferial de BolognaFiere en Bolonia
   pie: Imagen de archivo del recinto ferial BolognaFiere, en Bolonia.
+video:
+  id: VSzbOF2HuXQ
+  autor: "World Tennis"
+  titulo: "Resumen ampliado del Norrie - Jódar en la semifinal de la Copa Davis"
 ---
 
 Rafa Jódar ha dado a España el primer punto de la semifinal de la Copa Davis ante Gran Bretaña al imponerse a Cameron Norrie por 6-2 y 7-5. El partido se disputó este sábado en el BolognaFiere de Bolonia, bajo cubierta. Con el 1-0 en el marcador, el equipo español queda a un paso de la final.

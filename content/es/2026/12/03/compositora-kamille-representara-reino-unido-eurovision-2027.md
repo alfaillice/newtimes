@@ -27,6 +27,10 @@ imagenes:
   - Burgas
   alt: Vista de la ciudad de Burgas, sede de Eurovisión 2027
   pie: Imagen de archivo de Burgas, ciudad que acogerá la edición de 2027.
+video:
+  id: RgW59QcRXsQ
+  autor: "BBC"
+  titulo: "Anuncio de Kamille como representante del Reino Unido en Eurovisión 2027"
 ---
 
 Kamille representará al Reino Unido en el Festival de Eurovisión de 2027, que se celebrará en Burgas (Bulgaria) del 11 al 15 de mayo. La compositora y cantante, cuyo nombre completo es Camille Angelina Purcell, fue anunciada en un programa de radio con la presentadora Angela Scanlon. La canción con la que competirá todavía no se ha presentado y se dará a conocer en una fecha posterior.
