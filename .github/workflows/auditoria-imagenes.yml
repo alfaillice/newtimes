@@ -19,10 +19,3 @@ jobs:
         run: pip install pillow pyyaml jinja2 markdown
       - name: Auditar imágenes
         run: python3 redaccion/auditoria_imagenes.py --salida informe-imagenes.json
-      - name: Guardar informe en la rama
-        run: |
-          git config user.name "auditoria-imagenes"
-          git config user.email "auditoria@newtimes.news"
-          git add informe-imagenes.json
-          git commit -m "Informe de imágenes" || echo "sin cambios"
-          git push origin HEAD:${GITHUB_REF_NAME} || true

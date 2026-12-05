@@ -113,6 +113,9 @@ def main():
     for f in informe:
         cont[f["resultado"]] = cont.get(f["resultado"], 0) + 1
     print("RESUMEN", json.dumps(cont, ensure_ascii=False))
+    for f in informe:
+        if f["resultado"] != "principal" and f["resultado"] != "video":
+            print("DETALLE", json.dumps(f, ensure_ascii=False))
     return 0
 
 
