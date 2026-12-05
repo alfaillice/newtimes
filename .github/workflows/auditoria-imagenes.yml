@@ -1,0 +1,28 @@
+name: Auditoría de imágenes
+# Diagnóstico: qué noticias acaban con la ilustración genérica. Solo lee. Se lanza a mano.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: pip install pillow pyyaml jinja2
+      - name: Auditar imágenes
+        run: python3 redaccion/auditoria_imagenes.py --salida informe-imagenes.json
+      - name: Guardar informe en la rama
+        run: |
+          git config user.name "auditoria-imagenes"
+          git config user.email "auditoria@newtimes.news"
+          git add informe-imagenes.json
+          git commit -m "Informe de imágenes" || echo "sin cambios"
+          git push origin HEAD:${GITHUB_REF_NAME} || true
