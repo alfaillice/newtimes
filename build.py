@@ -1070,7 +1070,8 @@ class Constructor:
                     a.foto = None
                 else:
                     fotos_vistas.add(a.foto["archivo"])
-            if a.video:
+            # En Curiosidades la imagen es una foto de archivo sobre la historia, nunca la portada del vídeo.
+            if a.video and a.seccion["slug"] != "curiosidades":
                 vf = imagen_de_video(a, self.salida, RAIZ / ".cache" / "img", self.avisos)
                 if vf and vf["archivo"] not in fotos_vistas:
                     if a.foto:
