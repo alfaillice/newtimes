@@ -9,8 +9,10 @@ portada, a «Lo último», a la hemeroteca ni al RSS general. Cada ejecución:
      y un vídeo si hay uno en las fuentes, y lo verifica contra ellas;
   4. si pasa build.py --check, hace commit y push: el servidor publica en unos minutos.
 
-Uso: python3 redaccion/servidor/curiosidades.py [--max 3] [--prueba]
-  --prueba  escribe los archivos pero no hace commit ni push
+Uso: python3 redaccion/servidor/curiosidades.py [--max 3] [--canal 1] [--prueba]
+  --canal N  hasta N curiosidades de vídeos del canal de config/curiosidades.yaml, sin Shorts
+             y todavía sin artículo (--max 0 desactiva la búsqueda web)
+  --prueba   escribe los archivos pero no hace commit ni push
 """
 import argparse
 import json
@@ -18,7 +20,7 @@ import os
 import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import yaml
@@ -41,6 +43,7 @@ Curiosidades no es noticia. Cada artículo cuenta un hecho real, verificable y s
 4. Sin actualidad: no empieces con «hoy» ni «esta semana» ni cites cifras de la última hora.
 5. Tono de divulgación, cercano y claro. El titular enseña el dato.
 6. Imágenes: dos como mínimo, de motivos distintos y relacionadas con el hecho; un vídeo si hay uno que muestre exactamente el hecho.
+   Si la curiosidad nace de un vídeo del canal propio (Newtimes Files), ese vídeo se inserta, pero el texto se escribe solo con lo que confirman las fuentes oficiales o de archivo, nunca con el guion del vídeo.
 7. Nada de consejos médicos, ofertas ni contenido comercial.
 8. Ningún medio de comunicación nombrado en el texto; las fuentes van al final, con su enlace."""
 
@@ -94,23 +97,51 @@ def claude_con_busqueda(sistema: str, usuario: str, max_tokens: int = 8000) -> s
     return "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
 
 
+def buscar_candidatas(n: int, ya_publicadas: list) -> list:
+    ahora = datetime.now(R.TZ)
+    evitar = "\n".join("- " + t for t in ya_publicadas) or "- (ninguno)"
+    categorias = ", ".join(CATEGORIAS)
+    cfg = R._admitidas()
+    dominios = ", ".join(cfg["fuertes"])
+    sistema = ("Eres el documentalista de la sección Curiosidades de NewTimes.news. Buscas hechos reales, "
+               "comprobables y sorprendentes. Respondes solo con JSON válido.")
+    usuario = f"""Hoy es {ahora:%d/%m/%Y}. Busca en la web {n * 3 + 2} hechos reales y curiosos, cada uno apoyado en fuentes
+oficiales, científicas o de agencias (NASA, ESA, CSIC, universidades, museos, organismos oficiales, Nature, Science, EFE, Europa Press…).
+Ejemplos del tipo de dato que buscamos: nieve en el Sáhara, pueblos sin calles, el país más antiguo, pulpos con tres corazones, delfines que duermen con medio cerebro.
+Reparte las categorías entre estas: {categorias}.
+No es noticia de actualidad: el hecho debe ser verdadero y seguir siéndolo, no una polémica ni una cifra de hoy.
+No repitas ninguno de estos temas ya publicados:
+{evitar}
+
+Las URL tienen que ser de estos dominios de fuentes oficiales, científicas o de agencias, y de ningún otro: {dominios}.
+Para cada hecho indica la URL exacta de cada página que hayas abierto en la búsqueda (1 a 3 por hecho) y el nombre del medio u organismo.
+Responde solo con este JSON:
+{{"candidatas": [{{"tema": "frase que describe el hecho", "categoria": "una de las categorías", "fuentes": [{{"medio": "nombre", "url": "https://..."}}]}}]}}"""
+    datos = R.extraer_json(claude_con_busqueda(sistema, usuario, 8000))
+    return datos.get("candidatas") or []
+
+
 CONFIG_CANAL = R.RAIZ / "config" / "curiosidades.yaml"
+_TEXTOS_PROPIOS: dict = {}   # url -> texto de la fuente del canal propio (no admitida, pero necesaria para traducir)
 
 
-def videos_del_canal() -> list:
-    """Vídeos recientes del canal de temas (config/curiosidades.yaml) que todavía no tienen artículo.
-    Si el canal no se puede leer, devuelve [] y la sección sigue con la búsqueda web."""
-    try:
-        cfg = (yaml.safe_load(CONFIG_CANAL.read_text(encoding="utf-8")) or {}).get("canal") or {}
-        if not cfg.get("canal_id"):
-            return []
-        usados = R._videos_publicados()
-        videos = [v for v in R.videos_canal({"nombre": cfg["nombre"], "canal": cfg["canal"],
-                                             "canal_id": cfg["canal_id"]}) if v["id"] not in usados]
-    except Exception as e:  # noqa: BLE001
-        R.log(f"AVISO no se pudo leer el canal de curiosidades: {e}")
-        return []
-    return videos[: int(cfg.get("maximo", 5))]
+def buscar_fuentes_video(video: dict) -> dict:
+    """Para un vídeo del canal propio: busca las fuentes oficiales o de archivo que confirman su hecho central."""
+    ahora = datetime.now(R.TZ)
+    dominios = ", ".join(R._admitidas()["fuertes"])
+    sistema = ("Eres el documentalista de la sección Curiosidades de NewTimes.news. Buscas fuentes primarias que "
+               "confirmen un hecho histórico. Respondes solo con JSON válido.")
+    usuario = f"""Hoy es {ahora:%d/%m/%Y}. Nuestro vídeo «{video['titulo']}» (publicado el {video['publicado']:%d/%m/%Y})
+cuenta un hecho de historia. Descripción del vídeo:
+{video['descripcion'][:1500] or '(sin descripción)'}
+
+Busca en la web las fuentes que confirmen el hecho central: archivos, bibliotecas, museos, BOE, universidades,
+organismos oficiales u obras académicas. Las URL tienen que ser de estos dominios, y de ningún otro: {dominios}.
+Indica la URL exacta de cada página que hayas abierto (1 a 3).
+Responde solo con este JSON:
+{{"tema": "frase que describe el hecho central", "fuentes": [{{"medio": "nombre", "url": "https://..."}}]}}
+Si no encuentras fuentes que confirmen el hecho, responde {{"tema": "", "fuentes": []}}."""
+    return R.extraer_json(claude_con_busqueda(sistema, usuario, 6000))
 
 
 def insertable(vid: str) -> bool:
@@ -123,38 +154,38 @@ def insertable(vid: str) -> bool:
         return False
 
 
-def buscar_candidatas(n: int, ya_publicadas: list, del_canal: list = None) -> list:
-    ahora = datetime.now(R.TZ)
-    evitar = "\n".join("- " + t for t in ya_publicadas) or "- (ninguno)"
-    categorias = ", ".join(CATEGORIAS)
-    cfg = R._admitidas()
-    dominios = ", ".join(cfg["fuertes"])
-    bloque_canal = ""
-    if del_canal:
-        lista = "\n".join(f"[{v['id']}] «{v['titulo']}»" + (f" — {v['descripcion'][:300]}" if v.get("descripcion") else "")
-                          for v in del_canal)
-        bloque_canal = f"""
-Temas de partida: vídeos recientes del canal de la sección. Para cada uno, si el hecho que cuenta es real y comprobable,
-busca fuentes oficiales, científicas o de agencias que lo confirmen y propón la curiosidad con "video_canal" igual al id del vídeo.
-Si no encuentras fuentes que lo confirmen, no lo propongas. Vídeos:
-{lista}
-"""
-    sistema = ("Eres el documentalista de la sección Curiosidades de NewTimes.news. Buscas hechos reales, "
-               "comprobables y sorprendentes. Respondes solo con JSON válido.")
-    usuario = f"""Hoy es {ahora:%d/%m/%Y}. Busca en la web {n * 3 + 2} hechos reales y curiosos, cada uno apoyado en fuentes
-oficiales, científicas o de agencias (NASA, ESA, CSIC, universidades, museos, organismos oficiales, Nature, Science, EFE, Europa Press…).
-Ejemplos del tipo de dato que buscamos: nieve en el Sáhara, pueblos sin calles, el país más antiguo, pulpos con tres corazones, delfines que duermen con medio cerebro.
-Reparte las categorías entre estas: {categorias}.
-No es noticia de actualidad: el hecho debe ser verdadero y seguir siéndolo, no una polémica ni una cifra de hoy.
-No repitas ninguno de estos temas ya publicados:
-{evitar}
-{bloque_canal}
-Las URL tienen que ser de estos dominios de fuentes oficiales, científicas o de agencias, y de ningún otro: {dominios}.
-Para cada hecho indica la URL exacta de cada página que hayas abierto en la búsqueda (1 a 3 por hecho) y el nombre del medio u organismo.
-Responde solo con este JSON:
-{{"candidatas": [{{"tema": "frase que describe el hecho", "categoria": "una de las categorías", "video_canal": "id del vídeo del canal o vacío", "fuentes": [{{"medio": "nombre", "url": "https://..."}}]}}]}}"""
-    datos = R.extraer_json(claude_con_busqueda(sistema, usuario, 8000))
-    return datos.get("candidatas") or []
+def candidatas_canal(n: int) -> list:
+    """Hasta n vídeos del canal (sin Shorts) que aún no tienen artículo, cada uno con sus fuentes."""
+    cfg = (yaml.safe_load(CONFIG_CANAL.read_text(encoding="utf-8")) or {}).get("canal") or {}
+    dias = int(cfg.get("dias", 0))   # 0: todos los vídeos del canal, sin límite de fecha
+    limite = datetime.now(R.TZ) - timedelta(days=dias) if dias else datetime.min.replace(tzinfo=R.TZ)
+    ya = R._videos_publicados()
+    recientes = []
+    try:
+        recientes = [v for v in R.videos_canal({"nombre": cfg["nombre"], "canal": cfg["canal"],
+                                                "canal_id": cfg["canal_id"]})
+                     if v["id"] not in ya and v["publicado"] >= limite]
+    except Exception as e:  # noqa: BLE001
+        R.log(f"AVISO no se pudo leer el canal de curiosidades: {e}")
+    recientes.sort(key=lambda v: v["publicado"], reverse=True)
+    candidatas = []
+    for v in recientes:
+        if len(candidatas) >= n:
+            break
+        if not insertable(v["id"]):
+            R.log(f"vídeo no insertable, se reintenta otro día: {v['titulo']}")
+            continue
+        try:
+            datos = buscar_fuentes_video(v)
+        except (R.ErrorAPI, R.Reintentar, ValueError) as e:
+            R.log(f"no se pudieron buscar fuentes para {v['id']}: {e}")
+            continue
+        if not datos.get("fuentes"):
+            R.log(f"vídeo sin fuentes oficiales o de archivo: {v['titulo']}")
+            continue
+        candidatas.append({"tema": str(datos.get("tema") or v["titulo"]).strip(), "categoria": "historia",
+                           "fuentes": datos["fuentes"], "video": v})
+    return candidatas
 
 
 def fuentes_legibles(candidata: dict) -> list:
@@ -173,9 +204,14 @@ def fuentes_legibles(candidata: dict) -> list:
     return fuentes
 
 
-def prompts(agente: dict, tema: str, fuentes: list, videos: list, ahora: datetime):
+def prompts(agente: dict, tema: str, fuentes: list, videos: list, ahora: datetime, propio: dict | None = None):
     bloque = "\n\n".join(f"### FUENTE {n}: {f['medio']}\n{f['texto'][:9000]}" for n, f in enumerate(fuentes, 1))
     lista_videos = "\n".join(f"[{v['id']}] «{v['titulo']}» — canal: {v['autor']}" for v in videos) or "(ninguno)"
+    if propio:
+        lista_videos += (f"\n\nVÍDEO PROPIO: la curiosidad nace de nuestro vídeo «{propio['titulo']}» (fuente «canal propio en YouTube»). "
+                         f"Ese vídeo se inserta en el artículo: en el campo \"video\" escribe \"{propio['id']}\". "
+                         "Cuenta el hecho con tus palabras, usando solo lo que confirmen las fuentes oficiales o de archivo; "
+                         "la descripción del vídeo solo aporta el enfoque.")
     sistema = f"""Eres {agente['nombre']}, autor de la sección Curiosidades de NewTimes.news. Tu estilo: {agente['estilo']}
 
 Sigue esta guía (manda sobre tu estilo):
@@ -211,7 +247,7 @@ def dos_imagenes(ruta: Path) -> bool:
     return bool(cabecera.get("imagen", {}).get("buscar")) and len(cabecera.get("imagenes") or []) >= 1
 
 
-def escribir(candidata: dict, agente: dict, ahora: datetime, del_canal: list = None):
+def escribir(candidata: dict, agente: dict, ahora: datetime):
     tema = str(candidata.get("tema", "")).strip()
     if not tema:
         return None
@@ -219,15 +255,23 @@ def escribir(candidata: dict, agente: dict, ahora: datetime, del_canal: list = N
     if not any(R.clasificar(f["url"])[0] == "fuerte" for f in fuentes):
         R.log(f"descartada (sin fuente oficial, científica o de agencia legible): {tema}")
         return None
-    videos = R.videos_fuentes(fuentes)
-    vid_canal = str(candidata.get("video_canal") or "").strip()
-    for v in del_canal or []:
-        if v["id"] == vid_canal and v["id"] not in {x["id"] for x in videos} and insertable(v["id"]):
-            videos.insert(0, {"id": v["id"], "titulo": v["titulo"], "autor": v["artista"]})
-    sistema, usuario = prompts(agente, tema, fuentes, videos, ahora)
+    propio = candidata.get("video")   # vídeo del canal propio: se inserta y su descripción cuenta como fuente
+    extra = None
+    if propio:
+        texto = (f"Canal: {propio['artista']}\nTítulo del vídeo: {propio['titulo']}\n"
+                 f"Publicado el {propio['publicado']:%d/%m/%Y}\n\nDescripción del vídeo:\n"
+                 f"{propio['descripcion'] or '(sin descripción)'}")
+        _TEXTOS_PROPIOS[propio["url"]] = texto
+        fuentes.append({"medio": f"{propio['artista']} (canal propio en YouTube)", "titulo": propio["titulo"],
+                        "url": propio["url"], "texto": texto})
+        videos = []
+        extra = {"video": {"id": propio["id"], "autor": propio["artista"], "titulo": propio["titulo"]}}
+    else:
+        videos = R.videos_fuentes(fuentes)
+    sistema, usuario = prompts(agente, tema, fuentes, videos, ahora, propio)
     # El mismo flujo que las noticias: texto, cifras frente a fuentes, verificación y build --check.
     ruta = R._escribir({"seccion": SECCION, "destacado": False, "videos": videos},
-                       agente, fuentes, sistema, usuario, ahora)
+                       agente, fuentes, sistema, usuario, ahora, extra=extra)
     if ruta and not dos_imagenes(R.RAIZ / ruta):
         (R.RAIZ / ruta).unlink()
         R.log(f"descartada (menos de dos imágenes): {tema}")
@@ -241,7 +285,11 @@ def traducir(ruta_es: str, agente_en: dict, ahora: datetime):
     origen = R.RAIZ / ruta_es
     _, cabecera, cuerpo = origen.read_text(encoding="utf-8").split("---", 2)
     meta = yaml.safe_load(cabecera)
-    fuentes = fuentes_legibles({"fuentes": [{"medio": f["medio"], "url": f["url"]} for f in meta["fuentes"]]})
+    fuentes = fuentes_legibles({"fuentes": [{"medio": f["medio"], "url": f["url"]} for f in meta["fuentes"]
+                                            if f["url"] not in _TEXTOS_PROPIOS]})
+    # La fuente del canal propio no está admitida, pero su texto se guardó al escribir el artículo.
+    fuentes += [{"medio": f["medio"], "titulo": f.get("titulo", f["url"]), "url": f["url"], "texto": _TEXTOS_PROPIOS[f["url"]]}
+                for f in meta["fuentes"] if f["url"] in _TEXTOS_PROPIOS]
     if len(fuentes) < len(meta["fuentes"]):
         R.log(f"  fuentes que ya no se leen: {ruta_es}")
         return None
@@ -311,32 +359,15 @@ def publicar(rutas: list, ahora: datetime) -> None:
         R.git("push", "-q", "origin", "HEAD:main")
 
 
-def main() -> None:
-    ap = argparse.ArgumentParser(description="Escribe y publica curiosidades en español e inglés (sin pasar por la redacción de noticias).")
-    ap.add_argument("--max", type=int, default=3, help="curiosidades por ejecución (cada una en dos idiomas)")
-    ap.add_argument("--prueba", action="store_true", help="no hace commit ni push")
-    a = ap.parse_args()
-    ahora = datetime.now(R.TZ)
-    config = yaml.safe_load((R.RAIZ / "config/agentes.yaml").read_text(encoding="utf-8"))
-    agente = next(x for x in config["es"] if x["slug"] == AGENTE)
-    agente_en = next(x for x in config["en"] if x["slug"] == AGENTE)
-    del_canal = videos_del_canal()
-    R.log(f"vídeos del canal de curiosidades sin artículo: {len(del_canal)}")
-    try:
-        candidatas = buscar_candidatas(a.max, publicados_recientes(), del_canal)
-    except (R.ErrorAPI, R.Reintentar, ValueError) as e:
-        R.log(f"no se pudo buscar candidatas: {e}")
-        R.informar_gasto()
-        return
-    # Primero los temas que salen de un vídeo del canal, después los de la búsqueda web.
-    candidatas.sort(key=lambda c: 0 if str(c.get("video_canal") or "").strip() else 1)
+def _escribir_pares(candidatas: list, tope: int, agente: dict, agente_en: dict) -> list:
+    """Escribe y verifica hasta `tope` curiosidades (en español e inglés) de la lista de candidatas."""
     pares = []
     for c in candidatas:
-        if len(pares) >= a.max:
+        if len(pares) >= tope:
             break
         ruta = None
         try:
-            ruta = escribir(c, agente, datetime.now(R.TZ), del_canal)
+            ruta = escribir(c, agente, datetime.now(R.TZ))
             if not ruta:
                 continue
             ruta_en = traducir(ruta, agente_en, datetime.now(R.TZ))
@@ -349,6 +380,36 @@ def main() -> None:
             R.log(f"descartada (sin versión inglesa verificada): {c.get('tema', '')}")
             continue
         pares.append((ruta, ruta_en))
+    return pares
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Escribe y publica curiosidades en español e inglés (sin pasar por la redacción de noticias).")
+    ap.add_argument("--max", type=int, default=3, help="curiosidades por ejecución (cada una en dos idiomas)")
+    ap.add_argument("--canal", type=int, default=0,
+                    help="curiosidades de vídeos recientes de los canales propios (config/curiosidades_canales.yaml)")
+    ap.add_argument("--prueba", action="store_true", help="no hace commit ni push")
+    a = ap.parse_args()
+    ahora = datetime.now(R.TZ)
+    config = yaml.safe_load((R.RAIZ / "config/agentes.yaml").read_text(encoding="utf-8"))
+    agente = next(x for x in config["es"] if x["slug"] == AGENTE)
+    agente_en = next(x for x in config["en"] if x["slug"] == AGENTE)
+    # La sección de curiosidades sigue igual: la búsqueda web tiene siempre su cupo (--max).
+    # Los vídeos del canal propio (--canal) son una curiosidad extra por ejecución, aparte.
+    canal = []
+    if a.canal:
+        try:
+            canal = candidatas_canal(a.canal)
+        except Exception as e:  # noqa: BLE001
+            R.log(f"no se pudieron preparar los vídeos del canal propio: {e}")
+    web = []
+    if a.max > 0:
+        try:
+            web = buscar_candidatas(a.max, publicados_recientes())
+        except (R.ErrorAPI, R.Reintentar, ValueError) as e:
+            R.log(f"no se pudo buscar candidatas: {e}")
+    pares = (_escribir_pares(canal, a.canal, agente, agente_en)
+             + _escribir_pares(web, a.max, agente, agente_en))
     R.informar_gasto()
     if not pares or a.prueba:
         R.log(f"{len(pares)} curiosidades escritas en español e inglés" + (" (modo prueba, sin commit)" if a.prueba else ""))

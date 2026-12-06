@@ -1,10 +1,9 @@
-# Canal de YouTube del que la sección Curiosidades toma temas (José Asensio).
-# Cada ejecución lee sus vídeos recientes por su RSS público y los ofrece como temas de partida:
-# cada curiosidad se verifica contra fuentes oficiales, científicas o de agencias antes de publicarse,
-# y el vídeo del canal se inserta en el artículo si muestra el hecho que se cuenta.
-# Si el canal no se puede leer, la sección sigue con la búsqueda web habitual.
+# Canal de YouTube de NewTimes Files: cada vídeo (sin Shorts) genera una curiosidad, en español e inglés.
+# La revisión es diaria (curiosidades.timer): primero publica los vídeos que ya tiene, después los nuevos.
+# El vídeo se inserta en el artículo y el texto cuenta la historia con fuentes oficiales o de archivo que la confirmen.
 canal:
   nombre: NewTimes Files
   canal: https://www.youtube.com/@newtimesfiles
   canal_id: UCFYi7Dzoqr-ETrc_tR3JcHg
-  maximo: 5          # vídeos recientes que se ofrecen como temas en cada ejecución
+  dias: 0            # 0 = sin límite de antigüedad
+  maximo: 10         # vídeos por ejecución (la primera publica los que ya están)

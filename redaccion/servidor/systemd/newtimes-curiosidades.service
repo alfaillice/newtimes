@@ -1,5 +1,5 @@
 [Unit]
-Description=NewTimes.news: curiosidades diarias (fuera de la redacción de noticias)
+Description=NewTimes.news: curiosidades de los vídeos del canal Newtimes Files (una vez al día)
 After=network-online.target
 Wants=network-online.target
 
@@ -10,6 +10,6 @@ Group=newtimes
 EnvironmentFile=/etc/newtimes/redactor.env
 WorkingDirectory=/srv/newtimes/redactor
 ExecStartPre=/usr/bin/git -C /srv/newtimes/redactor pull -q --rebase origin main
-ExecStart=/usr/bin/flock -w 900 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/curiosidades.py --max 2
+ExecStart=/usr/bin/flock -w 900 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/curiosidades.py --max 0 --canal 10
 TimeoutStartSec=1200
 Nice=10

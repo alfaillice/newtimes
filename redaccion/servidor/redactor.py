@@ -819,15 +819,33 @@ YT = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/sche
       "media": "http://search.yahoo.com/mrss/"}
 
 
+class _SinRedirigir(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def _es_short(vid: str) -> bool:
+    """YouTube sirve /shorts/ID con 200 si es un Short y redirige (3xx) si es un vídeo normal.
+    El RSS no lo indica. Si no se puede comprobar, se trata como Short: se reintenta otro día."""
+    abridor = urllib.request.build_opener(_SinRedirigir)
+    try:
+        with abridor.open(urllib.request.Request(f"https://www.youtube.com/shorts/{vid}", headers=UA), timeout=20) as r:
+            return r.status == 200
+    except urllib.error.HTTPError as e:
+        return not (300 <= e.code < 400)
+    except OSError:
+        return True
+
+
 def videos_canal(artista: dict) -> list[dict]:
-    """Vídeos recientes de un canal oficial de YouTube, por su RSS público (sin API ni IA)."""
+    """Vídeos recientes de un canal oficial de YouTube, por su RSS público (sin API ni IA). Sin Shorts."""
     raiz = ET.fromstring(descargar(f"https://www.youtube.com/feeds/videos.xml?channel_id={artista['canal_id']}"))
     videos = []
     for e in raiz.findall("a:entry", YT):
         vid = e.findtext("yt:videoId", "", YT)
         nodo = e.find("a:link", YT)
         enlace = (nodo.get("href") if nodo is not None else "") or ""
-        if not vid or "/shorts/" in enlace:   # un short no es un lanzamiento
+        if not vid or "/shorts/" in enlace or _es_short(vid):   # un short no es un lanzamiento
             continue
         grupo = e.find("media:group", YT)
         videos.append({
