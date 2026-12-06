@@ -58,6 +58,30 @@ fuertes:
   - thelancet.com
   - nejm.org
   - pnas.org
+  # Archivos, bibliotecas y museos (anécdotas históricas)
+  - archives.gov
+  - loc.gov
+  - nationalarchives.gov.uk
+  - bne.es
+  - cervantesvirtual.com
+  - mcu.es
+  - rah.es
+  - unesco.org
+  - si.edu
+  - britishmuseum.org
+  - metmuseum.org
+  - museodelprado.es
+  # Universidades
+  - ox.ac.uk
+  - cam.ac.uk
+  - ucm.es
+  - uam.es
+  - ub.edu
+  - mit.edu
+  - harvard.edu
+  - stanford.edu
+  - yale.edu
+  - princeton.edu
 medios:
   - rtve.es
   - cincodias.elpais.com
