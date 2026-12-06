@@ -12,12 +12,9 @@ etiquetas:
 - naufragio
 - cayuco
 imagen:
-  buscar:
-  - Bargny Senegal beach
-  - Bargny
-  - Senegal fishing beach pirogue
   alt: Playa de arena con piraguas de pesca de colores en la costa de Senegal
   pie: Imagen de archivo de una playa de pescadores en la costa de Senegal.
+  url: https://imagenes.elpais.com/resizer/v2/QBBF7SCOPBAXTODDAD5JIFIBBA.JPG?auth=ea4a13560e1e8e15b315398cd8325219bd4a563e8e789929e2c213deae850024&width=980&height=980&smart=true
 fuentes:
 - medio: Xataka
   titulo: TikTok borra vídeos que animan a viajar en cayuco a Canarias tras un naufragio con más de 200 migrantes desaparecidos
@@ -35,6 +32,7 @@ imagenes:
   - Nouadhibou Mauritania harbour
   alt: Puerto de Nuadibú, en la costa de Mauritania
   pie: Imagen de archivo del puerto de Nuadibú, en Mauritania.
+actualizado: '2026-12-06T17:17:26+01:00'
 ---
 
 Un cayuco que partió de la playa de Bargny, en la costa senegalesa, con destino a Canarias apareció doce días después frente a Nuadibú, en Mauritania, con 171 supervivientes. Las primeras informaciones cifran en 224 los muertos o desaparecidos, aunque el balance final todavía no está claro.
