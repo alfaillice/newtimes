@@ -32,6 +32,10 @@ imagenes:
   - Xabi Alonso 2019
   alt: Xabi Alonso, a former Liverpool midfielder who is now Chelsea's manager
   pie: File image of Xabi Alonso, Chelsea's manager.
+video:
+  id: "FBYXeo4MhxA"
+  autor: "Premier League"
+  titulo: "Xabi Alonso reacts to Moises Caicedo's header"
 ---
 
 Chelsea beat Liverpool 3-0 at Stamford Bridge on Saturday, a win that lifted the home side into sixth place in the Premier League and kept their hopes of a Champions League place alive. Moisés Caicedo, the Chelsea midfielder, opened the scoring in the first half, and Emmanuel Emegha and Estevão added the other two goals in the closing stages.

@@ -34,6 +34,10 @@ imagenes:
   - Wembley Stadium
   alt: The exterior of Wembley Stadium in London, where England play their home matches.
   pie: File image of Wembley Stadium in London.
+video:
+  id: "pMECUrrTfD8"
+  autor: "England"
+  titulo: "England 3-0 Ukraine: highlights of the World Cup qualifier"
 ---
 
 Lucy Bronze is on course to win her 150th England cap on Saturday, when the Lionesses host Ukraine at Wembley in the second leg of their play-off final for a place at the 2027 Women's World Cup in Brazil.

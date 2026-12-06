@@ -30,6 +30,10 @@ imagenes:
   - Wembley Stadium London
   alt: Estadio de Wembley, en Londres
   pie: Imagen de archivo del estadio de Wembley.
+video:
+  id: "pMECUrrTfD8"
+  autor: "England"
+  titulo: "England 3-0 Ucrania: resumen de la clasificatoria para el Mundial femenino 2027"
 ---
 
 Inglaterra ya tiene plaza para el Mundial femenino de 2027, que se disputará en Brasil el próximo verano. El pasado sábado, en Wembley, la selección venció a Ucrania por 3-0 en la vuelta de la repesca y cerró la eliminatoria con un global de 7-0. Será la sexta clasificación consecutiva de las inglesas para este torneo, en el que participarán por séptima vez, y la décima edición oficial del Mundial femenino.

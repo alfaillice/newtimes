@@ -34,6 +34,10 @@ imagenes:
   - Hansi Flick
   alt: Hansi Flick, entrenador del FC Barcelona, en un acto público
   pie: Imagen de archivo de Hansi Flick, entrenador del FC Barcelona.
+video:
+  id: "TaBq2OVa9iM"
+  autor: "FC Barcelona"
+  titulo: "FC Barcelona 4-1 Celta de Vigo: resumen de LaLiga"
 ---
 
 El FC Barcelona venció este sábado por 4-1 al RC Celta en el Spotify Camp Nou, en la jornada 15 de LaLiga, y se situó en lo más alto de la clasificación con 45 puntos. Gavi, Anthony Gordon y Raphinha, autor de un doblete, marcaron los goles locales. Williot Swedberg firmó el tanto visitante en el tramo final.

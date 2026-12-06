@@ -35,6 +35,10 @@ imagenes:
   - Berkshire Hathaway headquarters Omaha
   alt: Skyline of Omaha, Nebraska, the city where Buffett was born and spent most of his life
   pie: File image of Omaha, Nebraska, Buffett's home city.
+video:
+  id: "0wS4rEr92oc"
+  autor: "BBC News"
+  titulo: "Warren Buffett dies aged 96"
 ---
 
 Warren Buffett, the American investor who turned Berkshire Hathaway into one of the world's largest conglomerates, died on Tuesday 1 December at the age of 96. The company said he had died peacefully.

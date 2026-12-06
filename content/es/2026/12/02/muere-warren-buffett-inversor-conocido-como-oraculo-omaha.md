@@ -29,6 +29,10 @@ imagenes:
   - Omaha Nebraska
   alt: Vista de la ciudad de Omaha, en Nebraska, donde vivió Buffett
   pie: Imagen de archivo de Omaha, la ciudad de Nebraska donde vivió Buffett.
+video:
+  id: "0wS4rEr92oc"
+  autor: "BBC News"
+  titulo: "Warren Buffett muere a los 96 años"
 ---
 
 Warren Buffett, empresario e inversor estadounidense conocido como el «Oráculo de Omaha», ha fallecido a los 96 años. Su hijo Howard Buffett lo despidió en un comunicado en el que habla de un padre, abuelo y bisabuelo cuya guía y humor marcaron la vida de la familia más allá de sus logros públicos.
