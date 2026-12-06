@@ -732,7 +732,8 @@ Si las fuentes no bastan para una noticia rigurosa, responde {{"descartar": "mot
     return sistema, usuario
 
 
-def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None):
+def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entretenimiento=False):
+    # entretenimiento: sección de curiosidades; sin contraste de cifras ni segunda lectura contra las fuentes
     try:
         d = extraer_json(claude(sistema, usuario, 16000))
     except Reintentar:
@@ -750,7 +751,7 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None):
         descartar("texto demasiado corto o sin titular")
         return None
     articulo = f"{d['titulo']}\n{d.get('entradilla', '')}\n{cuerpo}"
-    if EDICION == "es":
+    if EDICION == "es" and not entretenimiento:
         sueltas = cifras_sin_fuente(articulo, fuentes, ahora)
         if sueltas:
             descartar(f"cifras que no están en las fuentes: {', '.join(sueltas)}")
@@ -761,7 +762,7 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None):
         descartar(f"nombra medios en el texto (solo van en fuentes): {', '.join(nombrados)}")
         return None
     try:
-        problemas = verificar(d, fuentes)
+        problemas = [] if entretenimiento else verificar(d, fuentes)
     except Reintentar:
         raise
     except Exception as e:  # noqa: BLE001

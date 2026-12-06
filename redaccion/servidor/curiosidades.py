@@ -128,7 +128,7 @@ _TEXTOS_PROPIOS: dict = {}   # url -> texto de la fuente del canal propio (no ad
 def buscar_fuentes_video(video: dict) -> dict:
     """Para un vídeo del canal propio: busca las fuentes oficiales o de archivo que confirman su hecho central."""
     ahora = datetime.now(R.TZ)
-    dominios = ", ".join(R._admitidas()["fuertes"])
+    dominios = ", ".join(R._admitidas()["fuertes"] + R._admitidas()["medios"])
     sistema = ("Eres el documentalista de la sección Curiosidades de NewTimes.news. Buscas fuentes primarias que "
                "confirmen un hecho histórico. Respondes solo con JSON válido.")
     usuario = f"""Hoy es {ahora:%d/%m/%Y}. Nuestro vídeo «{video['titulo']}» (publicado el {video['publicado']:%d/%m/%Y})
@@ -136,7 +136,7 @@ cuenta un hecho de historia. Descripción del vídeo:
 {video['descripcion'][:1500] or '(sin descripción)'}
 
 Busca en la web las fuentes que confirmen el hecho central: archivos, bibliotecas, museos, BOE, universidades,
-organismos oficiales u obras académicas. Las URL tienen que ser de estos dominios, y de ningún otro: {dominios}.
+organismos oficiales u obras académicas; también vale la web de curiosidades supercurioso.com, porque es entretenimiento. Las URL tienen que ser de estos dominios, y de ningún otro: {dominios}.
 Indica la URL exacta de cada página que hayas abierto (1 a 3).
 Responde solo con este JSON:
 {{"tema": "frase que describe el hecho central", "fuentes": [{{"medio": "nombre", "url": "https://..."}}]}}
@@ -228,6 +228,9 @@ El titular y la entradilla no afirman más que el cuerpo ni que las fuentes: sin
 VÍDEOS DE YOUTUBE insertados en las fuentes (elige uno solo si muestra exactamente este hecho):
 {lista_videos}
 
+Es la sección de entretenimiento de NewTimes.news, no de noticias: si la historia es una leyenda o un cuento popular,
+cuéntala como tal y di que es una leyenda; no inventes nombres, fechas, cifras ni citas que no estén en las fuentes.
+
 Imágenes: son obligatorias DOS búsquedas en Wikimedia Commons (en inglés, 2-5 palabras, de la más precisa a la más general),
 una para la foto principal y otra para una segunda foto de un motivo distinto relacionado con el hecho.
 
@@ -252,8 +255,8 @@ def escribir(candidata: dict, agente: dict, ahora: datetime):
     if not tema:
         return None
     fuentes = fuentes_legibles(candidata)
-    if not any(R.clasificar(f["url"])[0] == "fuerte" for f in fuentes):
-        R.log(f"descartada (sin fuente oficial, científica o de agencia legible): {tema}")
+    if not fuentes:   # entretenimiento: basta una fuente admitida y legible
+        R.log(f"descartada (sin fuente legible): {tema}")
         return None
     propio = candidata.get("video")   # vídeo del canal propio: se inserta y su descripción cuenta como fuente
     extra = None
@@ -271,7 +274,7 @@ def escribir(candidata: dict, agente: dict, ahora: datetime):
     sistema, usuario = prompts(agente, tema, fuentes, videos, ahora, propio)
     # El mismo flujo que las noticias: texto, cifras frente a fuentes, verificación y build --check.
     ruta = R._escribir({"seccion": SECCION, "destacado": False, "videos": videos},
-                       agente, fuentes, sistema, usuario, ahora, extra=extra)
+                       agente, fuentes, sistema, usuario, ahora, extra=extra, entretenimiento=True)
     if ruta and not dos_imagenes(R.RAIZ / ruta):
         (R.RAIZ / ruta).unlink()
         R.log(f"descartada (menos de dos imágenes): {tema}")
@@ -312,8 +315,7 @@ Respond only with this JSON:
     if not d.get("titulo") or not d.get("cuerpo"):
         R.log("  versión inglesa sin titular o texto")
         return None
-    problemas = R.verificar({"titulo": d["titulo"], "entradilla": d.get("entradilla", ""),
-                             "lugar": d.get("lugar", ""), "cuerpo": d["cuerpo"]}, fuentes)
+    problemas = []   # entretenimiento: la versión inglesa no pasa la segunda lectura de las fuentes
     if problemas:
         R.log("  versión inglesa no verificada: " + "; ".join(problemas)[:300])
         return None
