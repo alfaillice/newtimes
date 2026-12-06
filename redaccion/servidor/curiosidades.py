@@ -387,7 +387,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Escribe y publica curiosidades en español e inglés (sin pasar por la redacción de noticias).")
     ap.add_argument("--max", type=int, default=3, help="curiosidades por ejecución (cada una en dos idiomas)")
     ap.add_argument("--canal", type=int, default=0,
-                    help="curiosidades de vídeos recientes de los canales propios (config/curiosidades_canales.yaml)")
+                    help="curiosidades de vídeos recientes de los canales propios (config/curiosidades.yaml)")
     ap.add_argument("--prueba", action="store_true", help="no hace commit ni push")
     a = ap.parse_args()
     ahora = datetime.now(R.TZ)
