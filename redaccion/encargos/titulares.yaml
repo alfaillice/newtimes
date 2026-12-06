@@ -1,5 +1,30 @@
-generado: '2026-12-06T17:50:00+01:00'
+generado: '2026-12-06T20:50:00+01:00'
 titulares:
+- seccion: espana
+  medio: Europa Press
+  titulo: La izquierda reflexiona tras el 29N sobre su futuro, las alianzas y el rumbo del espacio sin partidos hegemónicos
+  url: https://www.europapress.es/nacional/noticia-izquierda-reflexiona-29n-futuro-alianzas-rumbo-espacio-partidos-hegemonicos-20261206165830.html
+  resumen: Podemos celebra su Congreso en marzo, Compromís explora sus opciones en el Congreso y Bildu convoca a los partidos con respuesta desigual
+- seccion: espana
+  medio: Europa Press
+  titulo: El PP pide al Gobierno en funciones que no conceda indultos, tras admitir Sánchez que no descarta el de García Ortiz
+  url: https://www.europapress.es/nacional/noticia-pp-pide-gobierno-funciones-no-conceda-indultos-admitir-sanchez-no-descarta-garcia-ortiz-20261206161228.html
+  resumen: Feijóo asegura que si Sánchez quiere que el traspaso sea "ejemplar" debe abstenerse de hacer nombramientos o adjudicaciones de contratos
+- seccion: espana
+  medio: Europa Press
+  titulo: Sánchez y Feijóo se saludan en el Congreso y prometen verse para el traspaso de poderes
+  url: https://www.europapress.es/nacional/noticia-sanchez-feijoo-saludan-congreso-prometen-verse-traspaso-poderes-20261206131111.html
+  resumen: El presidente del Gobierno en funciones, Pedro Sánchez, y el líder del PP y ganador de las últimas elecciones generales, Alberto Núñez Feijóo, se han saludado este domingo en el Congreso y han prometido verse para hablar de estas semanas de transición y del traspaso de poderes.
+- seccion: espana
+  medio: Europa Press
+  titulo: Congreso y Senado celebran la Constitución con Sánchez y Armengol de despedida y el PP y Vox hablando de "prudencia"
+  url: https://www.europapress.es/nacional/noticia-congreso-senado-celebran-constitucion-sanchez-armengol-despedida-pp-vox-hablando-prudencia-20261206145232.html
+  resumen: 'El Congreso ha acogido este domingo, 6 de diciembre, el acto institucional de las Cortes Generales por el cuadragésimo octavo aniversario de la Constitución de 1978, que este año ha estado marcado por la situación "en funciones" del Gobierno, la renuncia del presidente Pedro Sánchez a los corrillos '
+- seccion: espana
+  medio: Europa Press
+  titulo: Vox vuelve al Congreso a reivindicar la Constitución "a diferencia del PSOE"
+  url: https://www.europapress.es/nacional/noticia-vox-vuelve-congreso-reivindicar-constitucion-diferencia-psoe-20261206113451.html
+  resumen: Abascal se ausenta del acto porque está inmerso en las negociaciones con el PP y no tiene "ningún interés" en coincidir con Sánchez
 - seccion: espana
   medio: El Confidencial
   titulo: Cuerpo confía en reabrir el AVE Madrid-Sevilla antes de Navidad, pero advierte de que no se "forzará nada"
@@ -40,11 +65,51 @@ titulares:
   titulo: Llegan 15 personas migrantes en dos pateras a Ibiza y Formentera
   url: https://www.elconfidencial.com/espana/2026-12-06/llegada-migrantes-pateras-eivissa-formentera-1tna-1tps_4479540/
   resumen: Los equipos de seguridad localizaron a cinco individuos en Figueretes y a otros diez en des Migjorn durante la jornada del sábado
-- seccion: espana
-  medio: El Confidencial
-  titulo: Muere un motorista de 55 años en un accidente en Ibiza
-  url: https://www.elconfidencial.com/espana/2026-12-06/hombre-muere-accidente-moto-eivissa-1tna-1tps_4479536/
-  resumen: El suceso ocurrió a las 21.08 horas y los sanitarios practicaron maniobras de reanimación sin éxito tras una caída de seis metros
+- seccion: internacional
+  medio: Europa Press
+  titulo: Un proyectil de los hutíes impacta en la Torre Al Faisaliá de Riad
+  url: https://www.europapress.es/internacional/noticia-proyectil-huties-impacta-torre-faisalia-riad-20261206184059.html
+  resumen: Las milicias hutíes han logrado impactar este domingo con un proyectil en una de las torres más emblemáticas de Riad, la capital de Arabia Saudí, la Torre Al Faisaliá, causando daños menores y ningún herido.
+- seccion: internacional
+  medio: Europa Press
+  titulo: Militares israelíes matan a un hombre con síndrome de Down en una incursión en Siria
+  url: https://www.europapress.es/internacional/noticia-militares-israelies-matan-hombre-sindrome-dawn-incursion-siria-20261206130706.html
+  resumen: 'El sirio de 47 años y con síndrome de Down Muaz Salama al Bair murió tiroteado por militares israelíes durante una incursión en una localidad siria el 22 de octubre, según ha denunciado la organización pro Derechos Humanos Human Rights Watch (HRW), que asegura que los militares arrojaron después el '
+- seccion: internacional
+  medio: Europa Press
+  titulo: Al menos seis muertos y una docena de heridos en nuevos ataques de las FDI en la ciudad en Gaza pese al alto el fuego
+  url: https://www.europapress.es/internacional/noticia-menos-seis-muertos-docena-heridos-nuevos-ataques-fdi-ciudad-gaza-pese-alto-fuego-20261206112344.html
+  resumen: 'Al menos seis personas han fallecido y otras doce han resultado heridas, entre ellas mujeres y niños, un ataque aéreo israelí contra un edificio residencial en el barrio de Al Sahaba, en la ciudad de Gaza, perpetrado durante la madrugada de este domingo pese al alto el fuego alcanzado en octubre de '
+- seccion: internacional
+  medio: El País
+  titulo: Eisenkot anuncia un Gobierno en Israel para reemplazar a Netanyahu
+  url: https://elpais.com/internacional/2026-12-06/eisenkot-anuncia-un-gobierno-en-israel-para-reemplazar-a-netanyahu.html
+  resumen: El exjefe del Estado Mayor comunica al presidente, horas antes de concluir el plazo, que ha logrado formar un Ejecutivo en minoría “de emergencia”. Cuenta con el apoyo de los partidos árabes para la investidura y buscará “ampliarlo desde una posición de estabilidad y fuerza”
+- seccion: internacional
+  medio: El País
+  titulo: Le Pen se acerca a Meloni y plantea una alianza de la extrema derecha en Europa en la que ya incluye a España
+  url: https://elpais.com/internacional/2026-12-06/le-pen-se-acerca-a-meloni-y-plantea-una-alianza-de-la-extrema-derecha-en-europa-en-la-que-ya-incluye-a-espana.html
+  resumen: La candidata francesa y la primera ministra italiana rompen en Roma su distancia de los últimos años ante la perspectiva de formar una minoría de bloqueo en la UE si ambas ganan sus elecciones
+- seccion: internacional
+  medio: El País
+  titulo: Adama Barrow es reelegido presidente de Gambia en unas reñidas elecciones
+  url: https://elpais.com/internacional/2026-12-06/adama-barrow-es-reelegido-presidente-de-gambia-en-unas-renidas-elecciones.html
+  resumen: El actual presidente obtiene el 39% de los votos y se beneficia de la división de la oposición en seis candidaturas diferentes
+- seccion: internacional
+  medio: El País
+  titulo: Unas 80 personas son asesinadas en el centro de Nigeria por el conflicto entre agricultores y pastores
+  url: https://elpais.com/internacional/2026-12-06/decenas-de-personas-son-asesinadas-en-el-centro-de-nigeria-por-el-conflicto-entre-agricultores-y-pastores.html
+  resumen: Amnistía Internacional pide al presidente Tinubu que garantice la seguridad de la población y haga rendir cuentas a los culpables
+- seccion: internacional
+  medio: El País
+  titulo: Charles Schumer, el líder de los demócratas en el Senado de EE UU, anuncia su retirada en 2028
+  url: https://elpais.com/us/2026-12-06/charles-schumer-el-lider-de-los-democratas-en-el-senado-de-ee-uu-anuncia-su-retirada-en-2028.html
+  resumen: El veterano senador, de 76 años y uno de los hombres más influyentes en la política nacional, acaba de renovar su mandato al frente del grupo político, pese a crecientes llamamientos de las bases para una renovación en las altas esferas del partido
+- seccion: internacional
+  medio: El País
+  titulo: 'Primero Sánchez, después Macron: el europeísmo se bate en retirada'
+  url: https://elpais.com/internacional/2026-12-05/primero-sanchez-despues-macron-el-europeismo-se-bate-en-retirada.html
+  resumen: La salida del líder socialista español anuncia un repliegue de los defensores de una UE más integrada
 - seccion: economia
   medio: BBC
   titulo: Business secretary warns against laws to slow AI development
@@ -61,10 +126,10 @@ titulares:
   url: https://www.bbc.co.uk/news/articles/ckq6eq6l16zyo?at_medium=RSS&at_campaign=rss
   resumen: Burnham has faced pressure over his meetings with the club, since it was charged with Premier League rule breaches.
 - seccion: economia
-  medio: BBC
-  titulo: '''Mixed emotions'' as bed poverty charity makes 20,000th delivery'
-  url: https://www.bbc.co.uk/news/articles/cqy0e56j442jo?at_medium=RSS&at_campaign=rss
-  resumen: Zarach founder Bex Wilson says she's gutted there's still such a need for support.
+  medio: Expansión
+  titulo: Trump presiona a la Fed antes de su reunión y exige una rebaja "enorme" de los tipos de interés
+  url: https://www.expansion.com/economia/2026/12/06/trump-presiona-fed-reunion-exige-rebaja-enorme-tipos-interes.html
+  resumen: El presidente de Estados Unidos, Donald Trump, cargó este domingo contra la Reserva Federal (Fed), a la que culpó de los altos tipos de interés y exigió una bajada "enorme", lo que supone una presión al banco central para de cara a la reunión sobre política monetaria que inicia este martes. Leer
 - seccion: economia
   medio: Expansión
   titulo: Feijóo quiere cerrar el acuerdo programático con Abascal para el 23 de diciembre y sitúa su investidura tras Reyes
@@ -80,6 +145,11 @@ titulares:
   titulo: 'Desde Estados Unidos, que podría perder población... y crecer menos por esa causa hasta el fiasco del gasóleo ruso: mucho Trump, mucho Putin... y cero litros'
   url: https://www.elmundo.es/economia/macroeconomia/2026/12/06/6b12e0dce9cf4a05768b4580.html
   resumen: Análisis de las tendencias mundiales que, tarde o temprano, afectarán a su bolsillo. Leer
+- seccion: economia
+  medio: El Mundo
+  titulo: La edad legal de jubilación subirá a 67 años a partir del próximo 1 de enero
+  url: https://www.elmundo.es/economia/2026/12/06/6b15a367e85ece980e8b4580.html
+  resumen: En 2027 concluye el periodo transitorio de subida gradual de la edad de jubilación y del periodo exigido para percibir la pensión completa Leer
 - seccion: sociedad
   medio: elDiario.es
   titulo: Muere Carlos Elordi, periodista y colaborador de elDiario.es
@@ -97,19 +167,9 @@ titulares:
   resumen: A herd of goats on an Angus farm is helping bring Scottish-grown cashmere back to life.
 - seccion: ciencia-salud
   medio: BBC
-  titulo: Rare butterfly's future 'can't be taken for granted'
-  url: https://www.bbc.co.uk/news/articles/cvkg5lpgwnwxo?at_medium=RSS&at_campaign=rss
-  resumen: Experts warn the survival of Britain's swallowtail butterfly is under threat.
-- seccion: ciencia-salud
-  medio: BBC
   titulo: '''Cutting contact with my family was devastating, but I found peace'''
   url: https://www.bbc.co.uk/news/articles/cqkgmknzj3n8o?at_medium=RSS&at_campaign=rss
   resumen: Some young people in Africa are moving away from the traditional view of family life and becoming more individualistic.
-- seccion: ciencia-salud
-  medio: BBC
-  titulo: Christmas with chronic illnesses - how we enjoy the festive period
-  url: https://www.bbc.co.uk/news/articles/cj752vkykpexo?at_medium=RSS&at_campaign=rss
-  resumen: Three people with long-term health conditions tell us how they cope with the demands of the festive period.
 - seccion: ciencia-salud
   medio: The Guardian
   titulo: These scientists don’t want to see a US without salmon. ‘River hotels’ may be the key
@@ -127,11 +187,6 @@ titulares:
   resumen: Jonathan Reynolds says move would put British access to cutting-edge technology being developed abroad at risk The business secretary has rejected calls for a new law to regulate artificial intelligence after a series of warnings about the pace at which the technology is developing. Jonathan Reynold
 - seccion: tecnologia
   medio: The Guardian
-  titulo: As datacentres multiply, so does the people’s anger. The rebellion I witnessed is just the start | John Harris
-  url: https://www.theguardian.com/commentisfree/2026/dec/06/datacentres-rebellion-fife-scotland-slough-artificial-intelligence
-  resumen: In a tiny village in Fife, the prospect of these electricity-sucking leviathans has prompted palpable fear – but also a defiance that will be replicated elsewhere Auchtertool is a tiny village in Fife, about four miles from Gordon Brown’s old turf of Kirkcaldy. Its estimated population is 635, and i
-- seccion: tecnologia
-  medio: The Guardian
   titulo: The 47 best gift ideas for tweens and teens in 2026 – picked by actual tweens and teens
   url: https://www.theguardian.com/thefilter-us/2026/dec/06/best-gift-ideas-tweens-teens
   resumen: 'Uggs are still in, and you can’t go wrong with Olivia Rodrigo Legos, Lululemon, Roblox or a Lola blanket The best gifts under $50 and best gifts under $10 Get inspired by our full array of guides , including a gift guide for the person who has everything and a guide to cozy gifts . Holiday shopping '
@@ -140,6 +195,26 @@ titulares:
   titulo: 'JTX Sprint-9 Pro review: a powerful, easy-to-use treadmill – with punishing programmes'
   url: https://www.theguardian.com/thefilter/2026/dec/06/jtx-sprint-9-pro-treadmill-review
   resumen: What this running machine lacks in entertainment and touchscreens, it makes up for in power • The best treadmills for your home JTX has long offered reasonably priced home fitness equipment that combines features from its commercial kit with designs better suited to home gyms and living rooms. The S
+- seccion: tecnologia
+  medio: Xataka
+  titulo: 'Para frenar los incendios, un pueblo de 80 vecinos de Guadalajara está probando algo inusual: una manada de nueve bisontes'
+  url: https://www.xataka.com/ecologia-y-naturaleza/para-frenar-incendios-pueblo-80-vecinos-guadalajara-esta-probando-algo-inusual-manada-nueve-bisontes
+  resumen: 'El Recuenco es un pequeñísimo pueblo de Guadalajara donde viven unas 80 personas y ahora además tienen unos expats más pastando por sus montes, concretamente nueve bisontes europeos. Bueno, nueve adultos y un recién nacido: Bienvenido (se llama así, no es que le demos la bienvenida al mundo), nacido'
+- seccion: tecnologia
+  medio: Xataka
+  titulo: 'Dormir con luz deja el corazón en «modo de estrés» durante toda la noche: así cambia su estructura física con los años'
+  url: https://www.xataka.com/medicina-y-salud/dormir-luz-deja-corazon-modo-estres-durante-toda-noche-asi-cambia-su-estructura-fisica-anos
+  resumen: Dejar el televisor encendido con temporizador, dormir con la persiana a medio abrir frente a la farola de la calle o mantener una pequeña luz piloto en el dormitorio parecen gestos inofensivos para nuestra salud. Sin embargo, el sistema cardiovascular no interpreta la oscuridad como un simple interr
+- seccion: tecnologia
+  medio: Xataka
+  titulo: 'Los Pirineos esconden mucha más agua de la que aparece en los mapas: acabamos de descubrir cuántos lagos y charcas hay'
+  url: https://www.xataka.com/ecologia-y-naturaleza/pirineos-esconden-mucha-agua-que-aparece-mapas-acabamos-descubrir-cuantos-lagos-charcas-hay
+  resumen: 'Los viejos y archiconocidos Pirineos no dejan de darnos sorpresas: recientemente "descubrimos" un nuevo tresmil y ahora acabamos de responder a una pregunta sin respuesta: cuántos lagos hay. O sea, estimaciones había y la cifra rondaba los 2.512 entre ambas vertientes, pero no había un recuento cien'
+- seccion: tecnologia
+  medio: Xataka
+  titulo: Se suponía que la vivienda protegida debía democratizar el mercado. En Almería ya es tan cara que hay familias renunciando
+  url: https://www.xataka.com/magnet/se-suponia-que-vivienda-protegida-debia-democratizar-mercado-almeria-cara-que-hay-familias-renunciando
+  resumen: 'En teoría las VPO (viviendas de protección oficial) están pensadas para facilitar el acceso de las familias al mercado residencial, algo que se consigue sobre todo aplicando precios más ajustados que los que se cobran en el mercado libre. Esa es la teoría, claro. En Almería se han encontrado con un '
 - seccion: tecnologia
   medio: Xataka
   titulo: Los parques eólicos marinos son gigantescos, están en mitad del océano y mantenerlos es un infierno. La solución pasa por enviar robots
@@ -196,25 +271,10 @@ titulares:
   url: https://www.xataka.com/magnet/azafran-uno-cultivos-emblematicos-mancha-ahora-afronta-su-gran-crisis-existencial
   resumen: 'En los campos de Castilla-La Mancha resulta cada vez más fácil encontrarse con pistacheros y almendros , pero hay otro cultivo (mucho más arraigado) que pasa por horas bajas : el azafrán. Tras un 2023 con una cosecha tan baja que hizo saltar las alarmas en el sector y un 2024 “agridulce” , la campañ'
 - seccion: tecnologia
-  medio: Xataka
-  titulo: 'Movistar y Vodafone tienen un regalo para sus clientes: canales premium gratis en Navidad'
-  url: https://www.xataka.com/telecomunicaciones/movistar-vodafone-tienen-regalo-para-sus-clientes-canales-premium-gratis-navidad
-  resumen: Diciembre, mes de la Navidad y mes de los regalos (no sé muy bien en qué orden). Y hace años que los operadores aprovechan estas fechas para obsequiar a sus clientes de diferentes maneras. Algunos, como Lowi o Simyo, optan por regalar bonos de hasta 100 GB de datos, mientras que otros prefieren rega
-- seccion: tecnologia
-  medio: Xataka
-  titulo: OpenAI tiene mala pinta
-  url: https://www.xataka.com/opinion/openai-tiene-mala-pinta
-  resumen: Un reportaje del Financial Times arroja algo de luz sobre la situación económica de OpenAI. Las conclusiones deberían ser inquietantes para cualquier persona relacionada financieramente con la empresa. El punto de partida es una ronda de 20.000 millones de dólares aún inconclusa. OpenAI , una empres
-- seccion: tecnologia
-  medio: Xataka
-  titulo: Amazon quiere triplicar el consumo eléctrico de Aragón con sus centros de datos, pero solo tiene el enchufe del 18%
-  url: https://www.xataka.com/energia/amazon-quiere-triplicar-consumo-electrico-aragon-sus-centros-datos-solo-tiene-enchufe-18
-  resumen: El Boletín Oficial de Aragón del 3 de diciembre recogía la luz verde gubernamental a los nuevos centros de datos de Amazon en la comunidad autónoma, que añade tres nuevos campus. Por si había alguna duda, está claro ya que Aragón es el bastión de Amazon Web Services en el sur de Europa. Solo tiene u
-- seccion: tecnologia
-  medio: Xataka
-  titulo: El "segundo cerebro" era un archivo para nuestro yo del futuro. Con la IA su sentido ha cambiado por completo
-  url: https://www.xataka.com/empresas-y-economia/segundo-cerebro-era-archivo-para-nuestro-yo-futuro-ia-su-sentido-ha-cambiado-completo
-  resumen: 'Hace casi tres años escribí aquí sobre el auge del segundo cerebro , el método de Tiago Forte para sacar de la cabeza todo lo que merece guardarse: "capturar, organizar, destilar y expresar". Pero el propio Forte, para entonces, ya había dejado de enseñarlo. A principios de 2023, tras seis años vend'
+  medio: HardZone
+  titulo: 'Los PCs «para siempre»: qué se puede hacer con un equipo del 2015 en 2026'
+  url: https://hardzone.es/noticias/equipos/usos-pc-hardware-2015-2026/
+  resumen: Si montamos un PC en 2015 con los procesadores que teníamos en ese momento, contaremos con un procesador de 6ª generación de Intel o un AMD de la serie A (A10 o A8) acompañado de 8 GB de memoria RAM . Estos procesadores, al igual que los anteriores, no son compatibles con Windows 11 , al carecer del
 - seccion: tecnologia
   medio: HardZone
   titulo: Cómo personalizar Discord sin gastar un euro
@@ -242,7 +302,12 @@ titulares:
   resumen: Business Secretary Jonathan Reynolds says the government is committed to finding a long-term sustainable model for the broadcaster.
 - seccion: cultura
   medio: The Guardian
-  titulo: 'Key players: from Behemoth! to Wicker the new wave of composers making films sound bigger and better than ever'
+  titulo: Strictly Come Dancing musicals week results – live
+  url: https://www.theguardian.com/tv-and-radio/live/2026/dec/05/strictly-come-dancing-musicals-week-live
+  resumen: Dani Dyer topped the scores in the last themed episode of the series, while Tabby Stoecker was rock bottom. But which of our six couples will fall short of the semi-final? Take your dress circle seats, turn off your phones and careful with those noisy sweet wrappers. We’re about to be beamed live to
+- seccion: cultura
+  medio: The Guardian
+  titulo: 'Key players: from Behemoth! to Wicker, the new wave of composers making films sound bigger and better than ever'
   url: https://www.theguardian.com/culture/2026/dec/06/behemoth-movie-soundtracks-hans-zimmer-anna-meredith-mark-jenkin
   resumen: New drama Behemoth! sees Pedro Pascal play a cellist working at the sharp end of film soundtracks. But, in reality, the scene is having a cultural moment, thanks to a wave of adventurous outsiders In the opening beats of Tony Gilroy’s film Behemoth!, it’s clear that Alex Serian has been up to no goo
 - seccion: cultura
@@ -267,34 +332,29 @@ titulares:
   resumen: 'Gli Angeli Genève/MacLeod (Aparté) The Swiss ensemble’s historically informed performances are among the best in a crowded field, with characterful soloists, and the sprightly Gran Partita packs a sonorous punch This fine new collection of Mozart’s works for wind instruments features Swiss ensemble '
 - seccion: cultura
   medio: The Guardian
-  titulo: Madrid’s Palacio del Capricho opens to public for first time after rescue from ruin
-  url: https://www.theguardian.com/world/2026/dec/06/palacio-del-capricho-madrid-opens-restoration-duchess-of-osuna
-  resumen: Long-forgotten 18th-century palace was built for Duchess of Osuna, patron of Goya and ‘the biggest feminist of them all’ A long-forgotten 18th-century palace in Madrid whose walls once heaved with works by Francisco de Goya , and whose elegant salons fizzed with the ideas, debates and passions of th
-- seccion: cultura
-  medio: The Guardian
   titulo: La Monte Young, US minimalist composer and conceptual artist, dies aged 91
   url: https://www.theguardian.com/music/2026/dec/06/la-monte-young-us-minimalist-composer-conceptual-artist-dies
   resumen: Young was known for longform works such as the ever-evolving The Well-Tuned Piano and his permanent installation Dream House La Monte Young, the composer and conceptual artist who was a founding figure in 20th century American minimalism, has died aged 91. The news was announced by Jung Hee Choi, ex
 - seccion: cultura
   medio: The Guardian
-  titulo: Mariella Frostrup denies racism claims after I’m A Celebrity row
+  titulo: Mariella Frostrup denies racism claims after I’m a Celebrity row
   url: https://www.theguardian.com/tv-and-radio/2026/dec/06/mariella-frostrup-denies-racism-claims-im-a-celebrity-row
   resumen: Broadcaster prompted nearly 900 complaints to Ofcom after she called AJ Odudu aggressive Mariella Frostrup has said anyone who thinks she is racist is very misguided after hundreds of complaints over her calling the presenter AJ Odudu aggressive on an episode of ITV’s I’m a Celebrity … Get Me Out of
 - seccion: cultura
-  medio: The Guardian
-  titulo: 'TV tonight: a dangerous, cultish new mystery for Cormoran Strike'
-  url: https://www.theguardian.com/tv-and-radio/2026/dec/06/tv-tonight-a-dangerous-cultish-new-mystery-for-cormoran-strike
-  resumen: Tom Burke returns in another mystery drama by Robert Galbraith (AKA JK Rowling). Plus, tennis legend Andy and Kim Murray buy a hotel. Here’s what to watch this evening. 9pm, BBC One A private detective going undercover in a religious cult – what could go wrong? The new series of the popular crime dr
-- seccion: cultura
-  medio: El Mundo
-  titulo: Desaparece una obra de Picasso de un museo en Brasil
-  url: https://www.elmundo.es/cultura/arte/2026/12/06/6b150c88e9cf4a926d8b4570.html
-  resumen: Los medios locales informan de que la pieza de barro policromado 'Sujet Poisson' ha desaparecido de un museo de la ciudad de Juiz de Fora, en el estado brasileño de Minas Gerais Leer
+  medio: ABC
+  titulo: ¿Ha aparecido la tumba de Alejandro Magno? Una arqueóloga griega asegura haberla encontrado
+  url: https://www.abc.es/cultura/aparecido-tumba-alejandro-magno-arqueologa-griega-asegura-20261206183156-nt.html
+  resumen: La tumba de Alejandro Magno sigue siendo uno de los grandes enigmas de la arqueología. Desde que se perdió su pista hace siglos, exploradores, historiadores y arqueólogos han tratado de localizar el mausoleo del célebre conquistador macedonio. Ahora, tras casi dos década de excavaciones arqueológica
 - seccion: cultura
   medio: ABC
   titulo: Muere el pionero del minimalismo La Monte Young, ídolo de la vanguardia rock
   url: https://www.abc.es/cultura/musica/muere-pionero-minimalismo-monte-young-idolo-vanguardia-20261206172340-nt.html
-  resumen: El pionero del minimalismo y la música de vanguardia La Monte Young , un revolucionario del sonido de la segunda mitad del siglo XX, ha fallecido a los 91 años según informa un comunicado publicado en redes sociales por la organización interdisciplinaria de artes MELA Dream House, fundada por el pro
+  resumen: El pionero del minimalismo y la música de vanguardia La Monte Young , un revolucionario del sonido de la segunda mitad del siglo XX, ha fallecido a los 91 años, según informa un comunicado publicado en redes sociales por la organización interdisciplinaria de artes MELA Dream House, fundada por el pr
+- seccion: cultura
+  medio: La Vanguardia
+  titulo: Las empresas ya pueden destinar parte de sus impuestos a financiar espectáculos y películas
+  url: https://www.lavanguardia.com/cultura/20261206/11701320/empresas-destinar-parte-impuestos-financiar-espectaculos-peliculas.html
+  resumen: La plataforma Vimpulsa permite a pymes y autónomos elegir a qué proyecto cultural va una parte de su impuesto de sociedades o IRPF
 - seccion: cultura
   medio: La Vanguardia
   titulo: Éric Sadin; “Los autores desaparecerán en la década de 2030 si no actuamos contra la IA”
@@ -366,10 +426,15 @@ titulares:
   url: https://www.lavanguardia.com/cultura/20261206/11701291/barcelona-29-n-vox-pp-cultura-madrid-cocapitalidad.html
   resumen: ''
 - seccion: cultura
-  medio: La Vanguardia
-  titulo: Josep Carreras celebra su 80 cumpleaños con un concierto de duetos en Brisbane
-  url: https://www.lavanguardia.com/cultura/musica/20261205/11701882/josep-carreras-celebra-80-cumpleanos-concierto-duetos-brisbane.html
-  resumen: '''Carreras and Friends'' congregó a 40.000 espectadores en el Gabba Stadium que corearon y aplaudieron las versiones del tenor catalán de ''My Way'' o ''Impossible Dream'''
+  medio: El Confidencial
+  titulo: 'El manual secreto de Jeffrey Epstein: las órdenes a sus empleados para que no vieran ni oyeran nada'
+  url: https://www.elconfidencial.com/cultura/2026-12-06/manual-secreto-de-jeffrey-epstein_4477250/
+  resumen: Un documento de 58 páginas detallaba cómo debía funcionar su mansión de Palm Beach, desde la preparación del dormitorio hasta la colocación de una pistola en la mesilla de noche. La periodista Concha Calleja desvela su contenido en 'La lista de Epstein'
+- seccion: cultura
+  medio: El Confidencial
+  titulo: ¿Restos de cacahuetes? El ADN de la Sábana Santa revela una sorpresa inesperada
+  url: https://www.elconfidencial.com/cultura/2026-12-06/-el-adn-de-la-sabana-santa-revela-una-sorpresa-inesperada_4472154/
+  resumen: El análisis genético más exhaustivo del lienzo de Turín no resuelve el misterio de su origen, pero revela un rastro de cultivos americanos, coral mediterráneo y animales domésticos que reconstruye siete siglos de viajes y restauraciones
 - seccion: cultura
   medio: El Confidencial
   titulo: 'Joan Manuel Serrat, cantautor (82 años): "Mi madre trabajaba como una mula en eso que oficialmente se documenta como sus labores"'
@@ -381,25 +446,85 @@ titulares:
   url: https://www.elconfidencial.com/cultura/cine/2026-12-06/isabel-coixet-entrevista-3cat-actor-yonqui-1qrt_4297635/
   resumen: La cineasta catalana presenta este viernes en cines su nueva película, 'Tres adioses', coproducción italiana protagonizada por Alba Rohrwacher, Elio Germano y Francesco Carril
 - seccion: deportes
-  medio: BBC Sport
-  titulo: Trump takes control of UK Championship final against Wu
-  url: https://www.bbc.co.uk/sport/snooker/articles/cxlyld2g9d69o?at_medium=RSS&at_campaign=rss
-  resumen: Judd Trump produces a dominant display to establish a 6-2 lead over world champion Wu Yize in the opening session of the UK Championship final in York.
+  medio: El País
+  titulo: La Liga se aleja del Madrid tras pinchar en San Mamés
+  url: https://elpais.com/deportes/futbol/2026-12-06/la-liga-se-aleja-del-madrid-tras-pinchar-en-san-mames.html
+  resumen: Con uno menos durante una hora por la expulsión de Tchoumeni, el empate contra un intenso Athletic lo deja ya a ocho puntos del Barça
+- seccion: deportes
+  medio: El País
+  titulo: 'Mourinho, sobre el VAR: “Mucha gente prefiere esta paz podrida”'
+  url: https://elpais.com/deportes/futbol/2026-12-06/mourinho-sobre-el-var-mucha-gente-prefiere-esta-paz-podrida.html
+  resumen: El técnico luso ve justa la roja a Tchouameni en San Mamés, pero se queja de decisiones pasadas y de la desigualdad con el Barcelona
+- seccion: deportes
+  medio: El País
+  titulo: España buscará la clasificación para la Eurocopa 2028 ante Chequia, Polonia e Islas Feroe si derrota a Francia en cuartos de la Nations
+  url: https://elpais.com/deportes/futbol/2026-12-06/espana-buscara-la-clasificacion-para-la-eurocopa-2028-ante-chequia-polonia-e-islas-feroe-si-derrota-a-francia-en-cuartos-de-la-nations.html
+  resumen: Los rivales de la selección serán Irlanda, Macedonia del Norte y Armenia en caso de caer ante los galos en la Liga de Naciones
+- seccion: deportes
+  medio: El País
+  titulo: El fallo sobre el Manchester City acusa a varios directivos de ocultar irregularidades financieras
+  url: https://elpais.com/deportes/futbol/2026-12-06/el-fallo-sobre-el-manchester-city-acusa-a-varios-directivos-de-ocultar-irregularidades-financieras.html
+  resumen: El veredicto señala a los responsables de inflar artificialmente los ingresos de la entidad entre 2009 y 2018. La apelación será examinada por un tribunal independiente y su resolución se conocerá en 2027
+- seccion: deportes
+  medio: El País
+  titulo: 'No para la sangría de lesiones en el Barcelona: Pedri se pierde el partido contra el Manchester City'
+  url: https://elpais.com/deportes/futbol/2026-12-06/no-para-la-sangria-de-lesiones-en-el-barcelona-pedri-se-pierde-el-partido-contra-el-manchester-city.html
+  resumen: El canario sufre una lesión en el aductor de la pierna derecha, estará 15 días fuera y se suma a las bajas de Lamine y De Jong
+- seccion: deportes
+  medio: El País
+  titulo: La lluvia, el frío y el viento privan de grandes marcas al maratón de Valencia
+  url: https://elpais.com/deportes/2026-12-06/la-lluvia-el-frio-y-el-viento-roban-de-grandes-marcas-al-maraton-de-valencia.html
+  resumen: La keniana Agnes Ngetich, lejos del récord mundial que buscaba, y el etíope Tesfaye Deriba se imponen en una carrera durísima
+- seccion: deportes
+  medio: El País
+  titulo: Max Verstappen se queda sin voz
+  url: https://elpais.com/deportes/formula-1/2026-12-06/max-verstappen-se-queda-sin-voz.html
+  resumen: Además de cerrar el Mundial, Abu Dabi también será la última carrera de Lambiase en Red Bull, antes del pase del ingeniero a McLaren
+- seccion: deportes
+  medio: El País
+  titulo: 'Verstappen pone fin a un cuento de hadas: victoria en Abu Dabi para cerrar el Mundial'
+  url: https://elpais.com/deportes/formula-1/2026-12-06/verstappen-pone-fin-a-un-cuento-de-hadas-victoria-en-abu-dabi-para-cerrar-el-mundial.html
+  resumen: El piloto de Red Bull, en la versión más salvaje, logra su quinto triunfo del año en el circuito de Yas Marina
+- seccion: deportes
+  medio: El País
+  titulo: Otro empate tras lucha heroica en el Mundial de ajedrez, con Gukesh rozando la victoria
+  url: https://elpais.com/ajedrez/actualidad/2026-12-06/otro-empate-tras-lucha-heroica-en-el-mundial-de-ajedrez-con-gukesh-rozando-la-victoria.html
+  resumen: Sindárov, el aspirante, domina por 6-4 el duelo de Ginebra a falta de cuatro partidas
 - seccion: deportes
   medio: BBC Sport
-  titulo: Emotional Verstappen passes Piastri for thrilling win
-  url: https://www.bbc.co.uk/sport/formula1/articles/cwzr5054zd7xo?at_medium=RSS&at_campaign=rss
-  resumen: Red Bull's Max Verstappen drives one of his great races to win a gripping Abu Dhabi Grand Prix, passing four cars in the closing stages.
+  titulo: The powerful figures and detail behind Man City deception - over 958 pages
+  url: https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o?at_medium=RSS&at_campaign=rss
+  resumen: BBC Sport looks at the key points from the 958-page judgement of an independent commission into Man City's financial breaches.
 - seccion: deportes
   medio: BBC Sport
-  titulo: Why Euro 2028 draw is so complicated - and what it means for the co-hosts
-  url: https://www.bbc.co.uk/sport/football/articles/cmx27ewxx1y5o?at_medium=RSS&at_campaign=rss
-  resumen: The Euro 2028 qualifying draw takes place on Sunday - and it promises to be one of the most complicated there has ever been.
+  titulo: Sweden or Serbia? England learn Euro 2028 qualifying opponents
+  url: https://www.bbc.co.uk/sport/football/articles/cjn503wx9qnyo?at_medium=RSS&at_campaign=rss
+  resumen: England will face Sweden, Romania and Belarus in Group E of their Euro 2028 qualifying group if they beat Norway in the Nations League quarter-finals in March.
 - seccion: deportes
   medio: BBC Sport
-  titulo: Glazer 'doesn't blame' fans for frustration, but what next for Man Utd?
-  url: https://www.bbc.co.uk/sport/football/articles/cky86l6qynnno?at_medium=RSS&at_campaign=rss
-  resumen: Manchester United co-chair Avi Glazer speaks about the protests that caused Saturday's Premier League clash with Coventry to be delayed by 95 minutes.
+  titulo: '''Brainless and unprofessional'' - Dedic sorry for 154 seconds of chaos'
+  url: https://www.bbc.co.uk/sport/football/articles/c94gndrd8dmzo?at_medium=RSS&at_campaign=rss
+  resumen: Amar Dedic endured a nightmare first Tyne-Wear derby after the Newcastle full-back came on as a substitute and conceded a penalty before being sent off.
+- seccion: deportes
+  medio: BBC Sport
+  titulo: Emotions overwhelm Verstappen as he makes major statement with one of his great drives
+  url: https://www.bbc.co.uk/sport/formula1/articles/cm0qj9d40377o?at_medium=RSS&at_campaign=rss
+  resumen: This was Kimi Antonelli's year in F1 but it ended with Max Verstappen reminding everyone of his status as the pre-eminent driver of his generation.
+- seccion: deportes
+  medio: BBC Sport
+  titulo: Tonali's all-action display but no Havertz threat - Tottenham v Arsenal ratings
+  url: https://www.bbc.co.uk/sport/football/articles/c893reykwez5o?at_medium=RSS&at_campaign=rss
+  resumen: How Tottenham and Arsenal's players rated in their 1-1 Premier League draw.
+- seccion: deportes
+  medio: BBC Sport
+  titulo: Antonelli hugely impressive but who has been a revelation? - 2026 driver ratings
+  url: https://www.bbc.co.uk/sport/formula1/articles/c6174zjyn15jo?at_medium=RSS&at_campaign=rss
+  resumen: BBC Radio 5 Live F1 commentator Harry Benjamin rates how the drivers performed during the 2026 season.
+- seccion: deportes
+  medio: BBC Sport
+  titulo: Man City spent £420m on players after learning of charges verdict
+  url: https://www.bbc.co.uk/sport/football/articles/cxlyldv7dmj7o?at_medium=RSS&at_campaign=rss
+  resumen: Manchester City completed the signing of five players worth £420m in the summer after being sent a draft verdict of the Premier League charges against them, new documents show.
 - seccion: deportes
   medio: BBC Sport
   titulo: McIlroy considers taking break after 2027 Ryder Cup
@@ -412,64 +537,34 @@ titulares:
   resumen: BBC Sport breaks down the teams that have made it to the 2027 Women's World Cup in Brazil.
 - seccion: deportes
   medio: BBC Sport
-  titulo: Australia prepared for boos and Bancroft misses out
-  url: https://www.bbc.co.uk/sport/cricket/articles/c94gn0myxx21o?at_medium=RSS&at_campaign=rss
-  resumen: Travis Head says the Australia team are "prepared" for a hostile reception from their own fans in the Test series against New Zealand as fellow batter Cameron Bancroft misses out on a place in the squad.
-- seccion: deportes
-  medio: BBC Sport
-  titulo: Ireland's Dunne makes history with Formula 2 title
-  url: https://www.bbc.co.uk/sport/formula1/articles/c3rrgxykexv7o?at_medium=RSS&at_campaign=rss
-  resumen: Alex Dunne makes history as he becomes the first Irish driver to win the Formula 2 title with a podium in the feature race in Abu Dhabi.
-- seccion: deportes
-  medio: BBC Sport
-  titulo: Wilson to face O'Sullivan in mouth-watering Masters clash
-  url: https://www.bbc.co.uk/sport/snooker/articles/cw30gr3ge4zpo?at_medium=RSS&at_campaign=rss
-  resumen: Reigning champion Kyren Wilson will begin the defence of his Masters title with a mouth-watering first-round encounter against record eight-time winner Ronnie O'Sullivan.
-- seccion: deportes
-  medio: BBC Sport
-  titulo: Tongue ruled out of South Africa tour
-  url: https://www.bbc.co.uk/sport/cricket/articles/c38x0yzykgnyo?at_medium=RSS&at_campaign=rss
-  resumen: England pace bowler Josh Tongue will miss the Test and one-day series in South Africa after failing to revover from a toe injury.
-- seccion: deportes
-  medio: BBC Sport
-  titulo: How Republic of Ireland went from 'getting it wrong' to World Cup
-  url: https://www.bbc.co.uk/sport/football/articles/cmvg25j4g0jwo?at_medium=RSS&at_campaign=rss
-  resumen: Republic of Ireland manager Carla Ward and captain Katie McCabe reflect on leading the Irish to a second successive World Cup after a 3-0 aggregate win against Poland in their play-off.
-- seccion: deportes
-  medio: BBC Sport
-  titulo: What does missing World Cup mean for women's football in Scotland?
-  url: https://www.bbc.co.uk/sport/football/articles/c8n506dnegd6o?at_medium=RSS&at_campaign=rss
-  resumen: Amy Canavan explores the ramifications as a campaign full of promise ends in familiar frustration, with Scotland missing out on a place at the Women's World Cup.
-- seccion: deportes
-  medio: BBC Sport
-  titulo: Wales feel the pain at someone else's party
-  url: https://www.bbc.co.uk/sport/football/articles/cq4gnjvmw2r2o?at_medium=RSS&at_campaign=rss
-  resumen: Two years after making history in Dublin, Wales are back facing the pain of missing out after a Women's World Cup play-off thrashing in Norway.
-- seccion: deportes
-  medio: BBC Sport
-  titulo: Brutal Benavidez takes WBC cruiserweight crown
-  url: https://www.bbc.co.uk/sport/boxing/articles/cry86l307dx5o?at_medium=RSS&at_campaign=rss
-  resumen: The 27th knockout of an umblemished 33-fight career sees David Benavidez add the WBC cruiserweight title to his WBA and WBO belts.
+  titulo: Sale's second-half comeback earns draw with Exeter
+  url: https://www.bbc.co.uk/sport/rugby-union/articles/cqwy01x3edpeo?at_medium=RSS&at_campaign=rss
+  resumen: The Chiefs dominate the first half but four second half tries give Sharks share of the points.
 - seccion: deportes
   medio: The Guardian
-  titulo: 'Tottenham v Arsenal: Premier League – live'
-  url: https://www.theguardian.com/football/live/2026/dec/06/tottenham-v-arsenal-premier-league-live
-  resumen: ⚽️ Premier League updates from 4.30pm GMT ⚽️ Live scoreboard | Follow us on Instagram Roberto De Zerbi’s thoughts [On starting Luca Williams-Barnett] He deserves to play. Age is not important in football – experience is important but the qualities and the personality are more important. He’s from ou
+  titulo: Gabriel rescues derby point for Arsenal after Kudus’ spectacular Spurs strike
+  url: https://www.theguardian.com/football/2026/dec/06/tottenham-arsenal-premier-league-match-report
+  resumen: For the first time in a number of years, Tottenham brought hope into this bitter-neighbour spat. They were in form, Roberto De Zerbi’s methods taking effect and the question that burned concerned whether they could free themselves from Arsenal’s vice-like grip. Mikel Arteta had overseen seven wins a
 - seccion: deportes
   medio: The Guardian
   titulo: Al-Mubarak and Soriano knew about Manchester City sham contracts, says full judgment
   url: https://www.theguardian.com/football/2026/dec/06/manchester-city-al-mubarak-soriano-sham-contracts-full-judgment
-  resumen: 'Document says ‘highest level’ at club knew about the scheme City: ruling contain ‘clear material errors, of law, principle and fact’ The independent commission that found Manchester City guilty of more than 100 breaches of financial rules in September concluded that at least eight senior figures at '
+  resumen: 'Document says ‘highest level’ at club knew about the scheme City: ruling has ‘clear material errors, of law, principle and fact’ The independent commission that found Manchester City guilty of over 100 breaches of financial rules in September concluded that at least nine senior figures at the club w'
 - seccion: deportes
   medio: The Guardian
   titulo: Sunderland take derby glory as 10-man Newcastle rue Amar Dedic antics
   url: https://www.theguardian.com/football/2026/dec/06/newcastle-sunderland-premier-league-match-report
-  resumen: Fortune has spent much of this season frowning on Sunderland but, at least, their latest trip to Tyneside proved as reliably therapeutic as usual. The UK has had seven prime ministers since Newcastle last beat their Wearside neighbours in a league match and an extraordinary run stretching back to 20
+  resumen: Fortune has spent much of this season frowning on Sunderland, but at least their latest trip to Tyneside proved as reliably therapeutic as usual. The UK has had seven prime ministers since Newcastle last beat their Wearside neighbours in a league match and an extraordinary run stretching back to 201
 - seccion: deportes
   medio: The Guardian
   titulo: Fulham come from behind twice for battling point as boos ring out at Everton
   url: https://www.theguardian.com/football/2026/dec/06/everton-fulham-premier-league-match-report
-  resumen: David Moyes glared at the South Stand of Hill Dickinson Stadium with an icy stare. His Everton team may have dominated Fulham but the home end was not in the mood for applause after two cheap equalisers, weak defending and wasteful finishing allowed victory to slip from their grasp. Boos greeted the
+  resumen: David Moyes glared at the South Stand of Hill Dickinson Stadium with an icy stare. Everton had dominated Fulham but the home end was in no mood for backslapping after two cheap equalisers and a lack of conviction allowed victory to slip from their team’s grasp. Boos greeted the final whistle plus Mo
+- seccion: deportes
+  medio: The Guardian
+  titulo: England could face Sweden in Euro 2028 qualifiers after complex draw is made
+  url: https://www.theguardian.com/football/2026/dec/06/england-sweden-israel-norway-euro-2028-qualifiers-graham-potter
+  resumen: 'Thomas Tuchel’s side would play Israel in alternative path Draw depends on England’s Nations League quarter-finall England could face Graham Potter’s Sweden in an intriguing pair of Euro 2028 qualifiers next year, with an alternative path bringing the prospect of a logistically taxing double header '
 - seccion: deportes
   medio: The Guardian
   titulo: Avram Glazer concedes Manchester United protesting fans have the right to be ‘frustrated’
@@ -480,6 +575,11 @@ titulares:
   titulo: Lionesses face fresh cycle challenge of blending old and new in time for World Cup | Suzanne Wrack
   url: https://www.theguardian.com/football/2026/dec/06/lionesses-womens-world-cup-england-ukraine
   resumen: England will have high expectations in Brazil but Sarina Wiegman needs to continue integration of younger players into the squad to excel The World Cup starts now. There may have been an inconvenient delay to England booking their place at the 2027 World Cup in Brazil, with the European champions fo
+- seccion: deportes
+  medio: The Guardian
+  titulo: 'European football: Real Madrid held at Athletic Club after Tchouaméni sees red'
+  url: https://www.theguardian.com/football/2026/dec/06/european-football-real-madrid-borussia-dortmund-lazio-juventus
+  resumen: 'Madrid trail Barça by eight points after 1-1 Bilbao draw Dortmund back on top; unbeaten Lazio rally to draw Real Madrid stumbled to a 1-1 draw at Athletic Club on Sunday, playing much of the game with 10 men after Aurelién Tchouaméni’s first-half dismissal. José Mourinho’s side trail Barcelona, the '
 - seccion: deportes
   medio: The Guardian
   titulo: Studious Rodri faces City reunion on road to taking final ‘small step’ with Barça
@@ -494,7 +594,7 @@ titulares:
   medio: The Guardian
   titulo: 'FA Cup second round: Stevenage manager apologises after sorry loss to Exeter'
   url: https://www.theguardian.com/football/2026/dec/05/fa-cup-second-round-stevenage-exeter-leyton-orient-shrewsbury-burton
-  resumen: 'League Two Exeter beat League One side 3-1 Dover 0-5 Leicester; Salisbury 0-3 Blackpool on Sunday Exeter’s manager, Matt Taylor, hailed his side for a superb performance in knocking League One Stevenage out of the FA Cup with a 3-1 win at St James Park. Having seen off Huddersfield in round one, it '
+  resumen: 'League Two Exeter win 3-1; Dover 0-5 Leicester; Sunday: Salisbury 0-3 Blackpool; Fylde 2-4 Luton Exeter’s manager, Matt Taylor, hailed his side for a superb performance in knocking League One Stevenage out of the FA Cup with a 3-1 win at St James Park. Having seen off Huddersfield in round one, it w'
 - seccion: general
   medio: El Mundo
   titulo: PP y Vox quieren cerrar su acuerdo programático antes del 23 de diciembre
@@ -502,9 +602,9 @@ titulares:
   resumen: Feijóo asegura que los equipos negociadores están comenzando ya a elaborar "un texto" con las medidas, pero sin repartir aún los sillones Leer
 - seccion: general
   medio: El Mundo
-  titulo: Feijóo aboga por un "Gobierno de coalición consolidado" que dé "estabilidad" a la nación y Sánchez se despide reivindicando el país que deja a su sucesor
-  url: https://www.elmundo.es/espana/2026/12/06/6b152839e4d4d80f3d8b45a3.html
-  resumen: El líder de los 'populares' ha llegado con retraso al Congreso por la cancelación de su vuelo desde A Coruña. El presidente en funciones le ha saludado brevemente y ambos han acordado verse "un día de estos" Leer
+  titulo: Feijóo cose una coalición que "dé estabilidad" y promete cumplir la Constitución "de principio a fin"
+  url: https://www.elmundo.es/espana/2026/12/06/6b15982cfdddffc92d8b456f.html
+  resumen: 'El presidente saliente se despide exhibiendo su legado: "Dejo una España mejor" Leer'
 - seccion: general
   medio: El Mundo
   titulo: Pedro Sánchez, un presidente silente
@@ -512,19 +612,34 @@ titulares:
   resumen: El presidente del Gobierno en funciones aguanta ante la prensa sin responder a sus preguntas. No quiere interferir ni en el PSOE ni en el traspaso de poderes Leer
 - seccion: general
   medio: El Mundo
-  titulo: El primer ministro británico dice que "no confraternizaré con Vox" si entra en el Gobierno
+  titulo: El primer ministro británico dice que "no confraternizará con Vox" si entra en el Gobierno
   url: https://www.elmundo.es/espana/2026/12/06/6b1589a5e9cf4a552f8b456e.html
   resumen: Andy Burnham promete en Westminster "desafiar las políticas" de la formación española, de Marine Le Pen y de la derecha radical alemana tras una pregunta de los conservadores Leer
 - seccion: general
   medio: El Mundo
-  titulo: Verstappen echa el cierre al Mundial 2026 con una exhibición en Yas Marina
-  url: https://www.elmundo.es/deportes/formula-1/2026/12/06/6b156f85fdddff8b688b4573.html
-  resumen: Tras una soberbia remontada, el holandés gana por delante de Piastri y Antonelli como homenaje a su ingeniero y a un familiar fallecido. Leer
+  titulo: Eisenkot anuncia que ha formado Gobierno y abre la vía a una investidura sin Netanyahu
+  url: https://www.elmundo.es/internacional/2026/12/06/6b15af0ce9cf4adc4d8b4572.html
+  resumen: El líder centrista aspira a sacar adelante en los próximos días un Gobierno en minoría en una ajustada votación parlamentaria Leer
 - seccion: general
   medio: El Mundo
-  titulo: Un ataque de los rebeldes hutíes de Yemen alcanza un rascacielos en Arabia Saudí
+  titulo: El histórico narcotraficante gallego Sito Miñanco vuelve a ser detenido en una macrooperación con más de cinco toneladas de cocaína incautadas
+  url: https://www.elmundo.es/espana/2026/12/06/6b1595e5e85ece70318b45af.html
+  resumen: El capo cambadés ha sido arrestado junto a una decena de personas en el entorno de un astillero en A Guarda mientras aguardaba en libertad la resolución del recurso a su condena de 17 años por la 'operación Mito' Leer
+- seccion: general
+  medio: El Mundo
+  titulo: El Madrid se aleja un poco más de la Liga tras empatar con un jugador menos en el combate de San Mamés
+  url: https://www.elmundo.es/deportes/futbol/primera-division/2026/12/06/6b157804e85eceac228b458a.html
+  resumen: Tchouaméni fue expulsado a la media hora tras una revisión del VAR. Laporte marcó el primero y Huijsen empató. Mbappé y Espí, ambos suplentes, tuvieron el 1-2 en el tramo final. Leer
+- seccion: general
+  medio: El Mundo
+  titulo: Los hutíes golpean de nuevo el centro de Riad mientras Irán afirma que "la situación puede salirse de control en cualquier momento"
   url: https://www.elmundo.es/internacional/2026/12/06/6b158509fc6c83d82d8b457d.html
-  resumen: Un portavoz de la coalición militar encabezada por Arabia Saudí contra los rebeldes asegura que no ha habido heridos Leer
+  resumen: Un dron alcanza la Torre Al-Faisalah , el primer rascacielos que se construyó en Arabia Saudí Leer
+- seccion: general
+  medio: El Mundo
+  titulo: Le Pen propone a Meloni una alianza conservadora entre Italia, Francia y España para "cambiar el rumbo" de la UE
+  url: https://www.elmundo.es/internacional/2026/12/06/6b159780fdddff48568b458d.html
+  resumen: La líder de Agrupación Nacional reivindica un "segundo Renacimiento" europeo basado en la soberanía nacional durante 'Atreju', la cita anual del partido de la primera ministra italiana Leer
 - seccion: general
   medio: El Mundo
   titulo: 'El líder de Revuelta, Pablo Gónzalez Gasca, asegura desconocer el motivo de su detención: "Me han citado a declarar este miércoles en Burgos"'
@@ -532,104 +647,104 @@ titulares:
   resumen: '"Me comunican que tengo una orden de búsqueda y captura, pero no saben decirme la motivación", explica a el mundo.es ya en libertad tras su detención el viernes en Barajas Leer'
 - seccion: general
   medio: El Mundo
-  titulo: Detienen a un hombre tras apuñalar a su ex pareja en Riells i Viabrea (Girona)
-  url: https://www.elmundo.es/cataluna/2026/12/06/6b157417e4d4d81d648b457a.html
-  resumen: Los Mossos investigan las causas del suceso, que se está tratando como un caso de violencia de género Leer
+  titulo: Los servicios de emergencia buscan a los tres ocupantes de una avioneta portuguesa que cayó al mar en Oia (Pontevedra)
+  url: https://www.elmundo.es/galicia/2026/12/06/6b15ab7de85ecef70e8b4572.html
+  resumen: Los guardacostas han localizado restos del fuselaje de la aeronave Leer
 - seccion: general
   medio: El Mundo
-  titulo: Los diputados de Bennett se suman al partido de Eisenkot a la espera de la formación de su Gobierno
-  url: https://www.elmundo.es/internacional/2026/12/06/6b152cece9cf4a2d7a8b4573.html
-  resumen: El líder centrista podría anunciar este domingo que ha logrado formar Ejecutivo antes del vencimiento del mandato esta medianoche Leer
+  titulo: Verstappen echa el cierre al Mundial 2026 con una exhibición en Yas Marina
+  url: https://www.elmundo.es/deportes/formula-1/2026/12/06/6b156f85fdddff8b688b4573.html
+  resumen: Tras una soberbia remontada, el holandés gana por delante de Piastri y Antonelli como homenaje a su ingeniero y a un familiar fallecido. Leer
+- seccion: general
+  medio: El Mundo
+  titulo: El 'Capitán Steven' desafía al régimen cubano y adelanta más sobrevuelos sobre la isla
+  url: https://www.elmundo.es/internacional/2026/12/06/6b15a28efdddff87508b4576.html
+  resumen: El piloto canadiense, puesto en libertad en Florida tras lanzar octavillas contra la dictadura de La Habana, prepara una nueva incursión con una flotilla de aviones para repartir alimentos entre la población cubana Leer
+- seccion: general
+  medio: El Mundo
+  titulo: Raphaël Glucksmann insta a los votantes de izquierdas a "no dejar que Le Pen entre en el Elíseo"
+  url: https://www.elmundo.es/internacional/2026/12/06/6b159cb621efa0c9278b4596.html
+  resumen: El eurodiputado francés lanza oficialmente su campaña presidencial, alertando del riesgo de una "segunda vuelta suicida" entre la extrema derecha y el 'insumiso' Jean-Luc Mélenchon Leer
 - seccion: general
   medio: El Mundo
   titulo: Baluchistán, la guerra olvidada que amenaza uno de los mayores yacimientos de oro y cobre del mundo
   url: https://www.elmundo.es/internacional/2026/12/06/6b15565521efa0042e8b4582.html
   resumen: Un ataque terrorista contra una mina de capital canadiense en Pakistán deja ocho muertos y pone el foco internacional en una insurgencia separatista alimentada por la explotación de los recursos naturales Leer
 - seccion: general
-  medio: El Mundo
-  titulo: Lula, operado de un cáncer de piel a un mes de asumir su cuarta presidencia
-  url: https://www.elmundo.es/internacional/2026/12/06/6b15066efc6c83692e8b4578.html
-  resumen: El presidente de Brasil, de 81 años, ha sido intervenido de un cáncer de piel y de los párpados de ambos ojos Leer
-- seccion: general
-  medio: El Mundo
-  titulo: 'Juan Roig mantiene el premio de un millón de euros para el atleta que bata el récord en el Maratón de Valencia: "Está en el banco"'
-  url: https://www.elmundo.es/comunidad-valenciana/2026/12/06/6b15619fe9cf4a2d7a8b4581.html
-  resumen: El mecenas de la carrera tiene como objetivo que sea "el evento más importante de la ciudad después de las Fallas". Se descarta ampliar el número de participantes o hacer dos días de carrera, como probará Londres. Leer
+  medio: ABC
+  titulo: Eisenkot anuncia que formará un Gobierno en Israel para desalojar a Netanyahu del poder
+  url: https://www.abc.es/internacional/eisenkot-anuncia-formara-gobierno-israel-desalojar-netanyahu-20261206203241-nt.html
+  resumen: El exjefe militar Gadi Eisenkot ha comunicado este domingo al presidente de Israel que cuenta con los votos suficientes para formar un nuevo gobierno —que deberá ser aprobado por el Parlamento— y desplazar a Benjamin Netanyahu . «Tengo el honor de informarle que he decidido presentar el 38.º gobiern
 - seccion: general
   medio: ABC
-  titulo: 'Si vas a Oviedo en diciembre y quieres ganar la Lotería de Navidad: esta es la administración que más premios reparte'
-  url: https://www.abc.es/loteria-de-navidad/vas-oviedo-diciembre-quieres-ganar-loteria-navidad-20261206173000-nt.html
-  resumen: El 22 de diciembre se acerca estrepitosamente y ya muchos empiezan a sentir nervios por la llegada del Sorteo Extraordinario de la Lotería de Navidad , donde se conocerán los nuevos números premiados. Los más precavidos tienen ya sus décimos comprados, los supersticiosos aún están buscando el número
+  titulo: Estadísticas del Atlético de Madrid - Betis de la jornada 15 de la Liga
+  url: https://www.abc.es/deportes/atletico-madrid/estadisticas-atletico-madrid-betis-jornada-liga-20261206203013-di.html
+  resumen: ''
 - seccion: general
   medio: ABC
-  titulo: Ayuso viaja a Reino Unido para reunirse con Kemi Badenoch, líder del Partido Conservador
-  url: https://www.abc.es/espana/madrid/ayuso-viaja-reino-unido-reunirse-kemi-badenoch-20261206172414-nt.html
-  resumen: Tras asistir a los actos con motivo del Día de la Constitución en el Congreso de los Diputados, la presidenta del Gobierno de la Comunidad de Madrid, Isabel Díaz Ayuso, viajará este domingo al Reino Unido, donde mantendrá en Londres una reunión con la líder del Partido Conservador, Kemi Badenoch, se
+  titulo: Gateo
+  url: https://www.abc.es/opinion/sevilla/santi-gigliotti-gateo-20261207202922-nts.html
+  resumen: 'El frío siempre me recuerda al calor, y el calor siempre me lleva a casa. Estufa, pan nuevo, albornoz, y una discusión de pájaros que me amansa. Los pájaros me transportan a la siesta, y la siesta me deja a las puertas de la tarde. Siempre es pronto para el que no tiene prisa, siempre está lleno el '
 - seccion: general
   medio: ABC
-  titulo: Piden 20 años de cárcel para un hombre que disparó a su expareja y a su padre en Verín
-  url: https://www.abc.es/espana/galicia/piden-anos-carcel-hombre-disparo-expareja-padre-20261206172157-nt.html
-  resumen: La Audiencia Provincial de Orense juzgará este jueves, 10 de diciembre, a las 11 horas a un hombre acusado de disparar su expareja y al padre de esta en Verín. La Fiscalía solicita para él 20 años y 11 meses de cárcel por dos delitos de tentativa de homicidio, quebrantamiento de medida judicial y te
+  titulo: La oportunidad
+  url: https://www.abc.es/opinion/sevilla/rocio-vazquez-oportunidad-20261207202803-nts.html
+  resumen: El resultado de las elecciones del 29 de noviembre abre una nueva etapa de entendimiento entre Gobierno de España, Junta de Andalucía y Ayuntamiento de Sevilla, la primera con el PP al frente de las tres administraciones. Una oportunidad para las infraestructuras culturales de la ciudad, castigadísi
 - seccion: general
   medio: ABC
-  titulo: Rueda resta importancia a un cambio en el uso de lenguas cooficiales en el Congreso, y prioriza su convivencia
-  url: https://www.abc.es/espana/galicia/rueda-resta-importancia-cambio-uso-lenguas-cooficiales-20261206171151-nt.html
-  resumen: El presidente de la Xunta, el popular Alfonso Rueda, restó este domingo importancia a la posibilidad de que una nueva mayoría de PP y Vox al frente del Gobierno central acabe con las lenguas cooficiales en el Congreso. Sobre esta posibilidad, el mandatario gallego subrayó que lo fundamental es «gara
+  titulo: '0-2: Necesaria victoria del Toledo ante un Villa que pierde su invicto casero'
+  url: https://www.abc.es/espana/castilla-la-mancha/toledo/deportes/necesaria-victoria-toledo-ante-villa-pierde-invicto-20261206202126-nt.html
+  resumen: Por 0-2 venció el CD Toledo al CD Villa en un tenso e inédito derbi provincial en la que ambos equipos se repartieron la superioridad en las dos mitades del partido. El CD Villa fue ligeramente mejor que su adversario durante los primero 45 minutos, pero tras la salida del descanso, el CD Toledo mos
 - seccion: general
   medio: ABC
-  titulo: 'EMT Valencia estrena las líneas 50, 51 y 58: así cambian los recorridos de los autobuses desde este jueves'
-  url: https://www.abc.es/espana/comunidad-valenciana/emt-valencia-estrena-lineas-cambian-recorridos-autobuses-20261206171150-nt.html
-  resumen: La red de EMT Valencia estrena tres nuevos recorridos a partir de este jueves, 10 de diciembre. Las actuales líneas 8, 10 y 11 dejarán de prestar servicio y pasarán a convertirse en las nuevas líneas 58, 50 y 51, respectivamente. Los reorganización incluye la renovación de sus recorridos, la creació
+  titulo: Un mujer y dos niños resultan heridos en el incendio de un piso en Dos Hermanas
+  url: https://www.abc.es/sevilla/provincia/dos-hermanas/mujer-dos-ninos-resultan-heridos-incendio-piso-20261206202106-nts.html
+  resumen: Un incendio ocasionado en la mañana de este domingo en el municipio de Dos Hermanas ha acabado con tres personas heridas. En concreto, el fuego se produjo en una vivienda de la zona de Entrenúcleos, en la que residían estos tres vecinos que han tenido que ser evacuados a un centro hospitalario cerca
 - seccion: general
   medio: ABC
-  titulo: El Virgen del Rocío participa en el estudio de un test que mejora el diagnóstico del asma
-  url: https://www.abc.es/sevilla/salud/virgen-rocio-participa-estudio-test-mejora-diagnostico-20261206170503-nts.html
-  resumen: El Hospital Universitario Virgen del Rocío de Sevilla está participando en un estudio internacional sobre el diagnóstico del asma que está ofreciendo resultados interesantes para estos pacientes. El mismo demuestra que la medición del óxido nítrico exhalado (FeNO) permite identificar con mayor preci
+  titulo: Un vehículo en dirección contraria en la autovía A-6 provoca un accidente con varios heridos
+  url: https://www.abc.es/espana/castilla-leon/vehiculo-direccion-contraria-autovia-provoca-accidente-varios-20261206202033-nt.html
+  resumen: En dirección contraria en una autovía . Así circulaba un vehículo en la tarde de este domingo en la provincia de Valladolid, con las luces del resto de usuarios de la vía de frente, hasta que ha terminado provocando un accidente de tráfico con varios heridos. Ocurría poco antes de las 19.25 horas. E
 - seccion: general
   medio: ABC
-  titulo: 'Jorge Rey alerta sobre lo que va a pasar con el tiempo en España: «Después del puente llega lo peor del mes»'
-  url: https://www.abc.es/recreo/jorge-rey-alerta-pasar-tiempo-espana-despues-puente-20261206170149-nt.html
-  resumen: Nieblas densas y persistentes, lluvias algo más esporádicas y locales, pero, sobre todo, frío. Mucho frío. Así ha dado la bienvenida España al mes de diciembre, con un puente de la Constitución marcado por valores por debajo de lo normal para esta época del año, como calificaba la propia Aemet. Y es
+  titulo: 'El Córdoba CF se cita con el play off ante Las Palmas: las cuentas para terminar la jornada en zona de ascenso'
+  url: https://www.abc.es/espana/andalucia/cordoba/cordoba-cf/cordoba-cita-play-off-ante-palmas-cuentas-20261206200847-nts.html
+  resumen: El Córdoba CF comienza a recoger los frutos de su escalada en Segunda División. Apenas dos meses después de verse inmerso en la lucha por escapar de los puestos de descenso, el conjunto blanquiverde tiene ante sí la posibilidad de cerrar una jornada en puestos de play off de ascenso a Primera Divisi
 - seccion: general
   medio: ABC
-  titulo: 'Alfonso Ruiz, doctor por Oxford, sobre el desorden: «Tu habitación no es solo un lugar, es un espejo silencioso de cómo habitas tu vida»'
-  url: https://www.abc.es/bienestar/psicologia-sexo/psicologia/alfonso-ruiz-doctor-oxford-sobre-desorden-habitacion-20261206170000-nt.html
-  resumen: Muchas veces, casi sin darnos cuenta, llegamos al final de la semana con la habitación totalmente desordenada. Acumulación de ropa, objetos fuera de lugar, papeles dispersos ... Este espacio se vuelve un auténtico caos y, lejos de ofrecernos calidez y comodidad, puede llegar a tener un impacto negat
+  titulo: Llamber lleva su cocina catalano-asturiana al grupo La Pomada
+  url: https://www.abc.es/espana/cataluna/llamber-lleva-cocina-catalanoasturiana-grupo-pomada-20261206200323-nt.html
+  resumen: Llamber inicia una nueva etapa dentro de La Pomada, grupo de restauración barcelonés que incorpora así a su proyecto un restaurante con una identidad gastronómica propia . La operación da continuidad al establecimiento del Born, en la calle de la Fusina, 5, a partir de mantener el nombre, la ubicaci
 - seccion: general
   medio: ABC
-  titulo: El asalto final contra Ence
-  url: https://www.abc.es/espana/galicia/asalto-final-ence-20261204165444-nt.html
-  resumen: Al encarnizado combate social y judicial por la continuidad de Ence en la ría de Pontevedra le va a quedar, todavía, un asalto final con el que pocos contaban. El Concello de Pontevedra ha encontrado una nueva vía para intentar dejar sin efecto la prórroga de 60 años que el Gobierno de Mariano Rajoy
+  titulo: 'Lotería Nacional hoy, en directo: comprobar resultados del Sorteo Extraordinario del Día de la Constitución, números, décimo ganador y premios del domingo 6 de diciembre'
+  url: https://www.abc.es/loterias/loteria-nacional/loteria-nacional-hoy-directo-comprobar-resultados-sorteo-dia-constitucion-20261206103340-di.html
+  resumen: Consulta el resultado del Sorteo Extraordinario del Día de la Constitución de la Lotería Nacional de hoy, domingo 6 de diciembre de 2026, y la lista oficial de números premiados.
 - seccion: general
   medio: ABC
-  titulo: La aldea gallega que amenaza con eclipsar a Vigo, Torre Eiffel incluida
-  url: https://www.abc.es/espana/galicia/aldea-gallega-amenaza-eclipsar-vigo-torre-eiffel-20261206165156-nt.html
-  resumen: A Abel Caballero le ha salido competencia, sin salir de la provincia. A menos de 70 kilómetros de la capital de la Navidad, una aldea llamada Soutelo, en el concello pontevedrés de Cuntis, amenaza con robarle todo el protagonismo a la ciudad olívica. Sin presupuestos millonarios, ni ceremonias de en
+  titulo: 'Juanfran Funes y la temporada del Sevilla: «Estoy convencido de que va a ser una de las grandes sensaciones del campeonato»'
+  url: https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/juanfran-funes-temporada-sevilla-convencido-grandes-sensaciones-20261206195043-nts.html
+  resumen: Sevilla y Málaga se reencontrarán nueve temporada después en un derbi andaluz que pondrá el colofón a la jornada 15 de LaLiga. Los de Juanfran Funes visitarán este lunes el Sánchez-Pizjuán con la urgencia de ganar por primera vez en LaLiga desde que ascendieron. Un partido con picante, que Funes rec
 - seccion: general
   medio: ABC
-  titulo: El Zamora sube el precio de las entradas para la visita del Betis en la Copa
-  url: https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/zamora-sube-precio-entradas-visita-betis-copa-20261206164958-nts.html
-  resumen: 'El Zamora , club propiedad de los familiares de Manuel Ruiz de Lopera , ha subido de forma notable el precio habitual de sus entradas para la visita del Real Betis de dieciseisavos de final de la Copa del Rey programada para el próximo martes 15 de diciembre a partir de las 19.00 en el Estadio Ruta '
+  titulo: Los dulces de los conventos de Sevilla cuelgan el cartel de «todo vendido» en cuarenta y ocho horas
+  url: https://www.abc.es/sevilla/ciudad/dulces-conventos-sevilla-cuelgan-cartel-vendido-cuarenta-20261206194001-nts.html
+  resumen: 'Todo vendido. Los dulces de los conventos elaborados por comunidades de religiosas de clausura de la provincia de Sevilla se han agotado este domingo por la tarde. Apenas cuarenta y ocho horas después de que el arzobispo José Ángel Sáiz Meneses inaugurara el pasado viernes la tradicional cita en el '
 - seccion: general
   medio: ABC
-  titulo: 'Un relámpago llamado Luca Hoek: el joven catalán pulveriza el récord del mundo júnior y hace historia para España en Pekín'
-  url: https://www.abc.es/deportes/relampago-llamado-luca-hoek-joven-catalan-pulveriza-20261206162958-nt.html
-  resumen: En un país donde los grandes éxitos acuáticos han estado tradicionalmente vinculados al fondo, los estilos o las pruebas femeninas de resistencia, el nombre de Luca Hoek ha irrumpido para dinamitar todos los esquemas establecidos. Nacido en Sant Pere de Ribes (Barcelona) en marzo de 2008, de padre n
+  titulo: 'España en la fase de clasificación de la Eurocopa 2028: así quedan los grupos, partidos y rivales de la selección'
+  url: https://www.abc.es/deportes/futbol/eurocopa/espana-fase-clasificacion-eurocopa-2028-quedan-grupos-20261206193930-nt.html
+  resumen: La cuenta atrás hacia la Eurocopa de 2028 ya ha comenzado este domingo 6 de diciembre con el sorteo de la fase de clasificación. La ceremonia ha tenido lugar en el Centro Internacional de Convenciones de Belfast, a pesar de que Irlanda del Norte es el único país británico que no acogerá encuentros d
 - seccion: general
   medio: ABC
-  titulo: Siete personas y entidades de Córdoba reciben los XXI Premios Plaza de la Constitución
-  url: https://www.abc.es/espana/andalucia/cordoba/siete-personas-entidades-cordoba-reciben-xxi-premios-20261206162713-nts.html
-  resumen: La Subdelegación del Gobierno en Córdoba celebrará el próximo 9 de diciembre el acto institucional por el 48.º aniversario de la Constitución Española , en el que entregará la XXI edición de los Premios Plaza de la Constitución . Presidido por la subdelegada accidental, Raquel Casado García, el even
+  titulo: Vino cooperativo, nuevos caminos pero mismas raíces
+  url: https://www.abc.es/gastronomia/vinos/vino-cooperativo-nuevos-caminos-raices-20261206193625-nt.html
+  resumen: Hay una forma de imaginar el futuro que empieza por mirar de nuevo lo que ya se tiene. Una viña antigua, el conocimiento acumulado durante generaciones o una bodega levantada entre vecinos pueden ser el principio de algo nuevo. En el cooperativismo vitivinícola , ese patrimonio alimenta proyectos qu
 - seccion: general
   medio: ABC
-  titulo: Muere a los 67 años Ramón Narváez Ceballos, último alcalde andalucista de Cabra
-  url: https://www.abc.es/espana/andalucia/cordoba/muere-anos-ramon-narvaez-ceballos-ultimo-alcalde-20261206161020-nts.html
-  resumen: 'Cabra despide a su último alcalde andalucista, Ramón Narváez Ceballos , fallecido en la jornada de este Día de la Constitución a los 67 años. El propio Consistorio egabrense ha dado a conocer la noticia mediante un comunicado oficial y ha decretado dos días de luto oficial en el municipio, conforme '
-- seccion: general
-  medio: ABC
-  titulo: El cambio político marca un Día de la Constitución desangelado
-  url: https://www.abc.es/espana/cambio-politico-marca-dia-constitucion-desangelado-20261206160326-nt.html
-  resumen: El Día de la Constitución, convertido en un hervidero de información en el que políticos y periodistas, canapés mediante, despachan con más soltura de la habitual, fue este domingo una conmemoración a la remanguillé. Los protagonistas estaban de salida, cumplimentando un trámite con más dolor que gl
+  titulo: 'La cocina italiana ya no tiene quien la herede: un año como patrimonio mundial'
+  url: https://www.abc.es/gastronomia/cocina-italiana-abuelas-bandera-meloni-20261206193408-nt.html
+  resumen: 'El domingo de Todos los Santos comimos en la terraza romana de Ernesto Di Renzo, bajo una sombrilla amarilla, con un mantel blanco bordado y una cesta de ciclámenes en el centro. Hubo aceitunas, queso y embutidos antes de sentarnos. Después llegó la pasta con la salsa de un guiso de oveja. La carne '
 - seccion: general
   medio: elDiario.es
   titulo: 'Feijóo confía en cerrar un acuerdo programático de Gobierno con Vox antes de Nochebuena: "Espero que sí"'
@@ -647,9 +762,9 @@ titulares:
   resumen: La presidenta del Congreso destaca el "cambio de ciclo" decidido en las urnas el pasado 29 de noviembre, felicita a la nueva mayoría parlamentaria y hace balance de una etapa con 80 iniciativas aprobadas y dos reformas constitucionales. 'La España que viene', un especial de elDiario.es sobre el futu
 - seccion: general
   medio: elDiario.es
-  titulo: ¿Alternancia o venganza?
-  url: https://www.eldiario.es/blog/politica-para-supervivientes/alternancia-venganza_132_13719406.html
-  resumen: '''Política para supervivientes'' es una carta semanal de Iñigo Sáenz de Ugarte exclusiva para socios y socias de elDiario.es con historias sobre política nacional. Si tú también lo quieres leer y recibir cada domingo en tu buzón, hazte socio, hazte socia de elDiario.es Fue una de las frases de la noch'
+  titulo: Eisenkot irá a la investidura para apartar a Netanyahu del gobierno en Israel pese a no tener todos los votos
+  url: https://www.eldiario.es/internacional/eisenkot-anuncia-sometera-investidura-pese-no-apoyos-asegurados_1_13720212.html
+  resumen: 'El líder de la oposición israelí ha dejado claro que no quiere perder tiempo ni permitir que Benjamín Netanyahu siga en el poder en funciones. La votación tendrá lugar en los próximos días, mientras siguen las negociaciones a contrarreloj con un partido ultraortodoxo Eisenkot mueve ficha para echar '
 - seccion: general
   medio: elDiario.es
   titulo: Carlos Elordi, pionero del gran periodismo
@@ -657,9 +772,14 @@ titulares:
   resumen: Estuvo en el principio de aquel periodismo obligado a reinventarse tras no existir como tal en la dictadura. ¿Un periodista de época? Demasiado tópico para él, pero igual sí lo era, de la época en la que el periodismo importaba y cumplía su misión de servicio a la sociedad Muere Carlos Elordi, perio
 - seccion: general
   medio: elDiario.es
-  titulo: Cómo cambia un paseo por el parque cuando sabes que allí hubo un campo de concentración franquista para personas sin hogar
-  url: https://www.eldiario.es/madrid/somos/arganzuela/cambia-paseo-parque-hubo-campo-concentracion-franquista-mendigos_1_13713578.html
-  resumen: Salir de Matadero y caminar por Madrid Río puede ser una experiencia distinta si conoces su historia. En el caso que nos ocupa, la terrible historia del Parque de Mendigos, un centro de reclusión durante la posguerra en el que murieron cientos de personas. Asociaciones vecinales y memorialistas pide
+  titulo: Carlos Elordi, desde siempre y hasta siempre
+  url: https://www.eldiario.es/opinion/carlos-elordi_129_13720391.html
+  resumen: Carlos Elordi me señalaba el Mercedes que estaba aparcado un poco más allá. Ni una palabra. Un chófer me llevó, un ojo en la calle, otro en el retrovisor, hasta el barrio de Huertas. Allí los periodistas así citados nos encontramos en la primera rueda de prensa que dio Santiago Carrillo Muere Carlos
+- seccion: general
+  medio: elDiario.es
+  titulo: Detienen a Sito Miñanco en una macrooperación policial contra el narcotráfico en Pontevedra
+  url: https://www.eldiario.es/galicia/detienen-sito-minanco-macrooperacion-policial-narcotrafico-cambados_1_13720390.html
+  resumen: 'La investigación le atribuye la introducción presuntamente de seis toneladas de cocaína en Galicia. Hay además más de diez detenidos La Justicia condena a Sito Miñanco a 17 años de cárcel por narcotráfico y absuelve al abogado Gonzalo Boye El famoso narcotraficante gallego José Ramón Prado Bugallo, '
 - seccion: general
   medio: elDiario.es
   titulo: Los Mossos detienen a un hombre por apuñalar a su expareja en Riells i Viabrea (Girona)
@@ -677,11 +797,6 @@ titulares:
   resumen: Se cumple un mes desde el varamiento del yate ‘My Way’ en la playa de Las Marañuelas, junto al puerto de Arguineguín, donde se acumularon muchos cayucos que el Ayuntamiento exigió que se retiraran de inmediato Casi un mes, desde el 8 de noviembre, lleva varado en la playa de Las Marañuelas, en Argui
 - seccion: general
   medio: elDiario.es
-  titulo: California inaugura el puente para fauna silvestre más grande del mundo sobre una autopista de diez carriles
-  url: https://www.eldiario.es/spin/mundo-animal/california-inaugura-puente-fauna-silvestre-grande-mundo-autopista-diez-carriles-pm_1_13716059.html
-  resumen: La infraestructura ha supuesto una inversión de 114 millones de dólares, y cuenta con 50.000 plantas autóctonas para facilitar el desplazamiento de los animales Un estudio plantea que recuperar grandes herbívoros como los caballos salvajes podría mitigar el riesgo de incendios California ha inaugura
-- seccion: general
-  medio: elDiario.es
   titulo: Las seis claves para preparar una mezcla de especias alemana que dará a tus galletas un aroma y sabor muy navideños
   url: https://www.eldiario.es/consumoclaro/seis-claves-preparar-mezcla-especias-alemana-dara-galletas-aroma-sabor-navidenos_1_13710199.html
   resumen: 'El Lebkuchengewürz es una mezcla tradicional de especias que, con el tiempo, ha comenzado a emplearse en bebidas como el chocolate, el café o el té Rocas de chocolate y frutos secos: el bombón casero que puedes preparar ya y guardar para sorprender en tus comidas de Navidad Las especias son un tesor'
@@ -690,11 +805,6 @@ titulares:
   titulo: Un buque pesquero halla con vida a uno de los siete migrantes que se tiraron al mar al avistar Gran Canaria
   url: https://www.eldiario.es/canariasahora/migraciones/buque-pesquero-halla-vida-siete-migrantes-tiraron-mar-ver-gran-canaria_1_13720320.html
   resumen: Salvamento Marítimo ha rescatado este domingo los cuerpos sin vida de dos de ellos Salvamento Marítimo recupera dos de los cadáveres de los migrantes que busca en Gran Canaria Un buque pesquero ha hallado con vida a uno de los siete inmigrantes que se arrojaron este sábado al mar desde una neumática
-- seccion: general
-  medio: elDiario.es
-  titulo: 'Visados imposibles para las personas de países africanos: “Es una de las herramientas responsables de las muertes en el mar”'
-  url: https://www.eldiario.es/canariasahora/migraciones/visados-imposibles-personas-paises-africanos-herramientas-responsables-muertes-mar_1_13718833.html
-  resumen: 'En Senegal, país de donde proceden muchos de los cayucos que han llegado a Canarias, conseguir un visado se ha convertido en una tarea casi imposible a cumplir con todos los requisitos La carta de un padre senegalés: “Quiero que nuestros hijos puedan quedarse, y que si deciden irse, sea legalmente” '
 - seccion: general
   medio: elDiario.es
   titulo: Muere Luis Recuenco a los 62 años, piloto de automovilismo y empresario conquense
@@ -706,45 +816,35 @@ titulares:
   url: https://www.eldiario.es/spin/francia-descubre-huellas-dinosaurio-500-metros-profundidad-hay-detalle-desconcertante-techo-pm_1_13663811.html
   resumen: Contramoldes fósiles - Los investigadores identificaron tres rastros de saurópodos del Jurásico Medio, formados hace entre 166 y 168 millones de años, cuyos relieves conservan detalles anatómicos de sus extremidades Un fósil olvidado durante más de 100 años revela un dinosaurio depredador nunca ante
 - seccion: general
-  medio: OKDiario
-  titulo: Huijsen acude al rescate del Real Madrid en San Mamés
-  url: https://okdiario.com/diariomadridista/real-madrid/huijsen-acude-rescate-del-real-madrid-san-mames-21353695
-  resumen: El Real Madrid logró el empate en San Mamés gracias a un gol heroico de Dean Huijsen pese a que el equipo jugaba con un futbolista menos tras la polémica expulsión a Tchouaméni en la primera parte. Pese al tanto de Laporte poco después del descanso a balón parado, el central emergió como el salvador
+  medio: elDiario.es
+  titulo: ¿Seguirán haciendo falta matemáticos si la inteligencia artificial consigue resolver problemas que han resistido durante décadas?
+  url: https://www.eldiario.es/spin/seguiran-haciendo-falta-matematicos-si-inteligencia-artificial-resolver-problemas-han-resistido-durante-decadas-pm_1_13674431.html
+  resumen: Razonamiento humano - La inteligencia artificial ya propone respuestas a problemas matemáticos abiertos, mientras los investigadores estudian cómo comprobarlas, comprenderlas y construir conceptos que permitan avanzar en la disciplina Un mismo teorema puede demostrarse de cientos de maneras diferent
 - seccion: general
   medio: OKDiario
-  titulo: La psicología revela qué tienen en común las personas que protegen su intimidad y evitan hablar de su vida privada, no es timidez ni desconfianza
-  url: https://okdiario.com/curiosidades/psicologia-revela-que-tienen-comun-personas-que-protegen-intimidad-evitan-hablar-vida-privada-no-timidez-ni-desconfianza-21344159
-  resumen: 'Hay personas que apenas publican fotografías personales en redes sociales, no cuentan sus problemas a cualquiera y prefieren mantener sus relaciones, sus planes y sus preocupaciones lejos de las conversaciones cotidianas. Aunque este comportamiento suele interpretarse como timidez, frialdad o falta '
+  titulo: 'Eisenkot anuncia un acuerdo para gobernar Israel y relevar a Netanyahu: «Lo logré»'
+  url: https://okdiario.com/internacional/eisenkot-anuncia-acuerdo-gobernar-israel-relevar-netanyahu-lo-logre-21354708
+  resumen: El líder del partido Yashar, Gadi Eisenkot, ha anunciado este domingo que ha logrado formar Gobierno y se prepara para someterlo a la aprobación del Parlamento. Si consigue el respaldo de la Knéset, pondrá fin al mandato de Benjamín Netanyahu como primer ministro. «Lo logré», ha anunciado Eisenkot d
 - seccion: general
   medio: OKDiario
-  titulo: 'Severo aviso de la Casa Blanca a María Corina Machado: que no toque el acuerdo petrolero de Alejandro Betancourt'
-  url: https://okdiario.com/internacional/severo-aviso-casa-blanca-maria-corina-machado-que-no-toque-acuerdo-petrolero-alejandro-betancourt-21354030
-  resumen: La Administración Trump ha lanzado un severo aviso a la líder opositora venezolana María Corina Machado para que no interfiera en los contratos petroleros respaldados por Estados Unidos. Entre ellos está el acuerdo con North American Blue Energy Partners (NABEP), la compañía del empresario Alejandro
+  titulo: 'Arteta alerta al Real Madrid: «Tiene todos los récords en Champions, pero tenemos una gran oportunidad»'
+  url: https://okdiario.com/diariomadridista/real-madrid/arteta-alerta-real-madrid-tiene-todos-records-champions-pero-tenemos-gran-oportunidad-21354663
+  resumen: Mikel Arteta no teme al Real Madrid. Poco después de empatar con el Tottenham, el entrenador del Arsenal valoró el nivel del equipo después de prolongar su mala racha de resultados antes de enfrentarse al conjunto blanco en Champions el miércoles. Un partido al que ambos no llegan en su mejor moment
 - seccion: general
   medio: OKDiario
-  titulo: 'El doble rasero del VAR: entra para expulsar a Tchouaméni cuando no lo hizo con Kang-in Lee ni Lamine Yamal'
-  url: https://okdiario.com/diariomadridista/real-madrid/var-si-entra-expulsar-tchouameni-cuando-no-lo-hizo-kang-in-lee-ni-lamine-yamal-21353991
-  resumen: Las comparaciones son odiosas y, en el ámbito arbitral, casi siempre sale perdiendo el Real Madrid. En este caso, el conjunto blanco ha visto cómo Aurelién Tchouaméni se iba expulsado a la media hora de juego en San Mamés por un pisotón a Beñat Gerenabarrena. Una acción mucho menos grave a la protag
+  titulo: ¿Qué quiso decir Mourinho con la «paz podrida» tras el empate del Real Madrid en San Mamés?
+  url: https://okdiario.com/diariomadridista/real-madrid/que-quiso-decir-mourinho-paz-podrida-empate-del-real-madrid-san-mames-21354689
+  resumen: 'José Mourinho utilizó la expresión «paz podrida» para denunciar lo que considera un silencio interesado en torno al arbitraje español. El entrenador del Real Madrid dejó esta llamativa reflexión en la rueda de prensa posterior al empate contra el Athletic en San Mamés (1-1), en un encuentro marcado '
 - seccion: general
   medio: OKDiario
-  titulo: 'El momento ‘tierra trágame’ de Sánchez en el Congreso: obligado a dejar hablar a Ayuso ante los medios antes que él'
-  url: https://okdiario.com/espana/momento-tierra-tragame-sanchez-congreso-obligado-dejar-hablar-ayuso-medios-antes-que-21353998
-  resumen: Uno de los momentos más comentados de la celebración del Día de la Constitución en el Congreso de los Diputados ha sido cuando Pedro Sánchez, a su llegada, ha tenido que esperar a que Isabel Díaz Ayuso finalizase su intervención ante los medios para comenzar él la suya. Durante varios minutos, mient
+  titulo: 'Definidos los bombos del Mundial femenino: España ya conoce a sus posibles rivales para el sorteo de Brasil 2027'
+  url: https://okdiario.com/deportes/definidos-bombos-del-mundial-femenino-espana-ya-conoce-sus-posibles-rivales-sorteo-brasil-2027-21354578
+  resumen: Los bombos para el Mundial 2027 de Brasil ya están definidos. Con las repescas de la UEFA y la Champions Cup de la Concacaf terminadas, ya se conocen 29 de las 32 selecciones que pelearán por el título, a falta de las eliminatorias internacionales que se celebrarán entre febrero y marzo y de las que
 - seccion: general
   medio: OKDiario
-  titulo: 'La crisis sin fin del Barcelona de baloncesto: enlaza su sexta derrota seguida y el proyecto de Sekulic se tambalea'
-  url: https://okdiario.com/deportes/crisis-sin-fin-del-barcelona-baloncesto-enlaza-sexta-derrota-seguida-proyecto-sekulic-tambalea-21353891
-  resumen: La del Barcelona de baloncesto es una crisis sin fin. Después de despedir sin títulos las tres anteriores temporadas, la regeneración del equipo con un nuevo director deportivo, Xevi Pujol, y una plantilla completamente renovada con Aleksandar Sekulic a los mandos, había arrojado algo de esperanza a
-- seccion: general
-  medio: OKDiario
-  titulo: Netflix renueva oficialmente la serie de suspense (para mayores de 18 años) tras alcanzar los quinientos millones de visualizaciones
-  url: https://okdiario.com/cool/television/netflix-renueva-oficialmente-serie-suspense-mayores-18-anos-alcanzar-quinientos-millones-visualizaciones-21352261
-  resumen: 'Llegó a Netflix hace menos de un mes, pero sus apabullantes datos de audiencia se han traducido en una renovación casi automática por parte de la compañía: El cuerpo, una de las series mejor valoradas del 2026, tendrá una segunda temporada. Estrenada el pasado 11 de noviembre, la creación de Quinn S'
-- seccion: general
-  medio: OKDiario
-  titulo: 'Ken Follett, novelista británico (77 años): «No puedes mantener una promesa solo cuando te va bien; hay que mantenerla aunque no te apetezca»'
-  url: https://okdiario.com/curiosidades/ken-follett-novelista-britanico-77-anos-no-puedes-mantener-promesa-solo-cuando-te-va-bien-hay-que-mantenerla-aunque-no-te-apetezca-21317756
-  resumen: «No puedes mantener una promesa solo cuando te va bien; hay que mantenerla aunque no te apetezca». Esta frase del novelista británico Ken Follett, tomada de su libro «El umbral de la eternidad», condensa en pocas palabras lo que significa de verdad cumplir lo prometido. Su autor, nacido en Cardiff e
+  titulo: 'La nueva ITV ya es oficial: los coches que ya no tendrán que pasar la revisión cada 12 meses'
+  url: https://okdiario.com/motor/nueva-itv-ya-oficial-coches-que-ya-no-tendran-que-pasar-revision-cada-12-meses-21348118
+  resumen: Los conductores que tienen un coche antiguo pueden beneficiarse de un importante cambio en el calendario de la Inspección Técnica de Vehículos (ITV). La Dirección General de Tráfico (DGT) cuenta con una normativa específica para los automóviles reconocidos oficialmente como históricos, que permite a
 - seccion: general
   medio: OKDiario
   titulo: 'Jornada 15 de la Liga: resumen de todos los partidos'
@@ -752,34 +852,49 @@ titulares:
   resumen: 'La jornada 15 de la Liga vuelve a dejar grandes partidos en el campeonato español. Con Barcelona, Real Madrid y Atlético disputándose el título, hay muchas cosas en juego. Son diez encuentros los que se disputan desde el viernes al lunes en una nueva jornada de la Liga. Estos son los partidos de la '
 - seccion: general
   medio: OKDiario
-  titulo: 'Doble expulsión en el Real Madrid: Tchouaméni y Khedira ven la roja en San Mamés'
-  url: https://okdiario.com/diariomadridista/real-madrid/doble-expulsion-real-madrid-tchouameni-khedira-ven-roja-san-mames-21353914
-  resumen: Aurélien Tchouaméni fue expulsado pasada la media hora de partido en el encuentro que enfrentó al Athletic y al Real Madrid en San Mamés. El centrocampista francés vio la tarjeta roja directa después de protagonizar un duro pisotón sobre Beñat Gerenabarrena. Víctor García Verdura, colegiado del encu
+  titulo: 'Elecciones ANOC: el deporte olímpico elige entre corrupción o dignidad'
+  url: https://okdiario.com/deportes/elecciones-anoc-deporte-olimpico-elige-corrupcion-o-dignidad-21354410
+  resumen: Este martes de madrugada se disputa un partido muy importante para el movimiento olímpico mundial. En juego no está una medalla de oro, sino algo todavía más fundamental, como es la credibilidad de una institución que ha vivido en el alambre demasiado tiempo y que quizá no se puede permitir que salg
 - seccion: general
   medio: OKDiario
-  titulo: 'Batalla campal en la Bundesliga: aficionados del Dortmund invaden el estadio del Schalke y desatan una pelea en la grada'
-  url: https://okdiario.com/deportes/batalla-campal-bundesliga-aficionados-del-dortmund-invaden-estadio-del-schalke-desatan-pelea-grada-21353856
-  resumen: 'La violencia en el fútbol ha aparecido en una liga que siempre suele ser modélica. La Bundesliga ha vivido una batalla campal en las gradas del Veltins Arena, durante el derbi del Ruhr entre el Schalke 04 y el Borussia Dortmund. Antes del inicio del encuentro, los aficionados del conjunto visitante '
+  titulo: El Arsenal también pincha y alarga su racha sin ganar antes de recibir al Real Madrid en Champions
+  url: https://okdiario.com/diariomadridista/real-madrid/arsenal-tambien-pincha-alarga-racha-sin-ganar-antes-recibir-real-madrid-champions-21354483
+  resumen: El Arsenal tampoco está para tirar cohetes. Poco después de que el Real Madrid pinchase en San Mamés, el equipo de Mikel Arteta demostró no ser capaz de levantarse de una racha muy negativa empatando contra el Tottenham fuera de casa. Los gunners ya suman un mes sin ganar y llegan con muchas dudas p
 - seccion: general
   medio: OKDiario
-  titulo: 'La Premier League revela las trampas del Manchester City: ¡1.000 millones de euros de dopaje financiero!'
-  url: https://okdiario.com/deportes/premier-league-revela-trampas-del-manchester-city-1-000-millones-euros-dopaje-financiero-21353755
-  resumen: El Manchester City sigue envuelto en una guerra con la Premier League. La investigación en la que se le declara culpable de 115 casos de irregularidades financieras sigue avanzando y, con la cuenta atrás para saber qué sanción se le impondrá, la liga inglesa ha publicado la resolución de la comisión
+  titulo: 'Alfonso Muñoz, funcionario de la Seguridad Social, explica qué pasará con las pensiones tras el 29-N: «Hay dos posibilidades»'
+  url: https://okdiario.com/economia/alfonso-munoz-funcionario-seguridad-social-explica-que-pasara-pensiones-29-n-hay-dos-posibilidades-21313803
+  resumen: Los pensionistas españoles tienen una subida de sus prestaciones en el horizonte, pero las elecciones generales del 29 de noviembre han abierto una incógnita sobre el calendario de aplicación. Alfonso Muñoz, funcionario del Instituto Nacional de la Seguridad Social (INSS), ha explicado que existen d
 - seccion: general
   medio: OKDiario
-  titulo: San Mamés reivindica el euskera y la ikurriña tras las elecciones generales ante el Real Madrid
-  url: https://okdiario.com/diariomadridista/real-madrid/san-mames-reivindica-euskera-ikurrina-elecciones-generales-real-madrid-21353721
-  resumen: San Mamés fue escenario de varias reivindicaciones de la identidad vasca en los prolegómenos del encuentro entre el Athletic y el Real Madrid. Los futbolistas posaron con una pancarta en la que se podía leer «Gu zer gara, euskara ez bagara» («¿Qué somos si no somos euskera?»), mientras que en uno de
+  titulo: 'Localizados los restos de una avioneta accidentada en aguas gallegas: Salvamento Marítimo busca a sus tres ocupantes'
+  url: https://okdiario.com/espana/localizados-restos-avioneta-accidentada-aguas-gallegas-salvamento-maritimo-buscan-sus-tres-ocupantes-21354178
+  resumen: 'El Servicio de Gardacostas de Galicia, a través de su helicóptero Pesca 1, ha localizado a cinco millas de la costa restos del fuselaje de la avioneta siniestrada en el litoral pontevedrés de Oia este domingo. Tras este primer hallazgo, que confirma el punto aproximado del impacto, los servicios de '
 - seccion: general
   medio: OKDiario
-  titulo: 'Así es Ibrahima Konaté: edad, cuánto mide, cuál es su salario, en qué equipos ha jugado…'
-  url: https://okdiario.com/diariomadridista/real-madrid/asi-ibrahima-konate-edad-cuanto-mide-cual-salario-que-equipos-jugado-2-21352941
-  resumen: Ibrahima Konaté fue uno de los grandes nombres del mercado del Real Madrid en el verano de 2026. El central francés llegó procedente del Liverpool, donde había pasado las últimas cicno temporadas. Se ha convertido en una pieza indispensable en el once de José Mourinho, pero una lesión muscular le ha
+  titulo: El sorteo de la Eurocopa deja a España con dos posibles grupos y Francia decidirá su destino
+  url: https://okdiario.com/deportes/sorteo-eurocopa-deja-espana-dos-posibles-grupos-francia-decidira-destino-21354440
+  resumen: España ya conoce los dos posibles caminos que tendrá que recorrer para clasificarse para la Eurocopa de 2028. El sorteo celebrado este domingo en Belfast ha deparado que el futuro del combinado dirigido por Luis de la Fuente dependa del resultado de su eliminatoria contra Francia en los cuartos de f
 - seccion: general
   medio: OKDiario
-  titulo: 'Así queda la clasificación del Mundial de Fórmula 1 2026: en qué puestos quedaron Fernando Alonso y Carlos Sainz'
-  url: https://okdiario.com/deportes/asi-queda-clasificacion-del-mundial-formula-1-2026-que-puestos-quedaron-fernando-alonso-carlos-sainz-21353004
-  resumen: Se acabó. El Mundial de Fórmula 1 2026 ha echado el cierre este domingo con la última carrera del año en el Gran Premio de Abu Dabi y ya se conoce la clasificación final del campeonato. Con Kimi Antonelli campeón desde México y Max Verstappen segundo matemáticamente tras el pasado fin de semana en Q
+  titulo: 'Ni vinagre ni lejía: el truco para limpiar el fregadero de acero inoxidable de la cocina y dejarlo súper brillante'
+  url: https://okdiario.com/curiosidades/ni-vinagre-ni-lejia-truco-limpiar-fregadero-acero-inoxidable-cocina-dejarlo-super-brillante-21353990
+  resumen: 'El fregadero es uno de los elementos más utilizados de la cocina, y ese uso constante explica por qué acumula tanta suciedad; restos de comida, grasa, manchas de cal, marcas de agua y pequeñas salpicaduras terminan apagando su brillo original, provocando que el acero inoxidable se vea apagado. Para '
+- seccion: general
+  medio: OKDiario
+  titulo: 'John Travolta confiesa que su mejor baile fue con la princesa Diana en la Casa Blanca: «Me siguió de maravilla»'
+  url: https://okdiario.com/cool/famosos/john-travolta-confiesa-que-mejor-baile-fue-princesa-diana-casa-blanca-siguio-maravilla-21349348
+  resumen: John Travolta ha compartido escenario con algunas de las mujeres más conocidas del mundo del cine. Sin embargo, cuando piensa en el baile más especial de su vida, no recuerda ningún rodaje ni una coreografía preparada para la gran pantalla. El actor tiene grabado en la memoria un encuentro con Diana
+- seccion: general
+  medio: OKDiario
+  titulo: 'Recetas baratas de Navidad: 10 ideas fáciles y económicas, del entrante al postre'
+  url: https://okdiario.com/recetas/recetas-baratas-navidad-ideas-faciles-economicas-20824110
+  resumen: Llega diciembre y, con él, la sensación de que preparar la cena de Nochebuena o la comida de Navidad obliga a gastar más de la cuenta. Sin embargo, reunir a la familia alrededor de una mesa festiva no exige vaciar la cuenta corriente. Con producto de temporada y un poco de picardía en la cocina, … C
+- seccion: general
+  medio: OKDiario
+  titulo: 'David Bisbal (47 años): «Puedo ir a Mercadona gracias a mi esposa, antes para salir de casa había que sacarme con espátula»'
+  url: https://okdiario.com/cool/famosos/david-bisbal-47-anos-puedo-ir-mercadona-gracias-esposa-antes-salir-casa-habia-que-sacarme-espatula-20615884
+  resumen: La fama puede abrir muchas puertas, pero también cambia la manera de relacionarse con el entorno. Acciones tan sencillas como salir a comprar o dar un paseo pueden implicar encuentros constantes con personas que quieren saludar, conversar o hacerse una fotografía. Para un artista conocido, encontrar
 - seccion: general
   medio: La Vanguardia
   titulo: Feijóo apuesta por una coalición “bien acordada” con Vox para dar “estabilidad” al nuevo Gobierno
@@ -827,9 +942,9 @@ titulares:
   resumen: Un buque pesquero lo localizó frente a la playa de Veneguera, en el suroeste de la isla
 - seccion: general
   medio: La Vanguardia
-  titulo: Remigración, deportación, expulsión
-  url: https://www.lavanguardia.com/internacional/20261206/11701146/remigracion-deportacion-expulsion.html
-  resumen: ''
+  titulo: Le Pen invoca en Roma un Renacimiento europeo de la mano de Meloni y Abascal
+  url: https://www.lavanguardia.com/internacional/20261206/11702187/le-pen-invoca-roma-renacimiento-europeo-mano-meloni-abascal.html
+  resumen: Invitada a la fiesta del partido de Meloni, la líder francesa propone una alianza entre Italia, Francia y España para cambiar el rumbo de la UE
 - seccion: general
   medio: La Vanguardia
   titulo: Unos banquetes masivos de carácter identitario polarizan aún más Francia
@@ -837,14 +952,14 @@ titulares:
   resumen: Los ágapes son criticados por su presunto vínculo con la ultraderecha y generan protestas violentas
 - seccion: general
   medio: La Vanguardia
+  titulo: El candidato socialista francés declara la guerra al capitalismo algorítmico
+  url: https://www.lavanguardia.com/internacional/20261206/11702243/candidato-socialista-frances-declara-guerra-capitalismo-algoritmico.html
+  resumen: Glucksmann anima a Europa a defenderse de los gigantes tecnológicos que amenazan la democracia y el humanismo
+- seccion: general
+  medio: La Vanguardia
   titulo: Morir a tiros por las drogas en Barcelona
   url: https://www.lavanguardia.com/local/barcelona/20261206/11701788/morir-tiros-drogas.html
   resumen: El año cierra con seis crímenes con arma de fuego en la capital catalana
-- seccion: general
-  medio: La Vanguardia
-  titulo: 'Familias distanciadas: ¿hay más rupturas que antes, o simplemente ahora ya no se tapan?'
-  url: https://www.lavanguardia.com/vivo/relaciones/20261206/11666258/familias-distanciadas-hay-mas-rupturas-simplemente-tapan.html
-  resumen: Tras las recientes elecciones generales y con la Navidad a la vuelta de la esquina, crece el debate sobre el distanciamiento familiar —aunque los expertos advierten que los datos no prueban ninguna “epidemia”
 - seccion: general
   medio: La Vanguardia
   titulo: Israel mata al quinto jefe militar de Hamas en Gaza desde 2023
@@ -852,6 +967,6 @@ titulares:
   resumen: Testigos en la ciudad de Gaza señalaron que el ataque alcanzó un edificio de apartamentos, en el que también murieron dos menores
 - seccion: general
   medio: La Vanguardia
-  titulo: El riesgo de escalada en el Báltico por ataques ucranianos a barcos rusos alarma a Finlandia
-  url: https://www.lavanguardia.com/internacional/20261206/11701785/riesgo-escalada-baltico-drones-ucrania-barcos-rusos-finlandia.html
-  resumen: Zelenski ve justificado enviar drones contra cargueros rusos en aguas clave para la logística militar de Putin, pero entiende los temores de los socios europeos y promete más comunicación
+  titulo: Eisenkot apura las horas para desbancar a Netanyahu
+  url: https://www.lavanguardia.com/internacional/20261206/11702275/eisenkot-apura-horas-desbancar-netanyahu.html
+  resumen: El líder de Yashar intenta cerrar un acuerdo con los ultraortodoxos para no depender del apoyo de los árabes
