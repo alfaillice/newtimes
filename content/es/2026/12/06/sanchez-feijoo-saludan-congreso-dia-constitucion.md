@@ -11,11 +11,9 @@ etiquetas:
 - Día de la Constitución
 - Congreso de los Diputados
 imagen:
-  buscar:
-  - Congress of Deputies Madrid
-  - Palacio de las Cortes Madrid
   alt: Fachada del Congreso de los Diputados en Madrid
   pie: Imagen de archivo del Congreso de los Diputados, sede de los actos por el Día de la Constitución.
+  url: https://cloudfront-eu-central-1.images.arcpublishing.com/prisa/LOJ6GHXZE5CH3GN2EEEJBZ2WTE.jpg
 fuentes:
 - medio: ABC
   titulo: 'Encuentro entre Sánchez y Feijóo en el Día de la Constitución: «Nos vemos uno de estos días»'
@@ -30,6 +28,7 @@ imagenes:
   - Pedro Sánchez 2023
   alt: Retrato de Alberto Núñez Feijóo, líder del Partido Popular
   pie: Imagen de archivo de Alberto Núñez Feijóo.
+actualizado: '2026-12-06T21:28:18+01:00'
 ---
 
 El presidente del Gobierno, Pedro Sánchez, y el líder del PP, Alberto Núñez Feijóo, coincidieron este domingo en los actos por el Día de la Constitución en el Congreso de los Diputados. En uno de los pasillos, Sánchez se acercó a Feijóo, que saludaba a la ministra de Defensa, Margarita Robles, y le dijo «nos vemos uno de estos días». Feijóo respondió «cuando quieras».
