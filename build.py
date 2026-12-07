@@ -1191,7 +1191,7 @@ class Constructor:
             json.dumps({"generado": self.ahora.isoformat(), "noticias": feed}, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8")
         self.escribir(f"{pre}/{r['directo']}/", self.render(f"{t}/directo.html", **base_ctx, lista=articulos[:40],
-                                                      seccion_actual="directo"), prioridad="0.9")
+                                                      seccion_actual="directo"), sitemap=False)  # lleva noindex
 
         # Equipo: una página general y una por agente
         agentes = cargar_agentes(codigo)
