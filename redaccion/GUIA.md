@@ -9,7 +9,7 @@ Actualidad de interés general para lectores en España: política nacional, int
 En cada turno (el del jefe de redacción, cinco al día, y el del redactor automático, cada hora) se publican **entre 1 y 4 noticias**, solo si hay hechos nuevos que lo justifiquen. Mejor una noticia sólida que cuatro flojas. Si en ese turno no hay nada nuevo y relevante, no se publica nada.
 
 ### Criterios para elegir
-1. Hechos nuevos de las últimas horas, confirmados por al menos una fuente de la lista.
+1. Hechos nuevos de las últimas horas, confirmados por al menos una fuente de la lista. Para buscar actualidad, parte de las noticias de cabecera (portadas y RSS de las fuentes admitidas), las más relevantes. **A partir de las 6:00 (hora de Madrid) solo valen noticias fechadas el mismo día**: nada de ayer ni de días anteriores, aunque sigan en portada o aparezcan en un resumen.
 2. Impacto en mucha gente o relevancia pública clara.
 3. Que no lo hayamos publicado ya. Comprueba siempre `python3 redaccion/recientes.py` antes de elegir. Si un asunto ya publicado tiene novedades importantes, escribe una pieza nueva con el desarrollo (no edites la anterior salvo para corregir errores).
 4. Variedad: no más de 2 piezas de la misma sección por turno.
