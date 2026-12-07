@@ -30,6 +30,10 @@ imagenes:
   - Arsenal Emirates Stadium
   alt: Estadio Emirates, sede del Arsenal, en Londres
   pie: Imagen de archivo del estadio Emirates, sede del Arsenal.
+video:
+  id: GS6lpBFoaK0
+  autor: "Arsenal"
+  titulo: "Gabriel marca el empate en el derbi ante el Tottenham"
 ---
 
 El Arsenal rescató un punto este domingo en el derbi del norte de Londres ante el Tottenham Hotspur. Mohammed Kudus adelantó a los locales con una volea acrobática tras un centro de Andy Robertson, y más tarde Gabriel igualó el partido con un cabezazo a la red en un libre lateral botado por Declan Rice.

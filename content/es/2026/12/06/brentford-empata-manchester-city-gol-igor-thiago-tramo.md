@@ -32,6 +32,10 @@ imagenes:
   - Erling Haaland
   alt: Erling Haaland, delantero del Manchester City
   pie: Imagen de archivo de Erling Haaland.
+video:
+  id: 1lHinQHAZAw
+  autor: "Brentford Football Club"
+  titulo: "Igor Thiago marca el empate ante el Manchester City en el minuto 88"
 ---
 
 El Brentford empató ante el Manchester City en el Gtech Community Stadium gracias a un remate de Igor Thiago en el tramo final. El City se había adelantado justo antes del descanso, cuando Erling Haaland transformó un penalti, y el equipo de Londres logró el empate cuando ya parecía lejos de conseguirlo.
