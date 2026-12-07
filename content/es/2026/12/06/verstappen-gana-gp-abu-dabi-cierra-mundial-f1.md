@@ -33,6 +33,10 @@ imagenes:
   - Yas Marina circuit
   alt: Vista del circuito de Yas Marina, en Abu Dabi
   pie: Imagen de archivo del circuito de Yas Marina, en Abu Dabi.
+video:
+  id: "gYVEQWkpIMA"
+  autor: "Fórmula 1"
+  titulo: "Resumen de la carrera del Gran Premio de Abu Dabi 2026"
 ---
 
 Max Verstappen (Red Bull) ganó el Gran Premio de Abu Dabi este domingo, superó en la penúltima vuelta a Oscar Piastri (McLaren), que terminó segundo, y cerró así la temporada 2026 de Fórmula 1. Kimi Antonelli (Mercedes) fue tercero y, con ese resultado, se proclamó campeón del mundo, el más joven de la historia de la categoría.

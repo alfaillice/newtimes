@@ -30,6 +30,10 @@ imagenes:
   - Metropolitano stadium Madrid
   alt: Vista del estadio Metropolitano de Madrid
   pie: Imagen de archivo del estadio Metropolitano de Madrid.
+video:
+  id: "z1Uoo9P8qxE"
+  autor: "LALIGA EA SPORTS"
+  titulo: "Resumen del Atlético de Madrid 5-6 Real Betis"
 ---
 
 El Betis se impuso 6-5 al Atlético de Madrid en el Metropolitano el pasado domingo, en un partido de LaLiga decidido por Ez Abde en el tiempo añadido. El marroquí cerró el marcador con una contra cuando el resultado parecía encaminado al empate, en un encuentro con once goles.
