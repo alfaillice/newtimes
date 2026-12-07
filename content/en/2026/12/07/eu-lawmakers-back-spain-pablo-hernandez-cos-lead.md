@@ -36,6 +36,10 @@ imagenes:
   - European Central Bank building Frankfurt
   alt: The glass-and-steel headquarters of the European Central Bank in Frankfurt
   pie: File image of the European Central Bank headquarters in Frankfurt.
+video:
+  id: E258Joig3B4
+  autor: EL PAÍS
+  titulo: European Parliament economic committee backs Hernández de Cos for the ECB presidency
 ---
 
 MEPs on the European Parliament's economic affairs committee, known as ECON, have backed Pablo Hernández de Cos as the next president of the European Central Bank (ECB), the institution that sets interest rates for the euro. The committee voted in Brussels on Monday evening: 41 members in favour, one against and four abstentions. If confirmed, the former governor of the Bank of Spain would be the first Spaniard to lead the bank, which was created in 1998.

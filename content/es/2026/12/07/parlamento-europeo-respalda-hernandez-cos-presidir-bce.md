@@ -30,6 +30,10 @@ imagenes:
   - European Central Bank
   alt: Sede del Banco Central Europeo en Fráncfort
   pie: Imagen de archivo de la sede del Banco Central Europeo en Fráncfort.
+video:
+  id: E258Joig3B4
+  autor: EL PAÍS
+  titulo: Comisión de Economía del Parlamento Europeo respalda a Hernández de Cos para el BCE
 ---
 
 La Comisión de Economía y Asuntos Monetarios del Parlamento Europeo ha dado este lunes su primer respaldo a Pablo Hernández de Cos para presidir el Banco Central Europeo. El exgobernador del Banco de España recibió 41 votos a favor, uno en contra y cuatro abstenciones. Los otros dos aspirantes a las vacantes del comité ejecutivo, la francesa Laurence Boone y el alemán Markus R. Brunnermeier, también obtuvieron un voto claramente mayoritario.
