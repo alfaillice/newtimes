@@ -30,6 +30,8 @@ fuentes:
   url: https://www.europapress.es/economia/noticia-nvidia-colabora-firma-externa-identificar-posibles-sustitutos-jensen-huang-20261112123839.html
 ---
 
+**Actualización (7 de diciembre de 2026):** Nvidia restituyó a Jensen Huang como consejero delegado el 23 de noviembre, así que la salida descrita aquí quedó superada. Lee la [historia actualizada](/2026/11/23/nvidia-restituye-jensen-huang-como-consejero-delegado-tras/).
+
 Jensen Huang ha dejado de ser consejero delegado de Nvidia, la fabricante de chips que cofundó en 1993, después de que se conocieran sus relaciones extramatrimoniales con una mujer señalada como presunta espía china y con una alta ejecutiva de la compañía. El comunicado del consejo de administración agradece sus contribuciones, pero no menciona el caso de espionaje ni la conducta personal del fundador. Colette Kress, directora financiera, asumirá el cargo de forma interina hasta que se nombre un sustituto permanente.
 
 Las fuentes no coinciden en cómo se produjo la salida. Otra versión la describe como una dimisión. En cambio, se sostiene que la junta ha decidido presentarla como una renuncia después de haber sopesado durante horas su relevo.

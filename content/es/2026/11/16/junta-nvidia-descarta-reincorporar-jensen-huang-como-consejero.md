@@ -31,6 +31,8 @@ imagenes:
   pie: Imagen de archivo de un edificio de Nvidia.
 ---
 
+**Actualización (7 de diciembre de 2026):** La decisión de la junta descrita aquí fue revertida: el 23 de noviembre Nvidia restituyó a Jensen Huang como consejero delegado. Lee la [historia actualizada](/2026/11/23/nvidia-restituye-jensen-huang-como-consejero-delegado-tras/).
+
 La junta directiva de Nvidia no contempla que Jensen Huang vuelva a ser consejero delegado de la compañía, según fuentes familiarizadas con el asunto. Huang dimitió el pasado jueves tras conocerse dos relaciones extramatrimoniales. Una de ellas, fue con una mujer sospechosa de espiar para China, algo que el Gobierno chino niega. La otra, también, fue con un ejecutivo de la empresa que dependía directamente de él.
 
 Para investigar el posible riesgo para la seguridad nacional, Nvidia ha contratado al bufete Wachtell, Lipton, Rosen & Katz, donde trabaja el exfiscal interino del Distrito Sur de Nueva York Joon Kim. Se informa de que Huang ha aceptado declarar ante el Congreso, incluido el comité selecto sobre China, para aclarar si su relación pudo comprometer la seguridad de Estados Unidos.
