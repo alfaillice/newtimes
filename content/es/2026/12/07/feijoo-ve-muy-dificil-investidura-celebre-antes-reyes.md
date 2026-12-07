@@ -12,11 +12,9 @@ etiquetas:
 - Vox
 - Cortes Generales
 imagen:
-  buscar:
-  - Congress of Deputies Madrid
-  - Congreso de los Diputados building
   alt: Fachada del Congreso de los Diputados en Madrid
   pie: Imagen de archivo del Congreso de los Diputados.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvGIZ-8Ttu2FrbGXYKFQJHAgCTdo9MzWqZNQ4AwpYAUHLv4IbcVSxZMkKf&s=10
 fuentes:
 - medio: Europa Press
   titulo: Feijóo ve "muy difícil" que haya investidura antes de Reyes
@@ -37,6 +35,7 @@ imagenes:
   - Feijóo portrait
   alt: Alberto Núñez Feijóo, presidente del Partido Popular
   pie: Imagen de archivo de Alberto Núñez Feijóo.
+actualizado: '2026-12-07T11:27:39+01:00'
 ---
 
 El presidente del PP, Alberto Núñez Feijóo, considera «muy difícil» que su investidura se celebre antes del 6 de enero, día de Reyes. Así lo expresó el domingo en declaraciones a los periodistas, en las que señaló que la fecha del debate no depende de él, sino de la nueva Presidencia del Congreso.
