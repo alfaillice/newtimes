@@ -7,7 +7,7 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 
 | # | Acción | Impacto | Urgencia | Esfuerzo | Responsable | Estado |
 |---|---|---|---|---|---|---|
-| 1 | Verificar newtimes.news en Google Search Console (registro TXT; el DNS está en hostingnice y JM lo pasa a Cloudflare el 07/12: SSL «Full (strict)», copiar A, www, MX y TXT antes de cambiar los servidores de nombres) y enviar sitemap.xml, sitemap-noticias.xml y /en/sitemap-noticias.xml. Sin esto no hay medición de tráfico ni de indexación, y AdSense no tendrá historial para la revisión | Muy alto | Inmediata | 15 min | JM | ⛔ (6.ª semana) |
+| 1 | Search Console: propiedad verificada y los 3 sitemaps enviados por JM el 07/12 (sitemap.xml, sitemap-noticias.xml, en/sitemap-noticias.xml). Siguiente: revisar «Duplicada: Google ha elegido otra canónica» con la exportación de URL y medir cobertura cada semana | Muy alto | — | — | JM (hecho) + Claude (seguimiento) | ✅ (según JM; sin acceso de Claude a Search Console) |
 | 2 | Edición EN: JM reactiva la indexación de las 269 noticias en pausa (07/12). Quedan indexables 311 de 460 (el resto, por menos de 300 palabras o un solo medio). Publicidad EN sigue desactivada | Alto | — | — | JM (decidió) + Claude (aplicó) | 🛠 |
 | 3 | Google News: desde marzo de 2025 no hay alta manual en Publisher Center; la inclusión es automática para sitios que cumplen las políticas de contenido. Lo que depende de nosotros: Search Console (punto 1), sitemap de noticias, nombre del sitio (WebSite JSON-LD) y favicon múltiplo de 48 px (PNG 96 px y favicon.ico añadidos el 07/12) | Alto | Media | — | Claude (técnico) + JM (Search Console) | 🛠 |
 | 4 | Noticias por debajo de 300 palabras (32 de 234 ES sin indexar, casi todas de 250-299): el redactor pedía 250-500; ahora 320-550 con contexto verificado (afb1d52) | Alto | Alta | Bajo | Claude | 🛠 |
@@ -17,7 +17,7 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 | 8 | Curiosidades: JM confirma (07/12) una sola fuente admitida y legible; las fuentes no las presentan como leyendas. Guía alineada | Medio | — | — | JM + Claude | ✅ |
 | 9 | Recarga automática y aviso de gasto en la API de Anthropic (hay workflow «Alerta API») | Alto | Media | 5 min | JM | ⛔ (verificar) |
 | 10 | Perfiles de marca (X, Bluesky, Telegram, canal de WhatsApp) y añadirlos a `perfiles` en config/site.yaml (hoy `sameAs` vacío). Textos listos abajo | Medio | Media | 1 h | JM + Claude | ⛔ |
-| 11 | Alta en Bing Webmaster Tools (importar desde Search Console) | Medio | Baja | 10 min | JM | ⛔ |
+| 11 | Alta en Bing Webmaster Tools (importar desde Search Console, ya posible) | Medio | Media | 10 min | JM | ⛔ |
 | 12 | Pilares editoriales propios (explicador + enlaces), no listas: `/tema/` y secciones están en noindex | Medio | Baja | Medio | Claude | 📋 |
 | 13 | «Cómo trabajamos» afirma revisión diaria de JM: mantenerla solo si se hace (auditoría AdSense 28/11) | Medio | Media | 5 min | JM | ⛔ |
 | — | Verificado en producción el 07/12 (auditoría 47777107510): robots con 3 sitemaps, ads.txt, sitemap.xml 616 URLs, sitemaps de noticias al día (ES 54, EN 34), h1, canonical, hreflang en portadas, NewsArticle con autor y 3 imágenes, HSTS/CSP/gzip, 301/410 heredados. Sin críticos. Resueltos esta semana: hueco EN (2,0 h) y turno de las 21:06 (disparó el 06/12) | | | | | |
