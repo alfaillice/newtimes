@@ -7,19 +7,20 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 
 | # | Acción | Impacto | Urgencia | Esfuerzo | Responsable | Estado |
 |---|---|---|---|---|---|---|
-| 1 | Verificar newtimes.news en Google Search Console (registro TXT en Cloudflare) y enviar sitemap.xml, sitemap-noticias.xml y /en/sitemap-noticias.xml. Sin esto no hay medición de tráfico ni de indexación, y AdSense no tendrá historial para la revisión | Muy alto | Inmediata | 15 min | JM | ⛔ (5.ª semana) |
-| 2 | **Decidir la edición EN**: el 28/11 se pausaron las 269 noticias anteriores (049cf99) por ser reelaboraciones de BBC/Guardian/Al Jazeera, pero el redactor EN no ha cambiado desde entonces y las 31 nuevas (28-30/11) sí se indexan y van al sitemap de noticias. O se mejora la originalidad del redactor EN y se reactiva todo, o las nuevas también deben quedar en pausa | Alto | Alta | 10 min decidir | JM (decide) + Claude (aplica) | ⛔ |
-| 3 | Google News: alta en Publisher Center (ES). ES ya cumple: 147 de 155 noticias indexables en 7 días y ≥ 14 al día los 7 días. EN, después de decidir el punto 2 | Alto | Media | 30 min | JM | ⛔ |
-| 4 | Ciencia y salud (4 noticias ES en 7 d) y Tecnolog-IA (9): criterio de encargos actualizado (3b37960); EN culture, society y science-health por debajo de la mitad de la media | Medio | Alta | Bajo | Claude | 🛠 |
-| 5 | Análisis originales con datos oficiales (uno por semana): tras el 29N, explicador de resultados, escaños y calendario de investidura con fuentes oficiales (Ministerio del Interior, BOE, Congreso) | Alto | Alta | Medio | Claude | 📋 |
-| 6 | Fuente original: 8 de 155 ES y 5 de 129 EN (antes 1 y 2) | Alto | Media | Bajo | Claude | 🛠 (mejorando) |
-| 7 | Hueco EN de 6 h entre 7 y 23 h (29-30/11) y turno del jefe de las 21:06 del 29/11 sin disparar (list_triggers: último disparo 18:06) | Medio | Media | Bajo | Claude (vigilar) | 📋 |
-| 8 | Recarga automática y aviso de gasto en la API de Anthropic (hay workflow «Alerta API») | Alto | Media | 5 min | JM | ⛔ (verificar) |
-| 9 | Perfiles de marca (X, Bluesky, Telegram, canal de WhatsApp) y añadirlos a `perfiles` en config/site.yaml (hoy `sameAs` vacío). Textos listos abajo | Medio | Media | 1 h | JM + Claude | ⛔ |
-| 10 | Alta en Bing Webmaster Tools (importar desde Search Console) | Medio | Baja | 10 min | JM | ⛔ |
-| 11 | Pilares editoriales propios (explicador + enlaces), no listas: `/tema/` y secciones están en noindex | Medio | Baja | Medio | Claude | 📋 |
-| 12 | «Cómo trabajamos» afirma revisión diaria de JM: mantenerla solo si se hace (auditoría AdSense 28/11) | Medio | Media | 5 min | JM | ⛔ |
-| — | Verificado en producción el 30/11 (auditoría 46377963640): robots con 3 sitemaps, ads.txt, h1, canonical, hreflang en portadas, NewsArticle con autor y 3 imágenes, HSTS/CSP/gzip, 301/410 heredados. Sin críticos | | | | | |
+| 1 | Verificar newtimes.news en Google Search Console (registro TXT en Cloudflare) y enviar sitemap.xml, sitemap-noticias.xml y /en/sitemap-noticias.xml. Sin esto no hay medición de tráfico ni de indexación, y AdSense no tendrá historial para la revisión | Muy alto | Inmediata | 15 min | JM | ⛔ (6.ª semana) |
+| 2 | **Decidir la edición EN** (3.ª semana): las 269 noticias anteriores al 28/11 siguen en pausa por falta de originalidad, pero el redactor EN no ha cambiado y las nuevas se indexan (129 de 157 en 7 d; 34 en el sitemap de noticias EN). O se acepta el redactor actual y se reactiva todo, o las nuevas también van a pausa | Alto | Alta | 10 min decidir | JM (decide) + Claude (aplica) | ⛔ |
+| 3 | Google News: alta en Publisher Center (ES). ES cumple de sobra: 33-41 noticias al día y 202 de 234 noticias indexables en 7 d. EN, después del punto 2 | Alto | Media | 30 min | JM | ⛔ |
+| 4 | Noticias por debajo de 300 palabras (32 de 234 ES sin indexar, casi todas de 250-299): el redactor pedía 250-500; ahora 320-550 con contexto verificado (afb1d52) | Alto | Alta | Bajo | Claude | 🛠 |
+| 5 | Ciencia y salud ES (10 en 7 d, la semana anterior 4) y EN society (4) y culture (8): criterios de encargos (fa1628a) y feeds EN de BBC Education y NPR Arts (fa1628a) | Medio | Media | Bajo | Claude | 🛠 |
+| 6 | Análisis originales con datos oficiales (uno por semana): investidura y calendario de las Cortes, sorteo de Navidad del 22/12, operaciones de tráfico de Navidad (DGT), calendario laboral de 2027 | Alto | Alta | Medio | Claude (jefe de redacción) | 📋 |
+| 7 | Fuente original: ES 35 de 259 y EN 22 de 157 (la semana anterior, 8 y 5) | Alto | Media | Bajo | Claude | ✅ (mejorando) |
+| 8 | Curiosidades: el commit af02beb (06/12) admite una sola fuente sin contrastar y «leyendas contadas como tales», en contra de su propia guía («nada de leyendas»). No afecta al SEO (21 de 25 sin indexar), pero sí a la credibilidad de la marca. Confirmar el criterio | Medio | Media | 5 min | JM | ⛔ |
+| 9 | Recarga automática y aviso de gasto en la API de Anthropic (hay workflow «Alerta API») | Alto | Media | 5 min | JM | ⛔ (verificar) |
+| 10 | Perfiles de marca (X, Bluesky, Telegram, canal de WhatsApp) y añadirlos a `perfiles` en config/site.yaml (hoy `sameAs` vacío). Textos listos abajo | Medio | Media | 1 h | JM + Claude | ⛔ |
+| 11 | Alta en Bing Webmaster Tools (importar desde Search Console) | Medio | Baja | 10 min | JM | ⛔ |
+| 12 | Pilares editoriales propios (explicador + enlaces), no listas: `/tema/` y secciones están en noindex | Medio | Baja | Medio | Claude | 📋 |
+| 13 | «Cómo trabajamos» afirma revisión diaria de JM: mantenerla solo si se hace (auditoría AdSense 28/11) | Medio | Media | 5 min | JM | ⛔ |
+| — | Verificado en producción el 07/12 (auditoría 47777107510): robots con 3 sitemaps, ads.txt, sitemap.xml 616 URLs, sitemaps de noticias al día (ES 54, EN 34), h1, canonical, hreflang en portadas, NewsArticle con autor y 3 imágenes, HSTS/CSP/gzip, 301/410 heredados. Sin críticos. Resueltos esta semana: hueco EN (2,0 h) y turno de las 21:06 (disparó el 06/12) | | | | | |
 
 ### Textos para abrir perfiles (JM crea la cuenta; Claude añade la URL a `perfiles`)
 - Nombre: NewTimes.news. Usuario: `newtimesnews` (o el más parecido disponible).
@@ -29,6 +30,35 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 - Automatización posible con el RSS (`/rss.xml`, `/en/rss.xml`) cuando existan las cuentas.
 
 ## Registro de revisiones
+
+### Revisión 9 · 07/12/2026 09:00 (semanal, programada)
+**Contexto**: semana de la nueva sección Curiosidades (c517fc4, 30/11; vídeos del canal NewTimes Files), columna lateral en el artículo (2546d5b), auditoría y sustitución de imágenes genéricas (d8ef05e) y relajación del criterio de fuentes en Curiosidades (af02beb).
+
+**Datos verificados**
+- Ritmo (seo_salud.py --dias 7, 07/12 08:59): ES 44 en 24 h y 259 en 7 d; EN 35 y 157 (objetivos 14 y 8). Archivos por día ES 30/11-6/12: 34, 41, 35, 40, 38, 33, 40; EN: 19, 23, 17, 20, 26, 18, 30. Todos los días por encima del objetivo.
+- Mayor hueco diurno: ES 2,5 h; EN 2,0 h (la semana anterior 6,0 h).
+- Indexables: ES 206 de 259 (25 son Curiosidades, de las que 4 se indexan; de las 234 noticias, 32 sin indexar, todas por tener menos de 300 palabras: 164-299, 12 de España). EN 129 de 157.
+- Secciones ES (7 d): España 63, internacional 32, cultura 30, deportes 28, curiosidades 25, sociedad 24, economía 24, tecnología 23, ciencia-salud 10 ⚠. EN: world 53, curiosities 25, business 21, technology 17, sport 13, science-health 8, spain 8, culture 8, society 4 ⚠.
+- Titulares: mediana ES 78 y EN 71 caracteres. Uno de más de 110 en 24 h (Curiosidades, Tunguska, 115). Una sola fuente: 14 en cada edición. Documento original: ES 35 de 259, EN 22 de 157.
+- Fuentes ES: elmundo.es 97, eldiario.es 64, abc.es 54, lavanguardia.com 47. EN: bbc.co.uk 88, theguardian.com 80, aljazeera.com 52.
+- Encargos descartados 30/11-6/12: 97 (la semana anterior 63); motivo principal, «menos de 2 medios distintos». `pendientes/` vacío. Los dos descartes «no pasa build.py --check» fueron por titulares casi iguales a otros ya publicados (correcto).
+- Producción (workflow «Auditoría producción», ejecución 47777107510, lanzada a mano 08:04 UTC): robots con 3 sitemaps; ads.txt 200; sitemap.xml 616 URLs (178 /en/, 0 /tema/, 14 sin lastmod); sitemap-noticias ES 54 URLs (última hace 0,7 h) y EN 34 (hace 1,5 h); portadas ES y EN 200 con h1, canonical, hreflang y JSON-LD; 3 noticias con NewsArticle (autor, fechas, 3 imágenes), descriptions 135-149; 301/410 heredados. Críticos: ninguno. La programada del lunes 30/11 sí corrió, pero a las 19:25 UTC (13 h tarde).
+- URLs: los slugs de 8 palabras acaban a menudo en palabras colgadas (`/en/2026/12/07/us-says-f-16-downed-near-hormuz-was/`, `...-europe-s-far`).
+- Tareas (list_triggers): jefe de redacción SUCCEEDED (último disparo 06/12 21:06 Madrid); tendencias (07/12) e imágenes (06/12 22:40) SUCCEEDED; vigilante desactivado desde el 28/11.
+- `build.py --check`: 1395 artículos válidos, 0 errores.
+- `site:newtimes.news` y "NewTimes.news" (buscador de la herramienta, no Google): ningún resultado propio.
+- No disponible: WebFetch (permiso no concedido en ejecución desatendida; sustituido por el workflow), Search Console, analítica, red saliente a newtimes.news desde este entorno (proxy 403).
+
+**Cambios** 🛠 (pendientes de verse en las noticias nuevas)
+- fa1628a: `redactor.slugify` quita el genitivo inglés y las palabras finales colgadas (probado: `us-says-f-16-downed-near-hormuz`, `le-pen-meet-meloni-rome-europe-far-right`); solo afecta a URLs nuevas. Curiosidades: titular de 60 a 90 caracteres, sin comillas ni rótulo. Feeds EN: BBC Education (society) y NPR Arts & Life (culture), dominios admitidos; si fallan, el redactor los salta. ENCARGOS.md con los datos de la semana y temas de servicio de diciembre con fuente oficial. Auditoría de producción programada el domingo 17:20 UTC.
+- afb1d52: extensión objetivo 320-550 palabras (antes 250-500) en el redactor ES y EN, GUIA.md y GUIDE.md, con contexto verificado y sin relleno.
+
+**Problemas**
+- Sexta semana sin Search Console: no hay dato de indexación real ni de tráfico.
+- Edición EN, tercera semana sin decisión (prioridad 2).
+- Curiosidades con una sola fuente sin contrastar (af02beb), en contradicción con su guía: decisión editorial de JM (prioridad 8).
+- 14 % de las noticias ES fuera del índice por longitud (corregido en el redactor; medir el lunes 14/12).
+- Descartes al alza (97): el requisito de dos medios funciona, pero cuesta llamadas a la API sin resultado.
 
 ### Revisión 8 · 30/11/2026 09:15 (semanal, programada)
 **Contexto**: semana de la auditoría AdSense del 28/11 (sin nombres de medios en 902 textos, secciones en noindex e80be37, edición EN en pausa 049cf99, portada rediseñada, vigilante desactivado, agentes de tendencias e imágenes) y de las elecciones generales del 29N.
@@ -221,12 +251,11 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 - Analítica de visitas: ninguna instalada (opción sin cookies: Plausible/Umami en el VPS).
 - AdSense: aprobación, RPM, ingresos.
 - Core Web Vitals reales (CrUX), cuando haya tráfico; PageSpeed no accesible desde el entorno de revisión (se podría añadir a la auditoría de GitHub Actions con la API pública de PageSpeed).
-- Registro del redactor del VPS (`journalctl`) y gasto real de API acumulado.
+- Registro del redactor del VPS (`journalctl`), gasto real de API acumulado y coste de los encargos descartados (97 en la semana).
 - Qué parte de las noticias publicadas viene de encargos del jefe y cuál del redactor autónomo (los commits no lo distinguen).
+- Estado de los feeds nuevos (BBC Education, NPR Arts): `python3 redaccion/servidor/redactor.py --feeds` en el VPS.
 - Licencias de las imágenes en producción (Commons no responde desde el entorno de revisión).
 - Enlaces entrantes (no hay herramienta de backlinks disponible).
 - Impresiones y clics de las noticias indexables frente a las noindex (solo con Search Console).
-- Por qué no corre la auditoría programada de los lunes a las 6:20 UTC (23/11 y 30/11; se lanza a mano).
-- Por qué no figura el turno del jefe de redacción de las 21:06 del 29/11.
 - Originalidad de los textos EN frente a sus fuentes (necesario para decidir la pausa).
-- Ya resuelto: producción se verifica con el workflow «Auditoría producción» (no hace falta WebFetch).
+- Ya resuelto: la auditoría programada sí corre, con retraso de horas (se adelanta al domingo); el turno de las 21:06 dispara.
