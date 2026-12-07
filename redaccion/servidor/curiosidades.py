@@ -37,7 +37,7 @@ GUIA = """Guía de Curiosidades de NewTimes.news
 
 Curiosidades no es noticia. Cada artículo cuenta un hecho real, verificable y sorprendente, para lectores curiosos que vuelven por el gusto de aprender algo.
 
-1. Hecho real y comprobable: se apoya en al menos una fuente oficial, científica o de agencia que puedas leer. Nada de leyendas, rumores ni datos sin fuente.
+1. Hecho real y comprobable: basta una fuente admitida y legible (criterio confirmado por JM Triviño el 07/12/2026). Cada dato del texto está en esa fuente; nada de rumores ni datos sin fuente. Si la propia fuente lo presenta como leyenda o tradición, se dice así.
 2. Sorpresa explicada: qué es, por qué ocurre y qué se sabe con seguridad.
 3. Alcance honesto: si es una hipótesis, un estudio concreto o un hallazgo preliminar, se dice.
 4. Sin actualidad: no empieces con «hoy» ni «esta semana» ni cites cifras de la última hora.

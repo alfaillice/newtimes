@@ -8,13 +8,13 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 | # | Acción | Impacto | Urgencia | Esfuerzo | Responsable | Estado |
 |---|---|---|---|---|---|---|
 | 1 | Verificar newtimes.news en Google Search Console (registro TXT en Cloudflare) y enviar sitemap.xml, sitemap-noticias.xml y /en/sitemap-noticias.xml. Sin esto no hay medición de tráfico ni de indexación, y AdSense no tendrá historial para la revisión | Muy alto | Inmediata | 15 min | JM | ⛔ (6.ª semana) |
-| 2 | **Decidir la edición EN** (3.ª semana): las 269 noticias anteriores al 28/11 siguen en pausa por falta de originalidad, pero el redactor EN no ha cambiado y las nuevas se indexan (129 de 157 en 7 d; 34 en el sitemap de noticias EN). O se acepta el redactor actual y se reactiva todo, o las nuevas también van a pausa | Alto | Alta | 10 min decidir | JM (decide) + Claude (aplica) | ⛔ |
+| 2 | Edición EN: JM reactiva la indexación de las 269 noticias en pausa (07/12). Quedan indexables 311 de 460 (el resto, por menos de 300 palabras o un solo medio). Publicidad EN sigue desactivada | Alto | — | — | JM (decidió) + Claude (aplicó) | 🛠 |
 | 3 | Google News: alta en Publisher Center (ES). ES cumple de sobra: 33-41 noticias al día y 202 de 234 noticias indexables en 7 d. EN, después del punto 2 | Alto | Media | 30 min | JM | ⛔ |
 | 4 | Noticias por debajo de 300 palabras (32 de 234 ES sin indexar, casi todas de 250-299): el redactor pedía 250-500; ahora 320-550 con contexto verificado (afb1d52) | Alto | Alta | Bajo | Claude | 🛠 |
 | 5 | Ciencia y salud ES (10 en 7 d, la semana anterior 4) y EN society (4) y culture (8): criterios de encargos (fa1628a) y feeds EN de BBC Education y NPR Arts (fa1628a) | Medio | Media | Bajo | Claude | 🛠 |
 | 6 | Análisis originales con datos oficiales (uno por semana): investidura y calendario de las Cortes, sorteo de Navidad del 22/12, operaciones de tráfico de Navidad (DGT), calendario laboral de 2027 | Alto | Alta | Medio | Claude (jefe de redacción) | 📋 |
 | 7 | Fuente original: ES 35 de 259 y EN 22 de 157 (la semana anterior, 8 y 5) | Alto | Media | Bajo | Claude | ✅ (mejorando) |
-| 8 | Curiosidades: el commit af02beb (06/12) admite una sola fuente sin contrastar y «leyendas contadas como tales», en contra de su propia guía («nada de leyendas»). No afecta al SEO (21 de 25 sin indexar), pero sí a la credibilidad de la marca. Confirmar el criterio | Medio | Media | 5 min | JM | ⛔ |
+| 8 | Curiosidades: JM confirma (07/12) una sola fuente admitida y legible; las fuentes no las presentan como leyendas. Guía alineada | Medio | — | — | JM + Claude | ✅ |
 | 9 | Recarga automática y aviso de gasto en la API de Anthropic (hay workflow «Alerta API») | Alto | Media | 5 min | JM | ⛔ (verificar) |
 | 10 | Perfiles de marca (X, Bluesky, Telegram, canal de WhatsApp) y añadirlos a `perfiles` en config/site.yaml (hoy `sameAs` vacío). Textos listos abajo | Medio | Media | 1 h | JM + Claude | ⛔ |
 | 11 | Alta en Bing Webmaster Tools (importar desde Search Console) | Medio | Baja | 10 min | JM | ⛔ |
@@ -52,6 +52,8 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 **Cambios** 🛠 (pendientes de verse en las noticias nuevas)
 - fa1628a: `redactor.slugify` quita el genitivo inglés y las palabras finales colgadas (probado: `us-says-f-16-downed-near-hormuz`, `le-pen-meet-meloni-rome-europe-far-right`); solo afecta a URLs nuevas. Curiosidades: titular de 60 a 90 caracteres, sin comillas ni rótulo. Feeds EN: BBC Education (society) y NPR Arts & Life (culture), dominios admitidos; si fallan, el redactor los salta. ENCARGOS.md con los datos de la semana y temas de servicio de diciembre con fuente oficial. Auditoría de producción programada el domingo 17:20 UTC.
 - afb1d52: extensión objetivo 320-550 palabras (antes 250-500) en el redactor ES y EN, GUIA.md y GUIDE.md, con contexto verificado y sin relleno.
+
+**Decisiones de JM (07/12, tras la revisión)**: reactivar la indexación de toda la edición EN (noindex_temporal vacío; 311 de 460 indexables, publicidad EN sin cambios) y aceptar una sola fuente en Curiosidades (guía alineada).
 
 **Problemas**
 - Sexta semana sin Search Console: no hay dato de indexación real ni de tráfico.
