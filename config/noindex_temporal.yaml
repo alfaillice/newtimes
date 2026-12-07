@@ -5,4 +5,7 @@
 # 07/12/2026: JM Triviño reactiva la indexación de toda la edición en inglés (lista vaciada).
 # La publicidad de la edición EN sigue desactivada (config/site.yaml, publicidad.edicion_en).
 # 07/12/2026 (tarde): JM decide retirarlas definitivamente; archivos borrados y 410 en deploy/nginx-antiguas.conf.
-noindex_temporal: []
+# 07/12/2026 (director): duplicados de la misma noticia; se deja indexada la versión más reciente.
+noindex_temporal:
+  - es/fiscalia-europea-investiga-presunto-fraude-fondos-pulseras-antimaltrato
+  - es/omm-califica-nino-2026-como-mas-fuerte-desde
