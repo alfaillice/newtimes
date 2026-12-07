@@ -14,7 +14,10 @@ etiquetas:
 imagen:
   alt: Ruinas y edificios destruidos en la zona del puerto de Halifax tras la explosión de 1917
   pie: Imagen de archivo de los daños causados por la explosión de Halifax en 1917.
-  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb1pPnzvJtYHV5QTfsVLUyhdHrNHwQ4l_n65tEuNYA0O1ho-i4OCx7MKU&s=10
+  archivo: subidas/2026/12/071137-images-1.jpg
+  autor: JM Triviño
+  licencia: propia
+  historica: true
 fuentes:
 - medio: OKDIARIO
   titulo: 'En 1917, dos barcos chocaron en un puerto canadiense y provocaron una explosión que arrasó parte de una ciudad: cambió para siempre la historia de la ciudad'
@@ -33,7 +36,7 @@ video:
   id: EjADUOvKNMA
   autor: NewTimes Files
   titulo: 'La explosión de Halifax: un ancla voló casi 4 kilómetros (1917) #Curiosidades #newtimesfiles'
-actualizado: '2026-12-07T11:22:15+01:00'
+actualizado: '2026-12-07T11:37:35+01:00'
 ---
 
 El 6 de diciembre de 1917, Halifax era uno de los puertos desde los que salían convoyes con tropas y suministros hacia Europa, en plena Primera Guerra Mundial. El ferrocarril llegaba hasta los muelles, y barrios como Richmond habían crecido junto a las fábricas.
