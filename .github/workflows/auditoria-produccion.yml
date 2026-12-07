@@ -1,10 +1,10 @@
 name: Auditoría producción
 # Auditoría SEO técnica de https://newtimes.news (robots, sitemaps, ads.txt, portadas, últimas noticias,
-# cabeceras, datos estructurados y redirecciones heredadas). Solo lee. Se ejecuta cada lunes antes de la
+# cabeceras, datos estructurados y redirecciones heredadas). Solo lee. Se ejecuta el domingo por la tarde, antes de la
 # revisión semanal de Claude, que lee el resultado con las herramientas de GitHub, y bajo demanda.
 on:
   schedule:
-    - cron: '20 6 * * 1'
+    - cron: '20 17 * * 0'   # domingo: GitHub retrasa los cron horas (30/11 corrió a las 19:25 UTC); así está listo el lunes
   workflow_dispatch:
 
 permissions:

@@ -26,6 +26,7 @@ business:
 society:
   - {medio: The Guardian, url: "https://www.theguardian.com/society/rss"}
   - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=73"}
+  - {medio: BBC, url: "https://feeds.bbci.co.uk/news/education/rss.xml"}   # revisión SEO 9: society tenía 4 piezas en 7 días
 science-health:
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/health/rss.xml"}
@@ -39,6 +40,7 @@ technology:
 culture:
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/culture/rss"}
+  - {medio: NPR, url: "https://feeds.npr.org/1008/rss.xml"}   # Arts & Life; revisión SEO 9: culture tenía 8 piezas en 7 días
 sport:
   - {medio: BBC Sport, url: "https://feeds.bbci.co.uk/sport/rss.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/football/rss"}

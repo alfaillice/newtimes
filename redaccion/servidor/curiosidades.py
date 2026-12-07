@@ -41,7 +41,7 @@ Curiosidades no es noticia. Cada artículo cuenta un hecho real, verificable y s
 2. Sorpresa explicada: qué es, por qué ocurre y qué se sabe con seguridad.
 3. Alcance honesto: si es una hipótesis, un estudio concreto o un hallazgo preliminar, se dice.
 4. Sin actualidad: no empieces con «hoy» ni «esta semana» ni cites cifras de la última hora.
-5. Tono de divulgación, cercano y claro. El titular enseña el dato.
+5. Tono de divulgación, cercano y claro. El titular enseña el dato en 60 a 90 caracteres (máximo 100), sin comillas alrededor ni dos puntos de rótulo («La explosión de Tunguska: …»).
 6. Imágenes: dos como mínimo, de motivos distintos y relacionadas con el hecho; un vídeo si hay uno que muestre exactamente el hecho.
    Si la curiosidad nace de un vídeo del canal propio (Newtimes Files), ese vídeo se inserta, pero el texto se escribe solo con lo que confirman las fuentes oficiales o de archivo, nunca con el guion del vídeo.
 7. Nada de consejos médicos, ofertas ni contenido comercial.

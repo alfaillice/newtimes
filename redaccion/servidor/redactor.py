@@ -411,8 +411,17 @@ def slugify(texto: str) -> str:
     t = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
     vacias = {"el", "la", "los", "las", "de", "del", "en", "y", "a", "un", "una", "por", "con", "que", "se", "al", "su", "para",
               "the", "of", "in", "on", "and", "to", "for", "an", "at", "by", "with", "as", "is", "its", "from"}
-    palabras = [p for p in re.split(r"[^a-z0-9]+", t) if p and p not in vacias]
-    return "-".join(palabras[:8]) or "noticia"
+    # «s» suelta = genitivo inglés (Europe's -> europe-s); no aporta nada a la URL
+    palabras = [p for p in re.split(r"[^a-z0-9]+", t) if p and p not in vacias and p != "s"][:8]
+    # Revisión SEO 9: que la URL no acabe en una palabra colgada («...-near-hormuz-was», «...-or»)
+    colgadas = {"was", "were", "be", "been", "has", "have", "had", "will", "would", "could", "can", "do", "does", "did",
+                "not", "or", "but", "if", "they", "it", "he", "she", "his", "her", "their", "who", "which", "that",
+                "this", "than", "after", "before", "over", "into", "about", "are", "said", "says", "only",
+                "tras", "sin", "sobre", "pero", "como", "sus", "lo", "le", "les", "es", "ha", "han", "entre", "hasta",
+                "desde", "contra", "no", "o", "mas", "muy", "ya", "este", "esta", "sus"}
+    while len(palabras) > 3 and palabras[-1] in colgadas:
+        palabras.pop()
+    return "-".join(palabras) or "noticia"
 
 
 def git(*args, ok=False):
