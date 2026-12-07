@@ -12,11 +12,9 @@ etiquetas:
 - JAXA
 - exploración espacial
 imagen:
-  buscar:
-  - BepiColombo spacecraft
-  - BepiColombo ESA mission
   alt: Recreación por ordenador de la sonda BepiColombo
   pie: Imagen de archivo de la sonda BepiColombo.
+  url: https://lanasa.net/media/2026/09/BepiColombo_arrival_at_Mercury_timeline_pillars.webp
 fuentes:
 - medio: Europa Press
   titulo: Los dos orbitadores de BepiColombo se separarán este jueves en Mercurio tras ocho años de viaje por el Sistema Solar interno
@@ -33,6 +31,7 @@ imagenes:
   - Mercury (planet) surface
   alt: Superficie de Mercurio fotografiada por una sonda espacial
   pie: Imagen de archivo de la superficie de Mercurio.
+actualizado: '2026-12-07T17:16:25+01:00'
 ---
 
 La misión BepiColombo, dirigida por la Agencia Espacial Europea (ESA) en colaboración con la Agencia de Exploración Aeroespacial de Japón (JAXA), separará esta semana sus dos orbitadores científicos alrededor de Mercurio. La ESA sitúa la separación el 9 de diciembre en Alemania, que equivale al 10 de diciembre en Japón, y la fecha se repite en otras informaciones como el jueves 10 de diciembre.
