@@ -4,4 +4,5 @@
 # para reactivar toda la edición, vaciar la lista y revisar config/site.yaml (publicidad).
 # 07/12/2026: JM Triviño reactiva la indexación de toda la edición en inglés (lista vaciada).
 # La publicidad de la edición EN sigue desactivada (config/site.yaml, publicidad.edicion_en).
+# 07/12/2026 (tarde): JM decide retirarlas definitivamente; archivos borrados y 410 en deploy/nginx-antiguas.conf.
 noindex_temporal: []
