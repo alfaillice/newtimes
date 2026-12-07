@@ -705,7 +705,7 @@ Answer only with this JSON:
  "imagen2_buscar": ["Commons search for a SECOND picture of a different subject (place, institution, other person involved)", "..."],
  "imagen2_alt": "what can be seen", "imagen2_pie": "File image of ...",
  "video": "id of a video from the YOUTUBE VIDEOS list that shows exactly this event, or empty",
- "cuerpo": "Markdown text, 250-500 words, paragraphs separated by a blank line"}}
+ "cuerpo": "Markdown text, 320-550 words (under 300 the story is not indexed), paragraphs separated by a blank line; reach the length with verified context from the sources (background, what happens next), never with padding"}}
 If the sources are not enough for a rigorous story, answer {{"descartar": "reason"}}."""
         bloque = bloque.replace("### FUENTE", "### SOURCE")
         usuario = usuario.replace("### FUENTE", "### SOURCE")
@@ -736,7 +736,7 @@ Responde solo con este JSON:
  "imagen2_buscar": ["búsqueda en Commons para una SEGUNDA foto de otro motivo (lugar, institución, otra persona implicada)", "..."],
  "imagen2_alt": "qué se ve", "imagen2_pie": "Imagen de archivo de ...",
  "video": "id de un vídeo de la lista VÍDEOS DE YOUTUBE que muestre exactamente este hecho, o vacío",
- "cuerpo": "texto en Markdown, 250-500 palabras, párrafos separados por línea en blanco"}}
+ "cuerpo": "texto en Markdown, 320-550 palabras (por debajo de 300 la noticia no se indexa), párrafos separados por línea en blanco; llega a esa extensión con contexto verificado de las fuentes (antecedentes, qué pasará ahora), nunca con relleno"}}
 Si las fuentes no bastan para una noticia rigurosa, responde {{"descartar": "motivo"}}."""
     return sistema, usuario
 

@@ -53,7 +53,7 @@ Rules:
 
 - **Original text.** Never copy or translate paragraphs from other media, in English or Spanish. Read the sources, understand the facts and write them with your own structure and words.
 - **Direct quotes:** only statements by protagonists, short (under 25 words), in double quotation marks, attributed. At most two per story. Never invent or alter a quote.
-- **Length:** body of 250 to 600 words (technical minimum: 120).
+- **Length:** body of 320 to 600 words (technical minimum: 120). Under 300 words the story is published but not indexed: reach the length with verified context from the sources (background, what happens next), never with padding or repetition.
 - **Structure:** first paragraph with the essentials (what, who, when, where); then context, attributed reactions and what happens next. Subheadings (`## Subheading`) only above 450 words.
 - **Headline:** informative, sentence case (only the first word and proper nouns capitalised), no clickbait, no questions. Maximum ~110 characters.
 - **Standfirst (`entradilla`):** one or two sentences that add information to the headline. Maximum ~250 characters.

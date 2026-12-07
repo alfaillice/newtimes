@@ -51,7 +51,7 @@ Reglas:
 
 - **Texto propio.** Nunca copies ni traduzcas párrafos de otros medios. Lee las fuentes, entiende los hechos y escríbelos con tu estructura y tus palabras. Nada de reproducir el orden de párrafos de la fuente.
 - **Citas literales:** solo declaraciones de protagonistas, cortas (menos de 25 palabras), entre comillas españolas o inglesas, atribuidas a quien las dijo. Como máximo dos por noticia. Nunca inventes ni retoques una cita.
-- **Extensión:** cuerpo de 250 a 600 palabras (mínimo técnico: 120).
+- **Extensión:** cuerpo de 320 a 600 palabras (mínimo técnico: 120). Por debajo de 300 la noticia se publica sin indexar: la extensión se alcanza con contexto verificado de las fuentes (antecedentes, qué pasará ahora), nunca con relleno ni repeticiones.
 - **Estructura:** primer párrafo con lo esencial (qué, quién, cuándo, dónde); después contexto, reacciones atribuidas y qué pasará ahora. Ladillos (`## Subtítulo`) solo si pasa de 450 palabras.
 - **Titular:** informativo, en presente o pasado, sin clickbait, sin preguntas, sin "esto es lo que", sin mayúsculas innecesarias. **Entre 60 y 90 caracteres** (máximo absoluto 100): Google corta hacia los 60 y la mediana actual, de 100, es demasiado larga. Con quién y qué ha pasado al principio, y nada de subordinadas ni listas de nombres. Mejor «Merz propone a Ilse Aigner para presidir Alemania con el apoyo del SPD» que repetir todo el cuerpo en el titular.
 - **Entradilla:** una o dos frases que añadan información al titular (no lo repitan). Máximo ~250 caracteres.
