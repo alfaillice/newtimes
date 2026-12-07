@@ -55,6 +55,8 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 
 **Decisiones de JM (07/12, tras la revisión)**: reactivar la indexación de toda la edición EN (noindex_temporal vacío; 311 de 460 indexables, publicidad EN sin cambios) y aceptar una sola fuente en Curiosidades (guía alineada).
 
+**Primeros datos de Search Console (captura de JM, 07/12, informe de páginas no indexadas)**: 404 1.489 · página alternativa con canónica adecuada 1.372 · noindex 47 · con redirección 20 · rastreada sin indexar 1.535 · descubierta sin indexar 390 · duplicada con otra canónica elegida por Google 1. Falta el número de páginas indexadas y ejemplos de URL de cada fila (pedidos a JM). Lectura inicial: «rastreada/descubierta sin indexar» es el problema principal (juicio de calidad y autoridad de Google sobre un sitio nuevo); los 404 probablemente son la web anterior (los 410 se cuentan como 404) y las alternativas, variantes de URL; confirmar con ejemplos.
+
 **Problemas**
 - Sexta semana sin Search Console: no hay dato de indexación real ni de tráfico.
 - Edición EN, tercera semana sin decisión (prioridad 2).
