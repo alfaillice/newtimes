@@ -31,6 +31,10 @@ imagenes:
   - data center server rack
   alt: Armario de servidores en un centro de datos
   pie: Imagen de archivo de un armario de servidores de centro de datos.
+video:
+  id: RqZM1E16sDc
+  autor: NVIDIA
+  titulo: 'Presentación de Kyber Galaxy en la GTC de Washington'
 ---
 
 Nvidia ha presentado Kyber Galaxy, una versión de su próximo servidor de inteligencia artificial diseñada para funcionar en órbita. El anuncio se ha hecho este martes en la GTC de Washington D.C., la conferencia de la compañía, y la empresa afirma que la primera unidad viajará el año que viene a bordo de un satélite de SpaceX.
