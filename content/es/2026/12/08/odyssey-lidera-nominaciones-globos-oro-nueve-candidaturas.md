@@ -29,6 +29,10 @@ imagenes:
   - Christopher Nolan
   alt: El director Christopher Nolan
   pie: Imagen de archivo del director Christopher Nolan.
+video:
+  id: lNHnbwHlrtA
+  autor: "BBC News"
+  titulo: "Las nominaciones a los Globos de Oro de «The Odyssey»"
 ---
 
 La película *The Odyssey*, de Christopher Nolan, encabeza las candidaturas a los Globos de Oro con nueve nominaciones. El anuncio se hizo este lunes en Los Ángeles, con Cara Delevingne y Mike Colter como presentadores. La cinta compite en mejor película dramática y en mejor dirección, y Matt Damon aspira al premio al mejor actor de drama. Anne Hathaway y Samantha Morton figuran entre las candidatas a mejor actriz de reparto, y John Leguizamo, entre los candidatos a mejor actor de reparto. El filme suma también la banda sonora de Ludwig Göransson, una canción original y el galardón al logro en taquilla y en cine.

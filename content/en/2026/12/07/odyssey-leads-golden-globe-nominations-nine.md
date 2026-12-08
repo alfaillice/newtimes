@@ -30,6 +30,10 @@ imagenes:
   - Golden Globe Awards ceremony
   alt: Street scene in Beverly Hills, California
   pie: File image of Beverly Hills, California, where the 84th Golden Globes ceremony will be held.
+video:
+  id: lNHnbwHlrtA
+  autor: "BBC News"
+  titulo: "The Odyssey picks up nine Golden Globe nominations"
 ---
 
 The nominations for the 84th Golden Globes were announced on Monday, opening what is widely seen as the first major milestone of the awards season. Christopher Nolan's The Odyssey leads the field with nine nominations. The film is the director's epic retelling of Homer's ancient poem.

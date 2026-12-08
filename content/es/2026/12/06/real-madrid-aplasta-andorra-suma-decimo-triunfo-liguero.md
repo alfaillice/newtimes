@@ -32,6 +32,10 @@ imagenes:
   - Sergio Llull
   alt: Sergio Llull con la camiseta del Real Madrid de baloncesto
   pie: Imagen de archivo de Sergio Llull, capitán del Real Madrid de baloncesto.
+video:
+  id: 20GkIvTnFBQ
+  autor: "ACB"
+  titulo: "Resumen del Real Madrid – MoraBanc Andorra (116-78)"
 ---
 
 El Real Madrid de baloncesto derrotó este domingo al MoraBanc Andorra por 116-78 en el Movistar Arena y mantiene el pleno de victorias en la Liga ACB, con su décimo triunfo en otras tantas jornadas. Eli John Ndiaye fue el jugador más destacado del conjunto blanco, con 22 puntos, mientras que Nick Smith sumó 18 tantos en una tarde en la que el acierto desde el exterior fue una constante.

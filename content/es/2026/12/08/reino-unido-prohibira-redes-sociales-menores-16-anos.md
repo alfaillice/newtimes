@@ -33,6 +33,10 @@ imagenes:
   - Andy Burnham politician
   alt: Retrato del político británico Andy Burnham
   pie: Imagen de archivo de Andy Burnham, primer ministro del Reino Unido.
+video:
+  id: oEHMBE7SqAc
+  autor: "Associated Press"
+  titulo: "Anuncio de la prohibición de redes sociales a menores de 16 años en el Reino Unido"
 ---
 
 El Gobierno del Reino Unido ha confirmado que, desde el miércoles 26 de mayo de 2027, los menores de 16 años no podrán tener cuentas en redes sociales. La medida se anunció en junio y ahora empiezan a concretarse sus detalles, aunque aún quedan dudas sobre cómo se aplicará.

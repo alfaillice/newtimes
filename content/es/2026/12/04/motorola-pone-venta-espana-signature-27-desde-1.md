@@ -34,6 +34,10 @@ imagenes:
   - smartphone camera lens close-up
   alt: Detalle de la pantalla de un teléfono móvil
   pie: Imagen de archivo de la pantalla de un teléfono móvil.
+video:
+  id: PY0WQk4GUjw
+  autor: "Motorola"
+  titulo: "Presentación del motorola signature 27"
 ---
 
 Motorola ya vende en España el Signature 27, su modelo de gama más alta, con un precio recomendado de 1.899 euros. La compañía lo presenta como el teléfono más avanzado de su catálogo, y su apuesta se centra en la pantalla, la cámara y la batería.

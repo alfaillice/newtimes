@@ -34,6 +34,10 @@ imagenes:
   - Westminster Palace House of Commons
   alt: The Palace of Westminster, home of the UK Parliament, beside the River Thames
   pie: File image of the Palace of Westminster, which houses the UK Parliament.
+video:
+  id: oEHMBE7SqAc
+  autor: "Associated Press"
+  titulo: "UK announces the under-16 social media ban"
 ---
 
 Children under 16 in the UK will be barred from having social media accounts from Wednesday 26 May, the government has confirmed. Ministers have not yet named every platform that must comply. Instead, technology companies must work out for themselves whether they fall within the ban by the end of April. The Department for Culture, Media and Sport (DCMS) expects major services including YouTube, X, Facebook, Instagram, Snapchat, TikTok, Reddit, Discord, Twitch, Pinterest and Threads to be covered. The government estimates that around 200 services in total could meet its criteria.
