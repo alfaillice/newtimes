@@ -1,2 +1,46 @@
-fecha: 2026-12-07
-temas: []
+fecha: 2026-12-08
+temas:
+  - seccion: deportes
+    tema: "La selección sub-17 de España elimina a Argentina en la tanda de penaltis (2-2, 4-3) y se clasifica para las semifinales del Mundial de la categoría."
+    interes: "Un equipo español en semifinales de un Mundial, tras una remontada y penaltis; los lectores buscan el resultado y el rival de la siguiente ronda."
+    formato: "noticia"
+    fuentes:
+      - medio: ABC
+        titulo: "España también tumba a Argentina con una remontada heroica: la sub-17, a semifinales del Mundial por penaltis"
+        url: https://www.abc.es/deportes/futbol/espana-tumba-argentina-remontada-heroica-sub17-semifinales-20261207193004-nt.html
+      - medio: OKDiario
+        titulo: "España tira de épica, elimina a Argentina en penaltis y se mete en las semifinales del Mundial sub-17"
+        url: https://okdiario.com/deportes/espana-tira-epica-elimina-argentina-penaltis-mete-semifinales-del-mundial-sub-17-21358005
+  - seccion: deportes
+    tema: "Hansi Flick pide a Pedri que sea sincero sobre cómo está tras su lesión, antes del partido de Liga de Campeones del Barça ante el Manchester City de este martes."
+    interes: "Los seguidores del Barça buscan el estado de Pedri antes de un partido grande de Champions."
+    formato: "noticia"
+    fuentes:
+      - medio: Europa Press
+        titulo: "Flick, sobre Pedri: \"Cada jugador tiene que ser honesto y decirme cómo está\""
+        url: https://www.europapress.es/deportes/futbol-00162/noticia-flick-pedri-cada-jugador-tiene-ser-honesto-decirme-20261207145014.html
+      - medio: ABC
+        titulo: "Flick echa la bronca a Pedri por lesionarse: «Cada jugador debe ser honesto sobre cómo está y se siente»"
+        url: https://www.abc.es/deportes/futbol/flick-echa-bronca-pedri-lesionarse-jugador-debe-20261207190445-nt.html
+  - seccion: cultura
+    tema: "Penélope Cruz y Javier Bardem, entre los nominados a los Globos de Oro 2027: ella como actriz de reparto por «La invitación» y él como mejor actor de miniserie por «Cape Fear»."
+    interes: "Los lectores de cine buscan qué actores españoles compiten y en qué categoría; es un ángulo distinto a la nominación de «La bola negra» publicada el 7/12."
+    formato: "noticia"
+    fuentes:
+      - medio: elDiario.es
+        titulo: "‘La bola negra’ hace historia en los Globos de Oro con 7 nominaciones y Penélope Cruz optará al premio por ‘La invitación’"
+        url: https://www.eldiario.es/cultura/cine/bola-negra-historia-globos-oro-xx-nominaciones-los-javis-penelope-cruz-optara-premio-invitacion_1_13721196.html
+      - medio: La Vanguardia
+        titulo: "Javier Bardem, nominado al Globo de Oro por 'Cape Fear' como mejor actor de miniserie"
+        url: https://www.lavanguardia.com/television/20261207/11702750/javier-bardem-nominado-globo-oro-cape-fear-mejor-actor-miniserie.html
+  - seccion: sociedad
+    tema: "El papa León XIV viajará a Croacia los días 15 y 16 de mayo de 2027 y a Eslovenia los días 16 y 17, según anunció el lunes 7 de diciembre la Santa Sede."
+    interes: "Fechas oficiales de un viaje papal anunciado hoy; los lectores buscan dónde y cuándo viaja el papa."
+    formato: "noticia"
+    fuentes:
+      - medio: Europa Press
+        titulo: "El Papa León XIV visitará Croacia y Eslovenia en mayo de 2027"
+        url: https://www.europapress.es/sociedad/noticia-papa-leon-xiv-visitara-croacia-eslovenia-mayo-2027-20261207134956.html
+      - medio: Euronews
+        titulo: "El Vaticano anuncia el viaje de León XIV a Croacia y Eslovenia para mayo de 2027"
+        url: https://es.euronews.com/2026/12/07/vaticano-anuncia-viaje-leon-xiv-croacia-eslovenia-mayo-2027
