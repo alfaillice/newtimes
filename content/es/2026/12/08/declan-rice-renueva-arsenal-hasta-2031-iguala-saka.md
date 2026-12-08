@@ -29,6 +29,10 @@ imagenes:
   - Emirates Stadium
   alt: Estadio Emirates, sede del Arsenal en el norte de Londres
   pie: Imagen de archivo del estadio Emirates.
+video:
+  id: IhipHqf_s9U
+  autor: "Arsenal"
+  titulo: "Declan Rice firma su nuevo contrato con el Arsenal"
 ---
 
 Declan Rice seguirá en el Arsenal hasta 2031 tras firmar un nuevo contrato de larga duración. El club tiene además la opción de ampliarlo otro año, lo que sitúa el vínculo del centrocampista inglés, de 27 años, más allá de 2028, fecha en la que expiraba su contrato anterior. Con el acuerdo, Rice igualará a Bukayo Saka como jugador mejor pagado de la plantilla.

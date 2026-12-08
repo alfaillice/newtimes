@@ -31,6 +31,10 @@ imagenes:
   - Emirates Stadium Arsenal
   alt: The Emirates Stadium, Arsenal's home ground in north London
   pie: File image of the Emirates Stadium, Arsenal's home in north London.
+video:
+  id: IhipHqf_s9U
+  autor: "Arsenal"
+  titulo: "Declan Rice signs his new Arsenal contract"
 ---
 
 Arsenal midfielder Declan Rice has signed a new long-term contract that runs until 2031, tying the 27-year-old England international to the Premier League champions well into the next decade.
