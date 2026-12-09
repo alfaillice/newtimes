@@ -31,6 +31,10 @@ imagenes:
   - Paisley Scotland
   alt: Fachada de la abadía de Paisley, localidad escocesa donde se disputó el partido
   pie: Imagen de archivo de Paisley, donde se jugó la ida.
+video:
+  id: M8cN9gT-zwg
+  autor: "BBC Scottish Football"
+  titulo: "Resumen ampliado: Escocia 0-2 Suecia, ida de la repesca del Mundial femenino"
 ---
 
 Escocia perdió por 0-2 ante Suecia el pasado martes en Paisley, en la ida de la repesca europea para el Mundial femenino de 2027. Beata Olsson abrió el marcador en el minuto 42 y Matilda Vinberg amplió la ventaja a falta de nueve minutos para el final, con un disparo con efecto tras cortar hacia dentro. La vuelta se disputará el sábado en Estocolmo.

@@ -30,6 +30,10 @@ imagenes:
   - Water Cube Beijing
   alt: Centro Nacional Acuático de Pekín, conocido como el Cubo de Agua
   pie: Imagen de archivo del Centro Nacional Acuático de Pekín.
+video:
+  id: UYx7oHqe0nM
+  autor: "MARCA"
+  titulo: "Luca Hoek, récord mundial júnior de 50 libre"
 ---
 
 El nadador español Luca Hoek, de 18 años, ha batido este sábado el récord del mundo júnior de los 50 metros libre en piscina corta durante las clasificatorias de los Campeonatos del Mundo que se disputan en Pekín. Hoek paró el cronómetro en 20,51 segundos, 30 centésimas menos que la plusmarca de la categoría, fijada en 20,81 en 2025. La marca supone también un nuevo récord de España, por delante de su anterior mejor registro nacional, de 21,08 segundos.
