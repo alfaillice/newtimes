@@ -11,11 +11,9 @@ etiquetas:
 - Gobierno
 - Política económica
 imagen:
-  buscar:
-  - Alberto Núñez Feijóo
-  - Feijóo politician
   alt: Alberto Núñez Feijóo, líder del Partido Popular
   pie: Imagen de archivo de Alberto Núñez Feijóo.
+  url: https://e00-xlk-ue-expansion.uecdn.es/uploads/2026/12/08/6b18674f981da.jpeg
 fuentes:
 - medio: Expansión
   titulo: Feijóo priorizará perfiles técnicos para las áreas económicas del futuro Gobierno
@@ -29,6 +27,7 @@ imagenes:
   - Moncloa Palace Madrid
   alt: Fachada del Palacio de La Moncloa, sede de la Presidencia del Gobierno
   pie: Imagen de archivo del Palacio de La Moncloa.
+actualizado: '2026-12-09T12:11:22+01:00'
 ---
 
 Alberto Núñez Feijóo, líder del PP y candidato a la Presidencia del Gobierno, busca para su futuro Ejecutivo perfiles técnicos y cargos con experiencia de gestión, sobre todo en las áreas económicas y en los departamentos que exigen un conocimiento más especializado. Según fuentes del partido, no exigirá el carné de militante: lo que pesa es la trayectoria y la preparación de cada candidato, más allá de su vinculación con las siglas.
