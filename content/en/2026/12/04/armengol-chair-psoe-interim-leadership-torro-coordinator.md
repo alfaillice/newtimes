@@ -33,6 +33,10 @@ imagenes:
   - Ferraz Madrid building
   alt: Exterior of the Socialist Party headquarters on Calle de Ferraz in Madrid
   pie: File image of the Socialist Party (PSOE) headquarters on Calle de Ferraz in Madrid.
+video:
+  id: "oKpTXBCjSb4"
+  autor: "El Mundo"
+  titulo: "PSOE federal committee approves the interim leadership led by Armengol"
 ---
 
 Spain's Socialist Workers' Party (PSOE) has published the make-up of the interim leadership body that will run the party until a new leader is chosen. The body will be chaired by Francina Armengol, president of Spain's Congress, the lower house of parliament, and coordinated by Rebeca Torró, the party's organisation secretary.

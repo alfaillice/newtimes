@@ -33,6 +33,10 @@ imagenes:
   - Catalan fire brigade truck
   alt: Camión de bomberos de la Generalitat de Catalunya
   pie: Imagen de archivo de un vehículo de los Bombers de la Generalitat.
+video:
+  id: "YzMeq81KyXc"
+  autor: "RTVE Noticias"
+  titulo: "Incendio en un bloque de viviendas de Sant Boi de Llobregat"
 ---
 
 Cuatro personas han muerto y varias más han resultado heridas en un incendio declarado de madrugada en una vivienda de la planta baja de un edificio de la calle Camps Blancs, en Sant Boi de Llobregat (Barcelona). El aviso llegó hacia las 4.00 horas, y los Bombers de la Generalitat movilizaron seis dotaciones.

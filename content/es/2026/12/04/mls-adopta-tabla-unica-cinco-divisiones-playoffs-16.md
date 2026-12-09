@@ -29,6 +29,10 @@ imagenes:
   - Major League Soccer logo
   alt: Trofeo de la MLS Cup
   pie: Imagen de archivo del trofeo de la MLS Cup.
+video:
+  id: "HD_8qkpNq9I"
+  autor: "MLS"
+  titulo: "La MLS anuncia sus cinco divisiones y los playoffs de 16 equipos"
 ---
 
 La Major League Soccer ha anunciado un nuevo formato de competición que elimina las conferencias Este y Oeste a partir de la temporada 2027-28. Los 30 equipos de la liga compartirán una única tabla de posiciones y se repartirán en cinco divisiones de seis clubes, formadas por criterios geográficos y respetando rivalidades históricas. El anuncio se hizo el jueves, 3 de diciembre.

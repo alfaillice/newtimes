@@ -30,6 +30,10 @@ imagenes:
   - Ferraz building Madrid
   alt: Fachada de la sede del PSOE en la calle Ferraz de Madrid
   pie: Imagen de archivo de la sede del PSOE en la calle Ferraz, en Madrid.
+video:
+  id: "oKpTXBCjSb4"
+  autor: "El Mundo"
+  titulo: "El Comité Federal del PSOE aprueba la gestora presidida por Armengol"
 ---
 
 La Comisión Ejecutiva Federal del PSOE, en funciones tras la dimisión de Pedro Sánchez, ha acordado este viernes la composición de la gestora que pilotará el partido. Francina Armengol, presidenta del Congreso, la presidirá, y Rebeca Torró, secretaria de Organización, actuará como coordinadora. Según han trasladado desde Ferraz, la lista se ha cerrado por unanimidad entre los secretarios generales de las federaciones socialistas regionales.

@@ -29,6 +29,10 @@ imagenes:
   - Premier League logo
   alt: Trofeo de la Premier League
   pie: Imagen de archivo del trofeo de la Premier League.
+video:
+  id: "3-tZt7-9tAU"
+  autor: "Sky News"
+  titulo: "La Premier League publica el fallo completo contra el Manchester City"
 ---
 
 La Premier League ha publicado este domingo la resolución completa de la comisión independiente que declaró culpable al Manchester City de más de cien infracciones de las normas financieras. El documento, de 958 páginas, llega tras un largo pulso jurídico entre la liga y el club, que niega todos los cargos. Según la comisión, al menos ocho altos directivos conocían el esquema de financiación encubierta, aunque el propietario, Sheikh Mansour, no.

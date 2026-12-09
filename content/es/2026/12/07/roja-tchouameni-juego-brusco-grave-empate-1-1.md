@@ -33,6 +33,10 @@ imagenes:
   - Real Madrid football players
   alt: Jugador de fútbol del Real Madrid con la equipación blanca
   pie: Imagen de archivo de Aurélien Tchouaméni con el Real Madrid.
+video:
+  id: "-k3Ylrt8rok"
+  autor: "Diario AS"
+  titulo: "El audio del VAR en la expulsión de Tchouaméni"
 ---
 
 El Real Madrid empató 1-1 este domingo en San Mamés frente al Athletic Club, en la decimoquinta jornada de LaLiga EA Sports. El conjunto de José Mourinho tuvo que jugar una hora en inferioridad tras la expulsión de Aurélien Tchouaméni, que vio la roja después de que el VAR revisara una dura entrada sobre Beñat Gerenabarrena.
