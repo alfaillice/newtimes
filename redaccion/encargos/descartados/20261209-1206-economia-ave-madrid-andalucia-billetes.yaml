@@ -8,3 +8,5 @@ fuentes:
 - medio: OKDiario
   titulo: El Gobierno llega a las puertas de la Navidad sin garantizar el AVE entre Madrid y Andalucía
   url: https://okdiario.com/economia/gobierno-llega-puertas-navidad-sin-garantizar-ave-madrid-andalucia-21364609
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-09T12:10:04+01:00'

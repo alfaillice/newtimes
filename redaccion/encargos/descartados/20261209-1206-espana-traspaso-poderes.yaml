@@ -1,6 +1,5 @@
 seccion: espana
-tema: 'Traspaso de poderes entre el Gobierno en funciones y el PP: Moncloa afirma que se hará después de la investidura y rechaza las peticiones que considera ilegales; el PP acusa al Gobierno de deslealtad
-  por filtrar su documento y promete auditorías en cada ministerio.'
+tema: 'Traspaso de poderes entre el Gobierno en funciones y el PP: Moncloa afirma que se hará después de la investidura y rechaza las peticiones que considera ilegales; el PP acusa al Gobierno de deslealtad por filtrar su documento y promete auditorías en cada ministerio.'
 destacado: false
 fuentes:
 - medio: Europa Press
@@ -9,3 +8,5 @@ fuentes:
 - medio: El Mundo
   titulo: 'Moncloa se planta ante las exigencias "ilegales" del PP: "El traspaso de poderes se hará después de la investidura"'
   url: https://www.elmundo.es/espana/2026/12/08/6b185b81e9cf4a7c688b457c.html
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-09T12:10:05+01:00'

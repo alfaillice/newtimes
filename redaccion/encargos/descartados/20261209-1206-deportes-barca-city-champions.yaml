@@ -8,3 +8,5 @@ fuentes:
 - medio: BBC Sport
   titulo: Loss to Barca shows how Man City have fallen behind - and they could fall further
   url: https://www.bbc.co.uk/sport/football/articles/c6j9mpvgwd9eo?at_medium=RSS&at_campaign=rss
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-09T12:10:03+01:00'

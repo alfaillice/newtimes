@@ -11,3 +11,5 @@ fuentes:
 - medio: elDiario.es
   titulo: Un ataque de los hutíes contra el icónico Kingdom Center de Riad deja al menos 13 heridos
   url: https://www.eldiario.es/internacional/13-heridos-riad-ataque-huti-rascacielos-iconicos_1_13723230.html
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-09T12:10:06+01:00'
