@@ -1,0 +1,12 @@
+seccion: cultura
+tema: 'Carmen Machi presentará la gala de los Premios Goya 2027 en Pamplona, con guion de Félix Sabroso; la actriz repite como maestra de ceremonias 18 años después. Próximo paso: lectura de nominados el 15 de diciembre.'
+destacado: false
+fuentes:
+- medio: La Vanguardia
+  titulo: Carmen Machi presentará los Goya en Pamplona
+  url: https://www.lavanguardia.com/cultura/20261209/11703760/carmen-machi-presentara-goya-pamplona.html
+- medio: El Confidencial
+  titulo: Carmen Machi presentará la Gala de los Premios Goya 2027 con guion del director y guionista Félix Sabroso
+  url: https://www.elconfidencial.com/cultura/cine/premios-goya/2026-12-09/carmen-machi-presentadora-premios-goya_4480526/
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-09T21:10:03+01:00'
