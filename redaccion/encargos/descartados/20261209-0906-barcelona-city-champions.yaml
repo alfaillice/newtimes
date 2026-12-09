@@ -1,0 +1,15 @@
+seccion: deportes
+tema: El Barcelona vence al Manchester City en la Champions con goles de Fermín y Raphinha (minuto 78 el decisivo); Haaland marcó en su debut en el Camp Nou; el Barça encarrila su presencia en el Top 8.
+destacado: false
+fuentes:
+- medio: La Vanguardia
+  titulo: Un Barça soberbio somete al City en un partido trepidante
+  url: https://www.lavanguardia.com/deportes/fc-barcelona/20261208/11703321/barca-soberbio-somete-city-partido-trepidante.html
+- medio: El Mundo
+  titulo: Raphinha resuelve una noche de vértigo ante el Manchester City
+  url: https://www.elmundo.es/deportes/futbol/champions-league/2026/12/08/6b185a74fdddffc8398b4578.html
+- medio: The Guardian
+  titulo: Raphinha sinks Manchester City after Haaland makes impression at Barcelona
+  url: https://www.theguardian.com/football/2026/dec/08/barcelona-manchester-city-champions-league-match-report
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-09T09:15:03+01:00'
