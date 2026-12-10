@@ -11,3 +11,11 @@ fuentes:
 - medio: La Vanguardia
   titulo: Costa aplaza la cumbre europea del presupuesto a petición de Sánchez hasta enero
   url: https://www.lavanguardia.com/politica/20261210/11705030/costa-cancela-cumbre-dedicada-presupuesto-europeo-peticion-sanchez.html
+motivo: 'no pasa build.py --check: la-acuerdo-cinco-paises-ue-ruanda-deportar.md: cuerpo corto (31 palabras); se publica sin indexar
+
+  ERROR: content/es/2026/12/10/costa-aplaza-enero-cumbre-sobre-presupuesto-ue-peticion.md: titular y entradilla casi iguales a content/es/2026/12/10/costa-aplaza-enero-presupuesto-ue-peticion-sanchez.md (50%); si hay novedades, cuenta el desarrollo con otro enfoque
+
+  1203 artículos válidos, 1 con errores
+
+  '
+descartado: '2026-12-10T19:56:18+01:00'
