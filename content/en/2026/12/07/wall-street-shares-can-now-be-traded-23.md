@@ -32,6 +32,10 @@ imagenes:
   - New York Stock Exchange Wall Street facade
   alt: The New York Stock Exchange building on Wall Street
   pie: File image of the New York Stock Exchange on Wall Street.
+video:
+  id: T8Mv8_1hzdo
+  autor: "Bloomberg Television"
+  titulo: "Wall Street starts 23-hour trading, five days a week"
 ---
 
 Shares in some of the world's largest companies can now be bought and sold 23 hours a day, five days a week, after extended trading sessions began on five US exchanges on Sunday evening. The new hours started at 21:00 Eastern Time (ET), which is 02:00 Greenwich Mean Time (GMT) on Monday, and run until 20:00 ET on Friday.

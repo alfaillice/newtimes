@@ -31,6 +31,10 @@ imagenes:
   - Feijóo
   alt: Alberto Núñez Feijóo, presidente del Partido Popular
   pie: Imagen de archivo de Alberto Núñez Feijóo.
+video:
+  id: uJhJnpTqXp8
+  autor: "RTVE Noticias"
+  titulo: "El PP pide al Gobierno en funciones que no conceda indultos ni nombre cargos en la Policía"
 ---
 
 El Partido Popular ha hecho llegar al Gobierno en funciones un documento con 93 requerimientos para el traspaso de poderes tras las elecciones generales del 29 de noviembre. El escrito, titulado «Requerimientos del PP para el traspaso de poderes», pide al Ejecutivo de Pedro Sánchez que no tome decisiones que condicionen al próximo Gobierno y que facilite una amplia información sobre las cuentas públicas.

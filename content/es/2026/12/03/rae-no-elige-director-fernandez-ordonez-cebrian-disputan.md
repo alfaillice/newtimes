@@ -33,6 +33,10 @@ imagenes:
   - Juan Luis Cebrian
   alt: Retrato de Juan Luis Cebrián, periodista y académico
   pie: Imagen de archivo de Juan Luis Cebrián.
+video:
+  id: sGsGcRlwc80
+  autor: "Agencia EFE"
+  titulo: "Cebrián y Fernández-Ordóñez se disputarán la dirección de la RAE tras una votación sin mayoría absoluta"
 ---
 
 El pleno de la Real Academia Española celebrado este jueves, 3 de diciembre, no eligió director. Ni Inés Fernández-Ordóñez ni Juan Luis Cebrián obtuvieron la mayoría absoluta necesaria en la primera votación, así que ambos se enfrentarán de nuevo en una segunda votación el próximo 10 de diciembre.

@@ -30,6 +30,10 @@ imagenes:
   - Nasdaq stock market screen
   alt: Pantalla con cotizaciones bursátiles
   pie: Imagen de archivo de un panel de cotizaciones bursátiles.
+video:
+  id: T8Mv8_1hzdo
+  autor: "Bloomberg Television"
+  titulo: "Wall Street empieza a negociar 23 horas al día, cinco días a la semana"
 ---
 
 El Nasdaq y otros cuatro mercados estadounidenses ampliarán desde este domingo su horario de negociación hasta 23 horas diarias, cinco días a la semana. La nueva franja comenzará a las 21.00 del domingo, hora de la costa este, y se prolongará hasta las 20.00 del viernes, con una pausa diaria de una hora, entre las 20.00 y las 21.00, para tareas de mantenimiento. Además del Nasdaq, lo harán NYSE Arca, Cboe EDGX, MEMX y 24X.
