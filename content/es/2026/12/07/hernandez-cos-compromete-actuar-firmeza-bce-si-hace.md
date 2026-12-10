@@ -32,6 +32,10 @@ imagenes:
   - European Central Bank building
   alt: Edificio de la sede del Banco Central Europeo en Fráncfort
   pie: Imagen de archivo de la sede del Banco Central Europeo en Fráncfort.
+video:
+  id: "zibW7nAC59U"
+  autor: "euronews (en español)"
+  titulo: "Hernández de Cos ante la Eurocámara: actuará con firmeza contra la inflación"
 ---
 
 Pablo Hernández de Cos, candidato a presidir el Banco Central Europeo, se ha comprometido este lunes a actuar con firmeza para garantizar la estabilidad de precios cuando asuma el cargo. Lo ha hecho en su comparecencia ante la comisión de Asuntos Económicos y Monetarios del Parlamento Europeo, que examina su candidatura junto a la de otros dos aspirantes.

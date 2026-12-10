@@ -31,6 +31,10 @@ imagenes:
   - Cosplay Barcelona comic fair
   alt: Retrato del mangaka Junji Ito
   pie: Imagen de archivo del mangaka Junji Ito, que firma el cartel de esta edición.
+video:
+  id: "_EVVo5nFy98"
+  autor: "RTVE Noticias"
+  titulo: "El Salón del Manga de Barcelona, con las entradas agotadas"
 ---
 
 El Salón del Manga de Barcelona abrió el pasado sábado sus puertas en el recinto ferial Gran Via, en L'Hospitalet de Llobregat, con colas que se formaron desde primera hora de la mañana. La 32.ª edición del certamen, organizado por Ficomic, se celebra del 5 al 8 de diciembre y se prevé que pasen por el recinto más de 165.000 personas.

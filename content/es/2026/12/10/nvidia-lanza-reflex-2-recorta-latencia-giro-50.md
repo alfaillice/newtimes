@@ -30,6 +30,10 @@ imagenes:
   - video game controller computer
   alt: Equipo de juego con monitor y mando
   pie: Imagen de archivo de un equipo de juego con monitor.
+video:
+  id: "MgPuOIZqJjI"
+  autor: "NVIDIA GeForce"
+  titulo: "Nvidia Reflex 2 con Frame Warp en THE FINALS"
 ---
 
 Nvidia ha lanzado Reflex 2, la nueva versión de su tecnología para reducir la latencia en los videojuegos. La latencia es el retraso que transcurre desde que el jugador mueve el ratón o pulsa un botón hasta que la pantalla refleja esa acción. La compañía la presentó junto a las GeForce RTX 50, y su principal novedad es una función llamada Frame Warp. Por ahora, el único juego que la admite es *The Finals*, el shooter de Embark Studios.

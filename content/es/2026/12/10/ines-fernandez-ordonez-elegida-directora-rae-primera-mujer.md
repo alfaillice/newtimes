@@ -33,6 +33,10 @@ imagenes:
   - Real Academia Española building Madrid
   alt: Fachada de la sede de la Real Academia Española en Madrid
   pie: Imagen de archivo de la sede de la Real Academia Española en Madrid.
+video:
+  id: "fJ4xz2p6SMs"
+  autor: "Agencia EFE"
+  titulo: "Inés Fernández-Ordóñez, elegida primera mujer directora de la RAE"
 ---
 
 La filóloga Inés Fernández-Ordóñez ha sido elegida este jueves directora de la Real Academia Española (RAE). Lo ha hecho en la primera votación del pleno, por mayoría absoluta y frente al periodista y escritor Juan Luis Cebrián. Será la primera mujer al frente de una institución fundada en 1713. Sustituirá a Santiago Muñoz Machado, que la semana pasada anunció que no optaría a un tercer mandato. Tomará posesión en el primer pleno del año, el 14 de enero de 2027.

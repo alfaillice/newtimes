@@ -30,6 +30,10 @@ imagenes:
   - Sin City Frank Miller
   alt: Portada de un cómic de la serie Sin City, con figuras en blanco y negro sobre fondo oscuro
   pie: Imagen de archivo de una portada de Sin City, una de las obras de Frank Miller.
+video:
+  id: "lfeBufu5adM"
+  autor: "RTVE Noticias"
+  titulo: "Muere Frank Miller, autor de «Batman: El regreso del Caballero Oscuro»"
 ---
 
 El guionista, dibujante y cineasta estadounidense Frank Miller ha muerto a los 69 años. Falleció el pasado domingo, 6 de diciembre, en un hospital de Nueva York. Su hermano, Steve Miller, ha informado de que la causa fue una enfermedad cardiovascular. La familia confirmó la noticia en redes sociales con un breve mensaje.

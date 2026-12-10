@@ -37,6 +37,10 @@ imagenes:
   - Daredevil comic book Marvel
   alt: Cover of a Batman comic book in the style of Frank Miller's work
   pie: File image of a comic book cover, the kind of work for which Frank Miller is best known.
+video:
+  id: "lfeBufu5adM"
+  autor: "RTVE Noticias"
+  titulo: "Frank Miller dies at 69 (report in Spanish)"
 ---
 
 Frank Miller, the American comic book writer and artist whose work on Batman, Daredevil and Sin City reshaped superhero storytelling, has died at the age of 69. He died on Sunday at a New York hospital of atherosclerotic cardiovascular disease, a condition affecting the heart and blood vessels, according to his family. His brother, Steve Miller, announced the death in a statement on behalf of the family.
