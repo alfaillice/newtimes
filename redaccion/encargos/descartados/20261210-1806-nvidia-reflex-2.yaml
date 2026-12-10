@@ -1,0 +1,12 @@
+seccion: tecnologia
+tema: Nvidia lanza Reflex 2, la actualización de su tecnología de reducción de latencia presentada con las GeForce RTX 50; de momento solo THE FINALS la admite, con Reflex Frame Warp.
+destacado: false
+fuentes:
+- medio: Xataka
+  titulo: 'Nvidia Reflex 2 ya está aquí: la tecnología promete reducir la latencia en todas las tarjetas gráficas GeForce RTX'
+  url: https://www.xataka.com/videojuegos/nvidia-reflex-2-esta-aqui-tecnologia-promete-reducir-latencia-todas-tarjetas-graficas-geforce-rtx
+- medio: HardZone
+  titulo: NVIDIA Reflex 2 llega a THE FINALS y reduce la latencia de giro de 50 a 13 ms
+  url: https://hardzone.es/noticias/tarjetas-graficas/nvidia-reflex-2-the-finals-latencia-frame-warp/
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-10T18:10:05+01:00'
