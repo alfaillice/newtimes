@@ -1,0 +1,12 @@
+seccion: ciencia-salud
+tema: Noviembre de 2026 es el primer mes que supera los 2 °C sobre el nivel preindustrial, según Copernicus, y cierra el otoño boreal más cálido registrado; 2026 podría ser el año más cálido.
+destacado: false
+fuentes:
+- medio: Europa Press
+  titulo: Noviembre de 2026 es el primer mes que supera los 2°C sobre el nivel preindustrial, según Copernicus
+  url: https://www.europapress.es/sociedad/noticia-noviembre-2026-primer-mes-supera-2c-nivel-preindustrial-copernicus-20261210040046.html
+- medio: elDiario.es
+  titulo: La temperatura global en noviembre rompe el segundo límite de seguridad contra el cambio climático
+  url: https://www.eldiario.es/sociedad/temperatura-global-noviembre-rompe-segundo-limite-seguridad-cambio-climatico_1_13724825.html
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-10T15:10:03+01:00'

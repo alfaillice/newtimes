@@ -1,0 +1,12 @@
+seccion: internacional
+tema: Putin anuncia que Rusia reforzará militarmente el exclave de Kaliningrado y afirma que nunca ha planeado atacar a Europa, en su comparecencia anual ante la prensa.
+destacado: false
+fuentes:
+- medio: Europa Press
+  titulo: Putin anuncia un refuerzo militar de Kaliningrado aduciendo la presunta conversación de Burnham y Macron
+  url: https://www.europapress.es/internacional/noticia-putin-anuncia-refuerzo-militar-kaliningrado-aduciendo-presunta-conversacion-burnham-macron-20261210120600.html
+- medio: La Vanguardia
+  titulo: Putin dice que Rusia reforzará su presencia militar en Kaliningrado
+  url: https://www.lavanguardia.com/internacional/20261210/11704853/putin-dice-que-rusia-reforzara-su-presencia-militar-en-kaliningrado.html
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-10T15:10:26+01:00'
