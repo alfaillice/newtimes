@@ -1,0 +1,12 @@
+seccion: economia
+tema: Nvidia reduce el salario de su consejero delegado, Jensen Huang, a un dólar hasta enero de 2028 y advierte de posibles multas tras presuntos desvíos de chips.
+destacado: false
+fuentes:
+- medio: El Mundo
+  titulo: Nvidia reduce el salario de Jensen Huang a 1 dólar hasta enero de 2028
+  url: https://www.elmundo.es/economia/empresas/2026/12/10/6b1a49cbe4d4d8ec188b4598.html
+- medio: BBC
+  titulo: Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged chip smuggling
+  url: https://www.bbc.co.uk/news/articles/cw62pd2vdv0go?at_medium=RSS&at_campaign=rss
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-10T12:10:04+01:00'

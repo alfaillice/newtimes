@@ -1,0 +1,12 @@
+seccion: cultura
+tema: 'La RAE elige este jueves a su nuevo director: Inés Fernández-Ordóñez y Juan Luis Cebrián se disputan el cargo y ella podría ser la primera directora de la institución.'
+destacado: false
+fuentes:
+- medio: La Vanguardia
+  titulo: La RAE, ante una decisión histórica
+  url: https://www.lavanguardia.com/cultura/20261210/11704756/rae-decision-historica.html
+- medio: El Confidencial
+  titulo: 'Quién es Inés Fernández-Ordóñez: de catedrática de la UAM a posible primera directora de la RAE'
+  url: https://www.elconfidencial.com/cultura/2026-12-10/ines-fernandez-ordonez-directora-rae_4481098/
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-10T12:10:04+01:00'

@@ -1,0 +1,15 @@
+seccion: deportes
+tema: El Real Madrid gana al Arsenal en el Emirates en la Champions League con protagonismo de Mbappé; reacciones de Mourinho y Courtois y situación del equipo.
+destacado: false
+fuentes:
+- medio: Europa Press
+  titulo: 'Mourinho: La perfección ahora no es posible, pero hay muchas señales de que estamos haciendo bien las cosas'
+  url: https://www.europapress.es/deportes/futbol-00162/noticia-mourinho-perfeccion-ahora-no-posible-hay-muchas-senales-estamos-haciendo-bien-cosas-20261210000716.html
+- medio: BBC
+  titulo: Mbappe stars as Mourinho says Real knew how to exploit Arsenal's DNA
+  url: https://www.bbc.co.uk/sport/football/articles/c6q8lp8yenj2o?at_medium=RSS&at_campaign=rss
+- medio: Marca
+  titulo: 'Courtois: En España no pasa eso...'
+  url: https://www.marca.com/futbol/real-madrid/2026/12/10/golpe-mesa-courtois-champions-cumplen-normas-rajatabla-espana-pasa.html
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-10T12:10:05+01:00'

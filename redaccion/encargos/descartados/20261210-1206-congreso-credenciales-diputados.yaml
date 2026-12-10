@@ -1,0 +1,12 @@
+seccion: espana
+tema: El Congreso retoma la entrega de credenciales a diputados y senadores electos tras rechazar las juntas electorales provinciales los recursos de Vox.
+destacado: false
+fuentes:
+- medio: Europa Press
+  titulo: El Congreso retoma la recepción de diputados electos, tras rechazar las juntas provinciales recursos de Vox
+  url: https://www.europapress.es/nacional/noticia-congreso-retoma-recepcion-diputados-electos-rechazar-juntas-provinciales-recursos-vox-20261210070054.html
+- medio: La Vanguardia
+  titulo: El Congreso retoma la entrega de credenciales a diputados y senadores tras los recursos de Vox
+  url: https://www.lavanguardia.com/politica/20261210/11704424/recurso-vox-paraliza-proclamacion-diputados-senadores.html
+motivo: 'la API rechaza la petición (revisar clave, saldo o modelo en /etc/newtimes/redactor.env): API: HTTP 401 authentication_error: invalid x-api-key'
+descartado: '2026-12-10T12:10:02+01:00'
