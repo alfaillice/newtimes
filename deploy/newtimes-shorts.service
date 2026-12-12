@@ -1,5 +1,5 @@
 [Unit]
-Description=NewTimes.news: vídeos cortos (shorts) de las noticias destacadas
+Description=NewTimes.news: vídeos resumen (16:9) de las noticias más importantes
 After=network-online.target
 Wants=network-online.target
 
@@ -9,6 +9,6 @@ User=newtimes
 Group=newtimes
 EnvironmentFile=/etc/newtimes/redactor.env
 WorkingDirectory=/srv/newtimes/redactor
-ExecStart=/usr/bin/flock -w 900 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/shorts.py --max 1 --horas 6
+ExecStart=/usr/bin/flock -w 900 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/shorts.py --max 1 --horas 4
 TimeoutStartSec=1800
 Nice=15

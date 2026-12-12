@@ -530,10 +530,10 @@ html { scroll-padding-top: 4rem; }
 
 /* Noticias de lanzamientos: el vídeo oficial ocupa el lugar de la foto */
 .articulo__video .video { box-shadow: none; border-radius: 4px; }
-/* Vídeo corto propio (shorts.py): vertical, centrado y sin ocupar toda la pantalla */
-.short { margin: 1.5rem auto 2rem; max-width: 22rem; text-align: center; }
+/* Vídeo resumen propio (shorts.py), 16:9 a todo el ancho del artículo */
+.short { margin: 1.5rem 0 2rem; }
 .short__titulo { font-weight: 600; font-size: .95rem; color: var(--azul); margin-bottom: .5rem; }
-.short__video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; background: #0A1730; }
+.short__video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 6px; background: #0A1730; }
 .short__creditos { font-size: .75rem; color: var(--suave); margin-top: .5rem; line-height: 1.4; }
 
 /* Fotos y vídeos adicionales dentro del texto: mismo estilo que la foto principal */
