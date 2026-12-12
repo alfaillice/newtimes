@@ -1,0 +1,391 @@
+#!/usr/bin/env python3
+"""Vídeos cortos (shorts) de las noticias de NewTimes.news, hechos en el propio servidor.
+
+Para cada noticia elegida:
+  1. Guion: la API de Anthropic (Haiku) resume la noticia en 6-8 frases, solo con datos del
+     texto publicado. Se comprueba que cada cifra del guion está en la noticia; si no, o si la
+     API falla, se usa un resumen extractivo (entradilla y primeras frases).
+  2. Voz: Piper (local, gratis) con la voz es_ES «davefx», de licencia CC0.
+  3. Imagen: SOLO las fotos de la noticia con licencia libre (Commons CC/dominio público,
+     Pexels, Unsplash, material de prensa, propias). Nunca imágenes de otros medios ni
+     ilustraciones generadas. Sin al menos una foto libre no se hace vídeo.
+  4. Montaje con ffmpeg: vertical 1080x1920, movimiento lento sobre la foto, rótulo de la
+     marca, subtítulos grandes, créditos de cada foto y cierre con las fuentes.
+  5. Publicación: el MP4, el póster y los subtítulos (.vtt) van a /srv/newtimes/videos/<ed>/
+     (fuera de Git); la noticia recibe un bloque `short:` y build.py los copia a /v/ y muestra
+     el reproductor. Commit y push como el redactor (mensajes terminados en [servidor]).
+
+Coste: el guion son ~3.000 tokens de Haiku (menos de 0,01 € por vídeo); voz y montaje, 0 €.
+
+Uso:  python3 redaccion/servidor/shorts.py [--prueba] [--max N] [--horas H] [--ruta content/es/...md]
+      --prueba  hace el vídeo en /tmp y no toca la noticia ni Git
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import textwrap
+import wave
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import yaml
+
+RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+sys.path.insert(0, str(RAIZ / "redaccion" / "servidor"))
+import build  # noqa: E402
+
+TZ = ZoneInfo("Europe/Madrid")
+VIDEOS = Path(os.environ.get("NEWTIMES_VIDEOS", "/srv/newtimes/videos"))
+PIPER = os.environ.get("NEWTIMES_PIPER", "/opt/newtimes/piper/venv/bin/piper")
+VOZ = os.environ.get("NEWTIMES_VOZ", "/opt/newtimes/piper/es_ES-davefx-medium.onnx")
+W, H, FPS = 1080, 1920, 30
+AZUL, ROJO, BLANCO = (20, 40, 75), (210, 31, 43), (255, 255, 255)
+# Licencias que se pueden usar en un vídeo (etiquetas tal como las devuelve build._preparar_imagen)
+LIBRES = {build.LICENCIAS[k] for k in ("cc0", "cc-by", "cc-by-sa", "dominio-publico", "pexels",
+                                       "unsplash", "uso-oficial", "kit-de-prensa", "propia")}
+FUENTE_NEGRITA = ["/usr/share/fonts/opentype/inter/Inter-Bold.otf",
+                  "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
+FUENTE_NORMAL = ["/usr/share/fonts/opentype/inter/Inter-Medium.otf",
+                 "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
+VOZ_CREDITO = "Voz sintética Piper (davefx, CC0)"
+
+
+def log(*a):
+    print(datetime.now(TZ).strftime("%H:%M:%S"), *a, flush=True)
+
+
+def fuente(lista, tam):
+    from PIL import ImageFont
+    for f in lista:
+        if Path(f).exists():
+            return ImageFont.truetype(f, tam)
+    return ImageFont.load_default()
+
+
+# ------------------------------------------------------------------ guion
+
+def frases_de(texto: str) -> list[str]:
+    texto = re.sub(r"\s+", " ", texto).strip()
+    return [f.strip() for f in re.split(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡«\"])", texto) if f.strip()]
+
+
+def numeros(texto: str) -> set[str]:
+    return {n.replace(".", "").replace(",", "") for n in re.findall(r"\d[\d.,]*", texto)}
+
+
+def guion_extractivo(a) -> list[str]:
+    cuerpo = build.texto_plano(a.cuerpo_html)
+    frases, total = [], 0
+    for f in frases_de(a.entradilla) + frases_de(cuerpo):
+        if len(f.split()) > 32:
+            continue
+        frases.append(f)
+        total += len(f.split())
+        if total > 105:
+            break
+    return frases
+
+
+def guion_ia(a) -> list[str] | None:
+    if not os.environ.get("ANTHROPIC_API_KEY"):
+        return None
+    import redactor
+    cuerpo = build.texto_plano(a.cuerpo_html)
+    sistema = ("Eres el editor de vídeo de NewTimes.news. Escribes la locución de un vídeo vertical "
+               "de 40 a 50 segundos que resume una noticia ya publicada. Reglas: usa solo hechos que estén "
+               "en el texto que te dan, sin añadir datos, opiniones ni adjetivos valorativos; atribuye lo "
+               "que el texto atribuye; frases cortas de lectura en voz alta (máximo 18 palabras); escribe "
+               "las cifras como en el texto; nada de emojis ni preguntas retóricas. La primera frase cuenta "
+               "el hecho principal. Total entre 95 y 120 palabras, en 6 a 8 frases.")
+    usuario = (f"Titular: {a.titulo}\nEntradilla: {a.entradilla}\n\nTexto:\n{cuerpo[:6000]}\n\n"
+               'Devuelve solo JSON: {"frases": ["...", "..."]}')
+    try:
+        d = redactor.extraer_json(redactor.claude(sistema, usuario, max_tokens=4000))
+        frases = [str(f).strip() for f in d.get("frases", []) if str(f).strip()]
+    except Exception as e:  # noqa: BLE001
+        log(f"  guion IA no disponible ({e}); se usa el extractivo")
+        return None
+    fuente_txt = f"{a.titulo} {a.entradilla} {cuerpo}"
+    sin_fuente = numeros(" ".join(frases)) - numeros(fuente_txt)
+    palabras = sum(len(f.split()) for f in frases)
+    if sin_fuente or not 60 <= palabras <= 150 or len(frases) < 4:
+        log(f"  guion IA descartado (cifras sin fuente {sorted(sin_fuente)}, {palabras} palabras)")
+        return None
+    return frases
+
+
+# ------------------------------------------------------------------ voz
+
+def locutar(frases: list[str], tmp: Path) -> list[tuple[Path, float]]:
+    salida = []
+    for i, f in enumerate(frases):
+        wav = tmp / f"voz{i:02d}.wav"
+        texto = f.replace("«", "").replace("»", "").replace("“", "").replace("”", "")
+        subprocess.run([PIPER, "-m", VOZ, "-f", str(wav), "--length-scale", "0.95"], input=texto,
+                       text=True, check=True, capture_output=True)
+        with wave.open(str(wav)) as w:
+            salida.append((wav, w.getnframes() / w.getframerate()))
+    return salida
+
+
+# ------------------------------------------------------------------ imagen
+
+def _envolver(draw, texto, fnt, ancho):
+    lineas, actual = [], ""
+    for p in texto.split():
+        prueba = f"{actual} {p}".strip()
+        if draw.textlength(prueba, font=fnt) <= ancho:
+            actual = prueba
+        else:
+            if actual:
+                lineas.append(actual)
+            actual = p
+    if actual:
+        lineas.append(actual)
+    return lineas
+
+
+def fondo_foto(foto: dict, destino: Path, color) -> None:
+    """Foto a pantalla completa (desenfocada) y la foto entera, nítida, en el centro. Se guarda al
+    doble de tamaño para que el movimiento lento quede suave."""
+    from PIL import Image, ImageFilter, ImageEnhance, ImageOps
+    im = ImageOps.exif_transpose(Image.open(foto["original"])).convert("RGB")
+    E = 2
+    lienzo = ImageOps.fit(im, (W * E, H * E))
+    lienzo = ImageEnhance.Brightness(lienzo.filter(ImageFilter.GaussianBlur(40))).enhance(0.45)
+    ancho = W * E
+    alto = round(im.height * ancho / im.width)
+    if alto > 1100 * E:
+        alto = 1100 * E
+        ancho = round(im.width * alto / im.height)
+    nitida = im.resize((ancho, alto), Image.LANCZOS)
+    y = (230 * E) + max(0, (1050 * E - alto) // 2)
+    lienzo.paste(nitida, ((W * E - ancho) // 2, y))
+    lienzo.save(destino, "JPEG", quality=90)
+
+
+def capa(destino: Path, a, texto: str, credito: str, color, tipo: str = "frase") -> None:
+    """Capa transparente que va encima: cabecera con la marca, rótulo y crédito de la foto."""
+    from PIL import Image, ImageDraw
+    c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(c)
+    # Cabecera
+    d.rectangle([0, 0, W, 150], fill=BLANCO + (245,))
+    logo = RAIZ / "static/img/logo.png"
+    if logo.exists():
+        lg = Image.open(logo).convert("RGBA")
+        lg = lg.resize((420, round(lg.height * 420 / lg.width)))
+        c.alpha_composite(lg, (50, (150 - lg.height) // 2))
+    seccion = str(a.seccion.get("nombre", "")).upper()
+    fs = fuente(FUENTE_NEGRITA, 34)
+    tw = d.textlength(seccion, font=fs)
+    d.rounded_rectangle([W - 60 - tw - 36, 48, W - 60, 104], radius=10, fill=color + (255,))
+    d.text((W - 60 - tw - 18, 76), seccion, font=fs, fill=BLANCO, anchor="lm")
+    if tipo == "titular":
+        fnt = fuente(FUENTE_NEGRITA, 74)
+        lineas = _envolver(d, texto, fnt, W - 140)[:6]
+        alto = len(lineas) * 90
+        y0 = 1330 - alto // 2
+        d.rectangle([0, y0 - 60, W, y0 + alto + 50], fill=AZUL + (235,))
+        d.rectangle([70, y0 - 30, 190, y0 - 22], fill=ROJO)
+        for i, l in enumerate(lineas):
+            d.text((70, y0 + i * 90), l, font=fnt, fill=BLANCO)
+    elif tipo == "cierre":
+        fnt = fuente(FUENTE_NEGRITA, 66)
+        fpeq = fuente(FUENTE_NORMAL, 36)
+        d.rectangle([0, 1080, W, 1720], fill=AZUL + (240,))
+        d.text((W // 2, 1180), "Toda la información en", font=fpeq, fill=BLANCO, anchor="mm")
+        d.text((W // 2, 1260), "newtimes.news", font=fnt, fill=BLANCO, anchor="mm")
+        y = 1370
+        for l in _envolver(d, texto, fpeq, W - 160)[:5]:
+            d.text((W // 2, y), l, font=fpeq, fill=(215, 222, 235), anchor="mm")
+            y += 50
+    else:
+        fnt = fuente(FUENTE_NEGRITA, 60)
+        lineas = _envolver(d, texto, fnt, W - 160)[:6]
+        alto = len(lineas) * 76
+        y0 = 1420 - alto // 2
+        d.rounded_rectangle([50, y0 - 40, W - 50, y0 + alto + 34], radius=24, fill=(10, 20, 40, 215))
+        for i, l in enumerate(lineas):
+            d.text((W // 2, y0 + i * 76 + 34), l, font=fnt, fill=BLANCO, anchor="mm")
+    if credito:
+        fc = fuente(FUENTE_NORMAL, 26)
+        d.text((W - 40, H - 60), credito[:90], font=fc, fill=(230, 230, 230, 230), anchor="rm")
+    c.save(destino)
+
+
+def credito_de(f: dict) -> str:
+    autor = re.sub(r"\s+", " ", str(f.get("autor") or "")).strip()
+    lic = f.get("licencia") or ""
+    return f"Foto: {autor}, {lic}" if autor else (f"Foto: {lic}" if lic else "")
+
+
+# ------------------------------------------------------------------ montaje
+
+def tramo(fondo: Path, capa_png: Path, dur: float, destino: Path, n: int) -> None:
+    frames = max(1, round(dur * FPS))
+    acerca = n % 2 == 0
+    z = "min(1+0.10*on/{f},1.10)".format(f=frames) if acerca else "max(1.10-0.10*on/{f},1.0)".format(f=frames)
+    filtro = (f"[0:v]zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS}[f];"
+              f"[f][1:v]overlay=0:0,format=yuv420p[v]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(fondo), "-i", str(capa_png),
+                    "-filter_complex", filtro, "-map", "[v]", "-frames:v", str(frames), "-r", str(FPS),
+                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", str(destino)], check=True)
+
+
+def vtt_tiempo(s: float) -> str:
+    h, r = divmod(s, 3600)
+    m, s = divmod(r, 60)
+    return f"{int(h):02d}:{int(m):02d}:{s:06.3f}"
+
+
+def hacer_video(a, fotos: list[dict], frases: list[str], destino_dir: Path, nombre: str) -> dict:
+    tmp = Path(tempfile.mkdtemp(prefix="short-"))
+    try:
+        color = tuple(int(a.seccion["color"].lstrip("#")[i:i + 2], 16) for i in (0, 2, 4))
+        medios = ", ".join(dict.fromkeys(str(f.get("medio")) for f in a.fuentes if f.get("medio")))
+        fondos = []
+        for i, f in enumerate(fotos):
+            p = tmp / f"fondo{i}.jpg"
+            fondo_foto(f, p, color)
+            fondos.append((p, credito_de(f)))
+        voces = locutar(frases, tmp)
+        pausa = 0.35
+        # Tramos: titular (2,8 s, sin voz), una frase por tramo, cierre (3 s)
+        tramos = [("titular", a.titulo, 2.8, None)]
+        tramos += [("frase", f, d + pausa, w) for f, (w, d) in zip(frases, voces)]
+        tramos += [("cierre", f"Fuentes: {medios}. {VOZ_CREDITO}.", 3.2, None)]
+        clips, t, cues = [], 0.0, []
+        for i, (tipo, texto, dur, _) in enumerate(tramos):
+            fondo, cred = fondos[i % len(fondos)] if tipo != "cierre" else fondos[0]
+            cp = tmp / f"capa{i:02d}.png"
+            capa(cp, a, texto, cred, color, tipo)
+            clip = tmp / f"t{i:02d}.mp4"
+            tramo(fondo, cp, dur, clip, i)
+            clips.append(clip)
+            if tipo == "frase":
+                cues.append((t, t + dur - pausa, texto))
+            t += dur
+        lista = tmp / "lista.txt"
+        lista.write_text("".join(f"file '{c}'\n" for c in clips))
+        # Audio: silencio del titular, frases con su pausa, silencio del cierre
+        partes = [f"aevalsrc=0:d={tramos[0][2]}:s=22050"]
+        filtro_a, entradas = [], []
+        for j, (w, d) in enumerate(voces):
+            entradas += ["-i", str(w)]
+            filtro_a.append(f"[{j}:a]apad=pad_dur={pausa}[a{j}]")
+        n = len(voces)
+        filtro = ";".join([f"{partes[0]}[ini]", f"aevalsrc=0:d={tramos[-1][2]}:s=22050[fin]", *filtro_a,
+                           "[ini]" + "".join(f"[a{j}]" for j in range(n)) + f"[fin]concat=n={n + 2}:v=0:a=1,"
+                           "loudnorm=I=-16:TP=-1.5[a]"])
+        audio = tmp / "voz.m4a"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", *entradas, "-filter_complex", filtro, "-map", "[a]",
+                        "-ar", "44100", "-c:a", "aac", "-b:a", "128k", str(audio)], check=True)
+        destino_dir.mkdir(parents=True, exist_ok=True)
+        mp4 = destino_dir / f"{nombre}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista),
+                        "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",
+                        "-shortest", "-movflags", "+faststart", str(mp4)], check=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "1.5", "-i", str(clips[0]), "-frames:v", "1",
+                        "-q:v", "3", str(destino_dir / f"{nombre}.jpg")], check=True)
+        (destino_dir / f"{nombre}.vtt").write_text(
+            "WEBVTT\n\n" + "".join(f"{vtt_tiempo(i)} --> {vtt_tiempo(f)}\n{x}\n\n" for i, f, x in cues),
+            encoding="utf-8")
+        return {"duracion": round(t, 1), "tamano": mp4.stat().st_size}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+# ------------------------------------------------------------------ selección y publicación
+
+def articulos(edicion: str) -> list:
+    cfg = build.cargar_config()
+    avisos, errores = [], []
+    return build.cargar_articulos(cfg, edicion, ZoneInfo(cfg["zona_horaria"]), avisos, errores)
+
+
+def fotos_libres(a) -> list[dict]:
+    salida = Path(tempfile.mkdtemp(prefix="short-img-"))
+    avisos: list = []
+    build.preparar_foto(a, salida, RAIZ / ".cache" / "img", avisos)
+    fotos = [f for f in ([a.foto] if a.foto else []) + a.fotos_extra if f and f.get("licencia") in LIBRES]
+    shutil.rmtree(salida, ignore_errors=True)
+    return fotos[:4]
+
+
+def marcar(ruta: Path, short: dict) -> None:
+    texto = ruta.read_text(encoding="utf-8")
+    cab, resto = texto.split("\n---", 1)
+    bloque = yaml.safe_dump({"short": short}, allow_unicode=True, sort_keys=False, width=1000).rstrip()
+    ruta.write_text(f"{cab.rstrip()}\n{bloque}\n---{resto}", encoding="utf-8")
+
+
+def elegir(todos: list, horas: int, maximo: int) -> list:
+    ahora = datetime.now(TZ)
+    cand = [a for a in todos if not a.seccion.get("independiente") and not getattr(a, "short", None)
+            and a.fecha >= ahora - timedelta(hours=horas) and a.palabras >= 200]
+    cand.sort(key=lambda a: (a.destacado, a.fecha), reverse=True)
+    return cand[: maximo * 3]   # de sobra, por si alguna no tiene fotos libres
+
+
+def main() -> int:
+    p = argparse.ArgumentParser()
+    p.add_argument("--prueba", action="store_true")
+    p.add_argument("--max", type=int, default=1)
+    p.add_argument("--horas", type=int, default=6)
+    p.add_argument("--edicion", default="es")
+    p.add_argument("--ruta", help="una noticia concreta (content/es/AAAA/MM/DD/slug.md)")
+    args = p.parse_args()
+    if not args.prueba:
+        import redactor
+        redactor.git("pull", "-q", "--rebase", "origin", "main")
+    todos = articulos(args.edicion)
+    if args.ruta:
+        cand = [a for a in todos if a.ruta_fuente == args.ruta]
+    else:
+        cand = elegir(todos, args.horas, args.max)
+    hechos = []
+    for a in cand:
+        if len(hechos) >= args.max:
+            break
+        fotos = fotos_libres(a)
+        if not fotos:
+            log(f"  sin fotos libres, no hay vídeo: {a.ruta_fuente}")
+            continue
+        log(f"Short: {a.titulo} ({len(fotos)} fotos)")
+        frases = guion_ia(a) or guion_extractivo(a)
+        origen = "ia" if frases and os.environ.get("ANTHROPIC_API_KEY") else "extractivo"
+        nombre = f"{a.fecha:%Y%m%d}-{a.slug}"[:90]
+        destino = Path(tempfile.gettempdir()) / "shorts-prueba" if args.prueba else VIDEOS / args.edicion
+        datos = hacer_video(a, fotos, frases, destino, nombre)
+        log(f"  hecho: {destino / nombre}.mp4 ({datos['duracion']} s, {datos['tamano'] // 1024} KB)")
+        if not args.prueba:
+            marcar(RAIZ / a.ruta_fuente, {"archivo": nombre, "duracion": datos["duracion"],
+                                         "guion": " ".join(frases),
+                                         "creditos": [credito_de(f) for f in fotos] + [VOZ_CREDITO],
+                                         "generado": datetime.now(TZ).isoformat(timespec="minutes")})
+            hechos.append(a.ruta_fuente)
+    if hechos and not args.prueba:
+        import redactor
+        ok, salida = redactor.check()
+        if not ok:
+            log("build.py --check falla; no se publica:\n" + salida)
+            redactor.git("checkout", "--", *hechos)
+            return 1
+        redactor.git("add", *hechos)
+        redactor.git("commit", "-q", "-m", f"Vídeos: {len(hechos)} short(s) [servidor]")
+        if redactor.git("push", "-q", "origin", "HEAD:main", ok=True).returncode:
+            redactor.git("pull", "-q", "--rebase", "origin", "main")
+            redactor.git("push", "-q", "origin", "HEAD:main")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
