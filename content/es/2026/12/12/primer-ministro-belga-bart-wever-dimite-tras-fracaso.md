@@ -12,12 +12,9 @@ etiquetas:
 - Gobierno en funciones
 - coalición Arizona
 imagen:
-  buscar:
-  - Bart De Wever
-  - Prime Minister Bart De Wever
-  - Belgian Prime Minister
   alt: Bart De Wever, primer ministro de Bélgica
   pie: Imagen de archivo de Bart De Wever.
+  url: https://cadenaser.com/resizer/v2/5HI474L5BZEIFGADBD7EXTHSTM.JPG?auth=6edcfcb3962bbab0196f84e3a9ee90698bf3f6a3f75e947419757cd779ccb117&quality=70&width=770&height=577&smart=true
 fuentes:
 - medio: El País
   titulo: El primer ministro belga dimite tras otro fracaso en la negociación presupuestaria
@@ -35,6 +32,7 @@ imagenes:
   - Palace of Brussels
   alt: Fachada del Palacio Real de Bruselas
   pie: Imagen de archivo del Palacio Real de Bruselas.
+actualizado: '2026-12-12T18:33:33+01:00'
 ---
 
 El primer ministro de Bélgica, Bart De Wever, ha presentado este sábado ante el rey Felipe la dimisión de su Gobierno tras el fracaso de las negociaciones para aprobar los presupuestos de 2027. El monarca ha aceptado la renuncia y ha encargado al Ejecutivo que se ocupe de los asuntos corrientes, según el comunicado de la Casa Real. Es la segunda vez en seis semanas que De Wever presenta su renuncia: la primera, el 2 de noviembre, el rey la rechazó y le pidió que siguiera negociando.
