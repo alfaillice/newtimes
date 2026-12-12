@@ -33,6 +33,17 @@ imagenes:
   - Instituto Español de Oceanografía ship
   alt: Buque oceanográfico en el mar
   pie: Imagen de archivo de un buque oceanográfico como el que participó en la búsqueda.
+short:
+  archivo: 20261212-localizan-cuerpos-tres-ocupantes-avioneta-caida-frente-oia
+  duracion: 44.4
+  guion: Localizan los cuerpos de los tres ocupantes de la avioneta caída frente a Oia. Según las fuentes, estaban dentro del fuselaje, que yace a unos 70 metros de profundidad. Los trabajos para extraer el aparato y los cuerpos están previstos para el domingo. Despegó el domingo 6 de diciembre, a las 10.30 (hora portuguesa), del aeródromo de Vilar de Luz. Realizaba un vuelo de recreo con su piloto y dos pasajeros, todos de nacionalidad portuguesa. Cayó al mar en el trayecto de vuelta, en torno al mediodía. El punto exacto se localizó con ayuda del buque oceanográfico Ramón Margalef. Este sábado, submarinistas del GEAS de la Guardia Civil confirmaron el hallazgo del pecio.
+  creditos:
+  - 'Foto: Oilisab / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Kippelboy / Wikimedia Commons, CC0'
+  - 'Foto: Kippelboy / Wikimedia Commons, CC0'
+  - 'Foto: Kippelboy / Wikimedia Commons, CC0'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-12T22:41+01:00
 ---
 
 Los equipos que buscaban la avioneta caída al mar frente a Oia (Pontevedra) han localizado este sábado los cuerpos de las tres personas que viajaban a bordo. Según las fuentes, se encontraban en el interior del fuselaje, que yace a unos 70 metros de profundidad. Los trabajos para extraer el aparato y los cuerpos están previstos para el domingo.
