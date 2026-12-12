@@ -382,7 +382,8 @@ def fotos_libres(a) -> list[dict]:
     fotos = [f for f in ([a.foto] if a.foto else []) + a.fotos_extra
              if f and f.get("licencia") in LIBRES and pertinente(f, terminos)]
     vistos = {str(f.get("archivo")) for f in fotos}
-    for t in [str(e) for e in a.etiquetas[:4]]:
+    # Solo nombres propios (personas, lugares, partidos): «amnistía» o «vivienda» traerían fotos de otra cosa
+    for t in [str(e) for e in a.etiquetas[:5] if str(e)[:1].isupper()]:
         if len(fotos) >= 5:
             break
         for cand in buscar_commons(t):
