@@ -1,0 +1,29 @@
+# Reglas de imágenes por persona (las usa build.py al buscar fotos en Wikimedia Commons).
+#
+# vetadas: archivos de Commons que no se usan nunca, aunque la búsqueda los devuelva
+#          o estén ya en la caché (persona equivocada, foto engañosa...).
+# personas: cuando una búsqueda de imagen ('buscar') nombra a la persona (alias, sin
+#          ninguna palabra de 'excluir'), se usa su foto fija verificada ('commons') en vez
+#          de buscar. Si esa foto no se puede descargar, se usa 'por_defecto': una imagen
+#          de recurso (no un retrato) guardada en static/.
+#
+# Para añadir otro caso: una entrada más en 'vetadas' y/o en 'personas'.
+
+vetadas:
+  - archivo: "File:Santiago Abascal Escuza.jpg"
+    motivo: "Es su padre, Santiago Abascal Escuza (1949-2016), no el líder de Vox. Salía la primera al buscar «Santiago Abascal»."
+
+personas:
+  - nombre: Santiago Abascal
+    alias: ["santiago abascal", "abascal"]
+    excluir: ["escuza"]
+    # Categoría de Commons «Santiago Abascal Conde in 2026»; autor Vox España, CC0, horizontal
+    commons: "File:Santiago Abascal debate electoral 2026.jpg"
+    por_defecto:
+      archivo: img/personas/vox-recurso.jpg
+      autor: NewTimes.news
+      licencia: propia
+      alt: Imagen de recurso con el nombre de Vox sobre fondo verde
+      alt_en: Stock graphic with the name Vox on a green background
+      pie: Imagen de recurso de Vox. No es una fotografía.
+      pie_en: Vox stock graphic. Not a photograph.
