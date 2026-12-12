@@ -31,6 +31,18 @@ imagenes:
   - Wembanyama
   alt: Victor Wembanyama, pívot de los San Antonio Spurs, durante un partido
   pie: Imagen de archivo de Victor Wembanyama.
+short:
+  archivo: 20261212-celtics-hugo-gonzalez-vencen-spurs-wembanyama-ganan-copa
+  duracion: 48.0
+  guion: Los Boston Celtics ganan la Copa NBA tras vencer 94-84 a los San Antonio Spurs. Es la primera vez que ganan el torneo, disputado en el Hinkle Fieldhouse de Indianápolis. Jayson Tatum, con 14 puntos, 18 rebotes y siete asistencias, fue designado MVP del torneo. Paul George anotó 22 puntos, 15 de ellos en el último cuarto. Hugo González, canterano del Real Madrid, es el primer español en levantar la Copa NBA. No disputó ni un minuto de la final, pero en la semifinal aportó 11 puntos en 12 minutos. Wembanyama firmó 30 puntos y 14 rebotes, pero no bastaron para los Spurs. Los Spurs pierden por segunda temporada consecutiva el partido definitivo de la Copa.
+  creditos:
+  - 'Foto: Tom Woodward / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Thomas S / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Erik Drost / Wikimedia Commons, CC BY'
+  - 'Foto: Ethan Long / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Ethan Long / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-12T17:41+01:00
 ---
 
 Los Boston Celtics han ganado por primera vez la Copa NBA tras imponerse en la final a los San Antonio Spurs por 94-84 en el Hinkle Fieldhouse de Indianápolis. Es el único título que les faltaba en su palmarés, el de una franquicia que ya acumulaba 18 anillos de liga y que ahora añade el trofeo de la cuarta edición de un torneo creado en 2023.
