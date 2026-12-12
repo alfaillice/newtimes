@@ -12,6 +12,8 @@
 vetadas:
   - archivo: "File:Santiago Abascal Escuza.jpg"
     motivo: "Es su padre, Santiago Abascal Escuza (1949-2016), no el líder de Vox. Salía la primera al buscar «Santiago Abascal»."
+  - archivo: "File:Pablo W. Hernández 1912 000.jpg"
+    motivo: "Retrato de 1912 de otra persona; salía al buscar «Pablo Hernández de Cos» (exgobernador del Banco de España)."
 
 personas:
   - nombre: Santiago Abascal
