@@ -114,6 +114,14 @@ ediciones:
         color: "#B5562E"
         titulo_seo: "Curiosidades: datos sorprendentes de ciencia, tecnología, naturaleza e historia"
         descripcion: "Datos sorprendentes explicados con rigor: ciencia, tecnología, geografía, naturaleza, historia y cultura, con fuentes citadas."
+      - slug: loterias
+        nombre: Loterías
+        independiente: true    # no es noticia: no va a portada, «Lo último», hemeroteca ni RSS general
+        sin_portada: true      # sin bloque propio en la portada; se llega desde el menú
+        indexable: true        # la página de la sección tiene contenido propio (resultados), no solo titulares
+        color: "#8A6A12"
+        titulo_seo: "Loterías: resultados de los últimos sorteos de Loterías y Apuestas del Estado y la ONCE"
+        descripcion: "Resultados de Euromillones, La Primitiva, Bonoloto, El Gordo, EuroDreams, Lotería Nacional y los sorteos de la ONCE, con historias y curiosidades de la lotería."
   en:
     activa: true
     idioma: en-GB

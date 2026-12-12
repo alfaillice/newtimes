@@ -126,6 +126,22 @@ def construir_loteria(c, base_ctx: dict, articulos: list) -> None:
                prioridad="0.9", lastmod=datetime.combine(actualizado, datetime.min.time()))
 
 
+# ------------------------------------------------------------------ Sección Loterías
+
+def cargar_loterias() -> dict:
+    ruta = RAIZ / "config" / "loterias.yaml"
+    datos = yaml.safe_load(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+    for j in datos.get("selae") or []:
+        j["dias"] = {str(k): v for k, v in (j.get("dias") or {}).items()}
+    return datos
+
+
+def construir_loterias(c) -> None:
+    """Deja el hueco de /loterias/once.json: lo rellena redaccion/servidor/once.py tras cada construcción."""
+    (c.salida / "loterias").mkdir(parents=True, exist_ok=True)
+    (c.salida / "loterias" / "once.json").write_text('{"juegos":[]}', encoding="utf-8")
+
+
 # ------------------------------------------------------------------ Qué será noticia
 
 def cargar_agenda(hoy: date, dias: int = 14) -> tuple[list, str]:

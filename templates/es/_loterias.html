@@ -1,0 +1,45 @@
+{# Bloque de resultados de la sección Loterías (página 1). Datos: config/loterias.yaml y /loterias/once.json #}
+{% macro icono(nombre) -%}
+<svg class="loto-icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+{%- if nombre == 'estrella' %}<path d="M16 3l3.6 8.1 8.8.8-6.6 5.8 2 8.6L16 21.9l-7.8 4.4 2-8.6-6.6-5.8 8.8-.8z" fill="currentColor"/>
+{%- elif nombre == 'bola' %}<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 12h20M5 18h22M9 24h14" stroke="currentColor" stroke-width="2"/>
+{%- elif nombre == 'trebol' %}<circle cx="11" cy="11" r="5" fill="currentColor"/><circle cx="21" cy="11" r="5" fill="currentColor"/><circle cx="11" cy="21" r="5" fill="currentColor"/><circle cx="21" cy="21" r="5" fill="currentColor"/>
+{%- elif nombre == 'corona' %}<path d="M4 24l2-14 6 6 4-9 4 9 6-6 2 14z" fill="currentColor"/><rect x="4" y="25" width="24" height="3" fill="currentColor"/>
+{%- elif nombre == 'luna' %}<path d="M20 4a12 12 0 1 0 8 19A10 10 0 0 1 20 4z" fill="currentColor"/><circle cx="24" cy="9" r="1.6" fill="currentColor"/><circle cx="27" cy="15" r="1.1" fill="currentColor"/>
+{%- elif nombre == 'decimo' %}<rect x="3" y="8" width="26" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M10 8v16" stroke="currentColor" stroke-width="2" stroke-dasharray="2 2"/><path d="M14 14h11M14 19h8" stroke="currentColor" stroke-width="2"/>
+{%- elif nombre == 'cupon' %}<path d="M4 9h24v4a3 3 0 0 0 0 6v4H4v-4a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 13h10M12 18h7" stroke="currentColor" stroke-width="2"/>
+{%- else %}<circle cx="16" cy="16" r="11" fill="currentColor"/>{% endif -%}
+</svg>
+{%- endmacro %}
+<section class="envoltura loterias" aria-labelledby="loterias-titulo">
+  <p class="loterias__intro">Resultados de los últimos sorteos, tal como los publican Loterías y Apuestas del Estado y la ONCE. La única lista válida para cobrar es la oficial de cada organismo.</p>
+
+  <a class="loterias__navidad" href="/loteria-de-navidad/">
+    <span class="loterias__navidad-etiqueta">Sorteo Extraordinario de Navidad</span>
+    <span class="loterias__navidad-texto">{% if loteria %}{{ loteria.texto }}{% else %}Comprueba tu décimo de la Lotería de Navidad{% endif %}</span>
+    <span class="loterias__navidad-accion">Comprobar</span>
+  </a>
+
+  <h2 id="loterias-titulo" class="titulo-bloque">Loterías y Apuestas del Estado</h2>
+  <nav class="loterias__accesos" aria-label="Sorteos">
+    {% for j in loterias_cfg.selae %}<a href="#sorteo-{{ j.id|lower }}" style="--c: {{ j.color }}">{{ icono(j.icono) }}<span>{{ j.nombre }}</span></a>{% endfor %}
+    <a href="#sorteos-once" style="--c: {{ loterias_cfg.once.color }}">{{ icono('cupon') }}<span>ONCE</span></a>
+  </nav>
+  <div class="loterias__rejilla" data-selae='{{ loterias_cfg.selae|tojson }}'>
+    {% for j in loterias_cfg.selae %}
+    <article class="loto-tarjeta" id="sorteo-{{ j.id|lower }}" style="--c: {{ j.color }}">
+      <header class="loto-tarjeta__cabecera">{{ icono(j.icono) }}<h3>{{ j.nombre }}</h3><p class="loto-tarjeta__fecha" data-fecha-{{ j.id }}></p></header>
+      <div class="loto-tarjeta__marco" data-marco="{{ j.id }}"><p class="loto-tarjeta__cargando">Cargando el resultado oficial…</p></div>
+      <p class="loto-tarjeta__pie">Resultado de Loterías y Apuestas del Estado · <a href="https://www.loteriasyapuestas.es/es/resultados" rel="noopener">web oficial</a></p>
+    </article>
+    {% endfor %}
+  </div>
+
+  <h2 id="sorteos-once" class="titulo-bloque">ONCE</h2>
+  <div class="loterias__rejilla" data-once style="--c: {{ loterias_cfg.once.color }}">
+    <p class="loto-tarjeta__cargando">Cargando los resultados de la ONCE…</p>
+  </div>
+  <p class="loterias__nota">Resultados de la ONCE tomados de su servicio público de resultados (<a href="{{ loterias_cfg.once.url_resultados }}" rel="noopener">juegosonce.es</a>), actualizados cada 20 minutos. <span data-once-actualizado></span></p>
+  <p class="loterias__nota">Juega con responsabilidad: la lotería es un juego de azar y no una forma de ganar dinero. Solo para mayores de 18 años. Euromillones, La Primitiva, Bonoloto, El Gordo de la Primitiva, EuroDreams y Lotería Nacional son marcas de la Sociedad Estatal Loterías y Apuestas del Estado; Cupón Diario, Cuponazo, Sueldazo, Super 11, Triplex, Dupla y Mi Día, de la ONCE. NewTimes.news no tiene relación con ninguno de los dos organismos.</p>
+</section>
+<script src="/js/loterias.js?v={{ v }}" defer></script>

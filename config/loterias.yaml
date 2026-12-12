@@ -1,0 +1,46 @@
+# Sección Loterías: sorteos de Loterías y Apuestas del Estado (SELAE) que se muestran con su
+# resultado oficial. SELAE ofrece a los medios unos archivos de resultados para insertar en otras webs
+# (https://www.loteriasyapuestas.es/es/resultados-medios/resultados-ultimos-sorteos); la página los
+# carga en un marco con la fecha del último sorteo celebrado, que calcula el navegador con estos días
+# (0 = domingo … 6 = sábado) y la hora de Madrid a partir de la cual ya suele haber resultado.
+# Los iconos son propios: los logotipos son marcas registradas de SELAE y de la ONCE.
+selae:
+  - id: EMIL
+    nombre: Euromillones
+    archivo: euromillones.html
+    color: "#1F4E9A"
+    icono: estrella
+    dias: {2: "22:00", 5: "22:00"}
+  - id: LAPR
+    nombre: La Primitiva
+    archivo: primitiva.html
+    color: "#2E7D4F"
+    icono: bola
+    dias: {1: "22:00", 4: "22:00", 6: "22:00"}
+  - id: BONO
+    nombre: Bonoloto
+    archivo: bonoloto.html
+    color: "#6B8E23"
+    icono: trebol
+    dias: {0: "21:45", 1: "21:45", 2: "21:45", 3: "21:45", 4: "21:45", 5: "21:45", 6: "21:45"}
+  - id: ELGR
+    nombre: El Gordo de la Primitiva
+    archivo: gordo.html
+    color: "#C0392B"
+    icono: corona
+    dias: {0: "22:30"}
+  - id: EDMS
+    nombre: EuroDreams
+    archivo: eurodreams.html
+    color: "#7B3FA0"
+    icono: luna
+    dias: {1: "21:30", 4: "21:30"}
+  - id: LNAC
+    nombre: Lotería Nacional
+    archivo: lnac.html
+    color: "#14284B"
+    icono: decimo
+    dias: {4: "21:30", 6: "14:30"}
+once:
+  url_resultados: https://www.juegosonce.es/resultados-ultimos-sorteos-once
+  color: "#007A3D"
