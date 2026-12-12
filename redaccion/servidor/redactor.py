@@ -94,6 +94,10 @@ def quitar_parrafos_medios(texto: str) -> str:
 MAX_CANDIDATAS = 4   # piezas de otros medios que se prueban para completar un tema
 VENTANA_FUENTES_H = 24   # horas de titulares en los que buscar la segunda fuente de un hecho
 MOTIVO = ""   # por qué se descartó la última noticia
+# Memoria de temas descartados por el redactor autónomo: sus enlaces no se vuelven a ofrecer al elegir temas
+# durante MEMORIA_DESCARTES_H horas. Antes el mismo tema se elegía y se descartaba turno tras turno (hasta 8 veces).
+ESTADO = RAIZ / ".estado"
+MEMORIA_DESCARTES_H = 24
 
 
 class Reintentar(Exception):
@@ -556,6 +560,40 @@ Responde solo con: {{"problemas": ["dato y por qué falla", ...]}} (lista vacía
     if not isinstance(datos.get("problemas"), list):
         raise ValueError("respuesta del verificador sin lista de problemas")
     return [str(p) for p in datos["problemas"]]
+
+
+# ------------------------------------------------------------------ memoria de descartes
+
+def _ruta_descartes() -> Path:
+    return ESTADO / f"descartes-{EDICION}.json"
+
+
+def cargar_descartes() -> dict:
+    """URL -> instante ISO del descarte, solo los de las últimas MEMORIA_DESCARTES_H horas."""
+    try:
+        datos = json.loads(_ruta_descartes().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    limite = datetime.now(TZ) - timedelta(hours=MEMORIA_DESCARTES_H)
+    out = {}
+    for url, cuando in datos.items():
+        try:
+            if datetime.fromisoformat(cuando) >= limite:
+                out[url] = cuando
+        except (TypeError, ValueError):
+            continue
+    return out
+
+
+def guardar_descartes(memoria: dict, urls: list[str]) -> None:
+    ahora = datetime.now(TZ).replace(microsecond=0).isoformat()
+    for u in urls:
+        memoria[u] = ahora
+    try:
+        ESTADO.mkdir(parents=True, exist_ok=True)
+        _ruta_descartes().write_text(json.dumps(memoria, ensure_ascii=False, indent=0), encoding="utf-8")
+    except OSError as e:
+        log(f"AVISO no se pudo guardar la memoria de descartes: {e}")
 
 
 # ------------------------------------------------------------------ redacción
@@ -1193,6 +1231,11 @@ def main():
     items = leer_feeds(max(a.horas, VENTANA_FUENTES_H))
     log(f"{len(items)} titulares en los RSS")
     items = solo_legibles([i for i in items if clasificar(i["url"])])
+    memoria = cargar_descartes()
+    if memoria:
+        antes = len(items)
+        items = [i for i in items if i["url"] not in memoria]
+        log(f"{antes - len(items)} piezas apartadas por descartes de las últimas {MEMORIA_DESCARTES_H} h")
     for n, i in enumerate(items):
         i["id"] = n
     log(f"{len(items)} piezas legibles")
@@ -1219,6 +1262,8 @@ def main():
             continue
         if r:
             hechas.append((agentes[t["seccion"]]["slug"], r))
+        elif not a.prueba:
+            guardar_descartes(memoria, [i["url"] for i in t["items"]])
 
     informar_gasto()
     if not hechas or a.prueba:
