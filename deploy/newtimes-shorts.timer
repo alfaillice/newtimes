@@ -1,8 +1,9 @@
 [Unit]
-Description=NewTimes.news: un short cada dos horas (9:40 a 21:40, hora de Madrid)
+Description=NewTimes.news: vídeo resumen de la noticia más importante, cada hora de 8:40 a 22:40 (Madrid)
 
 [Timer]
-OnCalendar=*-*-* 09..21/2:40:00 Europe/Madrid
+# Un vídeo por pasada como máximo: hasta 15 al día. Jose pidió entre 5 y 20 al día (12/12/2026).
+OnCalendar=*-*-* 08..22:40:00 Europe/Madrid
 Persistent=false
 
 [Install]

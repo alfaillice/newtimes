@@ -99,7 +99,7 @@
   {% if a.short %}
   <figure class="short" aria-labelledby="short-titulo">
     <figcaption id="short-titulo" class="short__titulo">La noticia en {{ a.short.duracion|round|int }} segundos</figcaption>
-    <video class="short__video" controls playsinline preload="none" poster="{{ a.short.poster }}" width="1080" height="1920">
+    <video class="short__video" controls playsinline preload="none" poster="{{ a.short.poster }}" width="1920" height="1080">
       <source src="{{ a.short.src }}" type="video/mp4">
       {% if a.short.vtt %}<track kind="captions" src="{{ a.short.vtt }}" srclang="es" label="Español">{% endif %}
     </video>

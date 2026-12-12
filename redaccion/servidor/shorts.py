@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vídeos cortos (shorts) de las noticias de NewTimes.news, hechos en el propio servidor.
+"""Vídeos resumen (16:9) de las noticias más importantes de NewTimes.news, hechos en el propio servidor.
 
 Para cada noticia elegida:
   1. Guion: la API de Anthropic (Haiku) resume la noticia en 6-8 frases, solo con datos del
@@ -9,8 +9,8 @@ Para cada noticia elegida:
   3. Imagen: SOLO las fotos de la noticia con licencia libre (Commons CC/dominio público,
      Pexels, Unsplash, material de prensa, propias). Nunca imágenes de otros medios ni
      ilustraciones generadas. Sin al menos una foto libre no se hace vídeo.
-  4. Montaje con ffmpeg: vertical 1080x1920, movimiento lento sobre la foto, rótulo de la
-     marca, subtítulos grandes, créditos de cada foto y cierre con las fuentes.
+  4. Montaje con ffmpeg: horizontal 1920x1080 (16:9), movimiento lento sobre la foto, marca,
+     rótulo en el tercio inferior, créditos de cada foto y cierre con las fuentes.
   5. Publicación: el MP4, el póster y los subtítulos (.vtt) van a /srv/newtimes/videos/<ed>/
      (fuera de Git); la noticia recibe un bloque `short:` y build.py los copia a /v/ y muestra
      el reproductor. Commit y push como el redactor (mensajes terminados en [servidor]).
@@ -45,7 +45,7 @@ TZ = ZoneInfo("Europe/Madrid")
 VIDEOS = Path(os.environ.get("NEWTIMES_VIDEOS", "/srv/newtimes/videos"))
 PIPER = os.environ.get("NEWTIMES_PIPER", "/opt/newtimes/piper/venv/bin/piper")
 VOZ = os.environ.get("NEWTIMES_VOZ", "/opt/newtimes/piper/es_ES-davefx-medium.onnx")
-W, H, FPS = 1080, 1920, 30
+W, H, FPS = 1920, 1080, 30
 AZUL, ROJO, BLANCO = (20, 40, 75), (210, 31, 43), (255, 255, 255)
 # Licencias que se pueden usar en un vídeo (etiquetas tal como las devuelve build._preparar_imagen)
 LIBRES = {build.LICENCIAS[k] for k in ("cc0", "cc-by", "cc-by-sa", "dominio-publico", "pexels",
@@ -98,7 +98,7 @@ def guion_ia(a) -> list[str] | None:
         return None
     import redactor
     cuerpo = build.texto_plano(a.cuerpo_html)
-    sistema = ("Eres el editor de vídeo de NewTimes.news. Escribes la locución de un vídeo vertical "
+    sistema = ("Eres el editor de vídeo de NewTimes.news. Escribes la locución de un vídeo informativo "
                "de 40 a 50 segundos que resume una noticia ya publicada. Reglas: usa solo hechos que estén "
                "en el texto que te dan, sin añadir datos, opiniones ni adjetivos valorativos; atribuye lo "
                "que el texto atribuye; frases cortas de lectura en voz alta (máximo 18 palabras); escribe "
@@ -153,71 +153,74 @@ def _envolver(draw, texto, fnt, ancho):
 
 
 def fondo_foto(foto: dict, destino: Path, color) -> None:
-    """Foto a pantalla completa (desenfocada) y la foto entera, nítida, en el centro. Se guarda al
-    doble de tamaño para que el movimiento lento quede suave."""
+    """Fondo 16:9. Las fotos apaisadas ocupan toda la pantalla; las verticales o casi cuadradas van
+    enteras en el centro sobre la misma foto desenfocada. Se guarda al doble de tamaño para que el
+    movimiento lento quede suave."""
     from PIL import Image, ImageFilter, ImageEnhance, ImageOps
     im = ImageOps.exif_transpose(Image.open(foto["original"])).convert("RGB")
     E = 2
+    if im.width / im.height >= 1.45:
+        ImageOps.fit(im, (W * E, H * E), centering=(0.5, 0.35)).save(destino, "JPEG", quality=90)
+        return
     lienzo = ImageOps.fit(im, (W * E, H * E))
-    lienzo = ImageEnhance.Brightness(lienzo.filter(ImageFilter.GaussianBlur(40))).enhance(0.45)
-    ancho = W * E
-    alto = round(im.height * ancho / im.width)
-    if alto > 1100 * E:
-        alto = 1100 * E
-        ancho = round(im.width * alto / im.height)
-    nitida = im.resize((ancho, alto), Image.LANCZOS)
-    y = (230 * E) + max(0, (1050 * E - alto) // 2)
-    lienzo.paste(nitida, ((W * E - ancho) // 2, y))
+    lienzo = ImageEnhance.Brightness(lienzo.filter(ImageFilter.GaussianBlur(50))).enhance(0.4)
+    alto = H * E
+    ancho = round(im.width * alto / im.height)
+    lienzo.paste(im.resize((ancho, alto), Image.LANCZOS), ((W * E - ancho) // 2, 0))
     lienzo.save(destino, "JPEG", quality=90)
 
 
 def capa(destino: Path, a, texto: str, credito: str, color, tipo: str = "frase") -> None:
-    """Capa transparente que va encima: cabecera con la marca, rótulo y crédito de la foto."""
+    """Capa transparente (16:9): marca arriba a la izquierda, sección arriba a la derecha, rótulo en
+    el tercio inferior y crédito de la foto abajo a la derecha."""
     from PIL import Image, ImageDraw
     c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(c)
-    # Cabecera
-    d.rectangle([0, 0, W, 150], fill=BLANCO + (245,))
     logo = RAIZ / "static/img/logo.png"
     if logo.exists():
         lg = Image.open(logo).convert("RGBA")
-        lg = lg.resize((420, round(lg.height * 420 / lg.width)))
-        c.alpha_composite(lg, (50, (150 - lg.height) // 2))
+        lg = lg.resize((330, round(lg.height * 330 / lg.width)))
+        d.rounded_rectangle([36, 32, 36 + lg.width + 36, 32 + lg.height + 24], radius=10, fill=BLANCO + (240,))
+        c.alpha_composite(lg, (54, 44))
     seccion = str(a.seccion.get("nombre", "")).upper()
-    fs = fuente(FUENTE_NEGRITA, 34)
+    fs = fuente(FUENTE_NEGRITA, 30)
     tw = d.textlength(seccion, font=fs)
-    d.rounded_rectangle([W - 60 - tw - 36, 48, W - 60, 104], radius=10, fill=color + (255,))
-    d.text((W - 60 - tw - 18, 76), seccion, font=fs, fill=BLANCO, anchor="lm")
+    d.rounded_rectangle([W - 48 - tw - 36, 40, W - 48, 92], radius=10, fill=color + (255,))
+    d.text((W - 48 - tw - 18, 66), seccion, font=fs, fill=BLANCO, anchor="lm")
     if tipo == "titular":
-        fnt = fuente(FUENTE_NEGRITA, 74)
-        lineas = _envolver(d, texto, fnt, W - 140)[:6]
-        alto = len(lineas) * 90
-        y0 = 1330 - alto // 2
-        d.rectangle([0, y0 - 60, W, y0 + alto + 50], fill=AZUL + (235,))
-        d.rectangle([70, y0 - 30, 190, y0 - 22], fill=ROJO)
+        fnt = fuente(FUENTE_NEGRITA, 68)
+        lineas = _envolver(d, texto, fnt, W - 260)[:3]
+        alto = len(lineas) * 84
+        y0 = H - 110 - alto
+        d.rectangle([0, y0 - 50, W, H - 70], fill=AZUL + (232,))
+        d.rectangle([96, y0 - 26, 216, y0 - 18], fill=ROJO)
         for i, l in enumerate(lineas):
-            d.text((70, y0 + i * 90), l, font=fnt, fill=BLANCO)
+            d.text((96, y0 + i * 84), l, font=fnt, fill=BLANCO)
     elif tipo == "cierre":
-        fnt = fuente(FUENTE_NEGRITA, 66)
-        fpeq = fuente(FUENTE_NORMAL, 36)
-        d.rectangle([0, 1080, W, 1720], fill=AZUL + (240,))
-        d.text((W // 2, 1180), "Toda la información en", font=fpeq, fill=BLANCO, anchor="mm")
-        d.text((W // 2, 1260), "newtimes.news", font=fnt, fill=BLANCO, anchor="mm")
-        y = 1370
-        for l in _envolver(d, texto, fpeq, W - 160)[:5]:
+        fnt = fuente(FUENTE_NEGRITA, 76)
+        fpeq = fuente(FUENTE_NORMAL, 34)
+        d.rectangle([0, 0, W, H], fill=AZUL + (225,))
+        d.text((W // 2, 400), "Toda la información en", font=fpeq, fill=BLANCO, anchor="mm")
+        d.text((W // 2, 490), "newtimes.news", font=fnt, fill=BLANCO, anchor="mm")
+        d.rectangle([W // 2 - 60, 560, W // 2 + 60, 568], fill=ROJO)
+        y = 640
+        for l in _envolver(d, texto, fpeq, W - 400)[:4]:
             d.text((W // 2, y), l, font=fpeq, fill=(215, 222, 235), anchor="mm")
-            y += 50
+            y += 48
+        credito = ""
     else:
-        fnt = fuente(FUENTE_NEGRITA, 60)
-        lineas = _envolver(d, texto, fnt, W - 160)[:6]
-        alto = len(lineas) * 76
-        y0 = 1420 - alto // 2
-        d.rounded_rectangle([50, y0 - 40, W - 50, y0 + alto + 34], radius=24, fill=(10, 20, 40, 215))
+        fnt = fuente(FUENTE_NEGRITA, 52)
+        lineas = _envolver(d, texto, fnt, W - 300)[:3]
+        alto = len(lineas) * 66
+        y0 = H - 120 - alto
+        d.rounded_rectangle([110, y0 - 30, W - 110, y0 + alto + 18], radius=18, fill=(10, 20, 40, 220))
         for i, l in enumerate(lineas):
-            d.text((W // 2, y0 + i * 76 + 34), l, font=fnt, fill=BLANCO, anchor="mm")
+            d.text((W // 2, y0 + i * 66 + 30), l, font=fnt, fill=BLANCO, anchor="mm")
     if credito:
-        fc = fuente(FUENTE_NORMAL, 26)
-        d.text((W - 40, H - 60), credito[:90], font=fc, fill=(230, 230, 230, 230), anchor="rm")
+        fc = fuente(FUENTE_NORMAL, 22)
+        tw = d.textlength(credito[:110], font=fc)
+        d.rectangle([W - 40 - tw - 16, H - 52, W - 24, H - 18], fill=(0, 0, 0, 140))
+        d.text((W - 32, H - 35), credito[:110], font=fc, fill=(235, 235, 235, 255), anchor="rm")
     c.save(destino)
 
 
@@ -412,8 +415,9 @@ def marcar(ruta: Path, short: dict) -> None:
 def elegir(todos: list, horas: int, maximo: int) -> list:
     ahora = datetime.now(TZ)
     cand = [a for a in todos if not a.seccion.get("independiente") and not getattr(a, "short", None)
-            and a.fecha >= ahora - timedelta(hours=horas) and a.palabras >= 200]
-    cand.sort(key=lambda a: (a.destacado, a.fecha), reverse=True)
+            and a.fecha >= ahora - timedelta(hours=horas) and build.es_indexable(a)]
+    # Las más importantes primero: destacadas, después las más contrastadas (más medios distintos)
+    cand.sort(key=lambda a: (a.destacado, min(build.fuentes_distintas(a.fuentes), 4), a.fecha), reverse=True)
     return cand[: maximo * 3]   # de sobra, por si alguna no tiene fotos libres
 
 
@@ -421,7 +425,7 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--prueba", action="store_true")
     p.add_argument("--max", type=int, default=1)
-    p.add_argument("--horas", type=int, default=6)
+    p.add_argument("--horas", type=int, default=4)
     p.add_argument("--edicion", default="es")
     p.add_argument("--ruta", help="una noticia concreta (content/es/AAAA/MM/DD/slug.md)")
     args = p.parse_args()
