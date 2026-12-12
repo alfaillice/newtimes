@@ -11,11 +11,9 @@ etiquetas:
 - Barça
 - baloncesto
 imagen:
-  buscar:
-  - Belgrade Arena
-  - Belgrade Arena basketball
   alt: Pabellón Belgrade Arena en Belgrado
   pie: Imagen de archivo del Belgrade Arena, sede del Partizan.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyIpwVbT4zZwTuY07ejXFvnkpk-f7O9NAvJfAUxInw7Q&s=10
 fuentes:
 - medio: Europa Press
   titulo: El Barça encaja la quinta derrota seguida en Euroliga
@@ -24,12 +22,7 @@ fuentes:
   titulo: El Partizan ahoga al Barcelona y acaba con 16 años de derrotas
   url: https://elpais.com/deportes/baloncesto/2026-12-11/el-partizan-ahoga-al-barcelona-y-acaba-con-16-anos-de-derrotas.html
 lugar: Belgrado
-imagenes:
-- buscar:
-  - Euroleague basketball
-  - basketball game indoor arena
-  alt: Partido de baloncesto en una pista cubierta
-  pie: Imagen de archivo de un partido de baloncesto.
+actualizado: '2026-12-12T16:34:24+01:00'
 ---
 
 El Partizan venció este viernes al Barça por 83-76 en el Belgrade Arena, en la jornada 16 de la Euroliga, y puso fin a 16 años sin ganar a los azulgranas. La derrota es la quinta seguida del conjunto de Aleksander Sekulic en la máxima competición continental, que además le hace salir del Top 10.
