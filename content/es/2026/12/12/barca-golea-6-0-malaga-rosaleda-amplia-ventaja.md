@@ -34,6 +34,15 @@ imagenes:
   - Hansi Flick
   alt: Hansi Flick, entrenador del FC Barcelona, en un acto deportivo
   pie: Imagen de archivo de Hansi Flick, entrenador del FC Barcelona.
+short:
+  archivo: 20261212-barca-golea-6-0-malaga-rosaleda-amplia-ventaja
+  duracion: 47.3
+  guion: El FC Barcelona goleó 6-0 al Málaga en La Rosaleda, en la jornada 16 de LaLiga. Con este resultado, el líder se coloca 11 puntos por delante del Real Madrid. El primer gol lo marcó Fermín en el minuto 15, y el Barça ganaba 0-3 al descanso. Antes del descanso, Raphinha transformó un penalti en el añadido del primer tiempo. Gabriel Jesus marcó en los minutos 74 y 80, y Adeyemi cerró el marcador en el 85. El equipo jugó sin Lamine Yamal ni Pedri, ausentes por lesión según las crónicas. El Málaga, colista con cinco puntos, no logró recortar distancias y sigue sin victorias esta temporada. El siguiente compromiso del Barça será la Copa, ante el Real Zaragoza.
+  creditos:
+  - 'Foto: Hidalgismael / Wikimedia Commons, CC0'
+  - 'Foto: JaflaumS05 / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-12T21:41+01:00
 ---
 
 El FC Barcelona goleó este sábado por 0-6 al Málaga CF en La Rosaleda, en la jornada 16 de LaLiga, y se coloca 11 puntos por delante del Real Madrid. Al descanso ya ganaba 0-3, y el equipo de Hansi Flick cerró la cuenta con goles de Fermín, Raphinha, Gabriel Jesus y Adeyemi.
