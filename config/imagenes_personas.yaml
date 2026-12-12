@@ -12,8 +12,14 @@
 vetadas:
   - archivo: "File:Santiago Abascal Escuza.jpg"
     motivo: "Es su padre, Santiago Abascal Escuza (1949-2016), no el líder de Vox. Salía la primera al buscar «Santiago Abascal»."
+  - archivo: "File:Euroleague - LE Roma vs Toulouse IC-27.jpg"
+    motivo: "Partido de baloncesto en silla de ruedas; salía al buscar «Euroleague basketball»."
   - archivo: "File:Pablo W. Hernández 1912 000.jpg"
     motivo: "Retrato de 1912 de otra persona; salía al buscar «Pablo Hernández de Cos» (exgobernador del Banco de España)."
+
+# Cualquier archivo cuyo nombre contenga uno de estos textos también queda vetado.
+vetadas_si_contiene:
+  - "Euroleague - LE Roma vs Toulouse"   # Euroliga de baloncesto en silla de ruedas; salía para la Euroliga
 
 personas:
   - nombre: Santiago Abascal
@@ -29,3 +35,11 @@ personas:
       alt_en: Stock graphic with the name Vox on a green background
       pie: Imagen de recurso de Vox. No es una fotografía.
       pie_en: Vox stock graphic. Not a photograph.
+
+# Igual que 'personas', pero para competiciones, lugares o temas.
+temas:
+  - nombre: Euroliga de baloncesto
+    alias: ["euroleague", "euroliga"]
+    excluir: ["wheelchair", "silla de ruedas", "paralympic", "paralímpico", "paralimpico"]
+    # Beşiktaş - Real Madrid, Euroliga 18-11-2026 (WikiPortraits), CC BY-SA 4.0, horizontal
+    commons: "File:Real Madrid Baloncesto Euroleague 20261118 (4).JPG"

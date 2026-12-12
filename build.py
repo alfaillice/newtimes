@@ -552,7 +552,9 @@ def reglas_imagenes() -> dict:
         datos = (yaml.safe_load(ruta.read_text(encoding="utf-8")) if ruta.exists() else None) or {}
         _REGLAS_IMG = {"vetadas": {str(v.get("archivo") if isinstance(v, dict) else v).strip()
                                    for v in datos.get("vetadas") or []},
-                       "personas": [p for p in datos.get("personas") or [] if isinstance(p, dict)]}
+                       "patrones": [str(x).lower() for x in datos.get("vetadas_si_contiene") or []],
+                       "personas": [p for p in (datos.get("personas") or []) + (datos.get("temas") or [])
+                                    if isinstance(p, dict)]}
     return _REGLAS_IMG
 
 
@@ -577,7 +579,8 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
     registro = cache / "commons.json"
     datos = json.loads(registro.read_text()) if registro.exists() else {}
     excluidas = reglas["vetadas"] | set(descartar)
-    if clave in datos and datos[clave].get("archivo_commons") not in excluidas:
+    en_cache = str((datos.get(clave) or {}).get("archivo_commons", ""))
+    if clave in datos and en_cache not in excluidas and not any(x in en_cache.lower() for x in reglas["patrones"]):
         return datos[clave]
     from urllib.parse import urlencode
     base = {"action": "query", "format": "json", "prop": "imageinfo",
@@ -617,7 +620,8 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
                 continue
             raise
         paginas = sorted((respuesta.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
-        paginas = [p for p in paginas if p.get("title") not in excluidas]
+        paginas = [p for p in paginas if p.get("title") not in excluidas
+                   and not any(x in str(p.get("title", "")).lower() for x in reglas["patrones"])]
         encontrado = _elegir_commons(paginas, exacto)
         if encontrado:
             datos[clave] = encontrado
