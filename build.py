@@ -1145,6 +1145,10 @@ class Constructor:
         base_ctx = dict(ed=ed, codigo=codigo, pre=pre, secciones=ed["secciones"], r=r)
         # «Última hora» solo si de verdad lo es: menos de 2 h; si no, la franja no aparece
         base_ctx["ultima_hora"] = articulos[0] if articulos and articulos[0].fecha >= self.ahora - timedelta(hours=2) else None
+        # Páginas de servicio (solo edición española): aviso de la Lotería de Navidad en menú y portada
+        if codigo == "es":
+            import especiales
+            base_ctx["loteria"] = especiales.estado_loteria(especiales.cargar_loteria(), self.ahora)
         cache_og = RAIZ / ".cache" / "og"
         hoy_local = self.ahora.date()
         fotos_vistas: set = set()
@@ -1199,7 +1203,8 @@ class Constructor:
                 bloques.append((s, lista, mapa_banner.get(s["slug"])))
         ruta_creditos = RAIZ / "static/img/banners/creditos.json"
         creditos_banner = json.loads(ruta_creditos.read_text(encoding="utf-8")) if ruta_creditos.exists() else {}
-        self.escribir(f"{pre}/", self.render(f"{t}/portada.html", **base_ctx, destacados=destacados,
+        agenda_portada = especiales.preparar_agenda(self, ed, articulos)[0][:4] if codigo == "es" else []
+        self.escribir(f"{pre}/", self.render(f"{t}/portada.html", **base_ctx, destacados=destacados, agenda=agenda_portada,
                                                ultima=resto[:12], horas=horas, bloques=bloques,
                                                creditos=creditos_banner,
                                                ultimo=ultimo, total_hoy=len(de_hoy)), prioridad="1.0", lastmod=ultimo)
@@ -1312,6 +1317,8 @@ class Constructor:
         if codigo == "es":
             from ocio import construir
             construir(self, base_ctx)
+            especiales.construir_loteria(self, base_ctx, articulos)
+            especiales.construir_agenda(self, base_ctx, ed, articulos)
 
         # 404, RSS general, sitemap de noticias
         self.escribir(f"{pre}/404.html", self.render(f"{t}/404.html", **base_ctx, ultima=articulos[:5]), sitemap=False)

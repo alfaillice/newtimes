@@ -61,6 +61,7 @@
     <ul class="secciones__lista envoltura" role="list">
       <li class="secciones__marca" aria-hidden="true"><a href="{{ pre }}/" tabindex="-1"><img src="/img/logo-claro.svg" alt="" width="104" height="16"></a></li>
       <li class="secciones__directo"><a class="boton-directo" href="{{ pre }}/directo/" {% if seccion_actual == 'directo' %}aria-current="page"{% endif %}>{{ icono_directo() }}<span>Directo</span></a></li>
+      {% if loteria %}<li class="secciones__loteria"><a href="{{ loteria.url }}" {% if seccion_actual == 'loteria' %}aria-current="page"{% endif %}>Lotería</a></li>{% endif %}
       {% for s in secciones %}
       <li><a href="{{ pre }}/seccion/{{ s.slug }}/" style="--c: {{ s.color }}" {% if seccion_actual == s.slug %}aria-current="page"{% endif %}>{{ s.nombre }}</a></li>
       {% endfor %}
@@ -101,6 +102,8 @@
         <li><a href="{{ pre }}/sobre-nosotros/">Sobre nosotros</a></li>
         <li><a href="{{ pre }}/equipo/">Equipo</a></li>
         <li><a href="{{ pre }}/contacto/">Contacto</a></li>
+        {% if codigo == 'es' %}<li><a href="/que-sera-noticia/">Qué será noticia</a></li>
+        <li><a href="/loteria-de-navidad/">Lotería de Navidad</a></li>{% endif %}
         <li><a href="{{ pre }}/hemeroteca/">Hemeroteca</a></li>
         <li><a href="{{ pre }}/rss.xml">RSS</a></li>
         <li><a href="/juegos/">Juegos</a></li>
