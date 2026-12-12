@@ -311,13 +311,92 @@ def articulos(edicion: str) -> list:
     return build.cargar_articulos(cfg, edicion, ZoneInfo(cfg["zona_horaria"]), avisos, errores)
 
 
+def _norm(t: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", str(t)).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", t)
+
+
+def _claves(termino: str) -> list[str]:
+    """Palabras que tienen que aparecer en el nombre del archivo para que la foto sea pertinente."""
+    vacias = {"de", "del", "la", "las", "el", "los", "y", "en", "the", "of", "and", "portrait", "retrato"}
+    return [w for w in _norm(termino).split() if len(w) > 2 and w not in vacias]
+
+
+def pertinente(f: dict, terminos: list[str]) -> bool:
+    titulo = _norm(f.get("archivo_commons") or f.get("archivo") or "")
+    return any(c and all(w in titulo for w in c) for c in map(_claves, terminos))
+
+
+def buscar_commons(termino: str, n: int = 2) -> list[dict]:
+    """Fotos de Commons con licencia libre cuyo nombre de archivo contiene el término buscado."""
+    import urllib.request
+    from urllib.parse import urlencode
+    claves = _claves(termino)
+    if not claves:
+        return []
+    params = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
+              "iiurlwidth": "1600", "generator": "search", "gsrnamespace": "6", "gsrlimit": "40",
+              "gsrsearch": f"intitle:{' '.join(claves)} filetype:bitmap"}
+    try:
+        pet = urllib.request.Request(build.COMMONS_API + "?" + urlencode(params), headers=build.AGENTE_CABECERA)
+        with urllib.request.urlopen(pet, timeout=20) as r:
+            paginas = (json.load(r).get("query") or {}).get("pages", {}).values()
+    except Exception as e:  # noqa: BLE001
+        log(f"  Commons no responde para «{termino}» ({e})")
+        return []
+    vetadas = build.reglas_imagenes()["vetadas"]
+    salida = []
+    # Las más recientes primero (el año suele ir en el nombre): mejor una foto actual que una de hace 20 años
+    def anyo(p):
+        m = re.findall(r"(19[5-9]\d|20[0-4]\d)", p.get("title", ""))
+        return int(m[-1]) if m else 0
+    for pag in sorted(paginas, key=lambda p: (anyo(p), -p.get("index", 0)), reverse=True):
+        info = (pag.get("imageinfo") or [{}])[0]
+        meta = info.get("extmetadata") or {}
+        lic = build._licencia_commons(meta)
+        if (not lic or pag.get("title") in vetadas or info.get("mime") not in {"image/jpeg", "image/png"}
+                or info.get("width", 0) < 800 or info.get("height", 0) < 600):
+            continue
+        if not all(w in _norm(pag.get("title", "")) for w in claves):
+            continue
+        autor = build._limpiar_html((meta.get("Artist") or {}).get("value", "")) or "Autor desconocido"
+        salida.append({"url": info.get("thumburl") or info.get("url"), "autor": autor[:100] + " / Wikimedia Commons",
+                       "licencia": lic, "archivo_commons": pag.get("title", ""), "minimo": 800})
+        if len(salida) >= n:
+            break
+    return salida
+
+
 def fotos_libres(a) -> list[dict]:
+    """Hasta 5 fotos libres y pertinentes: las de la noticia cuyo archivo nombra a sus protagonistas
+    y, además, búsquedas en Commons por las etiquetas de la noticia (personas, lugares, entidades)."""
     salida = Path(tempfile.mkdtemp(prefix="short-img-"))
+    cache = RAIZ / ".cache" / "img"
     avisos: list = []
-    build.preparar_foto(a, salida, RAIZ / ".cache" / "img", avisos)
-    fotos = [f for f in ([a.foto] if a.foto else []) + a.fotos_extra if f and f.get("licencia") in LIBRES]
+    terminos = [str(e) for e in a.etiquetas[:4]]
+    for im in ([a.imagen] if a.imagen else []) + list(a.imagenes):
+        b = im.get("buscar")
+        terminos += [str(x) for x in (b if isinstance(b, list) else [b] if b else [])]
+    build.preparar_foto(a, salida, cache, avisos)
+    fotos = [f for f in ([a.foto] if a.foto else []) + a.fotos_extra
+             if f and f.get("licencia") in LIBRES and pertinente(f, terminos)]
+    vistos = {str(f.get("archivo")) for f in fotos}
+    for t in [str(e) for e in a.etiquetas[:4]]:
+        if len(fotos) >= 5:
+            break
+        for cand in buscar_commons(t):
+            if cand["archivo_commons"] in vistos:
+                continue
+            f = build._preparar_imagen(a, cand, salida, cache, avisos)
+            if f and f.get("licencia") in LIBRES:
+                f["archivo"] = cand["archivo_commons"]
+                vistos.add(cand["archivo_commons"])
+                fotos.append(f)
     shutil.rmtree(salida, ignore_errors=True)
-    return fotos[:4]
+    for f in fotos:
+        log(f"  foto: {f.get('archivo')} ({f.get('licencia')})")
+    return fotos[:5]
 
 
 def marcar(ruta: Path, short: dict) -> None:
