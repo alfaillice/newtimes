@@ -552,7 +552,9 @@ def reglas_imagenes() -> dict:
         datos = (yaml.safe_load(ruta.read_text(encoding="utf-8")) if ruta.exists() else None) or {}
         _REGLAS_IMG = {"vetadas": {str(v.get("archivo") if isinstance(v, dict) else v).strip()
                                    for v in datos.get("vetadas") or []},
-                       "personas": [p for p in datos.get("personas") or [] if isinstance(p, dict)]}
+                       "patrones": [str(x).lower() for x in datos.get("vetadas_si_contiene") or []],
+                       "personas": [p for p in (datos.get("personas") or []) + (datos.get("temas") or [])
+                                    if isinstance(p, dict)]}
     return _REGLAS_IMG
 
 
@@ -567,7 +569,7 @@ def persona_de(termino: str) -> dict | None:
     return None
 
 
-def resolver_commons(img: dict, cache: Path, edicion: str = "es") -> dict:
+def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: frozenset = frozenset()) -> dict:
     """Busca en Wikimedia Commons y devuelve url, autor, licencia y fuente reales.
     El resultado se guarda para que la foto no cambie entre construcciones.
     Respeta config/imagenes_personas.yaml: nunca usa un archivo vetado y, para las personas
@@ -576,7 +578,9 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es") -> dict:
     clave = "commons:" + (str(img.get("commons")) if img.get("commons") else "buscar:" + json.dumps(img.get("buscar"), ensure_ascii=False))
     registro = cache / "commons.json"
     datos = json.loads(registro.read_text()) if registro.exists() else {}
-    if clave in datos and datos[clave].get("archivo_commons") not in reglas["vetadas"]:
+    excluidas = reglas["vetadas"] | set(descartar)
+    en_cache = str((datos.get(clave) or {}).get("archivo_commons", ""))
+    if clave in datos and en_cache not in excluidas and not any(x in en_cache.lower() for x in reglas["patrones"]):
         return datos[clave]
     from urllib.parse import urlencode
     base = {"action": "query", "format": "json", "prop": "imageinfo",
@@ -596,7 +600,7 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es") -> dict:
             if persona:
                 if persona not in personas:
                     personas.append(persona)
-                    if persona.get("commons") and str(persona["commons"]) not in reglas["vetadas"]:
+                    if persona.get("commons") and str(persona["commons"]) not in excluidas:
                         consultas.append(({**base, "titles": str(persona["commons"])}, True))
                 continue
             palabras = str(t).split()
@@ -616,7 +620,8 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es") -> dict:
                 continue
             raise
         paginas = sorted((respuesta.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
-        paginas = [p for p in paginas if p.get("title") not in reglas["vetadas"]]
+        paginas = [p for p in paginas if p.get("title") not in excluidas
+                   and not any(x in str(p.get("title", "")).lower() for x in reglas["patrones"])]
         encontrado = _elegir_commons(paginas, exacto)
         if encontrado:
             datos[clave] = encontrado
@@ -784,12 +789,29 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
     except ImportError:
         return None
     if img.get("commons") or img.get("buscar"):
-        try:
-            img = {**img, **resolver_commons(img, cache, art.edicion)}
-            img["autor"] = _limpiar_html(img.get("autor"))
-        except Exception as e:  # noqa: BLE001
-            avisos.append(f"{art.ruta_fuente}: no se encontró la imagen en Commons ({e})")
-            return None
+        # Si la foto elegida no sirve (blanco y negro, pequeña, no descarga...), se prueba la
+        # siguiente candidata de Commons en vez de quedarse sin foto.
+        descartadas: set = set()
+        for _ in range(4):
+            try:
+                resuelta = {**img, **resolver_commons(img, cache, art.edicion, frozenset(descartadas))}
+                resuelta["autor"] = _limpiar_html(resuelta.get("autor"))
+            except Exception as e:  # noqa: BLE001
+                avisos.append(f"{art.ruta_fuente}: no se encontró la imagen en Commons ({e})")
+                return None
+            propios: list = []
+            foto = _descargar_y_optimizar(art, resuelta, salida, cache, propios)
+            if foto or not resuelta.get("archivo_commons") or img.get("commons"):
+                avisos.extend(propios)
+                return foto
+            descartadas.add(resuelta["archivo_commons"])
+        avisos.append(f"{art.ruta_fuente}: ninguna candidata de Commons sirvió ({', '.join(sorted(descartadas))})")
+        return None
+    return _descargar_y_optimizar(art, img, salida, cache, avisos)
+
+
+def _descargar_y_optimizar(art: Articulo, img: dict, salida: Path, cache: Path, avisos: list) -> dict | None:
+    from PIL import Image, ImageOps
     origen = str(img.get("url") or img.get("archivo"))
     clave = hashlib.sha1(origen.encode()).hexdigest()[:16]
     cache.mkdir(parents=True, exist_ok=True)
@@ -851,54 +873,67 @@ def _mezcla(c1, c2, t):
 
 
 def generar_imagen_articulo(art: Articulo, salida: Path, cache: Path) -> dict | None:
-    """Imagen gráfica única para las noticias sin foto: composición abstracta en el color de la sección.
+    """Último recurso cuando no hay ninguna foto (ni de Commons ni de las fuentes): portada de marca
+    NewTimes con el color de la sección, el titular y el lugar de la noticia. Nunca un fondo vacío.
     No es una fotografía; por eso se indica como imagen generada por ordenador."""
     try:
-        from PIL import Image, ImageDraw
+        from PIL import Image, ImageDraw, ImageFont
     except ImportError:
         return None
-    rng = random.Random(int(hashlib.sha1(f"{art.titulo}|{art.fecha_iso}".encode()).hexdigest()[:12], 16))
     c = art.seccion["color"].lstrip("#")
     base = tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
-    oscuro, claro = _mezcla(base, (0, 0, 0), 0.55), _mezcla(base, (255, 255, 255), 0.25)
-    W, H = 1200, 800
-    fondo = Image.new("RGB", (W, H))
-    d0 = ImageDraw.Draw(fondo)
-    for y in range(H):
-        d0.line([(0, y), (W, y)], fill=_mezcla(claro, oscuro, y / H))
+    oscuro, claro = _mezcla(base, (0, 0, 0), 0.45), _mezcla(base, (255, 255, 255), 0.08)
+    W, H, PIE = 1200, 800, 110
+    im = Image.new("RGB", (W, H))
+    d = ImageDraw.Draw(im)
+    for y in range(H - PIE):
+        d.line([(0, y), (W, y)], fill=_mezcla(claro, oscuro, y / (H - PIE)))
+    # Trama fina de marca (líneas diagonales muy suaves), igual en todas las portadas de la sección
     capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    d = ImageDraw.Draw(capa)
-    blanco = (255, 255, 255)
-    for _ in range(rng.randint(4, 7)):
-        forma = rng.choice(("disco", "anillo", "franjas", "puntos", "arcos"))
-        alfa = rng.randint(120, 230)
-        x, y = rng.randint(0, W), rng.randint(0, H)
-        if forma == "disco":
-            r = rng.randint(90, 330)
-            d.ellipse([x - r, y - r, x + r, y + r], fill=blanco + (alfa // 2,))
-        elif forma == "anillo":
-            r = rng.randint(80, 300)
-            d.ellipse([x - r, y - r, x + r, y + r], outline=blanco + (alfa,), width=rng.randint(6, 18))
-        elif forma == "franjas":
-            inclinacion = rng.uniform(-0.6, 0.6)
-            ancho = rng.randint(30, 120)
-            x0 = rng.randint(-200, W)
-            for k in range(rng.randint(2, 4)):
-                xk = x0 + k * (ancho + rng.randint(20, 60))
-                d.polygon([(xk, 0), (xk + ancho, 0), (xk + ancho + H * inclinacion, H), (xk + H * inclinacion, H)],
-                          fill=blanco + (alfa // 2,))
-        elif forma == "puntos":
-            paso = rng.randint(34, 60)
-            for px in range(rng.randint(0, W // 2), W, paso):
-                for py in range(rng.randint(0, H // 2), H, paso):
-                    d.ellipse([px - 3, py - 3, px + 3, py + 3], fill=blanco + (alfa,))
+    dc = ImageDraw.Draw(capa)
+    for k in range(-H, W, 46):
+        dc.line([(k, H - PIE), (k + H - PIE, 0)], fill=(255, 255, 255, 16), width=2)
+    im = Image.alpha_composite(im.convert("RGBA"), capa).convert("RGB")
+    d = ImageDraw.Draw(im)
+    fuente_og = RAIZ / "assets" / "og"
+    lora = ImageFont.truetype(str(fuente_og / "Lora.ttf"), 66)
+    try:
+        lora.set_variation_by_axes([600])
+    except Exception:  # noqa: BLE001
+        pass
+    inter = ImageFont.truetype(str(fuente_og / "Inter-SemiBold.otf"), 30)
+    # Etiqueta de sección
+    etiqueta = art.seccion["nombre"].upper()
+    ancho_et = d.textlength(etiqueta, font=inter)
+    d.rectangle([80, 70, 80 + ancho_et + 36, 122], fill=(255, 255, 255))
+    d.text((98, 79), etiqueta, font=inter, fill=art.seccion["color"])
+    # Titular con ajuste de línea (máx. 5 líneas)
+    palabras, lineas, actual = str(art.titulo).split(), [], ""
+    for p in palabras:
+        prueba = (actual + " " + p).strip()
+        if d.textlength(prueba, font=lora) > W - 160 and actual:
+            lineas.append(actual)
+            actual = p
         else:
-            r = rng.randint(120, 360)
-            inicio = rng.randint(0, 270)
-            d.arc([x - r, y - r, x + r, y + r], start=inicio, end=inicio + rng.randint(60, 200),
-                  fill=blanco + (alfa,), width=rng.randint(4, 12))
-    im = Image.alpha_composite(fondo.convert("RGBA"), capa).convert("RGB")
-    clave = hashlib.sha1(f"gen|{art.titulo}|{art.fecha_iso}".encode()).hexdigest()[:16]
+            actual = prueba
+    lineas.append(actual)
+    if len(lineas) > 5:
+        lineas = lineas[:5]
+        lineas[-1] = lineas[-1].rstrip(".,;:") + "…"
+    y = (H - PIE) - 70 - 84 * len(lineas)
+    for linea in lineas:
+        d.text((80, y), linea, font=lora, fill=(255, 255, 255))
+        y += 84
+    lugar = str(getattr(art, "lugar", "") or "")
+    if lugar:
+        d.text((80, (H - PIE) - 58), lugar, font=inter, fill=(235, 240, 246))
+    # Banda de marca
+    d.rectangle([0, H - PIE, W, H], fill=(255, 255, 255))
+    d.rectangle([0, H - PIE, W, H - PIE + 8], fill=art.seccion["color"])
+    logo = Image.open(fuente_og / "logo.png").convert("RGBA")
+    logo = logo.resize((int(logo.width * 50 / logo.height), 50))
+    im.paste(logo, (80, H - PIE + 32), logo)
+    clave = hashlib.sha1(f"gen2|{art.titulo}|{art.fecha_iso}|{art.seccion['slug'] if 'slug' in art.seccion else ''}".encode()).hexdigest()[:16]
     cache.mkdir(parents=True, exist_ok=True)
     original = cache / f"{clave}.orig"
     im.save(original, "JPEG", quality=85)
@@ -917,8 +952,8 @@ def generar_imagen_articulo(art: Articulo, salida: Path, cache: Path) -> dict | 
     return {
         "src": f"/img/n/{clave}-1200.jpg", "src_peq": f"/img/n/{clave}-640.jpg",
         "ancho": tamanos[1200][0], "alto": tamanos[1200][1],
-        "alt": (f"Graphic illustration for the {art.seccion['nombre']} section" if art.edicion == "en"
-                else f"Ilustración gráfica de la sección {art.seccion['nombre']}"), "pie": "",
+        "alt": (f"NewTimes.news cover for the {art.seccion['nombre']} section: {art.titulo}" if art.edicion == "en"
+                else f"Portada de NewTimes.news de la sección {art.seccion['nombre']}: {art.titulo}"), "pie": "",
         "autor": "NewTimes.news", "licencia": "computer-generated image" if art.edicion == "en" else "imagen generada por ordenador",
         "licencia_url": "", "fuente": "",
         "original": original, "archivo": f"generada:{clave}",

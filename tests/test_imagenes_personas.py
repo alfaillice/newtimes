@@ -58,5 +58,37 @@ class ImagenesPersonasTests(unittest.TestCase):
             build.resolver_commons({"commons": PADRE}, self.cache)
 
 
+
+class CandidatasTests(unittest.TestCase):
+    def test_si_la_primera_no_sirve_prueba_la_siguiente(self):
+        from types import SimpleNamespace
+        cache, salida = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
+        art = SimpleNamespace(ruta_fuente="x", edicion="es", titulo="t", seccion={"nombre": "X", "color": "#123456"})
+        llamadas = []
+
+        def falso(art_, img, salida_, cache_, avisos):
+            llamadas.append(img["archivo_commons"])
+            if img["archivo_commons"] == "File:Gris.jpg":
+                avisos.append("imagen en blanco y negro")
+                return None
+            return {"archivo": img["archivo_commons"]}
+
+        with mock.patch("urllib.request.urlopen", side_effect=lambda *a, **k: respuesta("File:Gris.jpg", "File:Color.jpg")), \
+             mock.patch.object(build, "_descargar_y_optimizar", side_effect=falso):
+            foto = build._preparar_imagen(art, {"buscar": ["Abu Dhabi skyline"]}, salida, cache, [])
+        self.assertEqual(foto["archivo"], "File:Color.jpg")
+        self.assertEqual(llamadas, ["File:Gris.jpg", "File:Color.jpg"])
+        guardado = json.loads((cache / "commons.json").read_text())
+        self.assertEqual(guardado['commons:buscar:["Abu Dhabi skyline"]']["archivo_commons"], "File:Color.jpg")
+
+    def test_portada_de_marca_sin_fondo_vacio(self):
+        from types import SimpleNamespace
+        art = SimpleNamespace(titulo="Titular de prueba", fecha_iso="x", lugar="Madrid", edicion="es",
+                              seccion={"slug": "economia", "nombre": "Economía", "color": "#7A5A12"})
+        f = build.generar_imagen_articulo(art, Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp()))
+        self.assertIn("Titular de prueba", f["alt"])
+        self.assertEqual((f["ancho"], f["alto"]), (1200, 800))
+
+
 if __name__ == "__main__":
     unittest.main()
