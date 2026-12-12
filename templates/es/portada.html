@@ -1,5 +1,5 @@
 {% extends "es/base.html" %}
-{% from "es/_macros.html" import tarjeta, cubierta, meta, lista_simple, hora, icono_directo, anuncio %}
+{% from "es/_macros.html" import tarjeta, cubierta, meta, lista_simple, hora, icono_directo, anuncio, video_portada %}
 {% block clase_body %}portada{% endblock %}
 {% block cabeza %}
 {% for c, e in cfg.ediciones.items() if e.activa %}
@@ -22,7 +22,8 @@
   <div class="carrusel__pista" tabindex="0">
     {% for a in destacados %}
     <article class="diapositiva{% if not a.foto %} diapositiva--sin-foto{% endif %}" id="principal-{{ loop.index }}" aria-roledescription="diapositiva" aria-label="{{ loop.index }} de {{ destacados|length }}" style="--c: {{ a.seccion.color }}">
-      {% if a.foto %}<img class="diapositiva__foto" src="{{ a.foto.src }}" alt="" width="{{ a.foto.ancho }}" height="{{ a.foto.alto }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>{% endif %}
+      {% if a.short and a.short.vista %}{{ video_portada(a, "diapositiva__foto") }}<a class="insignia-play insignia-play--grande" href="{{ a.url }}">▶ Play<span class="sr-only"> el vídeo de la noticia</span></a>
+      {% elif a.foto %}<img class="diapositiva__foto" src="{{ a.foto.src }}" alt="" width="{{ a.foto.ancho }}" height="{{ a.foto.alto }}" {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>{% endif %}
       <div class="diapositiva__texto envoltura">
         <p class="diapositiva__seccion"><a href="{{ pre }}/seccion/{{ a.seccion.slug }}/">{{ a.seccion.nombre }}</a></p>
         <h2 class="diapositiva__titulo"><a href="{{ a.url }}">{{ a.titulo }}</a></h2>

@@ -1072,13 +1072,15 @@ class Constructor:
             return
         destino = self.salida / "v"
         destino.mkdir(parents=True, exist_ok=True)
-        for ext in (".mp4", ".jpg", ".vtt"):
-            f, d = origen.with_suffix(ext), destino / (a.short["archivo"] + ext)
+        for ext in (".mp4", ".jpg", ".vtt", "-vista.mp4"):
+            f = origen.parent / (a.short["archivo"] + ext)
+            d = destino / (a.short["archivo"] + ext)
             if f.is_file() and (not d.exists() or d.stat().st_size != f.stat().st_size):
                 shutil.copyfile(f, d)
         base = f"/v/{a.short['archivo']}"
         a.short.update(src=base + ".mp4", poster=base + ".jpg",
                        vtt=base + ".vtt" if origen.with_suffix(".vtt").is_file() else "",
+                       vista=base + "-vista.mp4" if (origen.parent / (a.short["archivo"] + "-vista.mp4")).is_file() else "",
                        iso=f"PT{int(a.short['duracion'])}S")
 
     def _version_estaticos(self) -> str:
