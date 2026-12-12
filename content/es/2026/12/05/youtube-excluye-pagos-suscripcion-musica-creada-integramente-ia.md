@@ -12,11 +12,9 @@ etiquetas:
 - streaming
 - derechos de autor
 imagen:
-  buscar:
-  - YouTube logo
-  - YouTube
   alt: Logotipo de YouTube
   pie: Imagen de archivo del logotipo de YouTube.
+  url: https://www.neoteo.com/image_resizer/1240034/w/1280/h/720/resize/post_hero.jpg
 fuentes:
 - medio: Xataka
   titulo: 'Spotify etiqueta la música hecha con IA, pero YouTube va a hacer algo que duele más: no pagarla con las suscripciones'
@@ -30,6 +28,7 @@ imagenes:
   - music streaming headphones
   alt: Persona escuchando música con auriculares y un teléfono móvil
   pie: Imagen de archivo de una persona escuchando música en streaming.
+actualizado: '2026-12-12T15:32:55+01:00'
 ---
 
 YouTube ha anunciado que la música creada íntegramente con inteligencia artificial (IA) dejará de recibir ingresos de los pagos por suscripción de su servicio musical. La decisión figura en un comunicado publicado en el blog oficial de la compañía, y la medida cuenta, según el anuncio, con el respaldo de las tres grandes discográficas: Sony Music, UMG y WMG.

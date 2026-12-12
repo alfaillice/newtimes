@@ -12,11 +12,9 @@ etiquetas:
 - FROB
 - Bankia
 imagen:
-  buscar:
-  - European Stability Mechanism headquarters Luxembourg
-  - euro banknotes
   alt: Edificio de la sede del Mecanismo Europeo de Estabilidad en Luxemburgo
   pie: Imagen de archivo de la sede del Mecanismo Europeo de Estabilidad.
+  url: https://www.publico.es/files/image_horizontal_mobile/uploads/2026/12/11/6b1c1e967363f.jpeg
 fuentes:
 - medio: El País
   titulo: España realiza el penúltimo pago a Europa para devolver el rescate financiero de 2012
@@ -31,6 +29,7 @@ imagenes:
   - Banco de España Madrid
   alt: Fachada de la sede del Banco de España en Madrid
   pie: Imagen de archivo de la sede del Banco de España en Madrid.
+actualizado: '2026-12-12T15:29:49+01:00'
 ---
 
 Este viernes, España abona al Mecanismo Europeo de Estabilidad (MEDE) unos 3.600 millones de euros, el penúltimo pago previsto para devolver el préstamo que Europa concedió en 2012 para sanear el sistema bancario. Con esta cuota, el Estado habrá devuelto más del 90 % de los 41.333 millones recibidos.

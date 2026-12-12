@@ -49,6 +49,22 @@
   ]
 }|tojson }}
 </script>
+{% if a.short %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": a.titulo,
+  "description": a.short.guion or a.entradilla,
+  "thumbnailUrl": [cfg.url ~ a.short.poster],
+  "uploadDate": a.short.generado or a.fecha_iso,
+  "duration": a.short.iso,
+  "contentUrl": cfg.url ~ a.short.src,
+  "inLanguage": "es-ES",
+  "publisher": {"@type": "Organization", "name": "NewTimes.news", "logo": {"@type": "ImageObject", "url": cfg.url ~ "/img/logo.png"}}
+}|tojson }}
+</script>
+{% endif %}
 {% endblock %}
 {% block contenido %}
 <div class="pagina-articulo envoltura">
@@ -77,6 +93,17 @@
   <figure class="articulo__foto">
     <img fetchpriority="high" src="{{ a.foto.src }}" srcset="{{ a.foto.src_peq }} 640w, {{ a.foto.src }} 1200w" sizes="(max-width: 52rem) 100vw, 52rem" alt="{{ a.foto.alt }}" width="{{ a.foto.ancho }}" height="{{ a.foto.alto }}" decoding="async">
     <figcaption>{% if a.foto.pie %}{{ a.foto.pie }} {% endif %}{% if a.foto.autor %}<span class="credito">Foto: {{ a.foto.autor }}{% if a.foto.licencia %}, {{ a.foto.licencia }}{% endif %}</span>{% endif %}</figcaption>
+  </figure>
+  {% endif %}
+
+  {% if a.short %}
+  <figure class="short" aria-labelledby="short-titulo">
+    <figcaption id="short-titulo" class="short__titulo">La noticia en {{ a.short.duracion|round|int }} segundos</figcaption>
+    <video class="short__video" controls playsinline preload="none" poster="{{ a.short.poster }}" width="1920" height="1080">
+      <source src="{{ a.short.src }}" type="video/mp4">
+      {% if a.short.vtt %}<track kind="captions" src="{{ a.short.vtt }}" srclang="es" label="Español">{% endif %}
+    </video>
+    <p class="short__creditos">Vídeo de NewTimes.news. {{ a.short.creditos|join(". ") }}.</p>
   </figure>
   {% endif %}
 
