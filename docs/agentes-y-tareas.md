@@ -29,7 +29,7 @@ Los 9 agentes redactores de `.claude/agents/` se mantienen: los usan el servidor
 
 ## Lo retirado (para revertir)
 
-- **Tarea «NewTimes: agente de tendencias (diario)»** (8:30): eliminada. Solapaba con el jefe de redacción de las 9:06, que ya leía su archivo media hora después; ahora el jefe hace esa búsqueda en ese turno. Ahorra una sesión de Claude al día. Para revertir: crear una tarea a las 8:30 con el texto de la sección «Texto de las tareas retiradas».
+- **Tarea «NewTimes: agente de tendencias (diario)»** (8:30): desactivada (no borrada; basta reactivarla). Solapaba con el jefe de redacción de las 9:06, que ya leía su archivo media hora después; ahora el jefe hace esa búsqueda en ese turno. Ahorra una sesión de Claude al día. Para revertir: reactivarla y quitar el paso 3 del jefe de redacción.
 - **Tarea «NewTimes: vigilante de la redacción»**: eliminada (ya estaba desactivada). Su trabajo lo hacen el workflow `vigilancia-portada.yml` de GitHub (cada hora) y `newtimes-salud-api` en el VPS.
 - **/etc/cron.d/newtimes** en el VPS: borrado. Era una línea comentada de `publicar.sh` (desactivada el 23/11). Copia: /root/cron.d-newtimes.bak-20261212.
 - Temporizador de curiosidades original: copia en /root/newtimes-curiosidades.timer.bak-20261212.
