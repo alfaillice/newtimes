@@ -18,6 +18,7 @@ Para cada noticia elegida:
 Coste: el guion son ~3.000 tokens de Haiku (menos de 0,01 € por vídeo); voz y montaje, 0 €.
 
 Uso:  python3 redaccion/servidor/shorts.py [--prueba] [--max N] [--horas H] [--ruta content/es/...md]
+      --ruta    rehace el vídeo de esa noticia aunque ya tenga uno
       --prueba  hace el vídeo en /tmp y no toca la noticia ni Git
 """
 import argparse
@@ -408,6 +409,8 @@ def fotos_libres(a) -> list[dict]:
 def marcar(ruta: Path, short: dict) -> None:
     texto = ruta.read_text(encoding="utf-8")
     cab, resto = texto.split("\n---", 1)
+    # Si ya tenía vídeo (se rehace), se sustituye el bloque anterior
+    cab = re.sub(r"\nshort:\n(?:[ -].*\n?)*", "\n", cab + "\n").rstrip("\n")
     bloque = yaml.safe_dump({"short": short}, allow_unicode=True, sort_keys=False, width=1000).rstrip()
     ruta.write_text(f"{cab.rstrip()}\n{bloque}\n---{resto}", encoding="utf-8")
 
