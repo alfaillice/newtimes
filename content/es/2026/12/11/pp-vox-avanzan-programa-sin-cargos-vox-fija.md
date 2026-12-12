@@ -12,11 +12,9 @@ etiquetas:
 - gobierno
 - Ignacio Garriga
 imagen:
-  buscar:
-  - Congress of Deputies Madrid
-  - Spanish Congress of Deputies building
   alt: Fachada del Congreso de los Diputados en Madrid
   pie: Imagen de archivo del Congreso de los Diputados.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSANoOUAzV2ti9HZ4rX28ydroihrPwV77LBby6o3RfAYQ&s=10
 fuentes:
 - medio: Europa Press
   titulo: Vox fija un plazo de mes y medio para que el nuevo gobierno "eche a andar" y avanza que aportarán perfiles técnicos
@@ -26,10 +24,8 @@ fuentes:
   url: https://www.lavanguardia.com/politica/20261211/11705400/pp-vox-avanzan-ambito-programatico-economia-e-inmigracion-claves-hablar-aun-cargos.html
 imagenes:
 - buscar:
-  - Santiago Abascal
   - Santiago Abascal Vox
-  alt: Santiago Abascal, líder de Vox, en un acto público
-  pie: Imagen de archivo de Santiago Abascal, líder de Vox.
+actualizado: '2026-12-12T15:15:06+01:00'
 ---
 
 El vicepresidente y secretario general de Vox, Ignacio Garriga, fijó este viernes un plazo de mes y medio para que el Gobierno salido de las elecciones del 29N «eche a andar». En una entrevista en Cope, el dirigente de Vox sostuvo que el nuevo ejecutivo no debe surgir de dos partidos que cohabiten, sino de un planteamiento de fondo compartido, y que esa meta se alcanza mediante un acuerdo programático como el que PP y Vox negocian en este momento.
