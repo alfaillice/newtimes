@@ -20,3 +20,8 @@ y lo muestra en la página de la noticia («La noticia en N segundos»), con dat
   los copia a `/v/`. La noticia recibe un bloque `short:` (archivo, duración, guion, créditos).
 - Quitar un vídeo: borrar el bloque `short:` de la noticia.
 - Coste: menos de 0,01 € de API por vídeo (unos 0,10 € al día); el montaje dura ~1 min de CPU.
+- Portada (12/12/2026, petición de Jose): si una noticia tiene vídeo, en la portada (carrusel y
+  tarjetas) se ve el vídeo en lugar de la foto, sin sonido y en bucle, con un botón «▶ Play» que lleva a
+  la noticia. Es una versión ligera aparte (`-vista.mp4`: solo las fotos con movimiento, sin rótulos ni
+  sonido, 854x480, ~0,3 MB). Se descarga solo cuando entra en pantalla; con «ahorro de datos» o
+  «reducir movimiento» se queda el póster. Los vídeos son solo para newtimes.news, no para YouTube ni TikTok.

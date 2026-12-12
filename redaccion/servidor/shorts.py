@@ -244,13 +244,22 @@ def tramo(fondo: Path, capa_png: Path, dur: float, destino: Path, n: int) -> Non
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", str(destino)], check=True)
 
 
-def hacer_vista(mp4: Path) -> Path:
-    """Versión para la portada: 854x480, sin sonido, primeros 20 s (≈0,5 MB). Se reproduce sola en bucle."""
-    vista = mp4.with_name(mp4.stem + "-vista.mp4")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp4), "-t", "20", "-an", "-vf", "scale=854:480,fps=24",
-                    "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", "-movflags", "+faststart", str(vista)],
-                   check=True)
-    return vista
+def hacer_vista(fondos: list[Path], destino: Path, tmp: Path) -> None:
+    """Versión para la portada: solo las fotos con movimiento lento, sin rótulos ni sonido (la portada
+    ya pone el titular encima), 854x480, 6 s por foto (≈0,3 MB). Se reproduce sola y en bucle."""
+    clips = []
+    for i, f in enumerate(fondos[:4]):
+        frames = 6 * 24
+        z = f"min(1+0.08*on/{frames},1.08)" if i % 2 == 0 else f"max(1.08-0.08*on/{frames},1.0)"
+        c = tmp / f"vista{i}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(f), "-vf",
+                        f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=854x480:fps=24,format=yuv420p",
+                        "-frames:v", str(frames), "-c:v", "libx264", "-preset", "veryfast", "-crf", "30", str(c)], check=True)
+        clips.append(c)
+    lista = tmp / "vista.txt"
+    lista.write_text("".join(f"file '{c}'\n" for c in clips))
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy",
+                    "-an", "-movflags", "+faststart", str(destino)], check=True)
 
 
 def vtt_tiempo(s: float) -> str:
@@ -306,7 +315,7 @@ def hacer_video(a, fotos: list[dict], frases: list[str], destino_dir: Path, nomb
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista),
                         "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy",
                         "-shortest", "-movflags", "+faststart", str(mp4)], check=True)
-        hacer_vista(mp4)
+        hacer_vista([f for f, _ in fondos], destino_dir / f"{nombre}-vista.mp4", tmp)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", "1.5", "-i", str(clips[0]), "-frames:v", "1",
                         "-q:v", "3", str(destino_dir / f"{nombre}.jpg")], check=True)
         (destino_dir / f"{nombre}.vtt").write_text(
@@ -441,13 +450,7 @@ def main() -> int:
     p.add_argument("--horas", type=int, default=4)
     p.add_argument("--edicion", default="es")
     p.add_argument("--ruta", help="una noticia concreta (content/es/AAAA/MM/DD/slug.md)")
-    p.add_argument("--vistas", action="store_true", help="solo crea las versiones de portada que falten")
     args = p.parse_args()
-    if args.vistas:
-        for mp4 in sorted((VIDEOS / args.edicion).glob("*.mp4")):
-            if not mp4.stem.endswith("-vista") and not mp4.with_name(mp4.stem + "-vista.mp4").exists():
-                log(f"vista: {hacer_vista(mp4).name}")
-        return 0
     if not args.prueba:
         import redactor
         redactor.git("pull", "-q", "--rebase", "origin", "main")
