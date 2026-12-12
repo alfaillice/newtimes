@@ -32,6 +32,16 @@ imagenes:
   - Spanish voting ballots
   alt: Urna con papeletas electorales
   pie: Imagen de archivo de una urna con papeletas electorales.
+short:
+  archivo: 20261212-jec-desestima-recursos-vox-contra-voto-exterior-permite
+  duracion: 52.2
+  guion: La Junta Electoral Central desestima los recursos de Vox contra el voto de los residentes en el extranjero. La JEC considera que las sospechas estadísticas del partido no aportan indicios suficientes de irregularidades. La resolución ordena seguir con la proclamación de los candidatos electos conforme al resultado del escrutinio. Vox pedía verificar el voto exterior, no repetir el escrutinio ni anular actas. Los apoderados de Vox estuvieron presentes sin protestas y firmaron actas sin objeciones en Madrid o Toledo. Las juntas provinciales apartaron sin escrutar los sobres de electores con el derecho de sufragio suspendido cautelarmente. Se excluyeron 412 votos en Barcelona y 126 en León. Los diputados electos podrán recoger sus credenciales hasta el 22 de diciembre.
+  creditos:
+  - 'Foto: Amfeli / Wikimedia Commons, CC0'
+  - 'Foto: MiguelAlanCS / Wikimedia Commons, CC BY-SA'
+  - 'Foto: MiguelAlanCS / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-12T18:41+01:00
 ---
 
 La Junta Electoral Central (JEC) ha desestimado este sábado los recursos que Vox presentó contra el escrutinio del voto de los españoles residentes en el extranjero (CERA) en las elecciones generales del pasado 29 de noviembre. Los acuerdos, adoptados en 35 circunscripciones, rechazan las pretensiones del partido y ordenan proceder a la proclamación de los candidatos electos conforme al resultado del escrutinio general.
