@@ -1,0 +1,48 @@
+{% extends "es/base.html" %}
+{% block titulo %}Comprobar Lotería de Navidad 2026: cuánto has ganado | NewTimes.news{% endblock %}
+{% block descripcion %}Escribe tu número y los euros que juegas y calcula tu premio del Sorteo de Navidad del 22 de diciembre, ya descontada la retención de Hacienda.{% endblock %}
+{% block canonica %}/loteria-navidad/{% endblock %}
+{% block cabeza %}<link rel="stylesheet" href="/loteria/loteria.css?v={{ v }}">{% endblock %}
+{% block contenido %}
+<div class="envoltura pagina-estrecha loteria" id="loteria" data-resultados="/loteria/resultados.json">
+  <h1 class="titulo-pagina">Comprueba tu Lotería de Navidad</h1>
+  <p class="subtitulo-pagina">Escribe tu número y lo que juegas. Calculamos tu premio y lo que te queda después de Hacienda.</p>
+  <p class="loteria__estado" id="loteria-estado" role="status"></p>
+  <form class="loteria__form" id="loteria-form" novalidate>
+    <label for="loteria-numero">Tu número (5 cifras)</label>
+    <input id="loteria-numero" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="00000">
+    <label for="loteria-euros">Euros que juegas</label>
+    <input id="loteria-euros" inputmode="decimal" autocomplete="off" placeholder="20">
+    <p class="loteria__pista">Un décimo son 20 €. En una participación, pon solo lo jugado, sin el donativo.</p>
+    <p class="loteria__error" id="loteria-error" role="alert"></p>
+    <button type="submit" class="loteria__boton">Comprobar</button>
+    <button type="button" class="loteria__enlace" id="loteria-ejemplo">Probar con un ejemplo</button>
+  </form>
+  <section class="loteria__resultado" id="loteria-resultado" aria-live="polite" hidden></section>
+  <noscript><p>Para comprobar tu número necesitas activar JavaScript.</p></noscript>
+
+  <h2 class="titulo-bloque">Cuánto toca por décimo</h2>
+  <table class="loteria__tabla">
+    <thead><tr><th scope="col">Premio</th><th scope="col">Bruto</th><th scope="col">Cobras</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">El Gordo</th><td>400.000 €</td><td>328.000 €</td></tr>
+      <tr><th scope="row">Segundo</th><td>125.000 €</td><td>108.000 €</td></tr>
+      <tr><th scope="row">Tercero</th><td>50.000 €</td><td>48.000 €</td></tr>
+      <tr><th scope="row">Cuartos (2)</th><td>20.000 €</td><td>20.000 €</td></tr>
+      <tr><th scope="row">Quintos (8)</th><td>6.000 €</td><td>6.000 €</td></tr>
+      <tr><th scope="row">Aproximación al Gordo</th><td>2.000 €</td><td>2.000 €</td></tr>
+      <tr><th scope="row">Aproximación al segundo</th><td>1.250 €</td><td>1.250 €</td></tr>
+      <tr><th scope="row">Aproximación al tercero</th><td>960 €</td><td>960 €</td></tr>
+      <tr><th scope="row">Pedrea, centenas y dos últimas cifras</th><td>100 €</td><td>100 €</td></tr>
+      <tr><th scope="row">Reintegro</th><td>20 €</td><td>20 €</td></tr>
+    </tbody>
+  </table>
+  <div class="texto-largo">
+    <h2>Lo que conviene saber</h2>
+    <p>Los primeros 40.000 € de cada décimo premiado están libres de impuestos. Sobre lo que pasa de esa cantidad, Hacienda retiene el 20 % al cobrar. Si el décimo es compartido, la exención se reparte según lo que jugó cada uno.</p>
+    <p>Un mismo número puede sumar varios premios compatibles, por ejemplo la pedrea y el reintegro. El plazo para cobrar es de tres meses desde el día siguiente al sorteo.</p>
+    <p><strong>Este comprobador es orientativo y no es oficial.</strong> Antes de dar un décimo por premiado o de romperlo, compruébalo en una administración o en <a href="https://www.loteriasyapuestas.es/" rel="noopener">Loterías y Apuestas del Estado</a>. No guardamos tu número: el cálculo se hace en tu dispositivo.</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/loteria/premios.js?v={{ v }}" defer></script><script src="/loteria/loteria.js?v={{ v }}" defer></script>{% endblock %}

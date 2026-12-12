@@ -1219,6 +1219,8 @@ class Constructor:
         if codigo == "es":
             from ocio import construir
             construir(self, base_ctx)
+            from agenda import construir as construir_agenda
+            construir_agenda(self, base_ctx)
 
         # 404, RSS general, sitemap de noticias
         self.escribir(f"{pre}/404.html", self.render(f"{t}/404.html", **base_ctx, ultima=articulos[:5]), sitemap=False)

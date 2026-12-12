@@ -1,0 +1,15 @@
+.agenda { padding-top: clamp(1.75rem, 5vw, 3rem); }
+.agenda__revisado { font-family: var(--sans); font-size: .8125rem; color: var(--suave); margin-top: .75rem; }
+.agenda__lista { margin-block: 1.75rem 3rem; }
+.cita { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1.25rem; padding-block: 1.5rem; border-top: 1px solid var(--linea); scroll-margin-top: 4rem; }
+.cita__fecha { display: flex; flex-direction: column; align-items: center; align-self: start; padding: .6rem 0; background: var(--superficie); border: 1px solid var(--linea); border-top: 4px solid var(--rojo); border-radius: 4px; font-family: var(--sans); line-height: 1.1; }
+.cita__dia { font-size: 1.9rem; font-weight: 600; color: var(--azul); font-variant-numeric: lining-nums tabular-nums; }
+.cita__mes { font-size: .75rem; text-transform: uppercase; color: var(--suave); text-align: center; }
+.cita__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; font-family: var(--sans); font-size: .8125rem; color: var(--suave); }
+.cita__falta { font-weight: 600; color: var(--azul); }
+.cita__titulo { font-size: 1.3rem; margin-block: .35rem .5rem; }
+.cita__afecta { margin-top: .5rem; }
+.cita__acciones { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; margin-top: .75rem; font-family: var(--sans); font-size: .875rem; }
+.cita__acciones a { display: inline-block; padding-block: .3rem; }
+.agenda__pasados li { padding-block: .6rem; border-top: 1px solid var(--linea); }
+.agenda__pasados time { font-family: var(--sans); font-size: .875rem; color: var(--suave); margin-right: .5rem; }

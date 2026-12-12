@@ -5,6 +5,8 @@
 url: https://newtimes.news
 nombre: NewTimes.news
 zona_horaria: Europe/Madrid
+# Botón animado de la Lotería de Navidad en la cabecera. Poner en false cuando pase la campaña.
+loteria_navidad: true
 
 # Perfiles oficiales de la marca (redes sociales, Wikipedia...). Se añaden a los
 # datos estructurados para que Google asocie la marca. Rellenar al crearlos.

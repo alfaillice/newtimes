@@ -50,10 +50,18 @@
         <img src="/img/logo.svg" alt="NewTimes.news" width="517" height="77">
       </picture>
     </a>
+    <div class="cabecera__acciones">
+    {% if codigo == "es" and cfg.loteria_navidad %}
+    <a class="boton-loteria" href="/loteria-navidad/">
+      <span class="boton-loteria__bolas" aria-hidden="true"><i>2</i><i>2</i></span>
+      <span class="boton-loteria__texto"><span class="boton-loteria__largo">Comprueba tu </span>Lotería</span>
+    </a>
+    {% endif %}
     <a class="cabecera__buscar" href="{{ pre }}/buscar/">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      Buscar
+      <span>Buscar</span>
     </a>
+    </div>
   </div>
 </header>
 <div class="centinela-menu" aria-hidden="true"></div>
@@ -61,6 +69,7 @@
     <ul class="secciones__lista envoltura" role="list">
       <li class="secciones__marca" aria-hidden="true"><a href="{{ pre }}/" tabindex="-1"><img src="/img/logo-claro.svg" alt="" width="104" height="16"></a></li>
       <li class="secciones__directo"><a class="boton-directo" href="{{ pre }}/directo/" {% if seccion_actual == 'directo' %}aria-current="page"{% endif %}>{{ icono_directo() }}<span>Directo</span></a></li>
+      {% if codigo == "es" %}<li><a href="/sera-noticia/" style="--c: #F2C14E" {% if seccion_actual == 'sera-noticia' %}aria-current="page"{% endif %}>Será noticia</a></li>{% endif %}
       {% for s in secciones %}
       <li><a href="{{ pre }}/seccion/{{ s.slug }}/" style="--c: {{ s.color }}" {% if seccion_actual == s.slug %}aria-current="page"{% endif %}>{{ s.nombre }}</a></li>
       {% endfor %}
@@ -104,6 +113,8 @@
         <li><a href="{{ pre }}/hemeroteca/">Hemeroteca</a></li>
         <li><a href="{{ pre }}/rss.xml">RSS</a></li>
         <li><a href="/juegos/">Juegos</a></li>
+        <li><a href="/sera-noticia/">Será noticia</a></li>
+        <li><a href="/loteria-navidad/">Lotería de Navidad</a></li>
       </ul>
     </nav>
     <nav aria-label="Información legal">

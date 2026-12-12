@@ -1,0 +1,23 @@
+.loteria { padding-top: clamp(1.75rem, 5vw, 3rem); }
+.loteria__estado { margin-top: 1rem; font-family: var(--sans); font-size: .9375rem; color: var(--suave); }
+.loteria__form { display: grid; gap: .45rem; margin-top: 1rem; padding: clamp(1rem, 4vw, 1.75rem); background: var(--superficie); border: 1px solid var(--linea); border-top: 4px solid var(--rojo); border-radius: 6px; font-family: var(--sans); }
+.loteria__form label { font-weight: 600; font-size: .9375rem; margin-top: .5rem; }
+.loteria__form input { width: 100%; font: 600 1.6rem var(--sans); font-variant-numeric: lining-nums tabular-nums; padding: .55rem .75rem; border: 1px solid var(--linea); border-radius: 4px; background: var(--papel); color: var(--texto); }
+#loteria-numero { letter-spacing: .3em; }
+.loteria__pista { font-size: .8125rem; color: var(--suave); }
+.loteria__error { color: var(--rojo); font-weight: 600; font-size: .9375rem; }
+@media (prefers-color-scheme: dark) { .loteria__error { color: #FF8A8A; } }
+.loteria__boton { font: 600 1.0625rem var(--sans); padding: .8rem; border: 0; border-radius: 999px; background: #C40E24; color: #fff; cursor: pointer; }
+.loteria__enlace { font: inherit; font-size: .875rem; background: none; border: 0; color: inherit; text-decoration: underline; cursor: pointer; padding: .5rem; }
+.loteria__resultado { margin-top: 1.25rem; padding: 1.25rem; border: 1px solid var(--linea); border-radius: 6px; background: var(--superficie); }
+.loteria__resultado.es-premio { border: 2px solid #C9A227; animation: premio .5s ease-out; }
+.loteria__resultado dl { display: grid; grid-template-columns: 1fr auto; gap: .35rem 1rem; margin: 1rem 0 0; font-family: var(--sans); font-size: .9375rem; }
+.loteria__resultado dd { margin: 0; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.loteria__resultado dt:last-of-type, .loteria__resultado dd:last-of-type { font-weight: 600; font-size: 1.0625rem; border-top: 1px solid var(--linea); padding-top: .4rem; }
+@keyframes premio { from { transform: scale(.96); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .loteria__resultado.es-premio { animation: none; } }
+.loteria .titulo-bloque { margin-top: 2.5rem; }
+.loteria__tabla { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .9375rem; font-variant-numeric: lining-nums tabular-nums; }
+.loteria__tabla th, .loteria__tabla td { padding: .55rem .25rem; border-bottom: 1px solid var(--linea); text-align: right; }
+.loteria__tabla th:first-child { text-align: left; font-weight: 400; }
+.loteria .texto-largo { margin-block: 2rem 3rem; }

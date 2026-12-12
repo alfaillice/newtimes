@@ -1,0 +1,38 @@
+{% extends "es/base.html" %}
+{% block titulo %}Será noticia: lo que viene y en qué te afecta | NewTimes.news{% endblock %}
+{% block descripcion %}Calendario de las próximas fechas que marcarán la actualidad en España: qué se decide, en qué te puede afectar y cómo añadirlo a tu calendario.{% endblock %}
+{% block canonica %}/sera-noticia/{% endblock %}
+{% block cabeza %}<link rel="stylesheet" href="/agenda/agenda.css?v={{ v }}">{% endblock %}
+{% block contenido %}
+<div class="envoltura pagina-estrecha agenda">
+  <h1 class="titulo-pagina">Será noticia</h1>
+  <p class="subtitulo-pagina">Las fechas que vienen, qué se decide en cada una y en qué te puede afectar. Solo entran citas ya fijadas: no hacemos predicciones.</p>
+  <p class="agenda__revisado">Revisado el {{ agenda.revisado|fecha_larga }}.</p>
+  <ol class="agenda__lista" role="list">
+  {% for e in agenda.proximos %}
+    <li class="cita" id="{{ e.id }}">
+      <time class="cita__fecha" datetime="{{ e.fecha.isoformat() }}"><span class="cita__dia">{{ e.fecha.day }}</span><span class="cita__mes">{{ e.mes }}{% if e.fecha.year != ahora.year %} {{ e.fecha.year }}{% endif %}</span></time>
+      <div>
+        <p class="cita__meta"><span>{{ e.tema }}</span><span class="cita__falta">{% if e.dias == 0 %}Hoy{% elif e.dias == 1 %}Mañana{% else %}Faltan {{ e.dias }} días{% endif %}{% if e.hora %} · {{ e.hora }}{% endif %}</span></p>
+        <h2 class="cita__titulo">{{ e.titulo }}</h2>
+        <p>{{ e.decide }}</p>
+        <p class="cita__afecta"><strong>Para ti:</strong> {{ e.afecta }}</p>
+        <p class="cita__acciones">
+          {% if e.enlace %}<a href="{{ e.enlace }}">Comprobar mi número</a>{% endif %}
+          <a href="/sera-noticia/{{ e.id }}.ics" download>Añadir al calendario</a>
+          <a href="{{ e.url }}" rel="noopener">Fuente: {{ e.fuente }}</a>
+        </p>
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+  {% if agenda.pasados %}
+  <h2 class="titulo-bloque">Ya ha pasado</h2>
+  <ul class="agenda__pasados" role="list">
+    {% for e in agenda.pasados %}
+    <li><time datetime="{{ e.fecha.isoformat() }}">{{ e.fecha.day }} {{ e.mes }}</time> {% if e.noticia %}<a href="{{ e.noticia }}">{{ e.titulo }}</a>{% else %}{{ e.titulo }}{% endif %}{% if e.resultado %}: {{ e.resultado }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endblock %}

@@ -24,7 +24,8 @@
   --ancho: 76rem;
   --lectura: 41rem;
   --hueco-columna: 1.5rem;
-  --azul-marca: #14284B;`n  --hueco: clamp(1rem, 3vw, 2rem);
+  --azul-marca: #14284B;
+  --hueco: clamp(1rem, 3vw, 2rem);
 }
 
 :root {
@@ -586,3 +587,18 @@ html { scroll-padding-top: 4rem; }
 .widget__foto { width: 7rem; height: 4.75rem; object-fit: cover; border-radius: 4px; background: var(--linea); }
 .widget__texto { font-family: var(--sans); font-size: .875rem; font-weight: 700; line-height: 1.35; color: var(--azul); }
 .widget__enlace:hover .widget__texto { text-decoration: underline; }
+
+/* ---------- Botón de la Lotería de Navidad (campaña) */
+.cabecera__acciones { display: flex; align-items: center; gap: .6rem; }
+.boton-loteria { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 1rem .45rem .6rem; border-radius: 999px; background: #C40E24; color: #fff; font: 600 .9375rem var(--sans); text-decoration: none; white-space: nowrap; position: relative; overflow: hidden; }
+.boton-loteria:hover { color: #fff; background: #A50B1E; }
+.boton-loteria::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%); transform: translateX(-100%); animation: brillo 3.2s ease-in-out infinite; pointer-events: none; }
+.boton-loteria__bolas { display: inline-flex; gap: 2px; }
+.boton-loteria__bolas i { display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF3C4, #E0B33A 70%); color: #3A2A00; font: 600 .75rem var(--sans); font-style: normal; font-variant-numeric: lining-nums; animation: bote 1.6s ease-in-out infinite; }
+.boton-loteria__bolas i + i { animation-delay: .25s; }
+@keyframes bote { 0%, 55%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-5px) rotate(-14deg); } 40% { transform: translateY(1px) rotate(8deg); } }
+@keyframes brillo { 55%, 100% { transform: translateX(100%); } }
+@media (max-width: 48rem) { .boton-loteria__largo { display: none; } }
+@media (max-width: 40rem) { .cabecera__buscar span { display: none; } .cabecera__marca .logo img { width: clamp(10rem, 44vw, 13rem); } .boton-loteria { padding: .4rem .65rem .4rem .45rem; font-size: .8125rem; } .cabecera__acciones { gap: .4rem; } }
+@media (max-width: 23rem) { .boton-loteria__texto { display: none; } .boton-loteria { padding-right: .45rem; } }
+@media (prefers-reduced-motion: reduce) { .boton-loteria::after, .boton-loteria__bolas i { animation: none; } .boton-loteria::after { display: none; } }

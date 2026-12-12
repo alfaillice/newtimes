@@ -1,0 +1,87 @@
+# «Será noticia»: solo hechos con fecha fijada por un organismo oficial o, en su defecto, publicada por un medio admitido.
+# Cada entrada: id (único), fecha (AAAA-MM-DD), hora (opcional, "HH:MM" de Madrid), tema, titulo, decide, afecta, fuente, url.
+# Cuando pase y haya noticia publicada, añadir `noticia: /ruta/de/la/noticia/` y `resultado: "qué pasó"`.
+revisado: 2026-12-12
+eventos:
+- id: ipc-noviembre
+  fecha: 2026-12-15
+  tema: Economía
+  titulo: El INE publica el IPC definitivo de noviembre
+  decide: El dato confirmado de la inflación de noviembre, con el detalle por grupos de gasto y por comunidades.
+  afecta: El IPC sirve de referencia para revisar pensiones, alquileres y muchos contratos.
+  fuente: Calendario del INE
+  url: https://www.ine.es/dynt3/Calendario/calenHTML.htm
+- id: bce-diciembre
+  fecha: 2026-12-17
+  tema: Economía
+  titulo: El BCE decide los tipos de interés
+  decide: Última reunión de política monetaria del año del Banco Central Europeo, seguida de rueda de prensa.
+  afecta: Los tipos influyen en el euríbor, las hipotecas variables y lo que rinden los depósitos.
+  fuente: Banco Central Europeo
+  url: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+- id: sorteo-navidad
+  fecha: 2026-12-22
+  tema: Sociedad
+  titulo: Sorteo Extraordinario de Navidad
+  decide: El Gordo y el resto de premios del sorteo de Lotería de Navidad.
+  afecta: Puedes comprobar tu número y cuánto cobras en nuestra página de la lotería.
+  enlace: /loteria-navidad/
+  fuente: Loterías y Apuestas del Estado
+  url: https://www.loteriasyapuestas.es/
+- id: constitucion-cortes
+  fecha: 2026-12-23
+  hora: "10:00"
+  tema: España
+  titulo: Se constituyen las nuevas Cortes
+  decide: Congreso y Senado eligen sus Mesas. Después, el Rey inicia las consultas para proponer un candidato a la investidura.
+  afecta: Es el primer paso para formar Gobierno. La fecha de la investidura todavía no está fijada.
+  fuente: Europa Press
+  url: https://www.europapress.es/nacional/noticia-presidente-senado-espera-investidura-feijoo-sea-15-20-enero-timing-ambicioso-20261203191235.html
+- id: ano-nuevo
+  fecha: 2027-01-01
+  tema: Calendario
+  titulo: Año Nuevo, primer festivo nacional de 2027
+  decide: Cae en viernes.
+  afecta: Fin de semana de tres días en toda España.
+  fuente: COPE, con datos del BOE
+  url: https://www.cope.es/actualidad/economia/noticias/boe-confirma-4-puentes-laborales-escolares-2027-toda-espana-seran-dias-1-enero-26-marzo-1-noviembre-6-diciembre-diciembre-5-dias-20261118_3477251.html
+- id: reyes
+  fecha: 2027-01-06
+  tema: Sociedad
+  titulo: Día de Reyes y sorteo del Niño
+  decide: Sorteo extraordinario de Lotería Nacional del 6 de enero.
+  afecta: Es festivo nacional y cae en miércoles.
+  fuente: Loterías y Apuestas del Estado
+  url: https://www.loteriasyapuestas.es/
+- id: patinetes
+  fecha: 2027-01-22
+  tema: Sociedad
+  titulo: Termina la moratoria de los patinetes eléctricos sin certificar
+  decide: A partir de esta fecha solo pueden circular los vehículos de movilidad personal certificados.
+  afecta: Si tienes un patinete sin certificado, ya no podrás usarlo en la vía pública.
+  fuente: DGT
+  url: https://www.dgt.es/comunicacion/notas-de-prensa/dgt-recuerda-que-a-partir-de-22-de-enero-los-vmp-que-se-comercialicen-deberan-estar-certificados-para-su-uso
+- id: bce-febrero
+  fecha: 2027-02-04
+  tema: Economía
+  titulo: Primera decisión de tipos del BCE en 2027
+  decide: El Consejo de Gobierno decide la política monetaria y comparece después.
+  afecta: Marca el rumbo del euríbor y de las cuotas de las hipotecas variables.
+  fuente: Banco Central Europeo
+  url: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+- id: bce-marzo
+  fecha: 2027-03-18
+  tema: Economía
+  titulo: El BCE vuelve a decidir sobre los tipos
+  decide: Segunda reunión de política monetaria del año.
+  afecta: Hipotecas, préstamos y ahorro.
+  fuente: Banco Central Europeo
+  url: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+- id: viernes-santo
+  fecha: 2027-03-26
+  tema: Calendario
+  titulo: Viernes Santo, festivo en toda España
+  decide: Festivo nacional de Semana Santa.
+  afecta: Primer gran puente de la primavera.
+  fuente: COPE, con datos del BOE
+  url: https://www.cope.es/actualidad/economia/noticias/boe-confirma-4-puentes-laborales-escolares-2027-toda-espana-seran-dias-1-enero-26-marzo-1-noviembre-6-diciembre-diciembre-5-dias-20261118_3477251.html
