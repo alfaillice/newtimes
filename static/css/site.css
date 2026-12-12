@@ -24,7 +24,8 @@
   --ancho: 76rem;
   --lectura: 41rem;
   --hueco-columna: 1.5rem;
-  --azul-marca: #14284B;`n  --hueco: clamp(1rem, 3vw, 2rem);
+  --azul-marca: #14284B;
+  --hueco: clamp(1rem, 3vw, 2rem);
 }
 
 :root {
@@ -599,3 +600,62 @@ html { scroll-padding-top: 4rem; }
 .insignia-play--grande { top: 1rem; right: 1rem; font-size: 1rem; padding: .45rem .95rem; }
 .insignia-play--grande:hover, .insignia-play--grande:focus-visible { background: var(--azul-marca); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Lotería de Navidad: franja de portada, enlace del menú y comprobador */
+.franja-loteria { display: block; background: #7A5A12; color: #fff; text-decoration: none; }
+.franja-loteria--hoy { background: var(--rojo); }
+.franja-loteria__fila { display: flex; align-items: center; gap: 1rem; padding-block: .8rem; font-family: var(--sans); }
+.franja-loteria__insignia { font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: .85rem; white-space: nowrap; }
+.franja-loteria__texto { flex: 1; }
+.franja-loteria__accion { font-weight: 600; padding: .4rem 1rem; border: 1px solid rgba(255,255,255,.6); border-radius: 2px; white-space: nowrap; }
+.franja-loteria:hover { color: #fff; }
+.franja-loteria:hover .franja-loteria__accion { background: #fff; color: #7A5A12; }
+@media (max-width: 40rem) { .franja-loteria__fila { flex-wrap: wrap; gap: .4rem 1rem; } .franja-loteria__texto { flex-basis: 100%; order: 3; font-size: .95rem; } }
+.secciones__loteria a { font-weight: 600; }
+.loteria__comprobador { background: var(--superficie); border: 1px solid var(--linea); border-top: 4px solid #7A5A12; padding: 1.25rem; margin-block: 1.5rem 2rem; }
+.loteria__subtitulo { font-size: 1.3rem; margin: 0 0 .5rem; }
+.loteria__estado { font-family: var(--sans); color: var(--suave); font-size: 1rem; }
+.loteria__form { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-end; font-family: var(--sans); font-size: 1rem; margin-top: 1rem; }
+.loteria__form label { display: flex; flex-direction: column; gap: .3rem; font-weight: 600; }
+.loteria__form input { font: inherit; font-size: 1.3rem; padding: .5rem .7rem; border: 1px solid var(--suave); border-radius: 2px; width: 9rem; letter-spacing: .08em; }
+.loteria__form input[name="jugado"] { width: 7rem; letter-spacing: 0; }
+.loteria__boton { font: inherit; font-weight: 600; background: var(--azul); color: #fff; border: 0; border-radius: 2px; padding: .7rem 1.4rem; cursor: pointer; }
+.loteria__boton:hover { background: var(--enlace-hover); }
+.loteria__lista { margin-top: 1.25rem; }
+.loteria__fila { display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between; border-top: 1px solid var(--linea); padding-block: .8rem; }
+.loteria__resultado { font-family: var(--sans); font-size: 1rem; }
+.loteria__resultado > * + * { margin-top: .3rem; }
+.loteria__resultado--premio .loteria__titular { color: #2E6B3A; }
+.loteria__titular { font-weight: 600; font-size: 1.1rem; }
+.loteria__conceptos { padding-left: 1.2rem; }
+.loteria__quitar { font: inherit; font-family: var(--sans); font-size: .9rem; background: none; border: 1px solid var(--linea); border-radius: 2px; padding: .3rem .7rem; cursor: pointer; }
+.loteria__error { color: var(--rojo); font-family: var(--sans); }
+.loteria__nota { font-family: var(--sans); font-size: .9rem; color: var(--suave); }
+.loteria__numeros { display: flex; flex-wrap: wrap; gap: .5rem; margin: .3rem 0 1rem; }
+.loteria__bola { font-family: var(--sans); font-weight: 600; font-size: 1.25rem; letter-spacing: .08em; background: #F6EBD0; color: #1C2638; border: 1px solid #C9A85A; border-radius: 999px; padding: .3rem .9rem; }
+.loteria__premiados dt { font-family: var(--sans); font-weight: 600; }
+.tabla-desplazable { overflow-x: auto; }
+.loteria__tabla { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .98rem; }
+.loteria__tabla caption { text-align: left; color: var(--suave); font-size: .9rem; padding-bottom: .4rem; }
+.loteria__tabla th, .loteria__tabla td { border-bottom: 1px solid var(--linea); padding: .5rem .6rem; text-align: left; }
+.loteria__tabla td:last-child { text-align: right; white-space: nowrap; font-weight: 600; }
+.loteria__tabla thead th { font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; color: var(--suave); }
+.loteria__fuente { font-size: .95rem; color: var(--suave); }
+
+/* Qué será noticia: agenda */
+.agenda__dia { margin-top: 2rem; }
+.agenda__fecha { font-size: 1.35rem; border-bottom: 2px solid var(--azul); padding-bottom: .3rem; }
+.agenda__fecha::first-letter { text-transform: uppercase; }
+.agenda__evento { border-left: 4px solid var(--c, var(--azul)); padding: .2rem 0 .2rem 1rem; margin-top: 1.2rem; }
+.agenda__evento > * + * { margin-top: .35rem; }
+.agenda__meta, .agenda__fuente, .agenda__relacionadas, .agenda__nota { font-family: var(--sans); font-size: .9rem; color: var(--suave); }
+.agenda__seccion { color: var(--c, var(--azul)); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.agenda__titulo { font-size: 1.2rem; }
+.agenda__nota { margin-top: 2rem; }
+.agenda-portada { margin-block: 2rem; }
+.agenda-portada__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.agenda-portada__item { border-top: 3px solid var(--c, var(--azul)); padding-top: .6rem; }
+.agenda-portada__cuando { font-family: var(--sans); font-size: .85rem; color: var(--suave); text-transform: uppercase; letter-spacing: .03em; }
+.agenda-portada__titulo { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; margin-top: .3rem; }
+.agenda-portada__titulo a { color: inherit; text-decoration: none; }
+.agenda-portada__titulo a:hover { text-decoration: underline; }

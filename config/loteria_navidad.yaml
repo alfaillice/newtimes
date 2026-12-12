@@ -1,0 +1,42 @@
+# Sorteo Extraordinario de Navidad: datos de la página /loteria-de-navidad/ (comprobador de décimos).
+# Programa de premios: dossier oficial de Loterías y Apuestas del Estado (SELAE) para 2026.
+# Los resultados del día del sorteo los rellena redaccion/servidor/loteria.py en el servidor
+# (cada 5 minutos el 22 de diciembre, desde deploy/actualizar.sh). Si ese servicio fallara,
+# se pueden escribir a mano en «resultados» y el comprobador los usa igual.
+anio: 2026
+fecha: "2026-12-22"
+hora_inicio: "08:30"          # la mesa del sorteo se constituye a las 8:30 y el sorteo dura unas cuatro horas (dossier oficial)
+series: 205
+billetes_por_serie: 100000
+precio_decimo: 20
+caducidad: "2027-03-22"       # tres meses desde el día siguiente al sorteo
+exento_por_decimo: 40000      # premios de hasta 40.000 € por décimo exentos; el exceso tributa al 20 %
+gravamen: 0.20
+fuente:
+  medio: Loterías y Apuestas del Estado
+  titulo: Dossier de prensa del Sorteo Extraordinario de Navidad 2026
+  url: https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/Dossier%20de%20prensa/DOSSIER-NAVIDAD-2026.pdf
+# Importes por décimo (la décima parte del billete), según el programa de premios oficial
+premios_decimo:
+  primero: 400000
+  segundo: 125000
+  tercero: 50000
+  cuarto: 20000
+  quinto: 6000
+  pedrea: 100
+  aprox_primero: 2000
+  aprox_segundo: 1250
+  aprox_tercero: 960
+  centena: 100           # centenas del primero, segundo, tercero y de los dos cuartos
+  dos_cifras: 100        # dos últimas cifras del primero, segundo y tercero
+  reintegro: 20          # última cifra del primero
+# Resultados: vacíos hasta el sorteo. Números de cinco cifras, como texto ("01234").
+resultados:
+  actualizado: ""
+  completo: false
+  primero: ""
+  segundo: ""
+  tercero: ""
+  cuartos: []
+  quintos: []
+  pedrea: []

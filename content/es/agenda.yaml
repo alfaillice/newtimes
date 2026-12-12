@@ -1,0 +1,46 @@
+# «Qué será noticia»: citas ya convocadas de los próximos días (página /que-sera-noticia/ y módulo de portada).
+# La mantiene redaccion/servidor/agenda.py una vez al día; también se puede editar a mano.
+# Cada evento: fecha (AAAA-MM-DD), hora (HH:MM, opcional, hora de Madrid), titulo, contexto (texto propio,
+# 40-90 palabras: qué pasa y por qué importa), seccion (slug de config/site.yaml), lugar (opcional),
+# etiquetas (para enlazar noticias previas) y fuente (medio + url que confirma la fecha).
+actualizado: '2026-12-12T16:30:00+01:00'
+eventos:
+- fecha: '2026-12-14'
+  hora: '10:00'
+  titulo: Sánchez y Feijóo se reúnen en la Moncloa para empezar el traspaso de poderes
+  contexto: Primer encuentro entre el presidente en funciones y el ganador de las elecciones del 29 de noviembre. El objetivo declarado es abrir los cauces de comunicación entre el Gobierno saliente y el futuro Ejecutivo y dar acceso a la información necesaria para que la interinidad no paralice la Administración. El PP llega con una lista de exigencias para el traspaso.
+  seccion: espana
+  lugar: Palacio de la Moncloa, Madrid
+  etiquetas: [Pedro Sánchez, Alberto Núñez Feijóo, traspaso de poderes, Gobierno en funciones]
+  fuente:
+    medio: Vozpópuli
+    url: https://www.vozpopuli.com/espana/politica/feijoo-y-sanchez-se-reuniran-en-moncloa-el-lunes-14-de-diciembre-para-iniciar-el-traspaso-de-poderes.html
+- fecha: '2026-12-17'
+  hora: '14:15'
+  titulo: El Banco Central Europeo anuncia su última decisión de tipos de interés del año
+  contexto: El Consejo de Gobierno del BCE se reúne el 16 y el 17 de diciembre en Fráncfort y publica su decisión de política monetaria el jueves, seguida de la rueda de prensa de su presidenta. De los tipos dependen el euríbor, y con él las cuotas de las hipotecas variables, y la rentabilidad de los depósitos. La siguiente reunión no llega hasta febrero.
+  seccion: economia
+  lugar: Fráncfort (Alemania)
+  etiquetas: [BCE, tipos de interés, euríbor, Banco Central Europeo]
+  fuente:
+    medio: Banco Central Europeo
+    url: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+- fecha: '2026-12-22'
+  hora: '08:30'
+  titulo: Sorteo Extraordinario de la Lotería de Navidad
+  contexto: El sorteo más esperado del año reparte 2.870 millones de euros en premios, el 70 % de lo emitido. Este año hay 205 series de cada número. El Gordo paga 400.000 euros al décimo y la pedrea, 100 euros. Los niños del Colegio de San Ildefonso cantan los números durante unas cuatro horas en el Teatro Real de Madrid. En NewTimes.news puedes comprobar tu décimo en directo.
+  seccion: sociedad
+  lugar: Teatro Real, Madrid
+  etiquetas: [Lotería de Navidad, Sorteo de Navidad 2026]
+  fuente:
+    medio: Loterías y Apuestas del Estado
+    url: https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/Dossier%20de%20prensa/DOSSIER-NAVIDAD-2026.pdf
+- fecha: '2026-12-23'
+  titulo: Se constituyen el nuevo Congreso y el nuevo Senado
+  contexto: Diputados y senadores elegidos el 29 de noviembre toman posesión y cada cámara elige a su presidencia y a su Mesa. El reparto de esos puestos dará la primera pista de los apoyos de cara a la investidura. Después, los grupos parlamentarios tienen cinco días para registrarse y el Rey abrirá la ronda de consultas para proponer un candidato a la presidencia del Gobierno.
+  seccion: espana
+  lugar: Congreso de los Diputados y Senado, Madrid
+  etiquetas: [Congreso de los Diputados, Senado, investidura, elecciones generales]
+  fuente:
+    medio: El Demócrata
+    url: https://www.democrata.es/politica/el-23-de-diciembre-vispera-de-nochebuena-sera-la-fecha-para-constituir-congreso-y-senado-y-elegir-sus-presidencias/

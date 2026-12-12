@@ -35,13 +35,13 @@ imagenes:
   pie: Imagen de archivo de la sede del Parlament de Cataluña.
 short:
   archivo: 20261212-puigdemont-regresa-cataluna-tras-nueve-anos-belgica-agenda
-  duracion: 44.4
-  guion: Carles Puigdemont vuelve este sábado a Cataluña después de nueve años en Bélgica. Aterrizará en El Prat a primera hora, tras un vuelo desde Bruselas. El regreso llega con la amnistía ya vigente. El juez Pablo Llarena retiró en octubre la orden nacional de arresto que pesaba sobre él. Su última aparición en Barcelona fue en agosto de 2024, en el Arc de Triomf. A las puertas de la Ciutadella le recibirán entidades soberanistas y entre 300 y 400 alcaldes. Por la tarde irá a Amer, su localidad natal, donde están enterrados sus padres. El miércoles participará en el pleno del Parlament, donde prevé pedir la palabra.
+  duracion: 48.0
+  guion: Carles Puigdemont vuelve este sábado a Cataluña tras nueve años en Bélgica. Según el calendario previsto, aterrizará en El Prat a primera hora de la mañana. El juez Pablo Llarena retiró en octubre la orden nacional de arresto que pesaba sobre él. El regreso llega con la amnistía ya vigente, y el expresidente puede volver sin riesgo de detención. En el Parlament le espera una recepción institucional encabezada por Josep Rull. Antes, a las puertas de la Ciutadella, le recibirán entidades soberanistas y entre 300 y 400 alcaldes. Por la tarde irá a Amer, su localidad natal, donde están enterrados sus padres. Está previsto un acto popular en la plaza del pueblo y una visita al Ayuntamiento.
   creditos:
   - 'Foto: DrGiRu / Wikimedia Commons, CC0'
   - 'Foto: Chatham House / Wikimedia Commons, CC BY'
   - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-12T15:51+01:00
+  generado: 2026-12-12T16:05+01:00
 ---
 
 Carles Puigdemont vuelve este sábado a Cataluña después de nueve años en Bélgica. Según el calendario previsto, aterrizará en El Prat a primera hora de la mañana tras un vuelo que partió del aeropuerto de Zaventem, en Bruselas, poco después de las ocho. Viaja con su familia y con personas de su entorno que le han ayudado durante su estancia en Bélgica, en un avión fletado por su equipo. Anoche cerró la residencia de Waterloo, donde vivía.
