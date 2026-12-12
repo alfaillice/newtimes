@@ -1,0 +1,9 @@
+[Unit]
+Description=NewTimes.news: un short cada dos horas (9:40 a 21:40, hora de Madrid)
+
+[Timer]
+OnCalendar=*-*-* 09..21/2:40:00 Europe/Madrid
+Persistent=false
+
+[Install]
+WantedBy=timers.target

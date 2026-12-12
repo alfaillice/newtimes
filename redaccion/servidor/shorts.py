@@ -107,7 +107,7 @@ def guion_ia(a) -> list[str] | None:
     usuario = (f"Titular: {a.titulo}\nEntradilla: {a.entradilla}\n\nTexto:\n{cuerpo[:6000]}\n\n"
                'Devuelve solo JSON: {"frases": ["...", "..."]}')
     try:
-        d = redactor.extraer_json(redactor.claude(sistema, usuario, max_tokens=4000))
+        d = redactor.extraer_json(redactor.claude(sistema, usuario, max_tokens=12000))
         frases = [str(f).strip() for f in d.get("frases", []) if str(f).strip()]
     except Exception as e:  # noqa: BLE001
         log(f"  guion IA no disponible ({e}); se usa el extractivo")
@@ -383,10 +383,12 @@ def fotos_libres(a) -> list[dict]:
              if f and f.get("licencia") in LIBRES and pertinente(f, terminos)]
     vistos = {str(f.get("archivo")) for f in fotos}
     # Solo nombres propios (personas, lugares, partidos): «amnistía» o «vivienda» traerían fotos de otra cosa
-    for t in [str(e) for e in a.etiquetas[:5] if str(e)[:1].isupper()]:
+    # y de al menos dos palabras («Carles Puigdemont», «Parlament de Catalunya»): una sola palabra
+    # («Parlament», «Junts») trae parlamentos de otros países o protestas de otro asunto.
+    for t in [str(e) for e in a.etiquetas[:5] if str(e)[:1].isupper() and len(_claves(str(e))) >= 2]:
         if len(fotos) >= 5:
             break
-        for cand in buscar_commons(t):
+        for cand in buscar_commons(t, n=3):
             if cand["archivo_commons"] in vistos:
                 continue
             f = build._preparar_imagen(a, cand, salida, cache, avisos)
