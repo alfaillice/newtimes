@@ -1,0 +1,102 @@
+{% extends "es/base.html" %}
+{% from "es/_macros.html" import anuncio %}
+{% block titulo %}Comprobar Lotería de Navidad {{ L.anio }}: premios, pedrea y resultados | NewTimes.news{% endblock %}
+{% block descripcion %}Comprueba tu décimo de la Lotería de Navidad {{ L.anio }}: el comprobador calcula el premio, la pedrea, las aproximaciones, el reintegro y lo que se queda Hacienda. Resultados actualizados durante el sorteo del 22 de diciembre.{% endblock %}
+{% block canonica %}/loteria-de-navidad/{% endblock %}
+{% block cabeza %}
+<script type="application/ld+json">{{ ld|tojson }}</script>
+{% endblock %}
+{% block contenido %}
+<article class="envoltura pagina-estrecha texto-largo loteria" data-loteria data-anio="{{ L.anio }}">
+  <p class="etiqueta">Servicio · Sorteo Extraordinario de Navidad</p>
+  <h1 class="titulo-pagina">Comprobar la Lotería de Navidad {{ L.anio }}</h1>
+  <p class="subtitulo-pagina">El sorteo es el {{ fecha_sorteo|fecha_dia }}, desde las {{ L.hora_inicio }}. Escribe tu número y lo que juegas: te decimos si tiene premio, cuánto y cuánto se queda Hacienda.</p>
+
+  <section class="loteria__comprobador" aria-labelledby="comprobar-titulo">
+    <h2 id="comprobar-titulo" class="loteria__subtitulo">Comprueba tu número</h2>
+    <p class="loteria__estado" data-estado role="status" aria-live="polite">{% if hay_resultados %}Resultados disponibles.{% else %}El sorteo es el 22 de diciembre desde las {{ L.hora_inicio }}. Guarda ya tus números y esta página los comprobará sola.{% endif %}</p>
+    <form class="loteria__form" data-form>
+      <label>Número <input name="numero" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" autocomplete="off" required placeholder="00000"></label>
+      <label>Importe jugado (€) <input name="jugado" inputmode="decimal" value="{{ L.precio_decimo }}" size="6"></label>
+      <button type="submit" class="loteria__boton">Comprobar</button>
+    </form>
+    <div data-salida aria-live="polite"></div>
+    <div class="loteria__lista" data-mis-numeros hidden aria-live="polite"></div>
+    <p class="loteria__nota">Tus números se guardan solo en este navegador. No los enviamos a ningún sitio. Para cobrar, el único resultado válido es la lista oficial de Loterías y Apuestas del Estado.</p>
+    <noscript><p>El comprobador necesita JavaScript. Abajo tienes la tabla de premios para comprobar tu décimo a mano.</p></noscript>
+  </section>
+
+  <section class="loteria__premiados" data-premiados {% if not hay_resultados %}hidden{% endif %} aria-labelledby="premiados-titulo">
+    <h2 id="premiados-titulo">Números premiados</h2>
+    <dl data-premiados-lista>
+      {% if hay_resultados %}
+      <dt>Primer premio</dt><dd class="loteria__numeros"><span class="loteria__bola">{{ R.primero }}</span></dd>
+      {% if R.segundo %}<dt>Segundo premio</dt><dd class="loteria__numeros"><span class="loteria__bola">{{ R.segundo }}</span></dd>{% endif %}
+      {% if R.tercero %}<dt>Tercer premio</dt><dd class="loteria__numeros"><span class="loteria__bola">{{ R.tercero }}</span></dd>{% endif %}
+      {% if R.cuartos %}<dt>Cuartos premios</dt><dd class="loteria__numeros">{% for n in R.cuartos %}<span class="loteria__bola">{{ n }}</span>{% endfor %}</dd>{% endif %}
+      {% if R.quintos %}<dt>Quintos premios</dt><dd class="loteria__numeros">{% for n in R.quintos %}<span class="loteria__bola">{{ n }}</span>{% endfor %}</dd>{% endif %}
+      {% endif %}
+    </dl>
+    <p class="loteria__nota" data-premiados-nota></p>
+  </section>
+
+  <h2>Cuánto paga cada décimo</h2>
+  <p>El décimo cuesta {{ L.precio_decimo }} € y es la décima parte de un billete. Cada número se emite en {{ L.series }} series de {{ '{:,}'.format(L.billetes_por_serie).replace(',', '.') }} billetes. Estos son los premios de un décimo, según el programa oficial del sorteo:</p>
+  <div class="tabla-desplazable">
+  <table class="loteria__tabla">
+    <caption>Premios por décimo de {{ L.precio_decimo }} € en el Sorteo de Navidad {{ L.anio }}</caption>
+    <thead><tr><th scope="col">Premio</th><th scope="col">Cuántos hay por serie</th><th scope="col">Por décimo</th></tr></thead>
+    <tbody>
+    {% for nombre, cuantos, clave in tabla %}
+      <tr><th scope="row">{{ nombre }}</th><td>{{ cuantos }}</td><td>{{ euros(P[clave]) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p>Los premios se acumulan. Un número que acaba igual que el Gordo y está en su misma centena cobra los dos premios. El propio número del Gordo no cobra además su centena, sus dos últimas cifras ni su reintegro.</p>
+
+  {{ anuncio(cfg, 'articulo') }}
+
+  <h2>Cómo saber si tu décimo tiene premio</h2>
+  <ol>
+    <li><strong>Premios mayores.</strong> El Gordo, el segundo, el tercero, los dos cuartos y los ocho quintos se cobran si tu número coincide en las cinco cifras.</li>
+    <li><strong>Pedrea.</strong> Son {{ '1.794' }} números de 100 € al décimo que salen durante todo el sorteo. Para saber si tienes uno, hay que buscar tu número en la lista completa.</li>
+    <li><strong>Aproximaciones.</strong> Cobran el número anterior y el posterior al primero, al segundo y al tercero. Si el Gordo es el 00000, el anterior es el 99999.</li>
+    <li><strong>Centenas.</strong> Cobran 100 € los otros 99 números de la misma centena (mismas tres primeras cifras) que el primero, el segundo, el tercero y cada uno de los dos cuartos.</li>
+    <li><strong>Dos últimas cifras.</strong> Cobran 100 € los números que acaban en las mismas dos cifras que el primero, el segundo o el tercero.</li>
+    <li><strong>Reintegro.</strong> Si tu número acaba en la misma cifra que el Gordo, recuperas los {{ L.precio_decimo }} €.</li>
+  </ol>
+
+  <h2>Cuánto se queda Hacienda</h2>
+  <p>Los premios de hasta {{ euros(L.exento_por_decimo) }} por décimo no pagan impuestos. De lo que pasa de esa cifra, Hacienda retiene el {{ (L.gravamen * 100)|int }} % al cobrar. Si juegas una participación, la parte exenta se reparte en la misma proporción que el importe jugado.</p>
+  <div class="tabla-desplazable">
+  <table class="loteria__tabla">
+    <caption>Lo que se cobra de verdad por un décimo premiado</caption>
+    <thead><tr><th scope="col">Premio</th><th scope="col">Bruto</th><th scope="col">Retención</th><th scope="col">Neto</th></tr></thead>
+    <tbody>
+    {% for nombre, clave in [("El Gordo", "primero"), ("Segundo premio", "segundo"), ("Tercer premio", "tercero"), ("Cuarto premio", "cuarto"), ("Quinto premio", "quinto")] %}
+      {% set bruto = P[clave] %}{% set ret = ((bruto - L.exento_por_decimo) * L.gravamen) if bruto > L.exento_por_decimo else 0 %}
+      <tr><th scope="row">{{ nombre }}</th><td>{{ euros(bruto) }}</td><td>{{ euros(ret) }}</td><td>{{ euros(bruto - ret) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Dónde y hasta cuándo se cobra</h2>
+  <p>Los premios de menos de 2.000 € se cobran en cualquier administración de lotería o punto de venta de la red de Loterías y Apuestas del Estado. Los de 2.000 € o más, en las entidades bancarias colaboradoras que indique Loterías y Apuestas del Estado. El plazo para cobrar acaba el {{ fecha_caducidad|fecha_dia }}: pasado ese día, el premio caduca.</p>
+  <p>Guarda el décimo en buen estado y no lo firmes por detrás si lo vas a compartir: en un décimo compartido, conviene dejar por escrito quién juega qué parte antes del sorteo.</p>
+
+  <h2>Qué probabilidad hay de que toque</h2>
+  <p>Con un décimo, la probabilidad de que salga tu número en el Gordo es de 1 entre 100.000. La de cobrar algún premio, contando el reintegro, ronda el 15 %: casi todo es la devolución de los {{ L.precio_decimo }} €. Por cada euro jugado, el sorteo devuelve en premios unos 70 céntimos de media.</p>
+
+  {% if relacionadas %}
+  <h2>Noticias de la Lotería de Navidad</h2>
+  <ul class="lista-enlaces">
+    {% for a in relacionadas %}<li><a href="{{ a.url }}">{{ a.titulo }}</a> <span class="suave">({{ a.fecha|fecha_dia }})</span></li>{% endfor %}
+  </ul>
+  {% endif %}
+
+  <p class="loteria__fuente">Fuente del programa de premios: <a href="{{ L.fuente.url }}" rel="noopener">{{ L.fuente.titulo }}</a> ({{ L.fuente.medio }}). Página de servicio de NewTimes.news, actualizada el {{ actualizado|fecha_dia }}.</p>
+</article>
+{% endblock %}
+{% block scripts %}<script src="/js/loteria.js?v={{ v }}" defer></script>{% endblock %}

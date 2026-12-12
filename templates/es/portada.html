@@ -56,6 +56,15 @@
     <span class="franja-directo__accion">Ver ahora</span>
   </span>
 </a>
+{% if loteria %}
+<a class="franja-loteria{% if loteria.dia_sorteo %} franja-loteria--hoy{% endif %}" href="{{ loteria.url }}">
+  <span class="envoltura franja-loteria__fila">
+    <span class="franja-loteria__insignia">Lotería de Navidad</span>
+    <span class="franja-loteria__texto">{{ loteria.texto }}</span>
+    <span class="franja-loteria__accion">Comprobar</span>
+  </span>
+</a>
+{% endif %}
 {% else %}
 <section class="vacio envoltura">
   <h1>La redacción está preparando la primera edición</h1>
@@ -92,6 +101,23 @@
     {{ tarjeta(a, pre, con_cubierta=true, con_entradilla=true, seccion=true, grande=false) }}
     {% endfor %}
   </div>
+</section>
+{% endif %}
+
+{% if agenda %}
+<section class="envoltura agenda-portada" aria-labelledby="agenda-titulo">
+  <div class="bloque__cabecera bloque__cabecera--sencilla">
+    <h2 id="agenda-titulo" class="titulo-bloque">Qué será noticia</h2>
+    <a class="bloque__mas" href="/que-sera-noticia/">Ver toda la agenda</a>
+  </div>
+  <ol class="agenda-portada__lista" role="list">
+    {% for e in agenda %}
+    <li class="agenda-portada__item" style="--c: {{ e.color }}">
+      <p class="agenda-portada__cuando"><time datetime="{{ e.fecha.isoformat() }}">{{ e.fecha|fecha_corta }}</time>{% if e.hora %} · {{ e.hora }}{% endif %} · {{ e.seccion_nombre }}</p>
+      <p class="agenda-portada__titulo"><a href="/que-sera-noticia/#dia-{{ e.fecha.isoformat() }}">{{ e.titulo }}</a></p>
+    </li>
+    {% endfor %}
+  </ol>
 </section>
 {% endif %}
 

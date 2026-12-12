@@ -26,3 +26,7 @@ if [ "$CAMBIOS" = 1 ] || [ "$VIEJA" = 1 ] || [ ! -d "$WEB" ]; then
   touch "$MARCA"
   python3 "$REPO/deploy/indexnow.py" "$WEB" "/srv/newtimes/.indexnow.json" || true
 fi
+
+# Lotería de Navidad: vuelve a poner en la web los resultados guardados y, el día del sorteo,
+# descarga los nuevos (como mucho cada 4 minutos). Si falla, la web sigue igual.
+python3 "$REPO/redaccion/servidor/loteria.py" --salida "$WEB" || true

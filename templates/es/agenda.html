@@ -1,0 +1,32 @@
+{% extends "es/base.html" %}
+{% from "es/_macros.html" import anuncio %}
+{% block titulo %}Qué será noticia: la agenda de los próximos días | NewTimes.news{% endblock %}
+{% block descripcion %}Las citas que marcarán la actualidad en los próximos días: política, economía, internacional, deportes y cultura, con el contexto para entender por qué importan.{% endblock %}
+{% block canonica %}/que-sera-noticia/{% endblock %}
+{% block robots %}{% if dias %}max-image-preview:large, max-snippet:-1{% else %}noindex, follow{% endif %}{% endblock %}
+{% block contenido %}
+<article class="envoltura pagina-estrecha agenda">
+  <p class="etiqueta">Agenda</p>
+  <h1 class="titulo-pagina">Qué será noticia</h1>
+  <p class="subtitulo-pagina">Las citas ya convocadas que marcarán la actualidad en los próximos días, con el contexto para entender qué está en juego. {% if actualizado %}Actualizada el {{ actualizado|fecha_dia }}.{% endif %}</p>
+  {% if not dias %}
+  <p>La agenda de los próximos días se está preparando. Vuelve en unas horas.</p>
+  {% endif %}
+  {% for dia, eventos in dias %}
+  <section class="agenda__dia" aria-labelledby="dia-{{ dia.isoformat() }}">
+    <h2 id="dia-{{ dia.isoformat() }}" class="agenda__fecha">{% if dia == hoy %}Hoy, {% elif dia == manana %}Mañana, {% endif %}{{ dia|fecha_larga }}</h2>
+    {% for e in eventos %}
+    <div class="agenda__evento" style="--c: {{ e.color }}">
+      <p class="agenda__meta"><span class="agenda__seccion">{{ e.seccion_nombre }}</span>{% if e.hora %} · <time datetime="{{ dia.isoformat() }}T{{ e.hora }}">{{ e.hora }}</time>{% endif %}{% if e.lugar %} · {{ e.lugar }}{% endif %}</p>
+      <h3 class="agenda__titulo">{{ e.titulo }}</h3>
+      <p>{{ e.contexto }}</p>
+      {% if e.relacionadas %}<p class="agenda__relacionadas">Antecedentes: {% for a in e.relacionadas %}<a href="{{ a.url }}">{{ a.titulo }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+      {% if e.fuente %}<p class="agenda__fuente">Fuente: <a href="{{ e.fuente.url }}" rel="noopener">{{ e.fuente.medio }}</a></p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% if loop.index == 2 %}{{ anuncio(cfg, 'seccion') }}{% endif %}
+  {% endfor %}
+  <p class="agenda__nota">Las fechas y horas son las anunciadas por los organizadores y pueden cambiar. Si una cita se aplaza, la retiramos o la actualizamos. Horas de Madrid.</p>
+</article>
+{% endblock %}

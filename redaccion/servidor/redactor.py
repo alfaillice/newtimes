@@ -1183,6 +1183,13 @@ def main():
     guia = (RAIZ / GUIAS[EDICION]).read_text(encoding="utf-8")
     if a.titulares:
         publicar_titulares(a.horas)
+        if EDICION == "es":
+            # «Qué será noticia»: una vez al día, en la primera ronda de titulares desde las 7:00
+            try:
+                import agenda
+                agenda.actualizar(a.prueba)
+            except Exception as e:  # noqa: BLE001  la agenda nunca debe parar los titulares
+                log(f"agenda: error {e}")
         return
     if a.encargos:
         procesar_encargos(secciones, agentes, guia, a.prueba)
