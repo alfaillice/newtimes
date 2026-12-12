@@ -31,6 +31,18 @@ imagenes:
   - Palau de la Generalitat
   alt: Fachada del Palau de la Generalitat, en Barcelona
   pie: Imagen de archivo del Palau de la Generalitat, sede de la presidencia catalana.
+short:
+  archivo: 20261212-pasqual-maragall-expresidente-generalitat-encuentra-estado-grave
+  duracion: 49.0
+  guion: Pasqual Maragall, expresidente de la Generalitat, se encuentra en estado grave, según ha informado su entorno. El expresidente, de 85 años, permanece en su domicilio, tranquilo y acompañado por su familia. Sus allegados piden respeto a la intimidad del expresidente en un momento que describen como delicado. El president Salvador Illa ha expresado en redes sociales que sigue «muy pendiente» de la salud de Maragall. Illa afirma que mantiene contacto con su familia. Maragall explicó en el otoño de 2007 que sufría desde hacía meses un principio de alzhéimer. Según la información publicada, la enfermedad se ha ido agravando a lo largo de los últimos diecinueve años. La Fundación Pasqual Maragall impulsa desde 2008 la investigación sobre el alzhéimer.
+  creditos:
+  - 'Foto: Josep Renalias / Wikimedia Commons, CC BY-SA'
+  - 'Foto: AndriySadivskyy / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Manel Zaera / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Amadalvarez / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Ігор Туржанський / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-12T16:56+01:00
 ---
 
 Pasqual Maragall, expresidente de la Generalitat y exalcalde de Barcelona, se encuentra en estado grave, según ha informado este sábado su entorno. Maragall, de 85 años, permanece en su domicilio, tranquilo y acompañado por su familia. Sus allegados han pedido respeto a la intimidad del expresidente en un momento que describen como delicado.
