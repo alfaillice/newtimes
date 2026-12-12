@@ -7,8 +7,17 @@
 {%- if a.de_hoy is defined and not a.de_hoy %}{{ a.fecha|fecha_corta }}{% else %}{{ a.fecha.strftime('%H:%M') }}{% endif -%}
 {%- endmacro %}
 
+{% macro video_portada(a, clase) -%}
+<video class="{{ clase }} video-portada" muted loop playsinline preload="none" disablepictureinpicture poster="{{ a.short.poster }}" data-src="{{ a.short.vista }}" width="1920" height="1080" aria-hidden="true"></video>
+{%- endmacro %}
+
 {% macro cubierta(a, grande=false) -%}
-{% if a.foto %}
+{% if a.short and a.short.vista %}
+<div class="cubierta cubierta--foto cubierta--video{% if grande %} cubierta--grande{% endif %}">
+  {{ video_portada(a, "cubierta__video") }}
+  <span class="insignia-play" aria-hidden="true">▶ Play</span>
+</div>
+{% elif a.foto %}
 <div class="cubierta cubierta--foto{% if grande %} cubierta--grande{% endif %}">
   <img src="{{ a.foto.src if grande else a.foto.src_peq }}" alt="{{ a.foto.alt }}" width="{{ a.foto.ancho }}" height="{{ a.foto.alto }}" {% if not grande %}loading="lazy" {% endif %}decoding="async">
 </div>
@@ -32,7 +41,7 @@
 
 {% macro tarjeta(a, pre, con_cubierta=true, con_entradilla=true, seccion=true, grande=false) -%}
 <article class="tarjeta{% if grande %} tarjeta--grande{% endif %}">
-  {% if con_cubierta %}<a href="{{ a.url }}" tabindex="-1" aria-hidden="true" class="tarjeta__cubierta">{{ cubierta(a, grande) }}{% if a.video %}<span class="insignia insignia--video">▶ Vídeo</span>{% endif %}</a>{% endif %}
+  {% if con_cubierta %}<a href="{{ a.url }}" tabindex="-1" aria-hidden="true" class="tarjeta__cubierta">{{ cubierta(a, grande) }}{% if a.video and not (a.short and a.short.vista) %}<span class="insignia insignia--video">▶ Vídeo</span>{% endif %}</a>{% endif %}
   <h3 class="tarjeta__titulo"><a href="{{ a.url }}">{{ a.titulo }}</a></h3>
   {% if con_entradilla %}<p class="tarjeta__entradilla">{{ a.entradilla }}</p>{% endif %}
   {{ meta(a, pre, seccion) }}

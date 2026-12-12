@@ -311,4 +311,27 @@
     var inicial = new URLSearchParams(location.search).get("q");
     if (inicial) { input.value = inicial; buscar(inicial); }
   }
+
+  // Portada: las noticias con vídeo propio lo muestran sin sonido y en bucle, solo mientras se ven.
+  // No se descarga nada hasta que el vídeo entra en pantalla; con «ahorro de datos» o «reducir
+  // movimiento» se queda el póster (la imagen fija).
+  var videos = document.querySelectorAll("video.video-portada[data-src]");
+  var quieto = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+               (navigator.connection && navigator.connection.saveData);
+  if (videos.length && !quieto && "IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.getAttribute("src")) { v.src = v.dataset.src; }
+          v.muted = true;
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.5 });
+    videos.forEach(function (v) { obs.observe(v); });
+  }
 })();
