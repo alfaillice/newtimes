@@ -1186,6 +1186,7 @@ class Constructor:
         if codigo == "es":
             import especiales
             base_ctx["loteria"] = especiales.estado_loteria(especiales.cargar_loteria(), self.ahora)
+            base_ctx["loterias_cfg"] = especiales.cargar_loterias()
         cache_og = RAIZ / ".cache" / "og"
         hoy_local = self.ahora.date()
         fotos_vistas: set = set()
@@ -1235,6 +1236,8 @@ class Constructor:
         # «Lo último» y las categorías no repiten noticias: lo último va primero y las categorías siguen con lo anterior
         vistas_portada = {id(a) for a in resto[:12]}
         for s in ed["secciones"]:
+            if s.get("sin_portada"):
+                continue
             lista = [a for a in por_seccion[s["slug"]] if a not in destacados and id(a) not in vistas_portada][:PORTADA_POR_SECCION]
             if lista:
                 bloques.append((s, lista, mapa_banner.get(s["slug"])))
@@ -1289,7 +1292,8 @@ class Constructor:
                 # Páginas de sección: listas de titulares sin texto propio. Fuera del buscador y del sitemap.
                 self.escribir(ruta, self.render(f"{t}/seccion.html", **base_ctx, s=s, lista=lista[(p - 1) * n:p * n],
                                                 pagina=p, total_paginas=total,
-                                                alternos=self.alternos("seccion", i_sec) if p == 1 else []), sitemap=False,
+                                                alternos=self.alternos("seccion", i_sec) if p == 1 else []),
+                              sitemap=bool(s.get("indexable")) and p == 1,
                               prioridad="0.7" if p == 1 else "0.3",
                               lastmod=lista[(p - 1) * n].fecha if lista else None)
             self.escribir(f"{pre}/{r['seccion']}/{s['slug']}/rss.xml", self.rss(ed, pre, lista[:30], s), sitemap=False)
@@ -1355,6 +1359,7 @@ class Constructor:
             from ocio import construir
             construir(self, base_ctx)
             especiales.construir_loteria(self, base_ctx, articulos)
+            especiales.construir_loterias(self)
             especiales.construir_agenda(self, base_ctx, ed, articulos)
 
         # 404, RSS general, sitemap de noticias
