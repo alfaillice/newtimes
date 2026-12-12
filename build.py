@@ -524,42 +524,97 @@ def _licencia_commons(meta: dict) -> str | None:
     return None
 
 
-def resolver_commons(img: dict, cache: Path) -> dict:
+_REGLAS_IMG: dict | None = None
+
+
+def reglas_imagenes() -> dict:
+    """config/imagenes_personas.yaml: archivos de Commons vetados y foto fija por persona."""
+    global _REGLAS_IMG
+    if _REGLAS_IMG is None:
+        ruta = RAIZ / "config" / "imagenes_personas.yaml"
+        datos = (yaml.safe_load(ruta.read_text(encoding="utf-8")) if ruta.exists() else None) or {}
+        _REGLAS_IMG = {"vetadas": {str(v.get("archivo") if isinstance(v, dict) else v).strip()
+                                   for v in datos.get("vetadas") or []},
+                       "personas": [p for p in datos.get("personas") or [] if isinstance(p, dict)]}
+    return _REGLAS_IMG
+
+
+def persona_de(termino: str) -> dict | None:
+    """La persona de las reglas a la que se refiere un término de búsqueda, si hay alguna."""
+    t = " " + re.sub(r"[^\w]+", " ", str(termino).lower()) + " "
+    for p in reglas_imagenes()["personas"]:
+        if any(f" {str(x).lower()} " in t for x in p.get("excluir") or []):
+            continue
+        if any(f" {str(a).lower()} " in t for a in p.get("alias") or []):
+            return p
+    return None
+
+
+def resolver_commons(img: dict, cache: Path, edicion: str = "es") -> dict:
     """Busca en Wikimedia Commons y devuelve url, autor, licencia y fuente reales.
-    El resultado se guarda para que la foto no cambie entre construcciones."""
+    El resultado se guarda para que la foto no cambie entre construcciones.
+    Respeta config/imagenes_personas.yaml: nunca usa un archivo vetado y, para las personas
+    con foto fija, usa esa foto (o su imagen de recurso si Commons no la sirve)."""
+    reglas = reglas_imagenes()
     clave = "commons:" + (str(img.get("commons")) if img.get("commons") else "buscar:" + json.dumps(img.get("buscar"), ensure_ascii=False))
     registro = cache / "commons.json"
     datos = json.loads(registro.read_text()) if registro.exists() else {}
-    if clave in datos:
+    if clave in datos and datos[clave].get("archivo_commons") not in reglas["vetadas"]:
         return datos[clave]
     from urllib.parse import urlencode
     base = {"action": "query", "format": "json", "prop": "imageinfo",
             "iiprop": "url|size|extmetadata|mime", "iiurlwidth": "1600", "iiextmetadatalanguage": "es"}
+    personas = []
     if img.get("commons"):
-        consultas = [{**base, "titles": str(img["commons"])}]
+        if str(img["commons"]) in reglas["vetadas"]:
+            raise ValueError(f"{img['commons']} está vetada en config/imagenes_personas.yaml")
+        consultas = [({**base, "titles": str(img["commons"])}, True)]
     else:
-        # Varias búsquedas posibles; cada una se reintenta quitando palabras del final
+        # Varias búsquedas posibles; cada una se reintenta quitando palabras del final.
+        # Si un término nombra a una persona con foto fija, se pide esa foto en su lugar.
         terminos = img["buscar"] if isinstance(img["buscar"], list) else [img["buscar"]]
         consultas, vistas = [], set()
         for t in terminos:
+            persona = persona_de(t)
+            if persona:
+                if persona not in personas:
+                    personas.append(persona)
+                    if persona.get("commons") and str(persona["commons"]) not in reglas["vetadas"]:
+                        consultas.append(({**base, "titles": str(persona["commons"])}, True))
+                continue
             palabras = str(t).split()
             for n in range(len(palabras), max(1, min(2, len(palabras))) - 1, -1):
                 q = " ".join(palabras[:n])
                 if q.lower() not in vistas:
                     vistas.add(q.lower())
-                    consultas.append({**base, "generator": "search", "gsrnamespace": "6", "gsrlimit": "25",
-                                      "gsrsearch": f"{q} filetype:bitmap"})
-    for params in consultas[:8]:
-        pet = urllib.request.Request(COMMONS_API + "?" + urlencode(params), headers=AGENTE_CABECERA)
-        with urllib.request.urlopen(pet, timeout=20) as r:
-            respuesta = json.load(r)
+                    consultas.append(({**base, "generator": "search", "gsrnamespace": "6", "gsrlimit": "25",
+                                       "gsrsearch": f"{q} filetype:bitmap"}, False))
+    for params, exacto in consultas[:8]:
+        try:
+            pet = urllib.request.Request(COMMONS_API + "?" + urlencode(params), headers=AGENTE_CABECERA)
+            with urllib.request.urlopen(pet, timeout=20) as r:
+                respuesta = json.load(r)
+        except Exception:  # noqa: BLE001 — si hay respaldo (imagen de recurso), se usa; si no, se informa abajo
+            if personas:
+                continue
+            raise
         paginas = sorted((respuesta.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
-        encontrado = _elegir_commons(paginas, bool(img.get("commons")))
+        paginas = [p for p in paginas if p.get("title") not in reglas["vetadas"]]
+        encontrado = _elegir_commons(paginas, exacto)
         if encontrado:
             datos[clave] = encontrado
             cache.mkdir(parents=True, exist_ok=True)
             registro.write_text(json.dumps(datos, ensure_ascii=False, indent=1))
             return encontrado
+    for persona in personas:
+        defecto = persona.get("por_defecto") or {}
+        if defecto.get("archivo"):
+            en = edicion == "en"
+            return {"archivo": str(defecto["archivo"]), "url": None, "autor": defecto.get("autor") or "NewTimes.news",
+                    "licencia": defecto.get("licencia") or "propia", "licencia_url": "", "fuente": "",
+                    "alt": (en and defecto.get("alt_en")) or defecto.get("alt") or "",
+                    "pie": (en and defecto.get("pie_en")) or defecto.get("pie") or "",
+                    "archivo_commons": ""}
     raise ValueError("Commons no devolvió ninguna imagen con licencia libre adecuada")
 
 
@@ -713,7 +768,7 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
         return None
     if img.get("commons") or img.get("buscar"):
         try:
-            img = {**img, **resolver_commons(img, cache)}
+            img = {**img, **resolver_commons(img, cache, art.edicion)}
             img["autor"] = _limpiar_html(img.get("autor"))
         except Exception as e:  # noqa: BLE001
             avisos.append(f"{art.ruta_fuente}: no se encontró la imagen en Commons ({e})")
