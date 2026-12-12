@@ -34,6 +34,14 @@ imagenes:
   - Serbian Armed Forces
   alt: Edificio del Ministerio de Defensa de Serbia en Belgrado
   pie: Imagen de archivo de una institución de defensa serbia.
+short:
+  archivo: 20261212-menos-once-muertos-explosion-planta-defensa-serbia
+  duracion: 49.0
+  guion: Al menos once personas han muerto tras una serie de potentes explosiones en una planta de defensa serbia. Entre los fallecidos hay un bombero que participaba en la extinción del incendio. La planta, situada en Baric, cerca de Belgrado, fabrica explosivos de alta potencia, como TNT y pentrita. Según un directivo, la primera detonación se produjo en una sección donde se secan los explosivos. Las autoridades han cifrado en más de 1.600 las personas atendidas por los servicios sanitarios. La localidad de Baric, con unos 7.000 habitantes, ha sido evacuada. El Gobierno serbio investiga todas las causas, incluido un posible sabotaje. Desde la Unión Europea, Ursula von der Leyen ha expresado su solidaridad con el pueblo serbio.
+  creditos:
+  - 'Foto: Bjoertvedt / Wikimedia Commons, CC BY'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-12T19:41+01:00
 ---
 
 Al menos once personas han muerto, entre ellas un bombero que participaba en la extinción del incendio, tras una serie de potentes explosiones en la planta de defensa Prva Iskra Namenska, en la localidad de Baric, cerca de Belgrado. Las autoridades han cifrado en más de 1.600 las personas atendidas por los servicios sanitarios, mientras el Gobierno serbio investiga todas las causas, incluido un posible sabotaje.
