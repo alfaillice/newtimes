@@ -97,6 +97,21 @@ def normalizar_video(v) -> dict | None:
     return {"id": vid, "autor": str(v.get("autor") or "").strip(), "titulo": str(v.get("titulo") or "").strip()}
 
 
+SHORT_RE = re.compile(r"^[0-9]{8}-[a-z0-9-]+$")
+# Los vídeos cortos (MP4, póster y subtítulos) viven fuera de Git, en el servidor; build.py los copia a /v/
+VIDEOS_DIR = Path(os.environ.get("NEWTIMES_VIDEOS", "/srv/newtimes/videos"))
+
+
+def normalizar_short(s) -> dict | None:
+    if not s:
+        return None
+    if not isinstance(s, dict) or not SHORT_RE.match(str(s.get("archivo", ""))):
+        raise ValueError("'short' necesita 'archivo' con el formato AAAAMMDD-slug (lo escribe redaccion/servidor/shorts.py)")
+    return {"archivo": str(s["archivo"]), "duracion": float(s.get("duracion") or 0),
+            "guion": str(s.get("guion") or ""), "creditos": [str(c) for c in s.get("creditos") or []],
+            "generado": str(s.get("generado") or "")}
+
+
 VIDEO_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")   # identificador de un vídeo de YouTube
 AGENTE_CABECERA = {"User-Agent": "NewTimesBot/1.0 (+https://newtimes.news/como-trabajamos/; redaccion@newtimes.news)"}
 
@@ -227,6 +242,7 @@ class Articulo:
     agente: dict | None = None
     foto: dict | None = None     # imagen ya optimizada y servida desde la web
     video: dict | None = None    # vídeo de YouTube: {id, autor, titulo}
+    short: dict | None = None    # vídeo corto propio (redaccion/servidor/shorts.py): {archivo, duracion, guion, creditos}
     imagenes: list = field(default_factory=list)      # imágenes adicionales (mismo formato que 'imagen')
     fotos_extra: list = field(default_factory=list)   # imágenes adicionales ya optimizadas
 
@@ -397,6 +413,7 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
             else:
                 avisos.append(f"{rel}: sin imagen")
             video = normalizar_video(meta.get("video"))
+            short = normalizar_short(meta.get("short"))
             extras = meta.get("imagenes") or []
             if not isinstance(extras, list) or len(extras) > 4:
                 raise ValueError("'imagenes' debe ser una lista de hasta 4 imágenes, con el mismo formato que 'imagen'")
@@ -447,7 +464,7 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
                 fecha=fecha, actualizado=act, fuentes=fuentes, cuerpo_html=cuerpo_html,
                 palabras=palabras, etiquetas=[str(e) for e in meta.get("etiquetas") or []],
                 destacado=bool(meta.get("destacado")), lugar=str(meta.get("lugar") or ""),
-                imagen=imagen or None, agente=agente, video=video, imagenes=extras,
+                imagen=imagen or None, agente=agente, video=video, short=short, imagenes=extras,
                 autor=agente["nombre"] if agente else str(meta.get("autor") or "JM Triviño"),
                 propio=propio, autor_bio=str(meta.get("autor_bio") or "") if propio else "",
                 ruta_fuente=rel, url=url,
@@ -1045,6 +1062,25 @@ class Constructor:
         self.temas: dict = {}
         self.avisos: list[str] = []
 
+    def publicar_short(self, a: Articulo) -> None:
+        """Copia el vídeo corto de la noticia a /v/. Si el archivo no está en el servidor, no se muestra."""
+        origen = VIDEOS_DIR / a.edicion / a.short["archivo"]
+        mp4 = origen.with_suffix(".mp4")
+        if not mp4.is_file():
+            self.avisos.append(f"{a.ruta_fuente}: el short {mp4} no está en el servidor; no se muestra")
+            a.short = None
+            return
+        destino = self.salida / "v"
+        destino.mkdir(parents=True, exist_ok=True)
+        for ext in (".mp4", ".jpg", ".vtt"):
+            f, d = origen.with_suffix(ext), destino / (a.short["archivo"] + ext)
+            if f.is_file() and (not d.exists() or d.stat().st_size != f.stat().st_size):
+                shutil.copyfile(f, d)
+        base = f"/v/{a.short['archivo']}"
+        a.short.update(src=base + ".mp4", poster=base + ".jpg",
+                       vtt=base + ".vtt" if origen.with_suffix(".vtt").is_file() else "",
+                       iso=f"PT{int(a.short['duracion'])}S")
+
     def _version_estaticos(self) -> str:
         h = hashlib.sha1()
         for p in sorted((RAIZ / "static").rglob("*")):
@@ -1137,6 +1173,8 @@ class Constructor:
             completar_imagenes(a, self.salida, RAIZ / ".cache" / "img", self.avisos, fotos_vistas)
             asegurar_foto(a, propia, self.salida, RAIZ / ".cache" / "img", self.avisos)
             a.og = generar_og(a, self.salida, cache_og)
+            if a.short:
+                self.publicar_short(a)
 
         ultimo = articulos[0].fecha if articulos else self.ahora
         por_seccion = {s["slug"]: [a for a in todos if a.seccion["slug"] == s["slug"]] for s in ed["secciones"]}
