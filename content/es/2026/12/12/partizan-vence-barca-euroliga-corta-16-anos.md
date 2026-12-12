@@ -14,6 +14,10 @@ imagen:
   alt: Pabellón Belgrade Arena en Belgrado
   pie: Imagen de archivo del Belgrade Arena, sede del Partizan.
   url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyIpwVbT4zZwTuY07ejXFvnkpk-f7O9NAvJfAUxInw7Q&s=10
+imagenes:
+- buscar: ["FC Barcelona basketball EuroLeague", "Palau Blaugrana basketball", "Palau Blaugrana"]
+  alt: Jugadores del Barça de baloncesto en un partido de Euroliga
+  pie: Imagen de archivo de un partido del Barça de baloncesto.
 fuentes:
 - medio: Europa Press
   titulo: El Barça encaja la quinta derrota seguida en Euroliga
