@@ -12,11 +12,9 @@ etiquetas:
 - Vox
 - Hermanos de Italia
 imagen:
-  buscar:
-  - Santiago Abascal
-  - Abascal Vox politician
   alt: Retrato de Santiago Abascal, líder de Vox
   pie: Imagen de archivo de Santiago Abascal, líder de Vox.
+  url: https://www.publico.es/files/image_horizontal_mobile/uploads/2026/12/03/6b11aa1046b49.jpeg
 fuentes:
 - medio: elDiario.es
   titulo: Abascal desembarca en el festival de Meloni en Roma para exhibir su alianza y explotar el éxito electoral en España
@@ -31,6 +29,7 @@ imagenes:
   - Circo Massimo
   alt: Vista del Circo Massimo, en Roma
   pie: Imagen de archivo del Circo Massimo, en Roma, sede de este año del festival Atreju.
+actualizado: '2026-12-12T15:07:31+01:00'
 ---
 
 Santiago Abascal participa este sábado en Atreju, el festival que organiza en Roma Hermanos de Italia, el partido de Giorgia Meloni. El evento se celebra del 4 al 13 de diciembre y este año se instala en el Circo Massimo, en un acto que sirve para mostrar la sintonía entre ambos líderes.
