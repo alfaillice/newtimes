@@ -1,21 +1,29 @@
-fecha: 2026-12-11
+fecha: 2026-12-12
 temas:
-  - seccion: economia
-    tema: "Ford plantea un ERTE para unos 4.100 trabajadores de su fábrica de Almussafes (Valencia) durante 2027, con una propuesta inicial que garantiza el 80 % del salario en los periodos de suspensión."
-    interes: "Quien trabaja en la planta o sigue el empleo industrial en Valencia busca qué cobrará en 2027 y qué cambia respecto al ERTE RED, que vence a finales de 2026."
-    formato: "explicador"
-    fuentes:
-      - medio: elDiario.es
-        titulo: "Ford plantea un ERTE para los 4.100 trabajadores de Almussafes con el 80% del sueldo durante 2027"
-        url: https://www.eldiario.es/motor/sector_y_mercado/ford-plantea-erte-4-100-trabajadores-almussafes-80-sueldo-durante-2027_1_13725193.html
-      - medio: El Economista
-        titulo: "Ford plantea el nuevo ERTE de Almussafes para todo 2027 y rebajar al 80% el sueldo garantizado"
-        url: https://www.eleconomista.es/motor/noticias/14034876/12/26/ford-plantea-el-nuevo-erte-de-almussafes-para-todo-2027-y-rebajar-al-80-el-sueldo-garantizado.html
   - seccion: ciencia-salud
-    tema: "El listado oficial del ERC de las ayudas Consolidator 2026 incluye a cuatro investigadoras del CSIC entre los 16 beneficiarios con institución anfitriona en España."
-    interes: "Quien sigue la ciencia española quiere saber qué investigadoras y centros reciben estas ayudas europeas; los nombres y las instituciones figuran en el documento oficial."
+    tema: "Cuatro investigadoras del CSIC reciben ayudas Consolidator del Consejo Europeo de Investigación para proyectos de materiales, salud y transición energética."
+    interes: "Quien sigue la ciencia española quiere saber quiénes y en qué líneas reciben estas ayudas europeas, que figuran en la nota del CSIC y en la lista del ERC."
     formato: "noticia"
     fuentes:
+      - medio: CSIC
+        titulo: "Cuatro investigadoras del CSIC reciben ayudas Consolidator del ERC para proyectos de materiales, salud y transición energética"
+        url: https://www.csic.es/es/actualidad-del-csic/cuatro-investigadoras-del-csic-reciben-ayudas-consolidator-del-erc-para-proyectos-de-materiales-salud-y-transicion-energetica
       - medio: Consejo Europeo de Investigación (ERC)
         titulo: "ERC Consolidator Grants 2026: resultados (todos los ámbitos)"
         url: https://erc.europa.eu/system/files/2026-12/erc-2026-cog-results-all-domains.pdf
+  - seccion: sociedad
+    tema: "Las llegadas irregulares a Canarias se disparan un 73 % en un año, según los últimos datos de Frontex, que las califica de cifras récord desde 2009, mientras los cruces a toda la UE caen un 19 %."
+    interes: "Quien vive en Canarias o sigue la migración busca la cifra exacta y cómo se compara con el conjunto de la UE."
+    formato: "noticia"
+    fuentes:
+      - medio: Europa Press
+        titulo: "Las llegadas irregulares a Canarias se disparan un 73% en un año, pese a caer un 19% los cruces a toda la UE"
+        url: https://www.europapress.es/epsocial/migracion/noticia-llegadas-irregulares-canarias-disparan-73-ano-pese-caer-19-cruces-toda-ue-20261211114752.html
+  - seccion: sociedad
+    tema: "Las autoridades de protección de datos avalan comunicar las calificaciones universitarias identificando al estudiante «cuando sea necesario y proporcionado» para asegurar la objetividad de la evaluación."
+    interes: "Estudiantes y familias quieren saber si su nota puede publicarse con su nombre y qué derechos tienen."
+    formato: "explicador"
+    fuentes:
+      - medio: Europa Press
+        titulo: "Protección de Datos avala comunicar las notas universitarias identificando al estudiante cuando sea necesario"
+        url: https://www.europapress.es/sociedad/educacion-00468/noticia-proteccion-datos-avala-comunicar-notas-universitarias-identificando-estudiante-cuando-sea-necesario-20261211132505.html
