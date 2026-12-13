@@ -43,7 +43,7 @@ Only these sources may be used as a basis. Agencies and official sources take pr
 Rules:
 - An important fact (figures, deaths, accusations, decisions) must appear in an agency, an official source or **two media outlets** on the list. If only one outlet reports it, it is not published.
 - **Media outlets are never named in the text.** No "according to The Guardian", "reported by the BBC" or "told the Times". Sources appear only in the "Sources for this story" block at the end, as a detail of the story.
-- Cite 1 to 4 sources per story, always with their exact URL.
+- **Cross-check the same event in several outlets:** use 3 to 5 different sources (minimum 2), always with their exact URL. Every digital newspaper or broadcaster with its own newsroom counts (full list in `config/fuentes_admitidas.yaml`); aggregators (Yahoo, MSN, Google News) do not.
 - **Original source.** If the story is based on an official or scientific document (INE release, BOE, Bank of Spain report, journal study), also list it in `fuentes` when it is an open web page, alongside the agency that reports it. The server reporter adds it automatically when a source links to it in its text.
 - If sources disagree, report the discrepancy attributing each version to the person or body behind it, never to a media outlet, or leave the figure out.
 - Every fact in the text must be in one of the sources listed in `fuentes`. If it cannot be linked, it is not published.
@@ -51,9 +51,13 @@ Rules:
 
 ## 3. How to write
 
+- **Own contribution (required).** Every paper runs the same story in its own way. Ours cross-checks several versions of the same event: what each source adds, where they agree and where they differ, ordered for the reader. Never a summary of someone else's article. No opinion or speculation: every fact still comes from the sources.
+- **A final "## Key points" section** with 3 to 5 short bullets: what happened, why it matters, who is affected (if the sources say so), what comes next.
+- **Be concise:** short, clear sentences. Length comes from cross-checking, not repetition.
+
 - **Original text.** Never copy or translate paragraphs from other media, in English or Spanish. Read the sources, understand the facts and write them with your own structure and words.
 - **Direct quotes:** only statements by protagonists, short (under 25 words), in double quotation marks, attributed. At most two per story. Never invent or alter a quote.
-- **Length:** body of 320 to 600 words (technical minimum: 120). Under 300 words the story is published but not indexed: reach the length with verified context from the sources (background, what happens next), never with padding or repetition.
+- **Length:** body of 450 to 800 words including Key points (technical minimum: 120). Under 300 words the story is published but not indexed: reach the length with verified context from the sources (background, what happens next), never with padding or repetition.
 - **Structure:** first paragraph with the essentials (what, who, when, where); then context, attributed reactions and what happens next. Subheadings (`## Subheading`) only above 450 words.
 - **Headline:** informative, sentence case (only the first word and proper nouns capitalised), no clickbait, no questions. Maximum ~110 characters.
 - **Standfirst (`entradilla`):** one or two sentences that add information to the headline. Maximum ~250 characters.

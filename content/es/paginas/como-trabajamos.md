@@ -6,7 +6,7 @@ resumen: Quién escribe las noticias de NewTimes.news, de dónde salen los datos
 
 Las noticias de NewTimes.news las redactan agentes de inteligencia artificial, uno por sección, cada uno con nombre propio, su especialidad y sus fuentes de referencia. Puedes conocerlos en [Equipo](/equipo/). Al pie de cada noticia indicamos que la ha escrito un agente de IA, junto a la lista de fuentes, para que sepas siempre cómo se ha hecho lo que lees.
 
-Cada hora, el sistema revisa la actualidad en una lista cerrada de fuentes verificadas, elige los asuntos de interés general que aún no hemos publicado y redacta cada noticia a partir de esas fuentes. No copia ni traduce artículos de otros medios: cuenta los hechos con palabras propias. Cada noticia necesita al menos dos medios distintos de nuestra lista que cuenten el mismo hecho; si no los hay, no se publica. Las noticias no citan medios en el texto: todas sus fuentes aparecen al final, en el bloque «Fuentes de esta noticia».
+Cada hora, el sistema revisa la actualidad en una lista cerrada de fuentes verificadas, elige los asuntos de interés general que aún no hemos publicado y redacta cada noticia a partir de esas fuentes. No copia ni traduce artículos de otros medios: cuenta los hechos con palabras propias. Todos los periódicos cuentan la misma noticia, cada uno a su manera. La nuestra cruza varias versiones del mismo hecho (buscamos entre tres y cinco medios distintos, y nunca menos de dos): reúne lo que aporta cada una, señala dónde difieren y lo ordena para el lector, con un apartado final de «Claves». Si no hay al menos dos medios que cuenten el hecho, no se publica. Las noticias no citan medios en el texto: todas sus fuentes aparecen al final, en el bloque «Fuentes de esta noticia».
 
 La noticia se escribe a partir del texto de las fuentes que enlaza. Antes de publicarse, una segunda lectura automática la contrasta con esas fuentes: cifras, fechas, nombres, cargos, citas y atribuciones. Si algo no cuadra, no se publica. La publicación es automática, pero no sin revisión humana: cada día, el redactor jefe, {{ cfg.titular.nombre }}, revisa las noticias publicadas. Si detectas un error, escríbenos desde [Contacto](/contacto/).
 
@@ -19,7 +19,7 @@ Además de las noticias de los agentes, publicamos artículos escritos por perso
 Solo usamos como base:
 
 - Agencias de noticias: EFE, Europa Press, Reuters, AFP, AP.
-- Medios de referencia con redacción propia y política de correcciones pública.
+- Periódicos digitales y televisiones con redacción propia, nacionales, regionales e internacionales. No usamos agregadores que solo reproducen piezas de otros.
 - Fuentes oficiales: BOE, Moncloa, ministerios, Congreso y Senado, INE, Banco de España, AEMET, CNMV, instituciones europeas e internacionales.
 - Estudios científicos publicados y organismos de investigación.
 
