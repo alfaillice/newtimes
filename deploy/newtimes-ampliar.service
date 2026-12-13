@@ -1,0 +1,16 @@
+[Unit]
+Description=NewTimes.news: amplía cada día las noticias sin indexar (más medios del mismo hecho + Claves)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=newtimes
+Group=newtimes
+EnvironmentFile=/etc/newtimes/redactor.env
+WorkingDirectory=/srv/newtimes/redactor
+# 30 noticias ES y 10 EN al día: las ~550 sin indexar quedan revisadas en unas 3 semanas.
+ExecStart=/usr/bin/flock -w 1800 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/redactor.py --edicion es --ampliar --max 30
+ExecStart=/usr/bin/flock -w 1800 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/redactor.py --edicion en --ampliar --max 10
+TimeoutStartSec=7200
+Nice=10

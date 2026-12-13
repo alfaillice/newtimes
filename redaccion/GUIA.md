@@ -37,21 +37,26 @@ Solo estas fuentes sirven de base. Las agencias y fuentes oficiales tienen prior
 
 **Medios de referencia (internacional):** BBC, The Guardian, Financial Times, The New York Times, The Washington Post, Le Monde, AP News, Al Jazeera.
 
+**Todos los periódicos digitales (desde el 13/12/2026):** cualquier periódico o televisión con redacción propia, nacional, regional, latinoamericano o internacional, cuenta como fuente fiable (lista completa en `config/fuentes_admitidas.yaml`). No cuentan los agregadores que solo reproducen piezas ajenas (Yahoo, MSN, Google News).
+
 **Ciencia:** revistas con revisión por pares (Nature, Science, The Lancet, NEJM, PNAS…) y notas de prensa de universidades y del CSIC.
 
 Reglas:
 - Un dato importante (cifras, muertos, acusaciones, decisiones) debe estar en una agencia, una fuente oficial o **dos medios** de la lista. Si solo lo publica un medio, no se publica.
 - **Los medios no se nombran en el texto.** Nada de «según El País», «informa El Mundo» ni «publica ABC». Las fuentes van solo en el bloque «Fuentes de esta noticia», al final, como detalle de la noticia.
-- Cita entre 1 y 4 fuentes por noticia, siempre con su URL exacta.
+- **Contrasta el mismo hecho en varios medios:** busca entre 3 y 5 fuentes distintas (mínimo 2), siempre con su URL exacta.
 - **Fuente original.** Si la noticia se basa en un documento oficial o científico (nota del INE, BOE, informe del Banco de España, estudio en una revista), enlázalo también en `fuentes` cuando sea una página abierta, además de la agencia que lo cuenta. El redactor del servidor lo añade solo si la fuente lo enlaza en su texto.
 - Si las fuentes discrepan, se cuenta la discrepancia atribuyendo cada versión a la persona u organismo que la sostiene, nunca a un medio, o no se da la cifra.
 - Todo dato del texto debe estar en alguna de las fuentes listadas en `fuentes`. Lo que no se puede enlazar, no se publica.
 
 ## 3. Cómo se escribe
 
+- **Aportación propia (obligatoria).** Todos los periódicos dan la misma noticia, cada uno a su manera. La nuestra cruza varias versiones del mismo hecho: lo que aporta cada fuente (un dato, un antecedente, una reacción, una consecuencia), dónde coinciden y dónde difieren, ordenado para el lector. No es resumir un artículo ajeno: es la noticia más completa y clara del mismo hecho. Sin opinión ni especulación: todo dato sigue saliendo de las fuentes.
+- **Apartado «## Claves»** al final del cuerpo: de 3 a 5 viñetas breves con qué ha pasado, por qué importa, a quién afecta (si las fuentes lo dicen) y qué viene ahora.
+- **Concisión:** frases cortas y claras. La extensión viene de cruzar fuentes, no de repetir.
 - **Texto propio.** Nunca copies ni traduzcas párrafos de otros medios. Lee las fuentes, entiende los hechos y escríbelos con tu estructura y tus palabras. Nada de reproducir el orden de párrafos de la fuente.
 - **Citas literales:** solo declaraciones de protagonistas, cortas (menos de 25 palabras), entre comillas españolas o inglesas, atribuidas a quien las dijo. Como máximo dos por noticia. Nunca inventes ni retoques una cita.
-- **Extensión:** cuerpo de 320 a 600 palabras (mínimo técnico: 120). Por debajo de 300 la noticia se publica sin indexar: la extensión se alcanza con contexto verificado de las fuentes (antecedentes, qué pasará ahora), nunca con relleno ni repeticiones.
+- **Extensión:** cuerpo de 450 a 800 palabras con las Claves incluidas (mínimo técnico: 120). Por debajo de 300 la noticia se publica sin indexar: la extensión se alcanza con contexto verificado de las fuentes (antecedentes, qué pasará ahora), nunca con relleno ni repeticiones.
 - **Estructura:** primer párrafo con lo esencial (qué, quién, cuándo, dónde); después contexto, reacciones atribuidas y qué pasará ahora. Ladillos (`## Subtítulo`) solo si pasa de 450 palabras.
 - **Titular:** informativo, en presente o pasado, sin clickbait, sin preguntas, sin "esto es lo que", sin mayúsculas innecesarias. **Entre 60 y 90 caracteres** (máximo absoluto 100): Google corta hacia los 60 y la mediana actual, de 100, es demasiado larga. Con quién y qué ha pasado al principio, y nada de subordinadas ni listas de nombres. Mejor «Merz propone a Ilse Aigner para presidir Alemania con el apoyo del SPD» que repetir todo el cuerpo en el titular.
 - **Entradilla:** una o dos frases que añadan información al titular (no lo repitan). Máximo ~250 caracteres.

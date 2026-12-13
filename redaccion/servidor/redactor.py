@@ -66,6 +66,9 @@ MAX_INTENTOS = 3
 # el redactor busca la segunda pieza del mismo hecho entre los titulares leídos; si no la encuentra,
 # descarta ese tema y pasa al siguiente. Así no se para la publicación.
 FUENTES_MINIMAS = int(os.environ.get("NEWTIMES_FUENTES_MIN", 2))
+# Objetivo (13/12/2026, plan AdSense): contrastar el mismo hecho en varios medios, no en dos. El redactor
+# sigue buscando piezas del mismo hecho hasta tener este número de medios distintos (si las hay).
+FUENTES_OBJETIVO = int(os.environ.get("NEWTIMES_FUENTES_OBJETIVO", 4))
 # Nombres de medios que una noticia no puede citar en el cuerpo (la fuente va solo al final, en «fuentes»).
 # Se comprueba en código: si el texto nombra alguno, el tema se descarta y no se publica.
 MEDIOS_NOMBRADOS = re.compile(
@@ -79,7 +82,8 @@ MEDIOS_NOMBRADOS = re.compile(
 MEDIOS_EXTRA = re.compile(
     r"(?<![\w-])(Xataka|HardZone|TechCrunch|The Verge|Tom's Hardware|Wired|Engadget|Gizmodo|Ars Technica|"
     r"Genbeta|Hipertextual|Infobae|Antena 3|laSexta|Telecinco|El Español|Libertad Digital|Forbes|"
-    r"Newsweek|The Independent|Yahoo|MSN)(?![\w])"
+    r"Newsweek|The Independent|Yahoo|MSN|El Debate|Muy Interesante|Mundo Deportivo|Diario de Sevilla|France 24|"
+    r"Newtral|El Correo|20 ?minutos)(?![\w])"
 )
 
 
@@ -91,7 +95,7 @@ def quitar_parrafos_medios(texto: str) -> str:
     return "\n\n".join(limpios).strip()
 
 
-MAX_CANDIDATAS = 4   # piezas de otros medios que se prueban para completar un tema
+MAX_CANDIDATAS = 8   # piezas de otros medios que se prueban para completar un tema
 VENTANA_FUENTES_H = 24   # horas de titulares en los que buscar la segunda fuente de un hecho
 MOTIVO = ""   # por qué se descartó la última noticia
 # Memoria de temas descartados por el redactor autónomo: sus enlaces no se vuelven a ofrecer al elegir temas
@@ -684,13 +688,13 @@ def redactar(tema, agente, guia) -> str | None:
     # Hacen falta FUENTES_MINIMAS medios distintos. Si el tema tiene menos, se completa con otra pieza
     # del mismo hecho que ya esté en la lista de titulares, sin descartar la noticia ni parar la redacción.
     for it in candidatas_mismo_hecho(tema, tema.get("pool", []))[:MAX_CANDIDATAS]:
-        if len(medios(fuentes)) >= FUENTES_MINIMAS:
+        if len(medios(fuentes)) >= FUENTES_OBJETIVO:
             break
         if dominio(it["url"]) in medios(fuentes):
             continue
         f = _fuente(it)
         if f:
-            log(f"  segunda fuente ({f['medio']}): {f['url']}")
+            log(f"  fuente más del mismo hecho ({f['medio']}): {f['url']}")
             fuentes.append(f)
     if sum(len(f["texto"]) for f in fuentes) < 800:
         descartar(f"sin texto suficiente en las fuentes: {tema['tema']}")
@@ -720,19 +724,35 @@ def redactar(tema, agente, guia) -> str | None:
         bloque += ("\n\n### VÍDEOS DE YOUTUBE INSERTADOS EN LAS FUENTES\n"
                    + "\n".join(f"[{v['id']}] «{v['titulo']}» — canal: {v['autor']}" for v in tema["videos"]))
     ahora = datetime.now(TZ)
-    if EDICION == "en":
-        sistema = f"""You are {agente['nombre']}, AI reporter for the {tema['seccion']} section of NewTimes.news (English edition).
+    sistema, usuario = _prompts(agente, tema, guia, ahora, bloque)
+    return _escribir(tema, agente, fuentes, sistema, usuario, ahora)
+
+
+def _prompts(agente, tema, guia, ahora, bloque):
+    return (_prompts_en if EDICION == "en" else _prompts_es)(agente, tema, guia, ahora, bloque)
+
+
+def _prompts_en(agente, tema, guia, ahora, bloque):
+    sistema = f"""You are {agente['nombre']}, AI reporter for the {tema['seccion']} section of NewTimes.news (English edition).
 Your style: {agente['estilo']}
 
 Follow this editorial guide strictly (it overrides your style):
 {guia}"""
-        usuario = f"""It is {ahora.strftime('%A %d/%m/%Y, %H:%M')} (Madrid time). Write a story in British English about: {tema['tema']}
+    usuario = f"""It is {ahora.strftime('%A %d/%m/%Y, %H:%M')} (Madrid time). Write a story in British English about: {tema['tema']}
 
 Use ONLY the facts in these sources. Do not add any fact, figure, name or quote that is not in them.
 Write in your own words and structure: do not copy, translate or paraphrase sentence by sentence. Direct quotes: at most
 two, short, only if they are in the source (translate faithfully if the source is in Spanish). If sources disagree,
 attribute each version to the person or body behind it. Explain Spanish institutions and parties briefly for international readers.
 NEVER name a media outlet in the text (no "according to X", "X reports", "X told"): the sources are listed separately at the end.
+
+OWN CONTRIBUTION (required). These sources are different outlets covering the same event, each in its own way.
+Do not summarise one: cross-check them all and write NewTimes' own story with what each adds (a figure, background, a
+reaction, a consequence). If they differ on figures or versions, say so and attribute each version to the person or body
+behind it. Order it for the reader: what happened, then context, then what comes next. End the body with a "## Key points"
+section of 3 to 5 short bullets (what happened, why it matters, who is affected if the sources say so, next steps), all supported by the sources.
+No opinion, no speculation, no padding. Clear, concise sentences.
+{tema.get('nota', '')}
 
 {bloque}
 
@@ -743,13 +763,11 @@ Answer only with this JSON:
  "imagen2_buscar": ["Commons search for a SECOND picture of a different subject (place, institution, other person involved)", "..."],
  "imagen2_alt": "what can be seen", "imagen2_pie": "File image of ...",
  "video": "id of a video from the YOUTUBE VIDEOS list that shows exactly this event, or empty",
- "cuerpo": "Markdown text, 320-550 words (under 300 the story is not indexed), paragraphs separated by a blank line; reach the length with verified context from the sources (background, what happens next), never with padding"}}
+ "cuerpo": "Markdown text, 450-800 words including the Key points section (under 300 the story is not indexed), paragraphs separated by a blank line; reach the length with verified context from the sources (background, what happens next), never with padding"}}
 If the sources are not enough for a rigorous story, answer {{"descartar": "reason"}}."""
-        bloque = bloque.replace("### FUENTE", "### SOURCE")
-        usuario = usuario.replace("### FUENTE", "### SOURCE")
-    else:
-        sistema, usuario = _prompts_es(agente, tema, guia, ahora, bloque)
-    return _escribir(tema, agente, fuentes, sistema, usuario, ahora)
+    bloque = bloque.replace("### FUENTE", "### SOURCE")
+    usuario = usuario.replace("### FUENTE", "### SOURCE")
+    return sistema, usuario
 
 
 def _prompts_es(agente, tema, guia, ahora, bloque):
@@ -765,6 +783,14 @@ Escribe con tus palabras y tu propia estructura: no copies ni parafrasees frase 
 cortas, solo si están en la fuente. Si las fuentes discrepan, atribuye cada versión a la persona u organismo que la sostiene.
 NUNCA nombres un medio de comunicación en el texto (nada de «según X», «X informa», «X publica»): las fuentes se listan aparte, al final.
 
+APORTACIÓN PROPIA (obligatoria). Estas fuentes son medios distintos que cuentan el mismo hecho, cada uno a su manera.
+No resumas uno: crúzalos todos y escribe la noticia propia de NewTimes con lo que aporta cada uno (un dato, un antecedente,
+una reacción, una consecuencia). Si difieren en cifras o versiones, dilo y atribuye cada versión a la persona u organismo
+que la sostiene. Ordena la información para el lector: primero lo que ha pasado, luego el contexto, luego qué viene ahora.
+Cierra el cuerpo con un apartado «## Claves» de 3 a 5 viñetas breves (qué ha pasado, por qué importa, a quién afecta si las
+fuentes lo dicen, próximos pasos), todo sostenido por las fuentes. Sin opinión, sin especular y sin relleno. Frases claras y concisas.
+{tema.get('nota', '')}
+
 {bloque}
 
 Responde solo con este JSON:
@@ -774,12 +800,14 @@ Responde solo con este JSON:
  "imagen2_buscar": ["búsqueda en Commons para una SEGUNDA foto de otro motivo (lugar, institución, otra persona implicada)", "..."],
  "imagen2_alt": "qué se ve", "imagen2_pie": "Imagen de archivo de ...",
  "video": "id de un vídeo de la lista VÍDEOS DE YOUTUBE que muestre exactamente este hecho, o vacío",
- "cuerpo": "texto en Markdown, 320-550 palabras (por debajo de 300 la noticia no se indexa), párrafos separados por línea en blanco; llega a esa extensión con contexto verificado de las fuentes (antecedentes, qué pasará ahora), nunca con relleno"}}
+ "cuerpo": "texto en Markdown, 450-800 palabras con el apartado Claves incluido (por debajo de 300 la noticia no se indexa), párrafos separados por línea en blanco; llega a esa extensión con contexto verificado de las fuentes (antecedentes, qué pasará ahora), nunca con relleno"}}
 Si las fuentes no bastan para una noticia rigurosa, responde {{"descartar": "motivo"}}."""
     return sistema, usuario
 
 
-def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entretenimiento=False):
+def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entretenimiento=False, original=None):
+    # original: (ruta, meta) de una noticia ya publicada que se amplía (--ampliar). Se conservan su titular,
+    # entradilla, fecha, imágenes y URL; cambian el cuerpo y las fuentes.
     # entretenimiento: sección de curiosidades; sin contraste de cifras ni segunda lectura contra las fuentes
     try:
         d = extraer_json(claude(sistema, usuario, 16000))
@@ -792,9 +820,12 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entret
         descartar(f"el agente descarta el tema: {d['descartar']}")
         return None
     usadas = fuentes
+    if original:
+        d["titulo"], d["entradilla"] = original[1]["titulo"], original[1].get("entradilla", "")
+        d["lugar"] = original[1].get("lugar", "")
     cuerpo = quitar_parrafos_medios((d.get("cuerpo") or "").strip())
     d["cuerpo"] = cuerpo
-    if len(cuerpo.split()) < 150 or not d.get("titulo"):
+    if len(cuerpo.split()) < (PALABRAS_AMPLIADA if original else 150) or not d.get("titulo"):
         descartar("texto demasiado corto o sin titular")
         return None
     articulo = f"{d['titulo']}\n{d.get('entradilla', '')}\n{cuerpo}"
@@ -845,6 +876,8 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entret
         meta["video"] = elegido
     if extra:
         meta.update(extra)
+    if original:
+        return _reescribir(original, meta, cuerpo, ahora)
     carpeta = RAIZ / "content" / EDICION / ahora.strftime("%Y/%m/%d")
     carpeta.mkdir(parents=True, exist_ok=True)
     ruta = carpeta / f"{slugify(meta['titulo'])}.md"
@@ -858,6 +891,205 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entret
         ruta.unlink()
         return None
     log(f"  OK {ruta.relative_to(RAIZ)} — {meta['titulo']}")
+    return str(ruta.relative_to(RAIZ))
+
+
+# ------------------------------------------------------------------ ampliación de noticias antiguas
+# Plan AdSense (13/12/2026). Las noticias con menos de 300 palabras o con un solo medio quedan con noindex
+# (build.es_indexable). En vez de quitarles el noindex tal cual (serían páginas finas, justo lo que AdSense
+# rechaza), --ampliar las rehace cada día con más medios del mismo hecho y el apartado de Claves. Cuando
+# llegan a 300 palabras y 2 medios, build.py las indexa solas y entran en el sitemap (e IndexNow).
+
+PALABRAS_AMPLIADA = 320
+REINTENTO_AMPLIAR_DIAS = 7
+
+
+def _palabras_md(cuerpo: str) -> int:
+    return len(re.sub(r"[#*_>\[\]()`-]", " ", re.sub(r"\{\{<[^>]*>\}\}|<[^>]+>", " ", cuerpo)).split())
+
+
+def _noindex_lista() -> set:
+    datos = yaml.safe_load((RAIZ / "config/noindex_temporal.yaml").read_text(encoding="utf-8")) or {}
+    return set(datos.get("noindex_temporal") or [])
+
+
+def no_indexables(edicion: str) -> list[tuple[Path, dict, str]]:
+    """Noticias que hoy no se indexan por cortas o por tener un solo medio, de la más reciente a la más antigua."""
+    lista, fuera = [], _noindex_lista()
+    for ruta in sorted((RAIZ / "content" / edicion).glob("20*/*/*/*.md"), reverse=True):
+        texto = ruta.read_text(encoding="utf-8")
+        if not texto.startswith("---"):
+            continue
+        try:
+            _, cab, cuerpo = texto.split("---", 2)
+            meta = yaml.safe_load(cab) or {}
+        except ValueError:
+            continue
+        if meta.get("propio") or f"{edicion}/{ruta.stem}" in fuera or not meta.get("fuentes"):
+            continue
+        if _palabras_md(cuerpo) >= 300 and len(medios(meta["fuentes"])) >= FUENTES_MINIMAS:
+            continue
+        lista.append((ruta, meta, cuerpo))
+    return lista
+
+
+ARCHIVO_DIAS = 45   # días de titulares que se guardan para buscar más medios del mismo hecho
+
+
+def _ruta_archivo() -> Path:
+    return ESTADO / f"titulares-{EDICION}.json"
+
+
+def archivar_titulares(items: list[dict]) -> None:
+    """Guarda en .estado/ los titulares leídos en los RSS (sin IA, sin coste). Así --ampliar puede buscar,
+    para una noticia antigua, otras piezas del mismo hecho que ya no están en los RSS."""
+    ruta = _ruta_archivo()
+    try:
+        datos = json.loads(ruta.read_text()) if ruta.exists() else {}
+    except Exception:  # noqa: BLE001
+        datos = {}
+    hoy = datetime.now(TZ).date().isoformat()
+    for it in items:
+        if it.get("url") and it["url"] not in datos:
+            datos[it["url"]] = {k: it.get(k, "") for k in ("medio", "titulo", "resumen")} | {"dia": hoy}
+    limite = (datetime.now(TZ).date() - timedelta(days=ARCHIVO_DIAS)).isoformat()
+    datos = {u: v for u, v in datos.items() if v.get("dia", hoy) >= limite}
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(datos, ensure_ascii=False))
+
+
+def _archivo_desde_git() -> dict:
+    """Primera vez: recupera los titulares que el servidor dejó en el repositorio (redaccion/encargos/titulares.yaml)."""
+    datos, camino = {}, "redaccion/encargos/titulares.yaml"
+    r = git("log", "--format=%H %cs", "-n", "400", "--", camino, ok=True)
+    for linea in (r.stdout or "").split("\n"):
+        if " " not in linea:
+            continue
+        h, dia = linea.split(" ", 1)
+        try:
+            contenido = yaml.safe_load(git("show", f"{h}:{camino}", ok=True).stdout or "") or {}
+        except Exception:  # noqa: BLE001
+            continue
+        for it in contenido.get("titulares") or []:
+            if it.get("url") and it["url"] not in datos:
+                datos[it["url"]] = {"medio": it.get("medio", ""), "titulo": it.get("titulo", ""),
+                                    "resumen": it.get("resumen", ""), "dia": dia}
+    return datos
+
+
+def buscar_mismo_hecho(meta: dict, ya: set, maximo: int = 4) -> list[dict]:
+    """Otras piezas del mismo hecho, en medios admitidos distintos de los que ya tiene la noticia, buscadas en el
+    archivo de titulares de los RSS (± 3 días de la fecha de la noticia)."""
+    ruta = _ruta_archivo()
+    try:
+        datos = json.loads(ruta.read_text()) if ruta.exists() else {}
+    except Exception:  # noqa: BLE001
+        datos = {}
+    if not datos and EDICION == "es":
+        datos = _archivo_desde_git()
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(json.dumps(datos, ensure_ascii=False))
+    try:
+        dia = datetime.fromisoformat(str(meta.get("fecha"))).date()
+    except ValueError:
+        dia = datetime.now(TZ).date()
+    desde, hasta = (dia - timedelta(days=3)).isoformat(), (dia + timedelta(days=3)).isoformat()
+    pool = [{"url": u, **v} for u, v in datos.items() if desde <= v.get("dia", "") <= hasta and dominio(u)]
+    tema = {"tema": meta.get("titulo", ""), "items": [{"titulo": meta.get("titulo", ""), "resumen": meta.get("entradilla", ""),
+                                                       "url": f.get("url", "")} for f in meta.get("fuentes") or []]}
+    halladas, doms = [], set(ya)
+    for it in candidatas_mismo_hecho(tema, pool):
+        d = dominio(it["url"])
+        if d in doms:
+            continue
+        doms.add(d)
+        halladas.append(it)
+        if len(halladas) >= maximo:
+            break
+    return halladas
+
+
+def _estado_ampliar() -> tuple[Path, dict]:
+    ruta = ESTADO / f"ampliar-{EDICION}.json"
+    try:
+        return ruta, json.loads(ruta.read_text())
+    except Exception:  # noqa: BLE001
+        return ruta, {}
+
+
+def ampliar(agentes: dict, guia: str, maximo: int, prueba: bool) -> None:
+    pendientes = no_indexables(EDICION)
+    ruta_estado, estado = _estado_ampliar()
+    hoy = datetime.now(TZ).date()
+    log(f"Ampliar: {len(pendientes)} noticias {EDICION} sin indexar (cortas o de un solo medio)")
+    hechas, intentos = [], 0
+    for ruta, meta, cuerpo in pendientes:
+        if len(hechas) >= maximo or intentos >= maximo * 2:
+            break
+        clave = str(ruta.relative_to(RAIZ))
+        ultimo = estado.get(clave)
+        if ultimo and (hoy - datetime.fromisoformat(ultimo).date()).days < REINTENTO_AMPLIAR_DIAS:
+            continue
+        agente = next((a for a in agentes.values() if a["slug"] == meta.get("agente")), None) or agentes.get(meta.get("seccion"))
+        if not agente:
+            continue
+        intentos += 1
+        estado[clave] = hoy.isoformat()
+        log(f"Ampliando {clave}")
+        fuentes = [f for f in (_fuente({**x, "resumen": ""}) for x in meta["fuentes"] if str(x.get("url", "")).startswith("http")) if f]
+        try:
+            for it in buscar_mismo_hecho(meta, medios(fuentes), FUENTES_OBJETIVO):
+                f = _fuente(it)
+                if f:
+                    log(f"  fuente más ({f['medio']}): {f['url']}")
+                    fuentes.append(f)
+        except Exception as e:  # noqa: BLE001
+            log(f"  error buscando fuentes: {e}")
+        if solidez(fuentes) != "ok" or sum(len(f["texto"]) for f in fuentes) < 1500:
+            log(f"  sin fuentes suficientes ({len(medios(fuentes))} medios): se reintentará en {REINTENTO_AMPLIAR_DIAS} días")
+            continue
+        bloque = "\n\n".join(f"### FUENTE {n}: {f['medio']} — {f['titulo']}\nURL: {f['url']}\n{f['texto']}"
+                              for n, f in enumerate(fuentes, 1))
+        fecha = str(meta.get("fecha", ""))[:10]
+        nota = (f"This is an update of a story published on {fecha} with this headline: «{meta['titulo']}». Keep the same event and "
+                f"date; do not turn it into a different story. Previous text, for reference only:\n{cuerpo.strip()[:3000]}"
+                if EDICION == "en" else
+                f"Es la ampliación de una noticia publicada el {fecha} con este titular: «{meta['titulo']}». Mantén el mismo hecho "
+                f"y la misma fecha; no la conviertas en otra noticia. Texto anterior, solo como referencia:\n{cuerpo.strip()[:3000]}")
+        tema = {"tema": meta["titulo"], "seccion": meta.get("seccion"), "destacado": meta.get("destacado", False), "nota": nota}
+        sistema, usuario = _prompts(agente, tema, guia, datetime.now(TZ), bloque)
+        try:
+            r = _escribir(tema, agente, fuentes, sistema, usuario, datetime.now(TZ), original=(ruta, meta))
+        except Reintentar as e:
+            log(f"  fallo de la API: {e}")
+            break
+        if r:
+            hechas.append((agente["slug"], r))
+    if not prueba:
+        ruta_estado.parent.mkdir(parents=True, exist_ok=True)
+        ruta_estado.write_text(json.dumps(estado, ensure_ascii=False, indent=1))
+    informar_gasto()
+    if not hechas or prueba:
+        log(f"{len(hechas)} noticias ampliadas" + (" (modo prueba, sin commit)" if prueba else ""))
+        return
+    _publicar(hechas, [], "Ampliación de noticias sin indexar" if EDICION == "es" else "Expanded non-indexed stories")
+    log(f"Ampliadas {len(hechas)} noticias")
+
+
+def _reescribir(original, meta_nueva, cuerpo, ahora) -> str | None:
+    ruta, meta = original
+    previo = ruta.read_text(encoding="utf-8")
+    nueva = {**meta, "fuentes": meta_nueva["fuentes"],
+             "etiquetas": meta.get("etiquetas") or meta_nueva.get("etiquetas") or [],
+             "actualizado": ahora.replace(second=0, microsecond=0).isoformat(), "ampliado": True}
+    ruta.write_text("---\n" + yaml.safe_dump(nueva, allow_unicode=True, sort_keys=False, width=1000) + "---\n\n" + cuerpo + "\n",
+                    encoding="utf-8")
+    ok, salida = check()
+    if not ok:
+        descartar(f"la ampliación no pasa build.py --check: {salida[-400:]}")
+        ruta.write_text(previo, encoding="utf-8")
+        return None
+    log(f"  OK ampliada {ruta.relative_to(RAIZ)} ({len(cuerpo.split())} palabras, {len(medios(meta_nueva['fuentes']))} medios)")
     return str(ruta.relative_to(RAIZ))
 
 
@@ -1028,7 +1260,9 @@ def _archivar(ruta: Path, encargo, motivo: str) -> None:
 
 def _publicar(hechas: list[tuple], extra: list[str], etiqueta: str) -> None:
     ahora = datetime.now(TZ)
-    if hechas:
+    if hechas and etiqueta:
+        msg = f"{etiqueta} {ahora:%Y-%m-%d}: {len(hechas)} ({', '.join(sorted({s for s, _ in hechas}))}) [servidor]"
+    elif hechas:
         nombres = ", ".join(sorted({s for s, _ in hechas}))
         if EDICION == "en":
             msg = f"Newsroom EN {ahora:%Y-%m-%d %H}:00: {len(hechas)} stories (agents: {nombres}) [servidor]"
@@ -1108,6 +1342,7 @@ def procesar_encargos(secciones, agentes, guia, prueba: bool) -> None:
 def publicar_titulares(horas: int) -> None:
     """Deja en el repositorio los titulares recientes de los RSS para que el jefe elija. No usa la API."""
     items = solo_legibles([i for i in leer_feeds(horas) if clasificar(i["url"])])
+    archivar_titulares(items)
     ahora = datetime.now(TZ).replace(second=0, microsecond=0)
     datos = {"generado": ahora.isoformat(), "titulares": [
         {k: i[k] for k in ("seccion", "medio", "titulo", "url", "resumen")} for i in items]}
@@ -1200,6 +1435,7 @@ def main():
     ap.add_argument("--encargos", action="store_true", help="escribe los encargos pendientes en vez de elegir temas")
     ap.add_argument("--feeds", action="store_true", help="comprueba cada RSS configurado y sale")
     ap.add_argument("--titulares", action="store_true", help="guarda los titulares de los RSS para el jefe de redacción")
+    ap.add_argument("--ampliar", action="store_true", help="amplía noticias sin indexar (cortas o de un solo medio)")
     ap.add_argument("--salud-api", action="store_true", help="comprueba que la API responde y deja el estado en docs/estado-api.md")
     a = ap.parse_args()
     global EDICION
@@ -1232,11 +1468,16 @@ def main():
     if a.encargos:
         procesar_encargos(secciones, agentes, guia, a.prueba)
         return
+    if a.ampliar:
+        ampliar(agentes, guia, a.max, a.prueba)
+        return
     log(f"Edición: {EDICION}")
 
     # Ventana amplia para encontrar la segunda fuente del mismo hecho (ver FUENTES_MINIMAS).
     items = leer_feeds(max(a.horas, VENTANA_FUENTES_H))
     log(f"{len(items)} titulares en los RSS")
+    if not a.prueba:
+        archivar_titulares([i for i in items if clasificar(i["url"])])
     items = solo_legibles([i for i in items if clasificar(i["url"])])
     memoria = cargar_descartes()
     if memoria:
