@@ -28,9 +28,13 @@
   <div class="loterias__rejilla" data-selae='{{ loterias_cfg.selae|tojson }}'>
     {% for j in loterias_cfg.selae %}
     <article class="loto-tarjeta" id="sorteo-{{ j.id|lower }}" style="--c: {{ j.color }}">
-      <header class="loto-tarjeta__cabecera">{{ icono(j.icono) }}<h3>{{ j.nombre }}</h3><p class="loto-tarjeta__fecha" data-fecha-{{ j.id }}></p></header>
-      <div class="loto-tarjeta__marco" data-marco="{{ j.id }}"><p class="loto-tarjeta__cargando">Cargando el resultado oficial…</p></div>
-      <p class="loto-tarjeta__pie">Resultado de Loterías y Apuestas del Estado · <a href="https://www.loteriasyapuestas.es/es/resultados" rel="noopener">web oficial</a></p>
+      <header class="loto-tarjeta__cabecera">{{ icono(j.icono) }}<h3>{{ j.nombre }}</h3></header>
+      <div class="loto-tarjeta__cuerpo loto-tarjeta__cuerpo--selae">
+        <p class="loto-tarjeta__dato"><span>Último sorteo</span> <strong data-ultimo-{{ j.id }}>—</strong></p>
+        <p class="loto-tarjeta__dato"><span>Próximo sorteo</span> <strong data-proximo-{{ j.id }}>—</strong></p>
+        <a class="loto-tarjeta__boton" href="{{ j.enlace }}" target="_blank" rel="noopener">Ver la combinación ganadora</a>
+      </div>
+      <p class="loto-tarjeta__pie">Resultado en la web oficial de Loterías y Apuestas del Estado</p>
     </article>
     {% endfor %}
   </div>

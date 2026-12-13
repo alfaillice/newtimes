@@ -16,4 +16,8 @@ assert.strictEqual(L.aaaammdd(L.ultimoSorteo(lnac, { y: 2026, m: 12, d: 12, min:
 assert.strictEqual(L.aaaammdd(L.ultimoSorteo(emil, { y: 2027, m: 1, d: 1, min: 600 })), "20261229");
 assert.deepStrictEqual(L.bolas("01,21,22"), ["01", "21", "22"]);
 assert.strictEqual(L.bolas("87407"), null);
+// Próximo sorteo: sábado 12/12 a las 18:00 -> martes 15 a las 22:00; viernes 11 a las 21:00 -> ese viernes
+const pr = L.proximoSorteo(emil, { y: 2026, m: 12, d: 12, min: 18 * 60 });
+assert.strictEqual(L.aaaammdd(pr.fecha), "20261215"); assert.strictEqual(pr.hora, "22:00");
+assert.strictEqual(L.aaaammdd(L.proximoSorteo(emil, { y: 2026, m: 12, d: 11, min: 21 * 60 }).fecha), "20261211");
 console.log("loterias: ok");

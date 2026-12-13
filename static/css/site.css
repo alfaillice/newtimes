@@ -680,8 +680,12 @@ html { scroll-padding-top: 4rem; }
 .loto-tarjeta__cabecera h3 { font-family: var(--sans); font-size: 1.05rem; color: var(--c); margin: 0; }
 .loto-tarjeta__fecha { grid-column: 2; font-family: var(--sans); font-size: .85rem; color: var(--suave); margin: 0; }
 .loto-tarjeta__fecha::first-letter { text-transform: uppercase; }
-.loto-tarjeta__marco { flex: 1; min-height: 12rem; background: #fff; }
-.loto-tarjeta__iframe { display: block; width: 100%; height: 15rem; border: 0; }
+.loto-tarjeta__cuerpo--selae { flex: 1; display: flex; flex-direction: column; gap: .6rem; }
+.loto-tarjeta__dato { display: flex; justify-content: space-between; gap: .5rem; font-family: var(--sans); font-size: .95rem; margin: 0; border-bottom: 1px dashed #e3ddd0; padding-bottom: .45rem; }
+.loto-tarjeta__dato span { color: var(--suave); white-space: nowrap; }
+.loto-tarjeta__dato strong { text-align: right; }
+.loto-tarjeta__boton { margin-top: auto; display: block; text-align: center; font-family: var(--sans); font-weight: 700; font-size: .95rem; color: #fff; background: var(--c, #14284B); border-radius: 999px; padding: .65rem 1rem; text-decoration: none; }
+.loto-tarjeta__boton:hover, .loto-tarjeta__boton:focus-visible { filter: brightness(1.12); text-decoration: none; }
 .loto-tarjeta__cargando { font-family: var(--sans); font-size: .9rem; color: var(--suave); padding: 1rem; }
 .loto-tarjeta__pie { font-family: var(--sans); font-size: .78rem; color: var(--suave); padding: .5rem 1rem .7rem; margin: 0; }
 .loto-tarjeta__cuerpo { padding: .4rem 1rem 1rem; display: grid; gap: .7rem; }
