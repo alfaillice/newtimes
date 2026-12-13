@@ -1,4 +1,4 @@
-/* Sección Loterías: resultados oficiales de SELAE (archivos para medios, en un marco) y de la ONCE (/loterias/once.json). */
+/* Sección Loterías: fechas de los sorteos de SELAE (con enlace a su web) y resultados de la ONCE (/loterias/once.json). */
 (function (raiz) {
   "use strict";
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -24,10 +24,22 @@
     }
     return null;
   }
+  /* Próximo sorteo sin resultado todavía: hoy si aún no ha pasado la hora, si no el siguiente */
+  function proximoSorteo(dias, ahora) {
+    var a = ahora || ahoraMadrid();
+    var base = Date.UTC(a.y, a.m - 1, a.d);
+    for (var i = 0; i < 9; i++) {
+      var f = new Date(base + i * 86400000), dow = f.getUTCDay(), hora = dias[dow] || dias[String(dow)];
+      if (!hora) continue;
+      var hm = hora.split(":"), limite = (+hm[0]) * 60 + (+hm[1]);
+      if (i > 0 || a.min < limite) return { fecha: f, hora: hora };
+    }
+    return null;
+  }
   function aaaammdd(f) { return f.getUTCFullYear() + ("0" + (f.getUTCMonth() + 1)).slice(-2) + ("0" + f.getUTCDate()).slice(-2); }
   function legible(f) { return DIAS[f.getUTCDay()] + " " + f.getUTCDate() + " de " + MESES[f.getUTCMonth()]; }
 
-  var api = { ultimoSorteo: ultimoSorteo, aaaammdd: aaaammdd, bolas: bolas };
+  var api = { ultimoSorteo: ultimoSorteo, proximoSorteo: proximoSorteo, aaaammdd: aaaammdd, bolas: bolas };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; return; }
 
   var doc = raiz.document;
@@ -39,18 +51,10 @@
     var juegos = [];
     try { juegos = JSON.parse(rejilla.getAttribute("data-selae")); } catch (e) {}
     juegos.forEach(function (j) {
-      var f = ultimoSorteo(j.dias), caja = rejilla.querySelector('[data-marco="' + j.id + '"]');
-      if (!f || !caja) return;
-      var fecha = rejilla.querySelector("[data-fecha-" + j.id + "]");
-      if (fecha) fecha.textContent = "Sorteo del " + legible(f);
-      var marco = doc.createElement("iframe");
-      marco.src = "https://www.loteriasyapuestas.es/f/loterias/resultados/" + j.archivo + "?game_id=" + j.id + "&fecha_sorteo=" + aaaammdd(f);
-      marco.title = "Resultado oficial de " + j.nombre + " del " + legible(f);
-      marco.loading = "lazy";
-      marco.referrerPolicy = "no-referrer-when-downgrade";
-      marco.className = "loto-tarjeta__iframe";
-      caja.textContent = "";
-      caja.appendChild(marco);
+      var u = rejilla.querySelector("[data-ultimo-" + j.id + "]"), p = rejilla.querySelector("[data-proximo-" + j.id + "]");
+      var f = ultimoSorteo(j.dias), n = proximoSorteo(j.dias);
+      if (u && f) u.textContent = legible(f);
+      if (p && n) p.textContent = legible(n.fecha) + ", " + n.hora + " h";
     });
   }
 
