@@ -2,10 +2,13 @@
 #
 # vetadas: archivos de Commons que no se usan nunca, aunque la búsqueda los devuelva
 #          o estén ya en la caché (persona equivocada, foto engañosa...).
+# vetadas_web: imágenes ya publicadas en la web (/img/n/<clave>-1200.jpg) que no se usan
+#          nunca más, vengan de Commons, de una fuente o de una URL pegada a mano.
 # personas: cuando una búsqueda de imagen ('buscar') nombra a la persona (alias, sin
 #          ninguna palabra de 'excluir'), se usa su foto fija verificada ('commons') en vez
 #          de buscar. Si esa foto no se puede descargar, se usa 'por_defecto': una imagen
-#          de recurso (no un retrato) guardada en static/.
+#          de recurso (no un retrato) guardada en static/. En vez de 'commons' puede
+#          llevar 'url': una foto fija que no está en Commons (se usa antes que la caché).
 #
 # Para añadir otro caso: una entrada más en 'vetadas' y/o en 'personas'.
 
@@ -16,6 +19,10 @@ vetadas:
     motivo: "Partido de baloncesto en silla de ruedas; salía al buscar «Euroleague basketball»."
   - archivo: "File:Pablo W. Hernández 1912 000.jpg"
     motivo: "Retrato de 1912 de otra persona; salía al buscar «Pablo Hernández de Cos» (exgobernador del Banco de España)."
+
+vetadas_web:
+  - clave: d21cc98075cc9802
+    motivo: "Es solo un logo, no una foto de Alberto Núñez Feijóo; salía en las noticias con el pie «Imagen de archivo de Alberto Núñez Feijóo»."
 
 # Cualquier archivo cuyo nombre contenga uno de estos textos también queda vetado.
 vetadas_si_contiene:
@@ -35,6 +42,14 @@ personas:
       alt_en: Stock graphic with the name Vox on a green background
       pie: Imagen de recurso de Vox. No es una fotografía.
       pie_en: Vox stock graphic. Not a photograph.
+
+  - nombre: Alberto Núñez Feijóo
+    alias: ["alberto núñez feijóo", "alberto nuñez feijoo", "núñez feijóo", "nuñez feijoo", "feijóo", "feijoo"]
+    # Foto ya archivada en la web (/img/n/42e7dc59b0e213db-1200.jpg), de la noticia de Expansión
+    # del 8-12-2026; elegida por Jose. Misma URL = misma clave, así se reutiliza el original guardado.
+    url: "https://e00-xlk-ue-expansion.uecdn.es/uploads/2026/12/08/6b18674f981da.jpeg"
+    autor: Expansión
+    fuente: "https://www.expansion.com/economia/2026/12/08/feijoo-priorizara-perfiles-tecnicos-areas-economicas-futuro-gobierno.html"
 
 # Igual que 'personas', pero para competiciones, lugares o temas.
 temas:

@@ -553,6 +553,9 @@ def reglas_imagenes() -> dict:
         _REGLAS_IMG = {"vetadas": {str(v.get("archivo") if isinstance(v, dict) else v).strip()
                                    for v in datos.get("vetadas") or []},
                        "patrones": [str(x).lower() for x in datos.get("vetadas_si_contiene") or []],
+                       # Imágenes ya publicadas en /img/n/<clave>-1200.jpg que no se usan nunca más
+                       "claves": {str(v.get("clave") if isinstance(v, dict) else v).strip()
+                                  for v in datos.get("vetadas_web") or []},
                        "personas": [p for p in (datos.get("personas") or []) + (datos.get("temas") or [])
                                     if isinstance(p, dict)]}
     return _REGLAS_IMG
@@ -579,8 +582,26 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
     registro = cache / "commons.json"
     datos = json.loads(registro.read_text()) if registro.exists() else {}
     excluidas = reglas["vetadas"] | set(descartar)
+    fija = None
+    if not img.get("commons"):
+        for t in (img["buscar"] if isinstance(img["buscar"], list) else [img["buscar"]]):
+            fija = persona_de(t)
+            if fija:
+                break
+    if fija and fija.get("url") and str(fija["url"]) not in excluidas:
+        # Foto fija que no está en Commons (p. ej. una ya archivada en la web): se usa siempre,
+        # antes que la caché, para que una búsqueda mala guardada no vuelva a salir.
+        en = edicion == "en"
+        foto = {"url": str(fija["url"]), "autor": fija.get("autor") or "", "licencia": fija.get("licencia") or "",
+                "licencia_url": "", "fuente": fija.get("fuente") or "", "archivo_commons": str(fija["url"])}
+        for campo in ("alt", "pie"):  # si la regla no trae texto, se queda el del artículo
+            texto = (en and fija.get(f"{campo}_en")) or fija.get(campo)
+            if texto:
+                foto[campo] = texto
+        return foto
     en_cache = str((datos.get(clave) or {}).get("archivo_commons", ""))
-    if clave in datos and en_cache not in excluidas and not any(x in en_cache.lower() for x in reglas["patrones"]):
+    if (clave in datos and en_cache not in excluidas and not any(x in en_cache.lower() for x in reglas["patrones"])
+            and not (fija and fija.get("commons") and en_cache != str(fija["commons"]))):
         return datos[clave]
     from urllib.parse import urlencode
     base = {"action": "query", "format": "json", "prop": "imageinfo",
@@ -817,6 +838,8 @@ def _descargar_y_optimizar(art: Articulo, img: dict, salida: Path, cache: Path, 
     cache.mkdir(parents=True, exist_ok=True)
     original = cache / f"{clave}.orig"
     try:
+        if clave in reglas_imagenes()["claves"]:
+            raise ValueError(f"/img/n/{clave} está vetada en config/imagenes_personas.yaml")
         if not original.exists():
             if img.get("url"):
                 pet = urllib.request.Request(str(img["url"]), headers=AGENTE_CABECERA)
