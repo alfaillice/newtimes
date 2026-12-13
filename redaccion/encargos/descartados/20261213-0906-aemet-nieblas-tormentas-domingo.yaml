@@ -1,0 +1,12 @@
+seccion: sociedad
+tema: 'Previsión de la AEMET para este domingo: nieblas densas y extensas en la mitad norte peninsular y estabilidad en la Península, con chubascos y tormentas que pueden ser fuertes en los archipiélagos (La Palma, Baleares); contar zonas afectadas y temperaturas, solo con lo que digan las fuentes.'
+destacado: false
+fuentes:
+- medio: El Confidencial
+  titulo: La Aemet avisa de que habrá nieblas en la mitad norte peninsular y tormentas en los archipiélagos
+  url: https://www.elconfidencial.com/espana/2026-12-13/nieblas-densas-tormentas-granizo-1tna-1tps_4483165/
+- medio: Europa Press
+  titulo: Las nieblas cubrirán amplias zonas del norte peninsular este domingo y habrá tormentas fuertes en La Palma
+  url: https://www.europapress.es/sociedad/noticia-nieblas-cubriran-amplias-zonas-norte-peninsular-domingo-habra-tormentas-fuertes-palma-20261212163047.html
+motivo: 'la verificación encontró datos sin sostén: "Fuera de la mitad norte se esperan algunos chubascos aislados en el extremo oriental del Cantábrico y en la cara norte de los Pirineos": las fuentes sitúan estos chubascos precisamente en la mitad norte peninsular (extremo oriental del Cantábrico y cara norte de los Pirineos), por lo que la expresión "Fuera de la mitad norte" contradice las fuentes.'
+descartado: '2026-12-13T09:10:29+01:00'
