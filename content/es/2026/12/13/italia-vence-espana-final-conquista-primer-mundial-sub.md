@@ -33,6 +33,16 @@ imagenes:
   - Doha Qatar
   alt: Vista de la ciudad de Doha
   pie: Imagen de archivo de Doha.
+short:
+  archivo: 20261213-italia-vence-espana-final-conquista-primer-mundial-sub
+  duracion: 41.7
+  guion: Italia conquista su primer Mundial sub-17 masculino tras vencer 1-3 a España en Doha. Es el doblete italiano, tras ganar también el Europeo del pasado verano. Landi marcó para Italia en el minuto 2 tras una internada. Poco después, Tunkara transformó un penalti por una mano de Albini. Antes del descanso, Perillo marcó a puerta vacía tras una cesión defectuosa. Rafa Cruz marcó de tacón tras un córner, pero el gol fue anulado por fuera de juego. Casagrande marcó en el minuto 88 tras una asistencia de Corigliano en una contra. En el tiempo añadido, Pesquer fue expulsado y España terminó con diez jugadores.
+  creditos:
+  - 'Foto: El País (imagen de la fuente)'
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: OKDiario (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-13T22:41+01:00
 ---
 
 Italia ha conquistado este domingo su primer Mundial sub-17 masculino al imponerse por 1-3 a España en la final disputada en Doha. Los italianos logran el doblete tras ganar también el Europeo del pasado verano, torneo en el que habían eliminado a España en semifinales. Para la selección española es la quinta final del torneo que pierde, y el resultado deja sin cumplir el objetivo de levantar el único título que falta en sus vitrinas, después de que la selección absoluta cerrara el año con su segunda estrella el pasado verano.
