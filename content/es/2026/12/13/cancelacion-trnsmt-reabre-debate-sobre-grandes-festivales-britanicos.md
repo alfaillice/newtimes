@@ -31,6 +31,14 @@ imagenes:
   - River Clyde Glasgow
   alt: Edificio de SWG3, sala de conciertos junto al río Clyde en Glasgow
   pie: Imagen de archivo de SWG3, sala de conciertos junto al río Clyde en Glasgow.
+short:
+  archivo: 20261213-cancelacion-trnsmt-reabre-debate-sobre-grandes-festivales-britanicos
+  duracion: 50.9
+  guion: La promotora DF Concerts confirmó que el festival TRNSMT no volverá en 2027. El festival se celebraba en Glasgow Green y era el mayor de Escocia. No ha anunciado ningún sustituto, lo que deja a la ciudad sin un gran festival de verano. En su última edición, este verano, actuaron Richard Ashcroft, Kasabian y Lewis Capaldi. Según la información publicada, la venta de entradas fue lenta y la asistencia bajaba. La Association of Independent Festivals (AIF) cifra en 46 los festivales cancelados, aplazados o cerrados este año. En el mismo periodo, la AIF contabilizó 385 conciertos al aire libre con un solo artista principal. Según Rostron, el auge de estos conciertos se lleva a los artistas de tamaño medio.
+  creditos:
+  - 'Foto: Mike Pennington / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-13T15:41+01:00
 ---
 
 La promotora DF Concerts confirmó esta semana que el festival TRNSMT, que se celebraba en Glasgow Green y era el mayor de Escocia, no volverá en 2027. No ha anunciado ningún sustituto, lo que deja a la ciudad sin un gran festival de verano comparable a los que existen en Leeds, Reading o Wireless.
