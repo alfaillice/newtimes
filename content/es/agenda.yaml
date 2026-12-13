@@ -3,7 +3,7 @@
 # Cada evento: fecha (AAAA-MM-DD), hora (HH:MM, opcional, hora de Madrid), titulo, contexto (texto propio,
 # 40-90 palabras: qué pasa y por qué importa), seccion (slug de config/site.yaml), lugar (opcional),
 # etiquetas (para enlazar noticias previas) y fuente (medio + url que confirma la fecha).
-actualizado: '2026-12-12T16:30:00+01:00'
+actualizado: 2026-12-13T08:50+01:00
 eventos:
 - fecha: '2026-12-14'
   hora: '10:00'
@@ -11,36 +11,86 @@ eventos:
   contexto: Primer encuentro entre el presidente en funciones y el ganador de las elecciones del 29 de noviembre. El objetivo declarado es abrir los cauces de comunicación entre el Gobierno saliente y el futuro Ejecutivo y dar acceso a la información necesaria para que la interinidad no paralice la Administración. El PP llega con una lista de exigencias para el traspaso.
   seccion: espana
   lugar: Palacio de la Moncloa, Madrid
-  etiquetas: [Pedro Sánchez, Alberto Núñez Feijóo, traspaso de poderes, Gobierno en funciones]
+  etiquetas:
+  - Pedro Sánchez
+  - Alberto Núñez Feijóo
+  - traspaso de poderes
+  - Gobierno en funciones
   fuente:
     medio: Vozpópuli
     url: https://www.vozpopuli.com/espana/politica/feijoo-y-sanchez-se-reuniran-en-moncloa-el-lunes-14-de-diciembre-para-iniciar-el-traspaso-de-poderes.html
+- fecha: '2026-12-15'
+  titulo: La Comisión de Evaluación de la Seguridad Social se reúne por primera vez sobre conductores
+  contexto: La Comisión de Evaluación del expediente de mercancías celebrará su primera reunión, a ocho días del inicio de la huelga de transporte convocada por CCOO. El encuentro busca desbloquear los coeficientes reductores que permitirían a los conductores profesionales adelantar su jubilación. Según los sindicatos y la patronal, su resultado influirá en que el paro de Navidad se mantenga o se desconvoque.
+  seccion: espana
+  etiquetas:
+  - Seguridad Social
+  - jubilación anticipada
+  - huelga
+  fuente:
+    medio: El Folio
+    url: https://elfolio.es/huelga-del-transporte-23-y-24-de-diciembre-de-2026/
 - fecha: '2026-12-17'
   hora: '14:15'
   titulo: El Banco Central Europeo anuncia su última decisión de tipos de interés del año
   contexto: El Consejo de Gobierno del BCE se reúne el 16 y el 17 de diciembre en Fráncfort y publica su decisión de política monetaria el jueves, seguida de la rueda de prensa de su presidenta. De los tipos dependen el euríbor, y con él las cuotas de las hipotecas variables, y la rentabilidad de los depósitos. La siguiente reunión no llega hasta febrero.
   seccion: economia
   lugar: Fráncfort (Alemania)
-  etiquetas: [BCE, tipos de interés, euríbor, Banco Central Europeo]
+  etiquetas:
+  - BCE
+  - tipos de interés
+  - euríbor
+  - Banco Central Europeo
   fuente:
     medio: Banco Central Europeo
     url: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+- fecha: '2026-12-19'
+  hora: '21:00'
+  titulo: El Barcelona recibe a la Real Sociedad en el Spotify Camp Nou en la jornada 17
+  contexto: El líder de LaLiga jugará en casa ante la Real Sociedad en la 17.ª jornada, la última del año en la competición liguera para el equipo catalán. El partido se disputa a las 21:00 horas. Para el aficionado español, el resultado puede marcar la distancia con los perseguidores antes de la pausa de enero y ofrece una prueba de la fortaleza del campeón.
+  seccion: deportes
+  lugar: Barcelona
+  etiquetas:
+  - LaLiga
+  - FC Barcelona
+  - Real Sociedad
+  fuente:
+    medio: Infobae (EFE)
+    url: https://www.infobae.com/espana/agencias/2026/11/30/el-barcelona-real-sociedad-a-las-2100-del-sabado-19-de-diciembre/
 - fecha: '2026-12-22'
-  hora: '08:30'
+  hora: 08:30
   titulo: Sorteo Extraordinario de la Lotería de Navidad
   contexto: El sorteo más esperado del año reparte 2.870 millones de euros en premios, el 70 % de lo emitido. Este año hay 205 series de cada número. El Gordo paga 400.000 euros al décimo y la pedrea, 100 euros. Los niños del Colegio de San Ildefonso cantan los números durante unas cuatro horas en el Teatro Real de Madrid. En NewTimes.news puedes comprobar tu décimo en directo.
   seccion: sociedad
   lugar: Teatro Real, Madrid
-  etiquetas: [Lotería de Navidad, Sorteo de Navidad 2026]
+  etiquetas:
+  - Lotería de Navidad
+  - Sorteo de Navidad 2026
   fuente:
     medio: Loterías y Apuestas del Estado
     url: https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/Dossier%20de%20prensa/DOSSIER-NAVIDAD-2026.pdf
+- fecha: '2026-12-23'
+  hora: 00:00
+  titulo: CCOO mantiene la huelga de transporte por carretera del 23 y 24 de diciembre
+  contexto: La movilización de conductores profesionales de mercancías, viajeros y transporte urbano está convocada desde medianoche del día 23 hasta el final del 24. CCOO la plantea para exigir que se agilicen las jubilaciones anticipadas de los conductores, mientras la patronal la considera injustificada. Puede afectar a la distribución navideña, al transporte de autobuses y a la logística en plena campaña de entregas.
+  seccion: espana
+  etiquetas:
+  - huelga
+  - transporte
+  - jubilación anticipada
+  fuente:
+    medio: Trans.info
+    url: https://trans.info/es/espana-los-conductores-anuncian-una-huelga-justo-antes-de-navidad-los-transportistas-rechazan-la-decision-de-los-sindicatos-515152
 - fecha: '2026-12-23'
   titulo: Se constituyen el nuevo Congreso y el nuevo Senado
   contexto: Diputados y senadores elegidos el 29 de noviembre toman posesión y cada cámara elige a su presidencia y a su Mesa. El reparto de esos puestos dará la primera pista de los apoyos de cara a la investidura. Después, los grupos parlamentarios tienen cinco días para registrarse y el Rey abrirá la ronda de consultas para proponer un candidato a la presidencia del Gobierno.
   seccion: espana
   lugar: Congreso de los Diputados y Senado, Madrid
-  etiquetas: [Congreso de los Diputados, Senado, investidura, elecciones generales]
+  etiquetas:
+  - Congreso de los Diputados
+  - Senado
+  - investidura
+  - elecciones generales
   fuente:
     medio: El Demócrata
     url: https://www.democrata.es/politica/el-23-de-diciembre-vispera-de-nochebuena-sera-la-fecha-para-constituir-congreso-y-senado-y-elegir-sus-presidencias/
