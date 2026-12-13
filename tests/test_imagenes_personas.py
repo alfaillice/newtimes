@@ -58,6 +58,25 @@ class ImagenesPersonasTests(unittest.TestCase):
             build.resolver_commons({"commons": PADRE}, self.cache)
 
 
+    def test_feijoo_usa_su_foto_fija_aunque_la_cache_tenga_otra(self):
+        clave = 'commons:buscar:["Alberto Núñez Feijóo", "Feijóo portrait"]'
+        (self.cache / "commons.json").write_text(json.dumps({clave: {"archivo_commons": "File:Logo PP.png"}}, ensure_ascii=False))
+        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("no debe buscar")):
+            r = build.resolver_commons({"buscar": ["Alberto Núñez Feijóo", "Feijóo portrait"]}, self.cache)
+        self.assertEqual(build.hashlib.sha1(r["url"].encode()).hexdigest()[:16], "42e7dc59b0e213db")
+        self.assertNotIn("alt", r)  # se conserva el texto alternativo del artículo
+        self.assertEqual(build.persona_de("Feijoo Congreso")["nombre"], "Alberto Núñez Feijóo")
+
+    def test_imagen_web_vetada_no_se_publica(self):
+        from types import SimpleNamespace
+        art = SimpleNamespace(ruta_fuente="x", edicion="es", titulo="t")
+        avisos = []
+        with mock.patch.object(build.hashlib, "sha1", return_value=mock.Mock(hexdigest=lambda: "d21cc98075cc9802ffff")), \
+             mock.patch("urllib.request.urlopen", side_effect=AssertionError("no debe descargar")):
+            foto = build._descargar_y_optimizar(art, {"url": "https://ejemplo/logo.jpg"}, Path(tempfile.mkdtemp()), self.cache, avisos)
+        self.assertIsNone(foto)
+        self.assertIn("vetada", avisos[0])
+
 
 class CandidatasTests(unittest.TestCase):
     def test_si_la_primera_no_sirve_prueba_la_siguiente(self):
