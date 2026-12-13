@@ -34,6 +34,18 @@ imagenes:
   - Knesset
   alt: Fachada del edificio de la Knéset en Jerusalén
   pie: Imagen de archivo de la sede del Parlamento israelí, la Knéset, en Jerusalén.
+short:
+  archivo: 20261213-eisenkot-asume-gobierno-israel-frentes-abiertos-protestas-derecha
+  duracion: 48.1
+  guion: El Parlamento israelí invistió el jueves a Gadi Eisenkot como primer ministro. Eisenkot, exjefe del Ejército, sustituye a Netanyahu, que perdió la mayoría parlamentaria. El nuevo Gobierno es heterogéneo y minoritario, y hereda varios conflictos de la etapa anterior. La coalición se apoya en un acuerdo con el partido ultraortodoxo Judaísmo Unido de la Torá. Las dos listas árabes suman 19 de 120 escaños y se abstienen o votan a favor. El rey Mohamed VI felicitó a Eisenkot y pidió poner fin a las operaciones militares en Cisjordania. La primera protesta contra el Gobierno terminó con disturbios y 16 detenciones en Tel Aviv. En menos de 90 días, la coalición deberá aprobar una ley sobre reclutamiento de ultraortodoxos.
+  creditos:
+  - 'Foto: CyTaka company employee / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Clema12 / Wikimedia Commons, CC BY-SA'
+  - 'Foto: יהב טרודלר (Yahav Trudler - Yahav Studio‬‏) / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Ronen Horesh / Wikimedia Commons, CC BY-SA'
+  - 'Foto: U.S. Embassy Tel Aviv / Wikimedia Commons, CC BY'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-13T09:41+01:00
 ---
 
 El Parlamento de Israel, la Knéset, invistió el pasado jueves a Gadi Eisenkot como primer ministro, en sustitución de Benjamín Netanyahu, que perdió la mayoría parlamentaria. El exjefe del Ejército asume el cargo al frente de un Gobierno heterogéneo y minoritario, con varios conflictos heredados de la etapa anterior y con una derecha que ha salido a la calle para oponerse.
