@@ -52,7 +52,7 @@
     try { juegos = JSON.parse(rejilla.getAttribute("data-selae")); } catch (e) {}
     juegos.forEach(function (j) {
       var u = rejilla.querySelector("[data-ultimo-" + j.id + "]"), p = rejilla.querySelector("[data-proximo-" + j.id + "]");
-      var f = ultimoSorteo(j.dias), n = proximoSorteo(j.dias);
+      var dias = j.dias || {}, f = ultimoSorteo(dias), n = proximoSorteo(dias);
       if (u && f) u.textContent = legible(f);
       if (p && n) p.textContent = legible(n.fecha) + ", " + n.hora + " h";
     });
@@ -69,6 +69,23 @@
     lista.forEach(function (x) { g.appendChild(nodo("span", "loto-bola" + (extra ? " loto-bola--extra" : ""), String(x))); });
     return g;
   }
+  /* Quiniela y Quinigol: partido, marcador y signo (o goles) de cada fila */
+  function tablaPartidos(r) {
+    var envoltorio = nodo("div", "loto-partidos");
+    if (r.provisional) envoltorio.appendChild(nodo("p", "loto-partidos__aviso", "Jornada en juego: resultados provisionales."));
+    var tb = nodo("table");
+    r.partidos.forEach(function (x) {
+      var tr = nodo("tr", x.final ? null : "loto-partidos--vivo");
+      tr.appendChild(nodo("td", "loto-partidos__n", x.n));
+      tr.appendChild(nodo("td", "loto-partidos__equipos", x.local + " – " + x.visitante));
+      tr.appendChild(nodo("td", "loto-partidos__marcador", x.marcador + (x.final ? "" : " (" + x.estado + ")")));
+      tr.appendChild(nodo("td", "loto-partidos__signo", x.signo || "·"));
+      tb.appendChild(tr);
+    });
+    envoltorio.appendChild(tb);
+    return envoltorio;
+  }
+
   /* Pinta un resultado de SELAE: combinación, extras, números destacados, bote y tabla de premios */
   function pintarSelae(rejilla, r) {
     var caja = rejilla.querySelector("[data-resultado-" + r.id + "]");
@@ -80,22 +97,24 @@
     if (r.combinacion && r.combinacion.length) caja.appendChild(grupoBolas(r.combinacion));
     (r.extras || []).forEach(function (x) { if (x.valores && x.valores.length) caja.appendChild(grupoBolas(x.valores, true, x.etiqueta)); });
     (r.destacados || []).forEach(function (x) {
-      var d = nodo("p", "loto-destacado");
+      var d = nodo("p", "loto-destacado" + (String(x.valor).indexOf("·") > -1 ? " loto-destacado--lista" : ""));
       d.appendChild(nodo("span", null, x.etiqueta));
       d.appendChild(nodo("b", null, String(x.valor)));
       caja.appendChild(d);
     });
+    if (r.partidos && r.partidos.length) caja.appendChild(tablaPartidos(r));
     if (r.bote) caja.appendChild(nodo("p", "loto-tarjeta__bote", "Bote del próximo sorteo: " + euros(r.bote)));
     if (r.premios && r.premios.length) {
       var det = nodo("details", "loto-premios");
       det.appendChild(nodo("summary", null, "Premios"));
+      var conAcert = r.premios.some(function (q) { return q.acertantes != null; });
       var tb = nodo("table"), cab = nodo("tr");
-      ["Categoría", "Acertantes", "Premio"].forEach(function (h) { cab.appendChild(nodo("th", null, h)); });
+      (conAcert ? ["Categoría", "Acertantes", "Premio"] : ["Categoría", "Premio"]).forEach(function (h) { cab.appendChild(nodo("th", null, h)); });
       tb.appendChild(cab);
       r.premios.forEach(function (q) {
         var tr = nodo("tr");
         tr.appendChild(nodo("td", null, q.categoria));
-        tr.appendChild(nodo("td", null, q.acertantes == null ? "—" : new Intl.NumberFormat("es-ES").format(q.acertantes)));
+        if (conAcert) tr.appendChild(nodo("td", null, q.acertantes == null ? "—" : new Intl.NumberFormat("es-ES").format(q.acertantes)));
         tr.appendChild(nodo("td", null, q.premio == null ? "—" : euros(q.premio)));
         tb.appendChild(tr);
       });
