@@ -27,8 +27,9 @@ CACHE = Path("/srv/newtimes/.once.json")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; NewTimesBot/1.0; +https://newtimes.news/como-trabajamos/)"}
 TZ = ZoneInfo("Europe/Madrid")
 # Orden en la web: primero los sorteos de número y serie, después los demás
-ORDEN = ["Cupón Diario", "Cuponazo", "Sueldazo Fin de Semana", "Eurojackpot", "Super 11", "Triplex de la ONCE",
+ORDEN = ["Cupón Diario", "Cuponazo", "Sueldazo Fin de Semana", "Eurojackpot", "Super Once", "Triplex de la ONCE",
          "Dupla de la ONCE", "Mi Día"]
+NOMBRES = {"Super 11": "Super Once"}  # el XML llama «Super 11» al SuperOnce
 
 
 def _texto(item, etiqueta: str) -> str:
@@ -41,6 +42,7 @@ def leer(xml: bytes) -> list[dict]:
     juegos: dict = {}
     for item in raiz.iter("item"):
         tipo = _texto(item, "tipo")
+        tipo = NOMBRES.get(tipo, tipo)
         fecha = _texto(item, "fecha")
         numero = _texto(item, "numero")
         if not tipo or not numero:

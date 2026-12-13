@@ -1,46 +1,64 @@
-# Sección Loterías: sorteos de Loterías y Apuestas del Estado (SELAE). Su web no deja que otras
-# páginas la muestren dentro de un marco (los navegadores lo bloquean) y no responde a nuestro
-# servidor, así que cada tarjeta da la fecha del último sorteo y del próximo, que calcula el
-# navegador con estos días (0 = domingo … 6 = sábado) y la hora de Madrid a partir de la cual ya
-# suele haber resultado, y enlaza a la página oficial del juego («enlace»).
+# Sección Loterías: sorteos de Loterías y Apuestas del Estado (SELAE). Su web no responde a nuestro
+# servidor ni deja mostrarse en un marco, así que los números y premios los descarga
+# redaccion/servidor/selae.py de combinacionganadora.com (decisión de Jose, 13/12/2026) y la página
+# los lee de /loterias/selae.json. Con estos días (0 = domingo … 6 = sábado) y la hora de Madrid a
+# partir de la cual suele haber resultado se calculan el último sorteo y el próximo.
 # Los iconos son propios: los logotipos son marcas registradas de SELAE y de la ONCE.
 selae:
   - id: EMIL
     nombre: Euromillones
-    enlace: https://www.loteriasyapuestas.es/es/euromillones
     color: "#1F4E9A"
     icono: estrella
     dias: {2: "22:00", 5: "22:00"}
   - id: LAPR
     nombre: La Primitiva
-    enlace: https://www.loteriasyapuestas.es/es/la-primitiva
     color: "#2E7D4F"
     icono: bola
     dias: {1: "22:00", 4: "22:00", 6: "22:00"}
   - id: BONO
     nombre: Bonoloto
-    enlace: https://www.loteriasyapuestas.es/es/bonoloto
     color: "#6B8E23"
     icono: trebol
     dias: {0: "21:45", 1: "21:45", 2: "21:45", 3: "21:45", 4: "21:45", 5: "21:45", 6: "21:45"}
   - id: ELGR
     nombre: El Gordo de la Primitiva
-    enlace: https://www.loteriasyapuestas.es/es/gordo-primitiva
     color: "#C0392B"
     icono: corona
     dias: {0: "22:30"}
   - id: EDMS
     nombre: EuroDreams
-    enlace: https://www.loteriasyapuestas.es/es/eurodreams
     color: "#7B3FA0"
     icono: luna
     dias: {1: "21:30", 4: "21:30"}
   - id: LNAC
     nombre: Lotería Nacional
-    enlace: https://www.loteriasyapuestas.es/es/loteria-nacional
     color: "#14284B"
     icono: decimo
     dias: {4: "21:30", 6: "14:30"}
+  - id: NINO
+    nombre: Lotería del Niño
+    color: "#B5446E"
+    icono: regalo
+    # Sorteo único el 6 de enero: sin días fijos; se revisa cada 12 horas
+  - id: LAQU
+    nombre: La Quiniela
+    color: "#C0561B"
+    icono: balon
+    # Jornadas de fútbol: sin días fijos; se revisa cada hora
+  - id: QGOL
+    nombre: El Quinigol
+    color: "#2B7A8C"
+    icono: balon
+  - id: LOTU
+    nombre: Lototurf
+    color: "#5D6B2F"
+    icono: herradura
+    dias: {0: "21:45"}
+  - id: QUPL
+    nombre: Quíntuple Plus
+    color: "#8C5A2B"
+    icono: herradura
+    dias: {0: "15:00"}
 once:
   url_resultados: https://www.juegosonce.es/resultados-ultimos-sorteos-once
   color: "#007A3D"

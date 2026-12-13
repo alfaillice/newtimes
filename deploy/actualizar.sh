@@ -32,3 +32,5 @@ fi
 python3 "$REPO/redaccion/servidor/loteria.py" --salida "$WEB" || true
 # Sección Loterías: resultados de la ONCE (como mucho una descarga cada 20 minutos)
 python3 "$REPO/redaccion/servidor/once.py" --salida "$WEB" || true
+# Resultados de Loterías y Apuestas del Estado (combinacionganadora.com): solo descarga lo que falta
+python3 "$REPO/redaccion/servidor/selae.py" --salida "$WEB" || true
