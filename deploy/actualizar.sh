@@ -30,3 +30,5 @@ fi
 # Lotería de Navidad: vuelve a poner en la web los resultados guardados y, el día del sorteo,
 # descarga los nuevos (como mucho cada 4 minutos). Si falla, la web sigue igual.
 python3 "$REPO/redaccion/servidor/loteria.py" --salida "$WEB" || true
+# Sección Loterías: resultados de la ONCE (como mucho una descarga cada 20 minutos)
+python3 "$REPO/redaccion/servidor/once.py" --salida "$WEB" || true

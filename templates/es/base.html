@@ -61,9 +61,8 @@
     <ul class="secciones__lista envoltura" role="list">
       <li class="secciones__marca" aria-hidden="true"><a href="{{ pre }}/" tabindex="-1"><img src="/img/logo-claro.svg" alt="" width="104" height="16"></a></li>
       <li class="secciones__directo"><a class="boton-directo" href="{{ pre }}/directo/" {% if seccion_actual == 'directo' %}aria-current="page"{% endif %}>{{ icono_directo() }}<span>Directo</span></a></li>
-      {% if loteria %}<li class="secciones__loteria"><a href="{{ loteria.url }}" {% if seccion_actual == 'loteria' %}aria-current="page"{% endif %}>Lotería</a></li>{% endif %}
       {% for s in secciones %}
-      <li><a href="{{ pre }}/seccion/{{ s.slug }}/" style="--c: {{ s.color }}" {% if seccion_actual == s.slug %}aria-current="page"{% endif %}>{{ s.nombre }}</a></li>
+      <li{% if s.slug == 'loterias' %} class="secciones__loterias"{% endif %}><a href="{{ pre }}/seccion/{{ s.slug }}/" style="--c: {{ s.color }}" {% if seccion_actual == s.slug %}aria-current="page"{% endif %}>{{ s.nombre }}</a></li>
       {% endfor %}
     </ul>
   </nav>

@@ -1,5 +1,5 @@
 {% extends "es/base.html" %}
-{% block robots %}noindex, follow{% endblock %}
+{% block robots %}{% if s.indexable and pagina == 1 %}max-image-preview:large, max-snippet:-1{% else %}noindex, follow{% endif %}{% endblock %}
 {% from "es/_macros.html" import tarjeta, anuncio %}
 {% set seccion_actual = s.slug %}
 {% block titulo %}{{ s.titulo_seo|default(s.nombre) }}{% if pagina > 1 %}, página {{ pagina }}{% endif %} | NewTimes.news{% endblock %}
@@ -11,7 +11,9 @@
   <h1>{{ s.nombre }}</h1>
   {% if pagina > 1 %}<p>Página {{ pagina }} de {{ total_paginas }}</p>{% endif %}
 </div>
+{% if s.slug == 'loterias' and pagina == 1 %}{% include "es/_loterias.html" %}{% endif %}
 <div class="envoltura">
+  {% if s.slug == 'loterias' and lista %}<h2 class="titulo-bloque loterias__titulo-historias">Historias y curiosidades de la lotería</h2>{% endif %}
   {% if lista %}
   <div class="rejilla-seccion">
     {% for a in lista %}
