@@ -6,9 +6,11 @@ Para cada noticia elegida:
      texto publicado. Se comprueba que cada cifra del guion está en la noticia; si no, o si la
      API falla, se usa un resumen extractivo (entradilla y primeras frases).
   2. Voz: Piper (local, gratis) con la voz es_ES «davefx», de licencia CC0.
-  3. Imagen: SOLO las fotos de la noticia con licencia libre (Commons CC/dominio público,
-     Pexels, Unsplash, material de prensa, propias). Nunca imágenes de otros medios ni
-     ilustraciones generadas. Sin al menos una foto libre no se hace vídeo.
+  3. Imagen: 1 o 2 fotos de CADA fuente de la noticia (las que la propia fuente publica con su
+     pieza: og:image, twitter:image, JSON-LD), que son las del hecho real; así lo pidió Jose el
+     13/12/2026 para asegurar que las imágenes son fiables. Se completan con las fotos libres
+     que encajan con el titular (Commons, Pexels, Unsplash, material de prensa, propias). Nunca
+     ilustraciones generadas. Cada foto lleva en pantalla su procedencia. Sin fotos no hay vídeo.
   4. Montaje con ffmpeg: horizontal 1920x1080 (16:9), movimiento lento sobre la foto, marca,
      rótulo en el tercio inferior, créditos de cada foto y cierre con las fuentes.
   5. Publicación: el MP4, el póster y los subtítulos (.vtt) van a /srv/newtimes/videos/<ed>/
@@ -56,6 +58,9 @@ FUENTE_NEGRITA = ["/usr/share/fonts/opentype/inter/Inter-Bold.otf",
 FUENTE_NORMAL = ["/usr/share/fonts/opentype/inter/Inter-Medium.otf",
                  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
 VOZ_CREDITO = "Voz sintética Piper (davefx, CC0)"
+FUENTE_LIC = "imagen de la fuente"     # etiqueta de las fotos tomadas de la pieza de cada fuente
+POR_FUENTE = 2                        # fotos como máximo de cada fuente
+MAX_FOTOS = 8                         # fotos como máximo en un vídeo
 
 
 def log(*a):
@@ -228,6 +233,8 @@ def capa(destino: Path, a, texto: str, credito: str, color, tipo: str = "frase")
 def credito_de(f: dict) -> str:
     autor = re.sub(r"\s+", " ", str(f.get("autor") or "")).strip()
     lic = f.get("licencia") or ""
+    if f.get("procedencia") == "fuente":
+        return f"Foto: {autor} (imagen de la fuente)"
     return f"Foto: {autor}, {lic}" if autor else (f"Foto: {lic}" if lic else "")
 
 
@@ -460,17 +467,145 @@ def buscar_commons(consulta: str, n: int = 12) -> list[dict]:
     return salida
 
 
+_RE_LOGO = re.compile(r"(?:^|[/_.-])(logo|placeholder|sprite|avatar|icon|favicon|opengraph|generic|"
+                      r"default-?(?:og|share|image)|blank|pixel)(?:[/_.-]|$)", re.I)
+
+
+def _clave_url(u: str) -> str:
+    """La misma foto en otro tamaño cuenta como la misma: sin parámetros ni sufijos de tamaño."""
+    from urllib.parse import urlparse
+    ruta = urlparse(u).path.lower()
+    ruta = re.sub(r"[-_](\d{2,4}x\d{2,4}|w\d{2,4}|\d{3,4}w)(?=\.\w+$)", "", ruta)
+    return re.sub(r"\.(jpe?g|png|webp)$", "", ruta)
+
+
+def imagenes_de_pagina(html_txt: str, base: str, n: int = POR_FUENTE) -> list[str]:
+    """Hasta n fotos distintas que la propia página de la fuente declara como suyas para la pieza:
+    og:image, twitter:image, link image_src y el campo image del JSON-LD. Sin logos ni iconos."""
+    import html as _html
+    from urllib.parse import urljoin, urlparse
+    cands = []
+    for m in re.finditer(r"<meta\b[^>]*>", html_txt, re.I):
+        etiqueta = m.group(0)
+        prop = re.search(r'(?:property|name)\s*=\s*["\']([^"\']+)["\']', etiqueta, re.I)
+        cont = re.search(r'content\s*=\s*["\']([^"\']+)["\']', etiqueta, re.I)
+        if prop and cont and prop.group(1).lower() in {"og:image", "og:image:url", "og:image:secure_url",
+                                                         "twitter:image", "twitter:image:src"}:
+            cands.append(cont.group(1))
+    for m in re.finditer(r'<link\b[^>]*rel\s*=\s*["\']image_src["\'][^>]*>', html_txt, re.I):
+        h = re.search(r'href\s*=\s*["\']([^"\']+)["\']', m.group(0), re.I)
+        if h:
+            cands.append(h.group(1))
+
+    def de_ld(v):
+        if isinstance(v, str):
+            yield v
+        elif isinstance(v, list):
+            for x in v:
+                yield from de_ld(x)
+        elif isinstance(v, dict):
+            if v.get("url") or v.get("contentUrl"):
+                yield v.get("url") or v.get("contentUrl")
+    for m in re.finditer(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', html_txt, re.I | re.S):
+        try:
+            datos = json.loads(m.group(1).strip())
+        except Exception:  # noqa: BLE001
+            continue
+        objetos = datos if isinstance(datos, list) else [datos]
+        objetos = objetos + [g for o in objetos if isinstance(o, dict) for g in (o.get("@graph") or [])]
+        for obj in objetos:
+            if isinstance(obj, dict) and "image" in obj:
+                cands.extend(de_ld(obj["image"]))
+    salida, claves = [], set()
+    for c in cands:
+        u = urljoin(base, _html.unescape(str(c)).strip())
+        if urlparse(u).scheme != "https" or _RE_LOGO.search(urlparse(u).path):
+            continue
+        k = _clave_url(u)
+        if k in claves:
+            continue
+        claves.add(k)
+        salida.append(u)
+        if len(salida) >= n:
+            break
+    return salida
+
+
+def _pagina(url: str) -> str:
+    import urllib.request
+    try:
+        pet = urllib.request.Request(url, headers=build.AGENTE_CABECERA)
+        with urllib.request.urlopen(pet, timeout=12) as r:
+            return r.read(800 * 1024).decode("utf-8", "ignore")
+    except Exception as e:  # noqa: BLE001
+        log(f"  fuente sin respuesta: {url} ({e})")
+        return ""
+
+
+def _huella(ruta) -> int:
+    """Huella visual (dHash 8x8): la misma foto de agencia en dos medios da casi la misma huella."""
+    from PIL import Image
+    im = Image.open(ruta).convert("L").resize((9, 8))
+    px = list(im.getdata())
+    return sum(1 << i for i in range(64) if px[(i // 8) * 9 + i % 8] > px[(i // 8) * 9 + i % 8 + 1])
+
+
+def _repetida(h: int, huellas: list[int]) -> bool:
+    return any(bin(h ^ x).count("1") <= 6 for x in huellas)
+
+
+def fotos_de_fuentes(a, salida: Path, cache: Path, avisos: list, huellas: list[int]) -> list[list[dict]]:
+    """1 o 2 fotos de cada fuente de la noticia, en el orden de las fuentes. Son las que cada medio
+    publica con su pieza: muestran el hecho real. Se descartan las que no son fotos válidas (pequeñas,
+    en blanco y negro, que no descargan) y las repetidas entre fuentes (misma foto de agencia)."""
+    por_fuente = []
+    for f in a.fuentes:
+        url = str(f.get("url", ""))
+        if not url.startswith("https://"):
+            continue
+        medio = str(f.get("medio") or "Fuente")
+        puestas, fotos = 0, []
+        for img_url in imagenes_de_pagina(_pagina(url), url, n=POR_FUENTE + 2):
+            if puestas >= POR_FUENTE:
+                break
+            foto = build._preparar_imagen(a, {"url": img_url, "autor": medio, "licencia": FUENTE_LIC,
+                                              "alt": a.titulo, "minimo": 600}, salida, cache, avisos)
+            if not foto:
+                continue
+            h = _huella(foto["original"])
+            if _repetida(h, huellas):
+                continue
+            huellas.append(h)
+            foto["archivo"] = img_url
+            foto["procedencia"] = "fuente"
+            fotos.append(foto)
+            puestas += 1
+        log(f"  {medio}: {puestas} foto(s)")
+        if fotos:
+            por_fuente.append(fotos)
+    return por_fuente
+
+
 def fotos_libres(a) -> list[dict]:
-    """Hasta 5 fotos libres que encajan con el titular (y con el deporte, en las noticias de deportes).
-    Primero las de la propia noticia, después las que Commons devuelve para el titular."""
+    """Fotos del vídeo (hasta MAX_FOTOS): primero 1 o 2 de cada fuente de la noticia; después las
+    libres de la propia noticia y las que Commons devuelve para el titular, si encajan con él (y con el
+    deporte, en deportes). Las fotos de fuentes y las libres se alternan para que cada tramo cambie."""
     salida = Path(tempfile.mkdtemp(prefix="short-img-"))
     cache = RAIZ / ".cache" / "img"
     avisos: list = []
+    huellas: list[int] = []
+    de_fuentes = fotos_de_fuentes(a, salida, cache, avisos, huellas)
     deporte = deporte_de(a.titulo, a.entradilla, *[str(e) for e in a.etiquetas]) \
         if a.seccion.get("slug") == "deportes" else None
     palabras = palabras_titular(a.titulo)
     build.preparar_foto(a, salida, cache, avisos)
-    fotos, vistos = [], set()
+    libres, vistos = [], set()
+
+    def anadir(f) -> None:
+        h = _huella(f["original"])
+        if not _repetida(h, huellas):
+            huellas.append(h)
+            libres.append(f)
     for f in ([a.foto] if a.foto else []) + list(a.fotos_extra):
         if not f or f.get("licencia") not in LIBRES:
             continue
@@ -478,10 +613,11 @@ def fotos_libres(a) -> list[dict]:
         if str(f.get("archivo")) in vistos or not encaja(nombre, palabras, deporte):
             continue
         vistos.add(str(f.get("archivo")))
-        fotos.append(f)
-    for consulta in consultas_titular(a.titulo, deporte):
+        anadir(f)
+    hueco = max(MAX_FOTOS - sum(len(g) for g in de_fuentes), 0)
+    for consulta in consultas_titular(a.titulo, deporte) if hueco else []:
         for cand in buscar_commons(consulta):
-            if len(fotos) >= 5:
+            if len(libres) >= hueco:
                 break
             texto = cand.pop("texto", "")
             if cand["archivo_commons"] in vistos or not encaja(texto, palabras, deporte):
@@ -490,11 +626,22 @@ def fotos_libres(a) -> list[dict]:
             if f and f.get("licencia") in LIBRES:
                 f["archivo"] = cand["archivo_commons"]
                 vistos.add(cand["archivo_commons"])
-                fotos.append(f)
+                anadir(f)
     shutil.rmtree(salida, ignore_errors=True)
+    # Primero la 1.ª foto de cada fuente, después la 2.ª: si no caben todas, ninguna fuente se queda
+    # fuera. Las libres van intercaladas (una cada dos de fuentes) y rellenan hasta MAX_FOTOS.
+    ronda = [g[k] for k in range(POR_FUENTE) for g in de_fuentes if k < len(g)][:MAX_FOTOS]
+    quedan = MAX_FOTOS - len(ronda)
+    libres = libres[:max(quedan, 0)]
+    fotos = []
+    for k, f in enumerate(ronda):
+        fotos.append(f)
+        if k % 2 == 1 and libres:
+            fotos.append(libres.pop(0))
+    fotos += libres
     for f in fotos:
         log(f"  foto: {f.get('archivo')} ({f.get('licencia')})")
-    return fotos[:5]
+    return fotos
 
 
 def marcar(ruta: Path, short: dict) -> None:
@@ -537,7 +684,7 @@ def main() -> int:
             break
         fotos = fotos_libres(a)
         if not fotos:
-            log(f"  sin fotos libres, no hay vídeo: {a.ruta_fuente}")
+            log(f"  sin fotos (ni de las fuentes ni libres), no hay vídeo: {a.ruta_fuente}")
             continue
         log(f"Short: {a.titulo} ({len(fotos)} fotos)")
         frases = guion_ia(a) or guion_extractivo(a)
