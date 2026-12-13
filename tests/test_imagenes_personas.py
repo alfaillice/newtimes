@@ -25,13 +25,6 @@ class ImagenesPersonasTests(unittest.TestCase):
     def setUp(self):
         self.cache = Path(tempfile.mkdtemp())
 
-    def test_feijoo_usa_la_foto_archivada_sin_buscar(self):
-        with mock.patch("urllib.request.urlopen") as abrir:
-            r = build.resolver_commons({"buscar": ["Alberto Núñez Feijóo", "Feijóo portrait"]}, self.cache)
-        abrir.assert_not_called()
-        import hashlib
-        self.assertEqual(hashlib.sha1(r["url"].encode()).hexdigest()[:16], "42e7dc59b0e213db")
-
     def test_alias_y_exclusiones(self):
         self.assertEqual(build.persona_de("Santiago Abascal Vox")["nombre"], "Santiago Abascal")
         self.assertIsNotNone(build.persona_de("Abascal"))

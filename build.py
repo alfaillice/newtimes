@@ -575,20 +575,6 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
     Respeta config/imagenes_personas.yaml: nunca usa un archivo vetado y, para las personas
     con foto fija, usa esa foto (o su imagen de recurso si Commons no la sirve)."""
     reglas = reglas_imagenes()
-    if not img.get("commons"):
-        # Persona con foto fija por URL (archivada en la web): se usa siempre, sin buscar ni caché.
-        for t in (img["buscar"] if isinstance(img.get("buscar"), list) else [img.get("buscar")]):
-            persona = persona_de(t or "")
-            if persona and persona.get("url"):
-                en = edicion == "en"
-                fija = {"url": str(persona["url"]), "autor": persona.get("autor") or "",
-                        "licencia": persona.get("licencia") or "", "licencia_url": "",
-                        "fuente": persona.get("fuente") or "", "archivo_commons": ""}
-                for campo in ("alt", "pie"):  # solo si la regla los da; si no, manda el de la noticia
-                    valor = (en and persona.get(f"{campo}_en")) or persona.get(campo)
-                    if valor:
-                        fija[campo] = valor
-                return fija
     clave = "commons:" + (str(img.get("commons")) if img.get("commons") else "buscar:" + json.dumps(img.get("buscar"), ensure_ascii=False))
     registro = cache / "commons.json"
     datos = json.loads(registro.read_text()) if registro.exists() else {}

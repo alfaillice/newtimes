@@ -17,9 +17,6 @@ vetadas:
   - archivo: "File:Pablo W. Hernández 1912 000.jpg"
     motivo: "Retrato de 1912 de otra persona; salía al buscar «Pablo Hernández de Cos» (exgobernador del Banco de España)."
 
-  - archivo: "File:Alberto Núñez Feijóo 2022 logo.png"
-    motivo: "Es un logo de campaña, no una foto; salía al buscar «Alberto Núñez Feijóo» (/img/n/d21cc98075cc9802). Jose, 13/12/2026."
-
 # Cualquier archivo cuyo nombre contenga uno de estos textos también queda vetado.
 vetadas_si_contiene:
   - "Euroleague - LE Roma vs Toulouse"   # Euroliga de baloncesto en silla de ruedas; salía para la Euroliga
@@ -38,17 +35,6 @@ personas:
       alt_en: Stock graphic with the name Vox on a green background
       pie: Imagen de recurso de Vox. No es una fotografía.
       pie_en: Vox stock graphic. Not a photograph.
-
-  - nombre: Alberto Núñez Feijóo
-    alias: ["alberto núñez feijóo", "alberto nuñez feijoo", "núñez feijóo", "nuñez feijoo", "feijóo", "feijoo"]
-    # Las búsquedas en Commons devolvían un logo del PP (/img/n/d21cc98075cc9802-1200.jpg).
-    # Foto fija pedida por Jose (13/12/2026): la ya archivada en /img/n/42e7dc59b0e213db-1200.jpg,
-    # que sale de esta URL (noticia del 08/12, fuente Expansión). 'url' en vez de 'commons'.
-    url: "https://e00-xlk-ue-expansion.uecdn.es/uploads/2026/12/08/6b18674f981da.jpeg"
-    autor: Expansión
-    fuente: "https://www.expansion.com/economia/2026/12/08/feijoo-priorizara-perfiles-tecnicos-areas-economicas-futuro-gobierno.html"
-    alt: Alberto Núñez Feijóo, presidente del Partido Popular
-    alt_en: Alberto Núñez Feijóo, leader of Spain's Partido Popular
 
 # Igual que 'personas', pero para competiciones, lugares o temas.
 temas:
