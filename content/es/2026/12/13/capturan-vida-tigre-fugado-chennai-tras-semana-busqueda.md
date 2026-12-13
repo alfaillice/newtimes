@@ -31,6 +31,15 @@ imagenes:
   - Vandalur Chennai
   alt: Entrada de un parque zoológico en las afueras de Chennai
   pie: Imagen de archivo de un parque zoológico cercano a Chennai.
+short:
+  archivo: 20261213-capturan-vida-tigre-fugado-chennai-tras-semana-busqueda
+  duracion: 45.7
+  guion: Las autoridades de Tamil Nadu, en el sur de India, han capturado con vida a un tigre fugado. El tigre se escapó el 5 de diciembre de un centro de rescate en Vandalur, cerca de Chennai. Según el ministro forestal, Ranjith Kumar, el animal está sano y activo. El tigre tiene 12 años y, según las autoridades, mató a dos trabajadores de plantaciones. Un tribunal de Tamil Nadu había ordenado capturar al animal con vida en lugar de matarlo. El Departamento Forestal describe al animal como envejecido y herido, y permanece bajo observación veterinaria. El ministro ha anunciado una revisión detallada de la fuga y una mejora de la seguridad en el centro.
+  creditos:
+  - 'Foto: Charles J. Sharp / Wikimedia Commons, CC BY-SA'
+  - 'Foto: Yakshitha / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-13T08:41+01:00
 ---
 
 Las autoridades del estado de Tamil Nadu, en el sur de India, han capturado con vida a un tigre de Bengala macho que se había escapado el pasado 5 de diciembre de un centro de rescate de fauna situado en Vandalur, en las afueras de Chennai. Lo ha confirmado este domingo el ministro forestal del estado, Ranjith Kumar, que ha descrito al animal como sano y activo.
