@@ -340,36 +340,101 @@ def _norm(t: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", t)
 
 
-def _claves(termino: str) -> list[str]:
-    """Palabras que tienen que aparecer en el nombre del archivo para que la foto sea pertinente."""
-    vacias = {"de", "del", "la", "las", "el", "los", "y", "en", "the", "of", "and", "portrait", "retrato"}
-    return [w for w in _norm(termino).split() if len(w) > 2 and w not in vacias]
+# Fotos del vídeo: se buscan con el TITULAR de la noticia y tienen que encajar con él. Las etiquetas
+# sueltas («Europeo 2026», «Montenegro») no sirven de búsqueda: traen fotos de cualquier acto con esas
+# palabras en el nombre del archivo (así llegaron fotos de la Presidencia de Ecuador a un partido de balonmano).
+PALABRAS_VACIAS = {
+    "para", "como", "pero", "tras", "ante", "sobre", "entre", "desde", "hasta", "contra", "esta", "este",
+    "estos", "estas", "cuando", "donde", "todo", "toda", "todos", "todas", "otro", "otra", "unos", "unas",
+    "puede", "pueden", "tiene", "tienen", "frente", "segun", "mas", "solo", "hoy", "ayer", "muy", "ser",
+    "cada", "mismo", "misma", "entre", "sin", "con", "por", "del", "las", "los", "una", "uno", "que", "son",
+    "with", "from", "that", "this", "after", "over", "into", "the", "and", "for", "are", "was", "its",
+}
+# Deporte del titular o de las etiquetas → variantes de búsqueda (español e inglés)
+DEPORTES = [
+    ["balonmano", "handball"], ["futbol", "football", "soccer"], ["baloncesto", "basketball"],
+    ["tenis", "tennis"], ["ciclismo", "cycling"], ["atletismo", "athletics"], ["natacion", "swimming"],
+    ["voleibol", "volleyball"], ["rugby"], ["boxeo", "boxing"], ["motociclismo", "motogp"],
+    ["formula 1", "formula one"], ["golf"], ["hockey"], ["esgrima", "fencing"], ["waterpolo", "water polo"],
+]
 
 
-def pertinente(f: dict, terminos: list[str]) -> bool:
-    titulo = _norm(f.get("archivo_commons") or f.get("archivo") or "")
-    return any(c and all(w in titulo for w in c) for c in map(_claves, terminos))
+def _raiz(p: str) -> str:
+    """Raíz aproximada para que «femenina», «femenino» y «femeninas» coincidan."""
+    if p.endswith("s") and len(p) > 3:
+        p = p[:-1]
+    if p[-1:] in ("a", "o", "e") and len(p) > 3:
+        p = p[:-1]
+    return p
 
 
-def buscar_commons(termino: str, n: int = 2) -> list[dict]:
-    """Fotos de Commons con licencia libre cuyo nombre de archivo contiene el término buscado."""
+def palabras_titular(titulo: str) -> list[str]:
+    """Raíces de las palabras con contenido del titular, sin repetir, en su orden."""
+    vistas, salida = set(), []
+    for w in _norm(titulo).split():
+        if len(w) < 4 or w in PALABRAS_VACIAS or w.isdigit():
+            continue
+        r = _raiz(w)
+        if r not in vistas:
+            vistas.add(r)
+            salida.append(r)
+    return salida
+
+
+def deporte_de(*textos) -> list[str] | None:
+    """Variantes del deporte que nombran el titular, la entradilla o las etiquetas (None si ninguno)."""
+    texto = " " + " ".join(_norm(t) for t in textos) + " "
+    for variantes in DEPORTES:
+        if any(f" {_norm(v)} " in texto for v in variantes):
+            return variantes
+    return None
+
+
+def encaja(texto: str, palabras: list[str], deporte: list[str] | None) -> bool:
+    """Una foto encaja si su nombre, descripción o categorías nombran al menos dos palabras del titular
+    (una, si el titular solo tiene una) y, en deportes, el deporte de la noticia."""
+    if not palabras:
+        return False
+    raices = {_raiz(w) for w in _norm(texto).split()}
+    if sum(p in raices for p in palabras) < min(2, len(palabras)):
+        return False
+    if deporte is None:
+        return True
+    tx = " " + _norm(texto) + " "
+    return any(f" {_norm(v)} " in tx for v in deporte)
+
+
+def consultas_titular(titulo: str, deporte: list[str] | None) -> list[str]:
+    """Búsquedas en Commons a partir del titular: sus primeras palabras y, en deportes, el deporte con ellas."""
+    palabras = [w for w in _norm(titulo).split() if len(w) >= 4 and w not in PALABRAS_VACIAS and not w.isdigit()]
+    consultas = []
+    if palabras:
+        consultas.append(" ".join(palabras[:4]))
+    if deporte and palabras:
+        consultas.append(f"{deporte[0]} {' '.join(palabras[:2])}")
+    return list(dict.fromkeys(consultas))
+
+
+def buscar_commons(consulta: str, n: int = 12) -> list[dict]:
+    """Fotos de Commons con licencia libre que coinciden con la consulta (texto del nombre, descripción y
+    categorías). Quien decide si encajan con la noticia es fotos_libres, con encaja()."""
     import urllib.request
     from urllib.parse import urlencode
-    claves = _claves(termino)
-    if not claves:
+    if not consulta.strip():
         return []
-    params = {"action": "query", "format": "json", "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime",
-              "iiurlwidth": "1600", "generator": "search", "gsrnamespace": "6", "gsrlimit": "40",
-              "gsrsearch": f"intitle:{' '.join(claves)} filetype:bitmap"}
+    params = {"action": "query", "format": "json", "prop": "imageinfo|categories", "cllimit": "max",
+              "iiprop": "url|size|extmetadata|mime", "iiurlwidth": "1600", "generator": "search",
+              "gsrnamespace": "6", "gsrlimit": "30", "gsrsearch": f"{consulta} filetype:bitmap"}
     try:
         pet = urllib.request.Request(build.COMMONS_API + "?" + urlencode(params), headers=build.AGENTE_CABECERA)
         with urllib.request.urlopen(pet, timeout=20) as r:
             paginas = (json.load(r).get("query") or {}).get("pages", {}).values()
     except Exception as e:  # noqa: BLE001
-        log(f"  Commons no responde para «{termino}» ({e})")
+        log(f"  Commons no responde para «{consulta}» ({e})")
         return []
     vetadas = build.reglas_imagenes()["vetadas"]
     salida = []
+
     # Las más recientes primero (el año suele ir en el nombre): mejor una foto actual que una de hace 20 años
     def anyo(p):
         m = re.findall(r"(19[5-9]\d|20[0-4]\d)", p.get("title", ""))
@@ -381,38 +446,45 @@ def buscar_commons(termino: str, n: int = 2) -> list[dict]:
         if (not lic or pag.get("title") in vetadas or info.get("mime") not in {"image/jpeg", "image/png"}
                 or info.get("width", 0) < 800 or info.get("height", 0) < 600):
             continue
-        if not all(w in _norm(pag.get("title", "")) for w in claves):
-            continue
         autor = build._limpiar_html((meta.get("Artist") or {}).get("value", "")) or "Autor desconocido"
+        texto = " ".join([
+            pag.get("title", ""),
+            build._limpiar_html((meta.get("ObjectName") or {}).get("value", "")),
+            build._limpiar_html((meta.get("ImageDescription") or {}).get("value", "")),
+            " ".join(c.get("title", "") for c in pag.get("categories") or []),
+        ])
         salida.append({"url": info.get("thumburl") or info.get("url"), "autor": autor[:100] + " / Wikimedia Commons",
-                       "licencia": lic, "archivo_commons": pag.get("title", ""), "minimo": 800})
+                       "licencia": lic, "archivo_commons": pag.get("title", ""), "minimo": 800, "texto": texto})
         if len(salida) >= n:
             break
     return salida
 
 
 def fotos_libres(a) -> list[dict]:
-    """Hasta 5 fotos libres y pertinentes: las de la noticia cuyo archivo nombra a sus protagonistas
-    y, además, búsquedas en Commons por las etiquetas de la noticia (personas, lugares, entidades)."""
+    """Hasta 5 fotos libres que encajan con el titular (y con el deporte, en las noticias de deportes).
+    Primero las de la propia noticia, después las que Commons devuelve para el titular."""
     salida = Path(tempfile.mkdtemp(prefix="short-img-"))
     cache = RAIZ / ".cache" / "img"
     avisos: list = []
-    terminos = [str(e) for e in a.etiquetas[:4]]
-    for im in ([a.imagen] if a.imagen else []) + list(a.imagenes):
-        b = im.get("buscar")
-        terminos += [str(x) for x in (b if isinstance(b, list) else [b] if b else [])]
+    deporte = deporte_de(a.titulo, a.entradilla, *[str(e) for e in a.etiquetas]) \
+        if a.seccion.get("slug") == "deportes" else None
+    palabras = palabras_titular(a.titulo)
     build.preparar_foto(a, salida, cache, avisos)
-    fotos = [f for f in ([a.foto] if a.foto else []) + a.fotos_extra
-             if f and f.get("licencia") in LIBRES and pertinente(f, terminos)]
-    vistos = {str(f.get("archivo")) for f in fotos}
-    # Solo nombres propios (personas, lugares, partidos): «amnistía» o «vivienda» traerían fotos de otra cosa
-    # y de al menos dos palabras («Carles Puigdemont», «Parlament de Catalunya»): una sola palabra
-    # («Parlament», «Junts») trae parlamentos de otros países o protestas de otro asunto.
-    for t in [str(e) for e in a.etiquetas[:5] if str(e)[:1].isupper() and len(_claves(str(e))) >= 2]:
-        if len(fotos) >= 5:
-            break
-        for cand in buscar_commons(t, n=3):
-            if cand["archivo_commons"] in vistos:
+    fotos, vistos = [], set()
+    for f in ([a.foto] if a.foto else []) + list(a.fotos_extra):
+        if not f or f.get("licencia") not in LIBRES:
+            continue
+        nombre = str(f.get("archivo_commons") or f.get("archivo") or "")
+        if str(f.get("archivo")) in vistos or not encaja(nombre, palabras, deporte):
+            continue
+        vistos.add(str(f.get("archivo")))
+        fotos.append(f)
+    for consulta in consultas_titular(a.titulo, deporte):
+        for cand in buscar_commons(consulta):
+            if len(fotos) >= 5:
+                break
+            texto = cand.pop("texto", "")
+            if cand["archivo_commons"] in vistos or not encaja(texto, palabras, deporte):
                 continue
             f = build._preparar_imagen(a, cand, salida, cache, avisos)
             if f and f.get("licencia") in LIBRES:

@@ -34,16 +34,6 @@ imagenes:
   - Cluj-Napoca
   alt: Vista de la ciudad de Cluj-Napoca, sede del encuentro
   pie: Imagen de archivo de Cluj-Napoca, ciudad donde se disputó el partido.
-short:
-  archivo: 20261212-seleccion-femenina-cae-ante-montenegro-29-25
-  duracion: 44.6
-  guion: La selección española femenina de balonmano perdió ante Montenegro por 29-25 en el Campeonato de Europa. Era su segundo partido de la Ronda Principal, que se disputa en Polonia, Rumanía, Chequia, Eslovaquia y Turquía. Las españolas habían caído también en su estreno ante Hungría, por 32-24. En la primera parte lograron seis goles de ventaja. Al descanso, España se fue por delante 13-17. Montenegro empató a 25 y después las españolas acumularon diez minutos sin anotar. Jaukovic y Mugosa anotaron nueve goles cada una por Montenegro. En el lado español, So Delgado marcó ocho tantos y Estitxu Rodríguez siete.
-  creditos:
-  - 'Foto: Presidencia de la República del Ecuador / Wikimedia Commons, Dominio público'
-  - 'Foto: Presidencia de la República del Ecuador / Wikimedia Commons, Dominio público'
-  - 'Foto: Presidencia de la República del Ecuador / Wikimedia Commons, Dominio público'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-12T20:41+01:00
 ---
 
 La selección española femenina de balonmano perdió este sábado ante Montenegro por 29-25 en su segundo partido de la Ronda Principal del Campeonato de Europa, que se disputa en Polonia, Rumanía, Chequia, Eslovaquia y Turquía. El encuentro, jugado en el BT Arena de Cluj-Napoca, deja a las de Joaquín Rocamora sin puntos después de caer también en su estreno de esta fase ante Hungría (32-24).
