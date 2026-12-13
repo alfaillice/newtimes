@@ -751,7 +751,7 @@ Do not summarise one: cross-check them all and write NewTimes' own story with wh
 reaction, a consequence). If they differ on figures or versions, say so and attribute each version to the person or body
 behind it. Order it for the reader: what happened, then context, then what comes next. End the body with a "## Key points"
 section of 3 to 5 short bullets (what happened, why it matters, who is affected if the sources say so, next steps), all supported by the sources.
-No opinion, no speculation, no padding. Clear, concise sentences.
+Leave out what the sources do not say: never write "the sources do not specify" or mention the sources in the text. No opinion, no speculation, no padding. Clear, concise sentences.
 {tema.get('nota', '')}
 
 {bloque}
@@ -788,7 +788,8 @@ No resumas uno: crúzalos todos y escribe la noticia propia de NewTimes con lo q
 una reacción, una consecuencia). Si difieren en cifras o versiones, dilo y atribuye cada versión a la persona u organismo
 que la sostiene. Ordena la información para el lector: primero lo que ha pasado, luego el contexto, luego qué viene ahora.
 Cierra el cuerpo con un apartado «## Claves» de 3 a 5 viñetas breves (qué ha pasado, por qué importa, a quién afecta si las
-fuentes lo dicen, próximos pasos), todo sostenido por las fuentes. Sin opinión, sin especular y sin relleno. Frases claras y concisas.
+fuentes lo dicen, próximos pasos), todo sostenido por las fuentes. Lo que las fuentes no digan se omite: nunca escribas «las fuentes no detallan» ni
+hables de las fuentes en el texto. Sin opinión, sin especular y sin relleno. Frases claras y concisas.
 {tema.get('nota', '')}
 
 {bloque}
