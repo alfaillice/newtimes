@@ -12,12 +12,9 @@ etiquetas:
 - Moncloa
 - Partido Popular
 imagen:
-  buscar:
-  - Moncloa Palace Madrid
-  - Palacio de la Moncloa
-  - Moncloa
   alt: Fachada del Palacio de La Moncloa, sede de la Presidencia del Gobierno, en Madrid
   pie: Imagen de archivo del Palacio de La Moncloa, en Madrid.
+  url: https://imagenes.aragonplay.es/files/article_crop_432_243/uploads/2026/12/13/6b1ecdc091388.jpeg
 fuentes:
 - medio: Europa Press
   titulo: Sánchez y Feijóo se reúnen este lunes en Moncloa para tratar el traspaso de poderes en un clima de desconfianza mutua
@@ -32,6 +29,7 @@ imagenes:
   - Alberto Núñez Feijóo portrait
   alt: Alberto Núñez Feijóo, líder del Partido Popular, en un acto público
   pie: Imagen de archivo de Alberto Núñez Feijóo.
+actualizado: '2026-12-13T20:12:23+01:00'
 ---
 
 Pedro Sánchez, presidente del Gobierno en funciones, y Alberto Núñez Feijóo, líder del PP, se reunirán este lunes, a las 10.00 horas, en el Palacio de La Moncloa para empezar a trabajar en el traspaso de poderes tras las elecciones generales del 29 de noviembre. Según el mensaje que ambas partes difundieron el miércoles, el encuentro se prepara a partir de una conversación previa entre sus jefes de gabinete, Diego Rubio y Marta Varela. La cita se produce en un clima de desconfianza mutua y después de tres años con apenas interlocución entre los dos líderes.
