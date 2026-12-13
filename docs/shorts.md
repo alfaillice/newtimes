@@ -10,12 +10,16 @@ y lo muestra en la página de la noticia («La noticia en N segundos»), con dat
 - Guion: Claude Haiku resume la noticia publicada con sus propios datos (cada cifra se comprueba contra
   el texto). Si la API falla, resumen extractivo (entradilla y primeras frases).
 - Voz: Piper, voz `es_ES-davefx-medium`, licencia CC0. Sin coste.
-- Imágenes: solo con licencia libre (Commons CC0/CC BY/CC BY-SA/dominio público, Pexels, Unsplash,
-  material de prensa, propias) **y pertinentes**: el nombre del archivo tiene que nombrar a un
-  protagonista de la noticia. Se buscan en Commons por las etiquetas que son nombres propios de dos o
-  más palabras. Nunca se usan fotos de otros medios ni ilustraciones generadas. Sin foto pertinente,
-  no hay vídeo. Respeta las fotos vetadas de `config/imagenes_personas.yaml`.
-- Créditos: cada foto lleva su autor y licencia en pantalla; el cierre cita las fuentes y la voz.
+- Imágenes (desde el 13/12/2026, petición de Jose, para asegurar que son fiables): **1 o 2 fotos de
+  cada fuente** de la noticia, las que el propio medio publica con su pieza (og:image, twitter:image,
+  image_src y JSON-LD), porque muestran el hecho real. Primero entra la 1.ª foto de cada fuente y
+  después la 2.ª, hasta 8 fotos, así ninguna fuente se queda fuera. Se descartan logos e iconos, las
+  fotos pequeñas (<600 px), en blanco y negro o que no descargan, y las repetidas entre fuentes (la
+  misma foto de agencia en dos medios, detectada por huella visual). Se completan con fotos libres
+  pertinentes (Commons CC0/CC BY/CC BY-SA/dominio público, Pexels, Unsplash, material de prensa,
+  propias) cuyo nombre encaja con el titular. Nunca ilustraciones generadas. Sin ninguna foto, no hay
+  vídeo. Respeta las fotos vetadas de `config/imagenes_personas.yaml`.
+- Créditos: cada foto lleva en pantalla su procedencia («Foto: <medio> (imagen de la fuente)» o autor y licencia); el cierre cita las fuentes y la voz.
 - Archivos: `/srv/newtimes/videos/<edición>/AAAAMMDD-slug.{mp4,jpg,vtt}` (fuera de Git); `build.py`
   los copia a `/v/`. La noticia recibe un bloque `short:` (archivo, duración, guion, créditos).
 - Quitar un vídeo: borrar el bloque `short:` de la noticia.
