@@ -137,9 +137,10 @@ def cargar_loterias() -> dict:
 
 
 def construir_loterias(c) -> None:
-    """Deja el hueco de /loterias/once.json: lo rellena redaccion/servidor/once.py tras cada construcción."""
+    """Deja los huecos de /loterias/once.json y selae.json: los rellenan once.py y selae.py (redaccion/servidor) tras cada construcción."""
     (c.salida / "loterias").mkdir(parents=True, exist_ok=True)
     (c.salida / "loterias" / "once.json").write_text('{"juegos":[]}', encoding="utf-8")
+    (c.salida / "loterias" / "selae.json").write_text('{"juegos":[]}', encoding="utf-8")
 
 
 # ------------------------------------------------------------------ Qué será noticia

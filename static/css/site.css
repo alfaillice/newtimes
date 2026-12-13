@@ -684,8 +684,18 @@ html { scroll-padding-top: 4rem; }
 .loto-tarjeta__dato { display: flex; justify-content: space-between; gap: .5rem; font-family: var(--sans); font-size: .95rem; margin: 0; border-bottom: 1px dashed #e3ddd0; padding-bottom: .45rem; }
 .loto-tarjeta__dato span { color: var(--suave); white-space: nowrap; }
 .loto-tarjeta__dato strong { text-align: right; }
-.loto-tarjeta__boton { margin-top: auto; display: block; text-align: center; font-family: var(--sans); font-weight: 700; font-size: .95rem; color: #fff; background: var(--c, #14284B); border-radius: 999px; padding: .65rem 1rem; text-decoration: none; }
-.loto-tarjeta__boton:hover, .loto-tarjeta__boton:focus-visible { filter: brightness(1.12); text-decoration: none; }
+.loto-tarjeta__resultado { display: flex; flex-direction: column; gap: .5rem; }
+.loto-tarjeta__resultado .loto-bola { background: var(--c, #14284B); color: #fff; }
+.loto-tarjeta__resultado .loto-bola--extra { background: #fff; color: var(--c, #14284B); box-shadow: inset 0 0 0 2px var(--c, #14284B); }
+.loto-destacado { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-family: var(--sans); margin: 0; }
+.loto-destacado b { font-size: 1.5rem; letter-spacing: .06em; color: var(--c, #14284B); }
+.loto-premios { font-family: var(--sans); font-size: .85rem; }
+.loto-premios summary { cursor: pointer; font-weight: 700; color: var(--c, #14284B); }
+.loto-premios table { width: 100%; border-collapse: collapse; margin-top: .4rem; }
+.loto-premios th, .loto-premios td { text-align: right; padding: .25rem .3rem; border-bottom: 1px solid #eee7d8; }
+.loto-premios th:first-child, .loto-premios td:first-child { text-align: left; }
+.loto-tarjeta__bote { font-family: var(--sans); font-size: .9rem; margin: 0; }
+.loterias__aviso { border-left: 3px solid #8A6A12; padding-left: .75rem; }
 .loto-tarjeta__cargando { font-family: var(--sans); font-size: .9rem; color: var(--suave); padding: 1rem; }
 .loto-tarjeta__pie { font-family: var(--sans); font-size: .78rem; color: var(--suave); padding: .5rem 1rem .7rem; margin: 0; }
 .loto-tarjeta__cuerpo { padding: .4rem 1rem 1rem; display: grid; gap: .7rem; }

@@ -31,10 +31,9 @@
       <header class="loto-tarjeta__cabecera">{{ icono(j.icono) }}<h3>{{ j.nombre }}</h3></header>
       <div class="loto-tarjeta__cuerpo loto-tarjeta__cuerpo--selae">
         <p class="loto-tarjeta__dato"><span>Último sorteo</span> <strong data-ultimo-{{ j.id }}>—</strong></p>
+        <div class="loto-tarjeta__resultado" data-resultado-{{ j.id }}><p class="loto-tarjeta__cargando">Resultado pendiente de publicar.</p></div>
         <p class="loto-tarjeta__dato"><span>Próximo sorteo</span> <strong data-proximo-{{ j.id }}>—</strong></p>
-        <a class="loto-tarjeta__boton" href="{{ j.enlace }}" target="_blank" rel="noopener">Ver la combinación ganadora</a>
       </div>
-      <p class="loto-tarjeta__pie">Resultado en la web oficial de Loterías y Apuestas del Estado</p>
     </article>
     {% endfor %}
   </div>
@@ -44,6 +43,7 @@
     <p class="loto-tarjeta__cargando">Cargando los resultados de la ONCE…</p>
   </div>
   <p class="loterias__nota">Resultados de la ONCE tomados de su servicio público de resultados (<a href="{{ loterias_cfg.once.url_resultados }}" rel="noopener">juegosonce.es</a>), actualizados cada 20 minutos. <span data-once-actualizado></span></p>
+  <p class="loterias__nota loterias__aviso"><strong>Aviso:</strong> los resultados y premios de esta página se publican a título informativo y pueden cambiar. NewTimes.news no se hace responsable de errores tipográficos, de transcripción o de las modificaciones que introduzcan Loterías y Apuestas del Estado o la ONCE. Para cobrar un premio solo valen las listas oficiales de cada organismo.</p>
   <p class="loterias__nota">Juega con responsabilidad: la lotería es un juego de azar y no una forma de ganar dinero. Solo para mayores de 18 años. Euromillones, La Primitiva, Bonoloto, El Gordo de la Primitiva, EuroDreams y Lotería Nacional son marcas de la Sociedad Estatal Loterías y Apuestas del Estado; Cupón Diario, Cuponazo, Sueldazo, Super 11, Triplex, Dupla y Mi Día, de la ONCE. NewTimes.news no tiene relación con ninguno de los dos organismos.</p>
 </section>
 <script src="/js/loterias.js?v={{ v }}" defer></script>

@@ -1,4 +1,4 @@
-/* Sección Loterías: fechas de los sorteos de SELAE (con enlace a su web) y resultados de la ONCE (/loterias/once.json). */
+/* Sección Loterías: resultados de SELAE (/loterias/selae.json) y de la ONCE (/loterias/once.json), y fechas de los sorteos. */
 (function (raiz) {
   "use strict";
   var DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -56,6 +56,52 @@
       if (u && f) u.textContent = legible(f);
       if (p && n) p.textContent = legible(n.fecha) + ", " + n.hora + " h";
     });
+    fetch("/loterias/selae.json?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { (d.juegos || []).forEach(function (r) { pintarSelae(rejilla, r); }); })
+      .catch(function () {});
+  }
+
+  function euros(v) { return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: v % 1 ? 2 : 0 }).format(v); }
+  function grupoBolas(lista, extra, etiqueta) {
+    var g = nodo("span", "loto-bolas" + (extra ? " loto-bolas--extra" : ""));
+    if (etiqueta) g.appendChild(nodo("span", "loto-fila__etiqueta", etiqueta));
+    lista.forEach(function (x) { g.appendChild(nodo("span", "loto-bola" + (extra ? " loto-bola--extra" : ""), String(x))); });
+    return g;
+  }
+  /* Pinta un resultado de SELAE: combinación, extras, números destacados, bote y tabla de premios */
+  function pintarSelae(rejilla, r) {
+    var caja = rejilla.querySelector("[data-resultado-" + r.id + "]");
+    if (!caja || !r.fecha) return;
+    var p = r.fecha.split("-"), f = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    var u = rejilla.querySelector("[data-ultimo-" + r.id + "]");
+    if (u) u.textContent = legible(f);
+    caja.textContent = "";
+    if (r.combinacion && r.combinacion.length) caja.appendChild(grupoBolas(r.combinacion));
+    (r.extras || []).forEach(function (x) { if (x.valores && x.valores.length) caja.appendChild(grupoBolas(x.valores, true, x.etiqueta)); });
+    (r.destacados || []).forEach(function (x) {
+      var d = nodo("p", "loto-destacado");
+      d.appendChild(nodo("span", null, x.etiqueta));
+      d.appendChild(nodo("b", null, String(x.valor)));
+      caja.appendChild(d);
+    });
+    if (r.bote) caja.appendChild(nodo("p", "loto-tarjeta__bote", "Bote del próximo sorteo: " + euros(r.bote)));
+    if (r.premios && r.premios.length) {
+      var det = nodo("details", "loto-premios");
+      det.appendChild(nodo("summary", null, "Premios"));
+      var tb = nodo("table"), cab = nodo("tr");
+      ["Categoría", "Acertantes", "Premio"].forEach(function (h) { cab.appendChild(nodo("th", null, h)); });
+      tb.appendChild(cab);
+      r.premios.forEach(function (q) {
+        var tr = nodo("tr");
+        tr.appendChild(nodo("td", null, q.categoria));
+        tr.appendChild(nodo("td", null, q.acertantes == null ? "—" : new Intl.NumberFormat("es-ES").format(q.acertantes)));
+        tr.appendChild(nodo("td", null, q.premio == null ? "—" : euros(q.premio)));
+        tb.appendChild(tr);
+      });
+      det.appendChild(tb);
+      caja.appendChild(det);
+    }
   }
 
   /* ONCE */
