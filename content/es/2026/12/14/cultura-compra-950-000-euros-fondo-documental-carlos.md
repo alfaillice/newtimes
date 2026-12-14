@@ -35,6 +35,17 @@ imagenes:
   - Cineteca Madrid
   alt: Fachada de la Filmoteca Española en Madrid
   pie: Imagen de archivo de la Filmoteca Española, en Madrid.
+short:
+  archivo: 20261214-cultura-compra-950-000-euros-fondo-documental-carlos
+  duracion: 51.4
+  guion: Cultura ha comprado por 950.000 euros gran parte del legado de Carlos Saura para la Filmoteca. Se anunció este lunes en un comunicado del departamento que dirige Ernest Urtasun. El conjunto incluye los guiones originales de todas sus películas, anotados e ilustrados por el propio Saura. Hay también diarios de rodaje, correspondencia con Charles Chaplin o Robert Altman y tres claquetas. Tras la muerte de Saura, su pareja, la actriz Eulàlia Ramon, inició el inventariado. El material ha sido trasladado a la Filmoteca y está en perfecto estado de conservación. La familia conserva una parte de los materiales y los derechos de autor. Después podrán consultarlo investigadores, estudiantes y público general en el Centro de Estudios Dolores Devesa.
+  creditos:
+  - 'Foto: ABC (imagen de la fuente)'
+  - 'Foto: El Confidencial (imagen de la fuente)'
+  - 'Foto: ABC (imagen de la fuente)'
+  - 'Foto: El Confidencial (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-14T15:41+01:00
 ---
 
 El Ministerio de Cultura ha comprado por 950.000 euros gran parte del legado del cineasta Carlos Saura para la Filmoteca Española, en Madrid. La operación se ha anunciado este lunes en un comunicado del departamento que dirige Ernest Urtasun. Abarca sobre todo la documentación cinematográfica del director, fallecido el 10 de febrero de 2023 a los 91 años.
