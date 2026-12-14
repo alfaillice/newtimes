@@ -37,6 +37,18 @@ imagenes:
   - Knesset
   alt: Edificio de la Knéset, el Parlamento israelí, en Jerusalén
   pie: Imagen de archivo de la Knéset en Jerusalén.
+short:
+  archivo: 20261214-gobierno-eisenkot-aprueba-comision-sobre-ataque-hamas-2023
+  duracion: 47.9
+  guion: El Gobierno israelí aprueba por unanimidad una comisión estatal sobre el ataque del 7 de octubre de 2023. La decisión se adoptó este lunes, cuatro días después de que Eisenkot jurara el cargo. La comisión tendrá cinco miembros, que elegirá el presidente del Tribunal Supremo, Isaac Amit. Eisenkot ha pedido a Amit que consulte a Herzog y a Noam Sohlberg. El mandato abarca las decisiones sobre Hamás y la Autoridad Nacional Palestina desde 2014 hasta enero de 2026. La comisión tendrá un presupuesto de 25 millones de séquels, unos 7,6 millones de euros. Deberá presentar un informe preliminar en un año y el final en dos. Netanyahu ha criticado la comisión y la ha calificado de “política y sesgada”.
+  creditos:
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - 'Foto: El País (imagen de la fuente)'
+  - 'Foto: France 24 (imagen de la fuente)'
+  - 'Foto: Expansión (imagen de la fuente)'
+  - 'Foto: Expansión (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-14T20:41+01:00
 ---
 
 El Gobierno de Israel, encabezado por Gadi Eisenkot, ha aprobado por unanimidad la creación de una comisión de investigación estatal sobre el ataque de Hamás del 7 de octubre de 2023. La decisión se adoptó este lunes en un consejo de ministros celebrado en Jerusalén, apenas cuatro días después de que Eisenkot jurara el cargo. Es la primera gran medida de la nueva coalición. El acuerdo de coalición obligaba a tomarla en un plazo máximo de dos semanas desde la jura, y el Gobierno ha querido adelantarse para subrayar su relevancia.
