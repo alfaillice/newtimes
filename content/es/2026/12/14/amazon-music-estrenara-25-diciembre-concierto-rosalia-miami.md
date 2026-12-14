@@ -32,6 +32,17 @@ imagenes:
   - Kaseya Center arena
   alt: Pabellón Kaseya Center de Miami
   pie: Imagen de archivo del Kaseya Center de Miami, donde se grabó el concierto.
+short:
+  archivo: 20261214-amazon-music-estrenara-25-diciembre-concierto-rosalia-miami
+  duracion: 46.7
+  guion: 'Amazon Music estrenará el 25 de diciembre el concierto de Rosalía en Miami. El concierto cerró la gira ''Lux'' el 16 de septiembre, en el Kaseya Center, con entradas agotadas. La película estará disponible bajo demanda desde las 6.00 horas, hora peninsular española. Podrá verse en Amazon Music, Prime Video y Amazon Live. También se emitirá en directo por Twitch a la misma hora, las 6:00 CET. Amazon Music lo programa como regalo navideño para los seguidores en todo el mundo, según la compañía. La gira fue la mayor de Rosalía hasta la fecha: 57 conciertos en 17 países. El álbum ''Lux'' ha superado los 2.200 millones de reproducciones en todo el mundo.'
+  creditos:
+  - 'Foto: ABC (imagen de la fuente)'
+  - 'Foto: El Confidencial (imagen de la fuente)'
+  - 'Foto: ABC (imagen de la fuente)'
+  - 'Foto: El Confidencial (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-14T18:41+01:00
 ---
 
 Amazon Music estrenará el 25 de diciembre una película del concierto con el que Rosalía cerró su gira 'Lux' el 16 de septiembre en el Kaseya Center de Miami, con entradas agotadas. El filme, titulado *Amazon Music Presents: Rosalía – The Lux Tour – Live from Miami*, estará disponible bajo demanda desde las 6.00 horas, hora peninsular española, en Amazon Music, Prime Video y Amazon Live. El tráiler se ha publicado este lunes, 14 de diciembre.
