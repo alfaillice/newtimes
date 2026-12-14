@@ -32,6 +32,15 @@ imagenes:
   - European Commission Brussels building
   alt: Fachada del edificio Berlaymont, sede de la Comisión Europea en Bruselas
   pie: Imagen de archivo de la sede de la Comisión Europea en Bruselas.
+short:
+  archivo: 20261214-espana-rechaza-recorte-20-merluza-sur-cuotas-pesca
+  duracion: 49.7
+  guion: La Comisión Europea propone recortar un 20 % la merluza sur, y España lo rechaza. La negociación anual de las cuotas de pesca para 2027 arrancó este lunes en Bruselas. El ministro Luis Planas advirtió de que será una de las más difíciles de los últimos años. Según los cálculos españoles, los barcos mediterráneos podrían faenar 97 días al año, frente a 143 en 2026. Planas la calificó de «decepcionante e inaceptable». Planas sostiene que el problema del Mediterráneo es la contaminación y el cambio climático. En el Atlántico, Planas celebra el aumento de las cuotas de caballa y bacaladilla. España ha presentado una propuesta conjunta con Italia para intentar desbloquear la situación en el Mediterráneo.
+  creditos:
+  - 'Foto: El País (imagen de la fuente)'
+  - 'Foto: El Correo (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-14T17:41+01:00
 ---
 
 La negociación anual de las cuotas de pesca para 2027 arrancó este lunes en Bruselas. El ministro de Agricultura, Pesca y Alimentación, Luis Planas, advirtió a su llegada de que será una de las más difíciles de los últimos años. El punto de partida de la Comisión Europea incluye un recorte del 20 % de las capturas de merluza sur, que España rechaza.
