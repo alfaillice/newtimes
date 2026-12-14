@@ -38,6 +38,18 @@ imagenes:
   - Guardia Civil Seprona
   alt: Vehículo de la Guardia Civil
   pie: Imagen de archivo de la Guardia Civil.
+short:
+  archivo: 20261214-guardia-civil-detiene-concejal-socialista-zaragoza-caso-forestalia
+  duracion: 48.2
+  guion: La Guardia Civil detiene a un concejal socialista de Zaragoza en el caso Forestalia. Los detenidos son Alfonso Gómez Gámez y Jesús Lobera, exdirector del Instituto Aragonés de Gestión Ambiental (INAGA). Están investigados por prevaricación, cohecho, blanqueo de capitales y pertenencia a organización criminal. La causa investiga una presunta trama de corrupción en la tramitación de proyectos de energías renovables en Aragón. Los agentes practican cuatro registros en Zaragoza, Huesca y Alicante. La investigación se dirige desde los Tribunales de Instancia de Teruel número 1 y Zaragoza número 2. Gómez Gámez fue director general de Energía y Minas del Gobierno de Aragón entre 2015 y 2019.
+  creditos:
+  - 'Foto: El País (imagen de la fuente)'
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: Kolforn ( Kolforn ) I''d appreciate if you could mail me (Kolforn@gmail.com) if you want to use this picture out of the W / Wikimedia Commons, CC BY-SA'
+  - 'Foto: El Debate (imagen de la fuente)'
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-14T14:41+01:00
 ---
 
 La Guardia Civil ha detenido este lunes a Alfonso Gómez Gámez, concejal socialista en el Ayuntamiento de Zaragoza, y a Jesús Lobera, exdirector del Instituto Aragonés de Gestión Ambiental (INAGA), en el marco del caso Forestalia. La causa investiga una presunta trama de corrupción en la tramitación de proyectos de energías renovables en Aragón. Los agentes practican cuatro registros en Zaragoza, Huesca y Alicante, bajo la dirección de los Tribunales de Instancia de Teruel número 1 y de Zaragoza número 2. Los delitos investigados son prevaricación, cohecho, blanqueo de capitales y pertenencia a organización criminal. La Comandancia de Zaragoza ha señalado que está prevista la detención de varias personas más.
