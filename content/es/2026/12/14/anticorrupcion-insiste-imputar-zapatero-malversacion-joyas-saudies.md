@@ -36,6 +36,19 @@ imagenes:
   - Audiencia Nacional Madrid
   alt: Fachada de la sede de la Audiencia Nacional en Madrid
   pie: Imagen de archivo de la sede de la Audiencia Nacional en Madrid.
+short:
+  archivo: 20261214-anticorrupcion-insiste-imputar-zapatero-malversacion-joyas-saudies
+  duracion: 48.1
+  guion: La Fiscalía Anticorrupción insiste en que Zapatero sea investigado también por malversación por las joyas saudíes. La fiscal del caso, Elena Lorente, se ha adherido en un escrito al recurso de la acusación popular. El recurso impugna la decisión del juez José Luis Calama de no ampliar la imputación por ese delito. El abogado del expresidente, Víctor Moreno Catena, defiende que las joyas fueron un obsequio personal del rey saudí. Según la defensa, esos bienes eran privados y la Administración no tenía ningún derecho sobre ellos. La Fiscalía no comparte esa tesis y sostiene que las joyas no pueden considerarse un regalo personal. Lo justifica por el lugar, el momento, el importe y la condición del receptor.
+  creditos:
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - 'Foto: laSexta (imagen de la fuente)'
+  - 'Foto: OKDiario (imagen de la fuente)'
+  - 'Foto: Diario de Sevilla (imagen de la fuente)'
+  - 'Foto: laSexta (imagen de la fuente)'
+  - 'Foto: Diario de Sevilla (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-14T19:41+01:00
 ---
 
 La Fiscalía Anticorrupción ha insistido en que el expresidente del Gobierno José Luis Rodríguez Zapatero sea investigado también por malversación por las joyas que se encontraron en su despacho. La fiscal del caso, Elena Lorente, se ha adherido este lunes, en un escrito, al recurso de reforma que la acusación popular ha presentado contra la decisión del juez de la Audiencia Nacional José Luis Calama de no ampliar la imputación por ese delito. La adhesión es parcial: se limita al rechazo de la malversación de caudales públicos.
