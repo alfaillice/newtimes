@@ -1,0 +1,21 @@
+# Seguimiento diario del plan AdSense
+
+Lo escribe cada mañana la tarea «AdSense: seguimiento diario de NewTimes». Un bloque por día, el más reciente arriba.
+Criterio para pedir la revisión: 3-4 semanas estables con >90 % de noticias nuevas con Claves y ≥3 medios, y la mayoría del archivo ampliado e indexable.
+
+## 2026-12-14
+
+**La ampliación corre pero apenas rinde: 4 noticias de 80 intentadas (ES 4/30, EN 0/10 y 0/38 en la segunda pasada). Solo el 18 % de las noticias nuevas cumple Claves + ≥3 medios + ≥450 palabras.** Es el primer día: no hay día anterior con el que comparar.
+
+- Archivo ES: 1082 noticias, 592 indexables (54,7 %), 490 sin indexar (332 cortas <300 palabras, 405 con un solo medio, 2 en la lista temporal; se solapan).
+- Archivo EN: 294 noticias, 255 indexables (86,7 %), 39 sin indexar (14 cortas, 28 de un solo medio, 0 en la lista temporal).
+- Últimas 24 h: ES 27 noticias, 9 con Claves, media 2,4 medios y 488 palabras, 5 cumplen todo (19 %). EN 19, 8 con Key points, 2,2 medios y 540 palabras, 3 cumplen todo (16 %).
+- Desde que entró el PR #17 (13/12, 22:33): ES 12 noticias, 9 con Claves, 5 con ≥3 medios, 10 con ≥450 palabras. EN 11 noticias, 8 con Key points, 3 con ≥3 medios, 8 con ≥450.
+- Las 6 que no llevan Claves desde el PR #17 son todas de Curiosidades (jose-asensio, 3 ES + 3 EN): ese flujo no aplica las reglas nuevas (sin Claves, 1-2 medios, 358-485 palabras; Baler queda sin indexar con 1 medio).
+- Redacción, Encargos y Newsroom ya ponen Claves en el 100 %, pero la mitad se queda en 2 medios (p. ej. seis-militares-mueren-ataque-drones, aemet-preve-nieblas, ue-aplaza-debate-sanciones, kuwait-reports-drone, instagram-facebook-whatsapp).
+- Ampliación (commit a11ad92c, 04:00): 4 ampliadas, las 4 ES y las 4 indexables (iran-atribuye-fuego-amigo, beatriz-corredor, decenas-migrantes-asilo, jensen-huang). 3 de 4 siguen con 2 medios y una con 386 palabras.
+- Por qué no rinde (journalctl, 80 intentos): 46 «sin fuentes suficientes» (la búsqueda solo halla 1 medio; en EN casi todas son Curiosidades cuya fuente es YouTube y no se puede leer), 21 «el agente descarta el tema» por «no hay hechos nuevos de las últimas horas» (aplica el filtro de actualidad de las noticias nuevas a una ampliación), 7 rechazadas por la verificación y 2 con texto demasiado corto.
+- Al ritmo de hoy (4 al día) el archivo sin indexar (529) tardaría más de 4 meses.
+- Foto de Feijóo: correcta. /img/n/42e7dc59b0e213db-1200.jpg sale en las 3 páginas donde build la pone (es/11-10 renta activación, es/12-13 equipo negociador, en/12-01 govern all Spaniards). El logo vetado d21cc98075cc9802 no aparece en ninguna página. Otras 2 que buscan a Feijóo usan una foto de la fuente (Europa Press) porque build no repite una misma imagen en dos noticias; es lo previsto.
+
+**Siguiente acción:** quitar en `--ampliar` el descarte por «sin hechos nuevos», buscar medios para Curiosidades sin depender de YouTube y que el flujo de Curiosidades aplique Claves y ≥3 medios. Hasta arreglarlo, el criterio de AdSense no avanza.
