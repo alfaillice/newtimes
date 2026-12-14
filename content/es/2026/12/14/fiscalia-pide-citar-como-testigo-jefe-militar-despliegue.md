@@ -36,6 +36,16 @@ imagenes:
   - Audiencia Nacional
   alt: Fachada de la sede de la Audiencia Nacional en Madrid
   pie: Imagen de archivo de la sede de la Audiencia Nacional.
+short:
+  archivo: 20261214-fiscalia-pide-citar-como-testigo-jefe-militar-despliegue
+  duracion: 38.6
+  guion: La Fiscalía pide a la jueza María Tardón citar como testigo al jefe militar del despliegue en Ceuta. El teniente coronel es jefe del Grupo Táctico del Ejército de Tierra. La Fiscalía quiere que relate de primera mano qué ocurrió en la frontera del Tarajal. Según el comunicado, la Fiscalía quiere saber quién dio las órdenes de intervención. La jueza investiga la entrada masiva en Ceuta los días 30 y 31 de julio. Si es citado, sería el primer militar del Ejército de Tierra en testificar en la causa. La jueza debe decidir si acepta la petición de la Fiscalía.
+  creditos:
+  - 'Foto: El Español (imagen de la fuente)'
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - 'Foto: El Correo (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-14T16:41+01:00
 ---
 
 La Fiscalía de la Audiencia Nacional ha pedido a la jueza María Tardón que cite como testigo al teniente coronel del Ejército de Tierra que dirigió a los militares desplegados en Ceuta tras la entrada masiva de personas desde Marruecos. La petición, remitida en un escrito a la magistrada, se dio a conocer este lunes en un comunicado del Ministerio Fiscal.
