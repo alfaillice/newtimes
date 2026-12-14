@@ -33,6 +33,17 @@ imagenes:
   - Die Hard 1988 film poster
   alt: Cartel de una de las películas de acción en las que trabajó Al Leong
   pie: Imagen de archivo de una de las películas de acción en las que trabajó Al Leong.
+short:
+  archivo: 20261214-muere-leong-artista-marcial-villano-jungla-cristal-74
+  duracion: 49.9
+  guion: 'Muere Al Leong, actor, doble y artista marcial, a los 74 años en Burbank (California). Un portavoz de su familia confirmó que murió por complicaciones de un derrame cerebral reciente. Según esa información, la muerte se produjo el pasado 10 de diciembre. Leong se hizo conocido por interpretar matones, terroristas y villanos, con pocas frases habladas. Su papel más recordado es Uli, el terrorista que roba caramelos en La jungla de cristal (1988). También fue Endo, el torturador de Arma letal (1987). Sus personajes casi siempre morían en pantalla, y se le conocía como «el hombre más asesinado de Hollywood». En 2011 publicó sus memorias, y en 2018 fue protagonista del documental Henchman: The Al Leong Story.'
+  creditos:
+  - 'Foto: The Guardian (imagen de la fuente)'
+  - 'Foto: La Vanguardia (imagen de la fuente)'
+  - 'Foto: BBC (imagen de la fuente)'
+  - 'Foto: La Vanguardia (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-14T10:41+01:00
 ---
 
 El actor, doble de acción y artista marcial Al Leong murió a los 74 años en un centro médico de Burbank (California), por complicaciones de un derrame cerebral reciente. Un portavoz de su familia confirmó la muerte, que según esa información se produjo el pasado 10 de diciembre. Leong dejó una larga presencia en el cine y la televisión de los años ochenta y noventa.
