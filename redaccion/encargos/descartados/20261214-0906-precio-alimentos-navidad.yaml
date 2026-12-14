@@ -1,0 +1,12 @@
+seccion: economia
+tema: 'La cesta de la compra de Navidad llega a máximos: los alimentos frescos siguen subiendo por encima de la inflación general; contar qué productos típicos de las fiestas han subido más y cuáles bajan, usando solo cifras que figuren literalmente en las fuentes.'
+destacado: false
+fuentes:
+- medio: El País
+  titulo: El precio de los alimentos frescos no da tregua a las puertas de la Navidad
+  url: https://elpais.com/economia/2026-12-14/el-precio-de-los-alimentos-frescos-no-da-tregua-a-las-puertas-de-la-navidad.html
+- medio: Expansión
+  titulo: 'La cesta de la compra de Navidad, en máximos: qué alimentos han subido más este año y cuáles dan un respiro'
+  url: https://www.expansion.com/economia/2026/12/14/cesta-compra-navidad-maximos-alimentos-han-subido-ano-dan-respiro.html
+motivo: 'la verificación encontró datos sin sostén: «Este año, la OCU calcula que el gasto puede ser aún mayor»: las fuentes no atribuyen a la OCU una estimación de gasto. Su cálculo del 8,6 % es una subida media de precios de 17 productos frescos, no del gasto de los hogares. El gasto de 544,9 € por hogar corresponde a un análisis de Eroski sobre diciembre de 2025.'
+descartado: '2026-12-14T09:12:36+01:00'

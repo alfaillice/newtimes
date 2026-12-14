@@ -1,0 +1,12 @@
+seccion: internacional
+tema: Un terremoto de magnitud 5,8 en la provincia de Gansu, en el noroeste de China, deja al menos 61 muertos y 121 heridos; contar el balance, las zonas afectadas y las dificultades del rescate por la nieve y el frío, solo con lo que digan las fuentes y sin horas.
+destacado: false
+fuentes:
+- medio: Europa Press
+  titulo: Un terremoto de magnitud 5,8 deja al menos 61 muertos y 121 heridos en el norte de China
+  url: https://www.europapress.es/internacional/noticia-terremoto-magnitud-58-deja-menos-16-muertos-norte-china-20261214025733.html
+- medio: El Mundo
+  titulo: Al menos 61 muertos tras un fuerte terremoto en una de las regiones más pobres del noroeste de China
+  url: https://www.elmundo.es/internacional/2026/12/14/6b1f40d5fc6c83f3458b459b.html
+motivo: 'cifras que no están en las fuentes: 900'
+descartado: '2026-12-14T09:13:03+01:00'
