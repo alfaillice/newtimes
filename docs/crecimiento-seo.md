@@ -10,17 +10,17 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 | 1 | Search Console: propiedad verificada y los 3 sitemaps enviados por JM el 07/12 (sitemap.xml, sitemap-noticias.xml, en/sitemap-noticias.xml). Siguiente: revisar «Duplicada: Google ha elegido otra canónica» con la exportación de URL y medir cobertura cada semana | Muy alto | — | — | JM (hecho) + Claude (seguimiento) | ✅ (según JM; sin acceso de Claude a Search Console) |
 | 2 | Edición EN: JM retira definitivamente (07/12, tarde) las 269 noticias EN anteriores al 28/11 (reelaboraciones de otros medios): archivos borrados (404 desde el siguiente despliegue) y 410 preparado en deploy/nginx-antiguas.conf (requiere reejecutar el instalador). Las EN posteriores al 28/11 siguen publicadas e indexables | Alto | — | — | JM (decidió) + Claude (aplicó) | 🛠 |
 | 3 | Google News: desde marzo de 2025 no hay alta manual en Publisher Center; la inclusión es automática para sitios que cumplen las políticas de contenido. Lo que depende de nosotros: Search Console (punto 1), sitemap de noticias, nombre del sitio (WebSite JSON-LD) y favicon múltiplo de 48 px (PNG 96 px y favicon.ico añadidos el 07/12) | Alto | Media | — | Claude (técnico) + JM (Search Console) | 🛠 |
-| 4 | Noticias por debajo de 300 palabras (32 de 234 ES sin indexar, casi todas de 250-299): el redactor pedía 250-500; ahora 320-550 con contexto verificado (afb1d52) | Alto | Alta | Bajo | Claude | 🛠 |
-| 5 | Ciencia y salud ES (10 en 7 d, la semana anterior 4) y EN society (4) y culture (8): criterios de encargos (fa1628a) y feeds EN de BBC Education y NPR Arts (fa1628a) | Medio | Media | Bajo | Claude | 🛠 |
+| 4 | Noticias sin indexar: del 7 al 13/12, 145 de 157 noticias ES indexables (92 %; la semana anterior 86 %) y 92 de 104 EN. Redactor a 320-550 palabras (afb1d52), luego 450-800 con 3-5 medios y ampliación diaria de las cortas (#17, 13/12). Seguimiento diario en la tarea «AdSense: seguimiento diario» | Alto | Media | — | Claude | ✅ (mejorando) |
+| 5 | Secciones flojas (7 al 13/12): Ciencia y salud ES 7 y EN 2; EN society 5, technology 7. Criterios de encargos actualizados (revisión 10) | Medio | Media | Bajo | Claude | 🛠 |
 | 6 | Análisis originales con datos oficiales (uno por semana): investidura y calendario de las Cortes, sorteo de Navidad del 22/12, operaciones de tráfico de Navidad (DGT), calendario laboral de 2027 | Alto | Alta | Medio | Claude (jefe de redacción) | 📋 |
-| 7 | Fuente original: ES 35 de 259 y EN 22 de 157 (la semana anterior, 8 y 5) | Alto | Media | Bajo | Claude | ✅ (mejorando) |
+| 7 | Fuente original: ⚠ cae a ES 7 de 155 y EN 5 de 105 (antes 35 y 22); una al día o ninguna desde el 08/12. Encargos: priorizar temas con documento oficial; redactor: busca el documento entre 6 enlaces en vez de 3 (revisión 10). Hipótesis no comprobada: más peso de Europa Press, que rara vez enlaza el documento | Alto | Alta | Bajo | Claude | 🛠 |
 | 8 | Curiosidades: JM confirma (07/12) una sola fuente admitida y legible; las fuentes no las presentan como leyendas. Guía alineada | Medio | — | — | JM + Claude | ✅ |
-| 9 | Recarga automática y aviso de gasto en la API de Anthropic (hay workflow «Alerta API») | Alto | Media | 5 min | JM | ⛔ (verificar) |
+| 9 | API de Anthropic: la clave del VPS dejó de valer el 09/12 00:02 y no se publicó nada hasta el 10/12 19:50 (≈43 h; el 09/12 cero noticias). La alerta funcionó (incidencia #4 en GitHub). Pendiente: recarga automática, aviso de gasto y que la clave no caduque o se revoque sin sustituta | Muy alto | Alta | 10 min | JM | ⛔ |
 | 10 | Perfiles de marca (X, Bluesky, Telegram, canal de WhatsApp) y añadirlos a `perfiles` en config/site.yaml (hoy `sameAs` vacío). Textos listos abajo | Medio | Media | 1 h | JM + Claude | ⛔ |
 | 11 | Alta en Bing Webmaster Tools (importar desde Search Console, ya posible) | Medio | Media | 10 min | JM | ⛔ |
 | 12 | Pilares editoriales propios (explicador + enlaces), no listas: `/tema/` y secciones están en noindex | Medio | Baja | Medio | Claude | 📋 |
 | 13 | «Cómo trabajamos» afirma revisión diaria de JM: mantenerla solo si se hace (auditoría AdSense 28/11) | Medio | Media | 5 min | JM | ⛔ |
-| — | Verificado en producción el 07/12 (auditoría 47777107510): robots con 3 sitemaps, ads.txt, sitemap.xml 616 URLs, sitemaps de noticias al día (ES 54, EN 34), h1, canonical, hreflang en portadas, NewsArticle con autor y 3 imágenes, HSTS/CSP/gzip, 301/410 heredados. Sin críticos. Resueltos esta semana: hueco EN (2,0 h) y turno de las 21:06 (disparó el 06/12) | | | | | |
+| — | Verificado en producción el 14/12 (WebFetch con ?c=): robots con 3 sitemaps, ads.txt con pub-8207026302114375, sitemap-noticias ES 40 URLs (12/12 09:15 a 14/12 08:22) con news:title, nombre e idioma; portada 200 con h1 y canonical; noticias con firma de agente IA, Claves, 4 medios enlazados, 4 relacionadas, etiquetas, fotos de Commons con licencia y enlace a «Cómo trabajamos». Auditoría programada del domingo corrió el 14/12 07:04 UTC (49232101270, éxito) | | | | | |
 
 ### Textos para abrir perfiles (JM crea la cuenta; Claude añade la URL a `perfiles`)
 - Nombre: NewTimes.news. Usuario: `newtimesnews` (o el más parecido disponible).
@@ -30,6 +30,35 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 - Automatización posible con el RSS (`/rss.xml`, `/en/rss.xml`) cuando existan las cuentas.
 
 ## Registro de revisiones
+
+### Revisión 10 · 14/12/2026 09:00 (semanal, programada)
+**Contexto**: semana de la caída de la API (09-10/12), los vídeos cortos (#8, #9, #15), la portada con vídeo (#11), Loterías (#12-#14) y el plan AdSense (#17, 13/12: 3-5 medios, «Claves», 450-800 palabras y ampliación diaria de las cortas).
+
+**Datos verificados**
+- Ritmo (seo_salud.py --dias 7, 14/12 08:59): ES 25 en 24 h y 155 en 7 d; EN 18 y 105 (objetivos 14 y 8). Archivos por día ES 7-13/12: 34, 24, **0**, 16, 36, 27, 20; EN: 23, 25, **0**, 5, 22, 19, 10. La semana anterior, ES 259 y EN 157.
+- Causa del hueco: `docs/estado-api.md` pasó a «caída» el 09/12 00:02 (HTTP 401 invalid x-api-key) y a «ok» el 10/12 19:55, tras corregir la clave («Encargos ... reencolados tras corregir la clave de API»). ≈43 h sin publicar. El workflow «Alerta API» abrió la incidencia #4 (su «failure» es intencionado, para avisar).
+- Mayor hueco diurno (24 h): ES 2,0 h; EN 3,0 h.
+- Indexables (build.es_indexable, sin Curiosidades, 7-13/12): ES 145 de 157 (92 %; la semana anterior 86 %); EN 92 de 104.
+- Secciones ES (7 d): internacional 34, España 28, cultura 22, deportes 19, economía 13, sociedad 10, curiosidades 10, tecnología 9, ciencia-salud 7 ⚠, loterías 3. EN: world 38, culture 14, sport 12, business 11, curiosities 10, technology 7, spain 6, society 5, science-health 2 ⚠.
+- Titulares: mediana ES 79 y EN 69 caracteres (objetivo 60-90 cumplido). Una sola fuente: ES 1, EN 0. **Documento original: ES 7 de 155 y EN 5 de 105** (antes 35 y 22); por día ES desde el 08/12: 1, 0, 1, 0, 3, 0.
+- Fuentes ES: europapress.es 60, elmundo.es 52, lavanguardia.com 36, eldiario.es 34. EN: bbc.co.uk 61, theguardian.com 57, euronews.com 31, aljazeera.com 31.
+- Producción (WebFetch, ya disponible): ver fila «Verificado» de la tabla. sitemap.xml es un urlset de más de 120.000 caracteres (no se pudo contar entero con la herramienta).
+- URLs: siguen saliendo slugs cortados en palabra colgada en ES (`...-comision-estatal-sobre-7`).
+- Tareas (list_triggers): jefe de redacción SUCCEEDED (último 13/12 21:06 Madrid); vídeo e imágenes SUCCEEDED (13/12 22:40); tendencias desactivada (la hace el turno de las 9:06); nuevas: «AdSense: seguimiento diario» (10:13) y comprobación de la Lotería (22/12).
+- `build.py --check`: 1372 artículos válidos, 0 errores.
+- `site:newtimes.news` y "NewTimes.news" (buscador de la herramienta, no Google): ningún resultado propio.
+- No disponible: Search Console y analítica (sin acceso), red directa a newtimes.news desde el entorno (proxy 403; WebFetch sí).
+
+**Cambios** 🛠 (rama `claude/project-thread-d67m1u`, PR a main)
+- redactor.slugify: más palabras colgadas (según, ante, bajo, durante, cuando...) y quita el número suelto tras una de ellas (probado: `eisenkot-anuncia-gobierno-aprobara-comision-estatal`). Solo URLs nuevas.
+- redactor.fuente_original: busca el documento oficial entre 6 enlaces de las fuentes en vez de 3 (solo descargas, sin API).
+- ENCARGOS.md: datos de la semana; priorizar temas con documento oficial; ciencia y salud, sociedad y Tecnolog-IA.
+
+**Problemas**
+- 43 h sin publicar por la clave de la API: el mayor golpe a la frescura desde el lanzamiento (Google News valora la regularidad).
+- Fuente original en caída libre (de 35 a 7 en ES).
+- Séptima semana sin datos de Search Console en el repositorio (JM tiene acceso desde el 07/12).
+- Ciencia y salud EN casi vacía (2 en 7 días).
 
 ### Revisión 9 · 07/12/2026 09:00 (semanal, programada)
 **Contexto**: semana de la nueva sección Curiosidades (c517fc4, 30/11; vídeos del canal NewTimes Files), columna lateral en el artículo (2546d5b), auditoría y sustitución de imágenes genéricas (d8ef05e) y relajación del criterio de fuentes en Curiosidades (af02beb).
@@ -262,4 +291,5 @@ Leyenda: ✅ hecho y verificado · 🛠 hecho, pendiente de verificar en producc
 - Enlaces entrantes (no hay herramienta de backlinks disponible).
 - Impresiones y clics de las noticias indexables frente a las noindex (solo con Search Console).
 - Originalidad de los textos EN frente a sus fuentes (necesario para decidir la pausa).
+- Ya resuelto (14/12): WebFetch funciona en la revisión programada. Falta: causa de la caída de la fuente original (comparar `fuente original enlazada` en `journalctl -u newtimes-redactor` antes y después del 08/12).
 - Ya resuelto: la auditoría programada sí corre, con retraso de horas (se adelanta al domingo); el turno de las 21:06 dispara.

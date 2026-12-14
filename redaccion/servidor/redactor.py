@@ -336,7 +336,7 @@ def _titulo_html(url: str) -> str:
     return " ".join(html.unescape(m.group(1)).split())[:200] if m else ""
 
 
-def fuente_original(fuentes: list[dict], intentos: int = 3) -> dict | None:
+def fuente_original(fuentes: list[dict], intentos: int = 6) -> dict | None:
     """Documento oficial o científico que las fuentes enlazan en su texto (nota del INE, BOE, estudio...).
 
     Google News y los lectores valoran el enlace a la fuente primaria. Solo se usa si es una página
@@ -426,8 +426,11 @@ def slugify(texto: str) -> str:
                 "not", "or", "but", "if", "they", "it", "he", "she", "his", "her", "their", "who", "which", "that",
                 "this", "than", "after", "before", "over", "into", "about", "are", "said", "says", "only",
                 "tras", "sin", "sobre", "pero", "como", "sus", "lo", "le", "les", "es", "ha", "han", "entre", "hasta",
-                "desde", "contra", "no", "o", "mas", "muy", "ya", "este", "esta", "sus"}
-    while len(palabras) > 3 and palabras[-1] in colgadas:
+                "desde", "contra", "no", "o", "mas", "muy", "ya", "este", "esta", "sus",
+                "segun", "ante", "bajo", "durante", "mientras", "porque", "cuando", "donde", "e", "u", "ni"}
+    # Revisión SEO 10: tampoco un número suelto tras una de ellas («...-comision-estatal-sobre-7»)
+    while len(palabras) > 3 and (palabras[-1] in colgadas
+                                 or (palabras[-1].isdigit() and len(palabras[-1]) <= 2 and palabras[-2] in colgadas)):
         palabras.pop()
     return "-".join(palabras) or "noticia"
 
