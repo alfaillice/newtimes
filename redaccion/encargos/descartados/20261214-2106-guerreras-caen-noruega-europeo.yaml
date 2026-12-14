@@ -1,0 +1,15 @@
+seccion: deportes
+tema: La selección española femenina de balonmano cae ante Noruega, campeona mundial y olímpica, en la Ronda Principal del Europeo, su tercera derrota seguida, con una gran actuación de la portera Lucía Prades; contar el resultado y el partido, solo con lo que digan las fuentes.
+destacado: false
+fuentes:
+- medio: Europa Press
+  titulo: Las 'Guerreras' caen con honor ante la campeona
+  url: https://www.europapress.es/deportes/balonmano-00167/noticia-guerreras-caen-honor-campeona-20261214191334.html
+- medio: El País
+  titulo: España cae con honor ante la poderosa Noruega
+  url: https://elpais.com/deportes/2026-12-14/espana-cae-con-honor-ante-la-poderosa-noruega.html
+- medio: COPE
+  titulo: Lucía Prades brilla ante la campeona de todo
+  url: https://www.cope.es/emisoras/pais-vasco/deportes-guipuzcoa/noticias/lucia-prades-brilla-campeona-20261214_3493728.html
+motivo: 'la verificación encontró datos sin sostén: La cita de Rocamora se sitúa en el artículo como dicha "al término del partido" frente a Noruega. El Pais atribuye la misma frase a una declaración "tras la derrota encajada ante Montenegro en la última jornada", por lo que el contexto temporal de la cita no coincide con lo que dice la fuente.'
+descartado: '2026-12-14T21:11:36+01:00'
