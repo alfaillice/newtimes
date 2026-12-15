@@ -12,6 +12,12 @@
   {% if pagina > 1 %}<p>Página {{ pagina }} de {{ total_paginas }}</p>{% endif %}
 </div>
 {% if s.slug == 'loterias' and pagina == 1 %}{% include "es/_loterias.html" %}{% endif %}
+{% if s.slug == 'deportes' and pagina == 1 %}
+<div class="envoltura">
+<div class="fh-widget" data-theme="auto"><a href="https://www.futbolhoy.es/?utm_source=website&utm_medium=widget&utm_campaign=general">Próximos partidos de fútbol en TV en Fútbol Hoy</a></div>
+<script async src="https://www.futbolhoy.es/js/embed.js"></script>
+</div>
+{% endif %}
 <div class="envoltura">
   {% if s.slug == 'loterias' and lista %}<h2 class="titulo-bloque loterias__titulo-historias">Historias y curiosidades de la lotería</h2>{% endif %}
   {% if lista %}
