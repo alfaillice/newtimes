@@ -37,6 +37,15 @@ imagenes:
   - Alvaro Garcia Ortiz fiscal
   alt: Retrato de Álvaro García Ortiz, exfiscal general del Estado
   pie: Imagen de archivo de Álvaro García Ortiz, exfiscal general del Estado.
+short:
+  archivo: 20261215-supremo-confirma-39-009-euros-costas-garcia-ortiz
+  duracion: 45.5
+  guion: El Supremo confirma en 39.009 euros las costas que García Ortiz debe pagar a González Amador. La Sala de lo Penal rechaza el recurso de la Abogacía del Estado. Contra el auto, conocido este martes, «no cabe recurso alguno». La cifra se desglosa en 38.508 euros de minuta del abogado de González Amador. A ello se suman 501 euros por los derechos de la procuradora. García Ortiz y la Fiscalía habían recurrido alegando que la causa no tuvo especial complejidad. La Sala rechaza ese argumento y atribuye la complejidad a la instrucción ante dos tribunales. Los magistrados señalan también la condición de aforado del acusado y los continuos recursos.
+  creditos:
+  - 'Foto: laSexta (imagen de la fuente)'
+  - 'Foto: laSexta (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-15T11:41+01:00
 ---
 
 El Tribunal Supremo ha dado por cerrada la tasación de costas que el exfiscal general del Estado Álvaro García Ortiz debe pagar a Alberto González Amador, expareja de la presidenta madrileña, Isabel Díaz Ayuso. La Sala de lo Penal ha desestimado el recurso de revisión presentado por la Abogacía del Estado en representación de García Ortiz y ha dejado en 39.009 euros la cantidad final. El auto, conocido este martes, no admite ya ningún recurso: en palabras del propio tribunal, contra esta decisión «no cabe recurso alguno».
