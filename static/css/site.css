@@ -725,11 +725,7 @@ html { scroll-padding-top: 4rem; }
 .loterias__titulo-historias { margin-top: .5rem; }
 @media (max-width: 40rem) { .secciones__loterias { margin-left: 0; } }
 
-/* Deportes: widget de partidos (Fútbol Hoy) en columna derecha; en móvil queda debajo de las noticias */
-.seccion-con-lateral__principal { min-width: 0; }
-.lateral-partidos { margin-top: 2.5rem; min-width: 0; }
-@media (min-width: 64rem) {
-  .seccion-con-lateral { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 2.75rem; align-items: start; }
-  .seccion-con-lateral .rejilla-seccion { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lateral-partidos { margin-top: 2rem; }
-}
+/* Deportes: widget de partidos (Fútbol Hoy) a la derecha de la última noticia; las demás siguen debajo.
+   En móvil (una columna) queda justo después de la primera noticia. */
+.widget-partidos { min-width: 0; }
+@media (min-width: 60.01rem) { .rejilla-seccion > .widget-partidos { grid-row: span 2; } }

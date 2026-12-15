@@ -13,13 +13,18 @@
 </div>
 {% if s.slug == 'loterias' and pagina == 1 %}{% include "es/_loterias.html" %}{% endif %}
 {% set con_partidos = s.slug == 'deportes' and pagina == 1 %}
-<div class="envoltura{% if con_partidos %} seccion-con-lateral{% endif %}">
-  {% if con_partidos %}<div class="seccion-con-lateral__principal">{% endif %}
+<div class="envoltura">
   {% if s.slug == 'loterias' and lista %}<h2 class="titulo-bloque loterias__titulo-historias">Historias y curiosidades de la lotería</h2>{% endif %}
   {% if lista %}
   <div class="rejilla-seccion">
     {% for a in lista %}
     {{ tarjeta(a, pre, con_cubierta=true, seccion=false) }}
+    {% if loop.first and con_partidos %}
+    <aside class="widget-partidos" aria-label="Partidos de fútbol de hoy en TV">
+      <div class="fh-widget" data-theme="auto"><a href="https://www.futbolhoy.es/?utm_source=website&utm_medium=widget&utm_campaign=general">Próximos partidos de fútbol en TV en Fútbol Hoy</a></div>
+      <script async src="https://www.futbolhoy.es/js/embed.js"></script>
+    </aside>
+    {% endif %}
     {% if loop.index == 6 and not loop.last %}{{ anuncio(cfg, 'seccion') }}{% endif %}
     {% endfor %}
   </div>
@@ -34,11 +39,5 @@
     {% if pagina < total_paginas %}<a href="{{ pre }}/seccion/{{ s.slug }}/{{ pagina + 1 }}/" rel="next">Anteriores</a>{% else %}<span></span>{% endif %}
   </nav>
   {% endif %}
-  {% if con_partidos %}</div>
-  <aside class="lateral-partidos" aria-label="Partidos de fútbol de hoy">
-    <p class="anuncio__etiqueta">Partidos de hoy en TV</p>
-    <div class="fh-widget" data-theme="auto"><a href="https://www.futbolhoy.es/?utm_source=website&utm_medium=widget&utm_campaign=general">Próximos partidos de fútbol en TV en Fútbol Hoy</a></div>
-    <script async src="https://www.futbolhoy.es/js/embed.js"></script>
-  </aside>{% endif %}
 </div>
 {% endblock %}
