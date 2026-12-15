@@ -1,0 +1,15 @@
+seccion: deportes
+tema: El Espanyol empata con el Celta en el RCDE Stadium tras fallar Puado dos penaltis en el descuento. Solo con lo que digan las fuentes, sin horas y sin alterar las citas.
+destacado: false
+fuentes:
+- medio: Europa Press
+  titulo: El Celta sobrevive a un final de locura en el RCDE Stadium
+  url: https://www.europapress.es/deportes/futbol-00162/noticia-celta-sobrevive-final-locura-rcde-stadium-20261214232329.html
+- medio: El País
+  titulo: El Espanyol firma un empate por castigo ante el Celta
+  url: https://elpais.com/deportes/futbol/2026-12-14/el-espanyol-firma-un-empate-por-castigo-ante-el-celta.html
+- medio: Mundo Deportivo
+  titulo: '1-1: El Espanyol falla dos penaltis en el añadido y deja escapar el triunfo'
+  url: https://www.mundodeportivo.com/futbol/rcd-espanyol/20261214/1004263169/espanyol-falla-dos-penaltis-anadido-deja-escapar-dos-puntos.html
+motivo: 'el agente descarta el tema: Las dos fuentes informan del partido del lunes 14/12/2026 (la de Europa Press tiene la fecha 20261214 en su URL). La guía exige que, a partir de las 6:00 (hora de Madrid), solo se publiquen noticias fechadas el mismo día, así que no puede publicarse en el turno de las 09:11 del martes 15/12.'
+descartado: '2026-12-15T09:11:14+01:00'
