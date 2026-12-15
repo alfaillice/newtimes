@@ -31,6 +31,14 @@ imagenes:
   - Ariane 6
   alt: Lanzador Ariane 6 de la Agencia Espacial Europea
   pie: Imagen de archivo del cohete Ariane 6.
+short:
+  archivo: 20261215-paises-esa-aprueban-desarrollar-programa-europeo-astronautas-propio
+  duracion: 51.3
+  guion: Los 23 países de la ESA aprueban desarrollar un programa europeo propio de acceso al espacio. Con él, Europa podría enviar a sus astronautas sin depender de otras potencias ni de empresas privadas. El plan completo costaría unos 10.000 millones de euros, aportados por los países miembros. Según la ESA, abarcaría cohetes, naves tripuladas y vehículos robóticos de carga en órbita baja. Si se aprueba, el sistema se desarrollaría durante diez años y entraría en funcionamiento en 2036. Sin este programa, Europa tendría que pagar unos 5.000 millones de euros a otros países y empresas. El director general, Josef Aschbacher, sitúa la decisión final dentro de un año. Los ministros europeos, en cambio, la sitúan dentro de dos años.
+  creditos:
+  - 'Foto: El País (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-15T19:41+01:00
 ---
 
 Los representantes de los 23 países de la Agencia Espacial Europea (ESA), entre ellos España, han aprobado este martes en Roma un pacto político para desarrollar un programa propio de acceso al espacio. Con él, Europa podría enviar a sus astronautas sin depender de otras potencias ni de empresas privadas. El acuerdo marca el rumbo de la próxima década, pero el plan definitivo todavía no está aprobado.
