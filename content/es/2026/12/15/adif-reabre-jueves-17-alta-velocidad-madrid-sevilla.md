@@ -34,6 +34,15 @@ imagenes:
   - Santa Justa railway station Seville
   alt: Fachada de la estación de Santa Justa en Sevilla
   pie: Imagen de archivo de la estación de Santa Justa, en Sevilla.
+short:
+  archivo: 20261215-adif-reabre-jueves-17-alta-velocidad-madrid-sevilla
+  duracion: 50.6
+  guion: Adif reabre el jueves 17 de diciembre la línea Madrid-Sevilla con el 60 % de sus trenes. La circulación comercial se recupera casi siete semanas después del accidente de Urda (Toledo). El accidente del 28 de octubre causó la muerte de 69 personas. La oferta no volverá al 100 % hasta dentro de unos dos meses. Adif indica que la línea reabre una vez completadas todas las pruebas, verificaciones y comprobaciones técnicas previstas. Según el gestor, se han reparado la vía, la electrificación y la señalización en el tramo del accidente. Semaf prevé que la mayoría de limitaciones de velocidad se supriman en enero de 2027. Iryo recuperará hasta diez circulaciones diarias y Ouigo ocho entre Madrid y Andalucía.
+  creditos:
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: El Español (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-15T14:41+01:00
 ---
 
 La línea de alta velocidad entre Madrid y Sevilla recuperará la circulación comercial el jueves 17 de diciembre, casi siete semanas después del accidente ferroviario de Urda (Toledo), ocurrido el 28 de octubre y en el que murieron 69 personas. La vuelta será escalonada: al principio circulará en torno al 60 % de los trenes habituales, y la oferta no volverá al 100 % hasta dentro de unos dos meses.
