@@ -37,6 +37,17 @@ imagenes:
   - El Helicoide building Caracas
   alt: Edificio de El Helicoide en Caracas
   pie: Imagen de archivo de El Helicoide, sede policial en Caracas.
+short:
+  archivo: 20261215-comienzan-excarcelaciones-venezuela-tras-indulto-delcy-rodriguez
+  duracion: 52.5
+  guion: Comienzan las excarcelaciones en Venezuela tras el indulto anunciado por Delcy Rodríguez. El decreto beneficia a más de mil personas procesadas o condenadas por hechos de violencia y desestabilización política. Las autoridades penitenciarias han comenzado a ejecutar las primeras salidas en varios centros de reclusión. Según Rodríguez, más de 300 beneficiarios estaban privados de libertad. Foro Penal cifra en más de un centenar las liberaciones verificadas hasta el momento. El Comité de Derechos Humanos de Vente Venezuela celebró la retirada del grillete a Perkins Rocha. La oposición celebra las salidas, pero pide la libertad plena de todos los presos políticos. Rodríguez estima que unas 1.200 personas vinculadas al conflicto político se beneficiarán de estas decisiones.
+  creditos:
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: El Debate (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-15T10:41+01:00
 ---
 
 La presidenta encargada de Venezuela, Delcy Rodríguez, anunció el lunes la firma de un decreto de indulto que beneficia a más de mil personas procesadas o condenadas por hechos de violencia y desestabilización política. Las autoridades penitenciarias han comenzado ya a ejecutar las primeras excarcelaciones en varios centros de reclusión del país.
