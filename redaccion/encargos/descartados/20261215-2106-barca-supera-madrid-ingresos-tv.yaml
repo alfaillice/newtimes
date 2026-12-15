@@ -1,0 +1,12 @@
+seccion: deportes
+tema: 'El Barça supera al Real Madrid en ingresos audiovisuales de LaLiga en la temporada 2025-26. Solo con lo que digan las fuentes: sin horas, sin lugares que no figuren en ellas y sin alterar las citas.'
+destacado: false
+fuentes:
+- medio: Europa Press
+  titulo: El Barça supera al Real Madrid en la lista de ingresos audiovisuales de LaLiga en la temporada 2025-26
+  url: https://www.europapress.es/deportes/futbol-00162/noticia-futbol-barca-supera-real-madrid-lista-ingresos-audiovisuales-laliga-temporada-2025-26-20261215193626.html
+- medio: ABC
+  titulo: El Barcelona remonta y supera al Real Madrid en ingresos televisivos
+  url: https://www.abc.es/deportes/futbol/barcelona-remonta-supera-real-madrid-ingresos-televisivos-20261215195909-nt.html
+motivo: 'cifras que no están en las fuentes: 54, 57'
+descartado: '2026-12-15T21:10:39+01:00'
