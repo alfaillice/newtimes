@@ -32,6 +32,17 @@ imagenes:
   - Jorge Fernández Díaz
   alt: Jorge Fernández Díaz, exministro del Interior
   pie: Imagen de archivo de Jorge Fernández Díaz.
+short:
+  archivo: 20261215-audiencia-nacional-condena-fernandez-diaz-martinez-operacion-kitchen
+  duracion: 51.8
+  guion: La Audiencia Nacional condena al exministro del Interior Jorge Fernández Díaz y a Francisco Martínez. Ambos reciben 12 años y 3 meses de prisión por la operación Kitchen. El tribunal los considera responsables de descubrimiento y revelación de secretos, encubrimiento y malversación. Los comisarios Pino, Villarejo y Gómez Gordo reciben 11 años y 11 meses de prisión. Sergio Ríos, conductor de la familia Bárcenas, recibe 9 años y 3 meses de prisión. Según la sentencia, la operación se puso en marcha desde la cúpula del Ministerio del Interior. Buscaba obtener pruebas materiales en poder de Bárcenas que pudieran incriminar al PP en el caso Gürtel. Las penas podrían haber sido más elevadas, pero el tribunal aplica la atenuante de dilaciones indebidas.
+  creditos:
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: Fundación Internacional Baltasar Garzón / Wikimedia Commons, CC BY'
+  - 'Foto: Press Cambrabcn / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-15T15:41+01:00
 ---
 
 La Audiencia Nacional ha condenado a 12 años y 3 meses de prisión al exministro del Interior Jorge Fernández Díaz y a Francisco Martínez, que fue secretario de Estado de Seguridad, por la llamada operación Kitchen. El tribunal los considera responsables de dos delitos de descubrimiento y revelación de secretos, uno de encubrimiento y otro de malversación de caudales públicos.
