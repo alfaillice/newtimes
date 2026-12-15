@@ -40,6 +40,16 @@ imagenes:
   - Moncloa Palace
   alt: Fachada del Palacio de La Moncloa, en Madrid
   pie: Imagen de archivo del Palacio de La Moncloa, sede de la Presidencia del Gobierno.
+short:
+  archivo: 20261215-sanchez-no-descarta-indultar-garcia-ortiz-pese-peticion
+  duracion: 46.0
+  guion: Pedro Sánchez no se ha comprometido a descartar el indulto al ex fiscal general Álvaro García Ortiz. En la reunión del pasado lunes en la Moncloa, Feijóo le pidió que no lo concediera. Según fuentes gubernamentales, el presidente en funciones no respondió a esa petición y sigue valorándola. Feijóo pidió que no se aprueben indultos durante la transición tras las elecciones generales del 29 de noviembre. Desde Moncloa recuerdan que las competencias de un Ejecutivo en funciones están recogidas. Varias fuentes del Ejecutivo sostienen que el indulto sigue adelante y que solo falta confirmar la fecha. Otras fuentes gubernamentales afirman que la decisión final corresponde a Sánchez y que aún no está tomada.
+  creditos:
+  - 'Foto: ABC (imagen de la fuente)'
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: ABC (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-15T08:41+01:00
 ---
 
 Pedro Sánchez no se ha comprometido a descartar el indulto al ex fiscal general del Estado Álvaro García Ortiz. En la reunión que mantuvo el pasado lunes en la Moncloa con Alberto Núñez Feijóo, el líder del PP le pidió que no lo concediera. Según fuentes gubernamentales, el presidente en funciones no respondió a esa petición y sigue valorándola.
