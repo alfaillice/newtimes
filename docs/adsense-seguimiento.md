@@ -3,6 +3,21 @@
 Lo escribe cada mañana la tarea «AdSense: seguimiento diario de NewTimes». Un bloque por día, el más reciente arriba.
 Criterio para pedir la revisión: 3-4 semanas estables con >90 % de noticias nuevas con Claves y ≥3 medios, y la mayoría del archivo ampliado e indexable.
 
+## 2026-12-15
+
+**La ampliación empeora: 2 noticias de 79 intentadas (ayer 4 de 80). Al ritmo actual el archivo sin indexar (527) tardaría casi 9 meses.** Las noticias nuevas mejoran mucho: Claves en el 100 %, pero solo el 46 % llega a ≥3 medios + ≥450 palabras.
+
+- Archivo ES: 1114 noticias, 625 indexables (56,1 %, ayer 54,7 %), 489 sin indexar (331 cortas <300 palabras, 405 con un solo medio, 2 en la lista temporal; se solapan).
+- Archivo EN: 308 noticias, 270 indexables (87,7 %, ayer 86,7 %), 38 sin indexar (13 cortas, 28 de un solo medio, 0 en la lista temporal).
+- Últimas 24 h: ES 32 noticias, 32 con Claves, media 2,9 medios y 682 palabras, 18 cumplen todo (56 %, ayer 19 %). EN 14, 14 con Key points, 2,3 medios y 642 palabras, 3 cumplen todo (21 %, ayer 16 %).
+- El fallo que queda es casi solo el de medios: 24 de las 25 que no cumplen se quedan en 2 medios (ES 14, EN 10; EN sobre todo juan-de-la-torre, 5 de 8). Además 3 ES y 2 EN bajan de 450 palabras (p. ej. reino-unido-atribuye-rusia-ciberataque 397, muere-estudiante-vigo-avalancha 386, australian-open 300, brussels-clears-france 423).
+- No hubo Curiosidades en 24 h: el canal de YouTube da 503 y el flujo escribe 0 (07:17 y 14:17 UTC de ayer y hoy). Por eso no aparece el problema de ayer con jose-asensio.
+- Ampliación (d4bbeb2 y 89984e1, 03:50-03:55 UTC): miley-cyrus-casa-baterista (550 palabras) e india-moves-expand-parliament (698). Ambas con 2 medios: pasan a indexables, pero no llegan a los 3.
+- Por qué no rinde (journalctl, 79 intentos): 65 «sin fuentes suficientes» (la búsqueda solo halla 1 medio; en EN casi todas son Curiosidades con fuente YouTube ilegible, y El País da 403), 9 «el agente descarta el tema» por «no hay hechos nuevos de las últimas horas», 3 rechazadas por la verificación. El arreglo pedido ayer no está hecho.
+- Foto de Feijóo: correcta. /img/n/42e7dc59b0e213db-1200.jpg sale en es/11-10 renta activación (portada), es/12-14 Alma Ezcurra (en el cuerpo, la portada es un gráfico) y en/12-01 govern all Spaniards. El logo vetado d21cc98075cc9802 no aparece en ninguna página.
+
+**Siguiente acción:** arreglar `--ampliar` (quitar el descarte por «sin hechos nuevos», buscar más allá del primer medio y no depender de YouTube ni de El País) y exigir el 3.er medio en Redacción/Newsroom antes de publicar. Criterio de AdSense: aún no se cumple (día 2).
+
 ## 2026-12-14
 
 **La ampliación corre pero apenas rinde: 4 noticias de 80 intentadas (ES 4/30, EN 0/10 y 0/38 en la segunda pasada). Solo el 18 % de las noticias nuevas cumple Claves + ≥3 medios + ≥450 palabras.** Es el primer día: no hay día anterior con el que comparar.
