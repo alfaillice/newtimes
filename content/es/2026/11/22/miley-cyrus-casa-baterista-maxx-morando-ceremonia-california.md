@@ -30,14 +30,34 @@ imagenes:
   - Palm Springs
   alt: Vista de la ciudad de Palm Springs, en California, con montañas al fondo
   pie: Imagen de archivo de Palm Springs, en California, donde se celebró la ceremonia según los informes.
+actualizado: '2026-12-15T04:45:00+01:00'
+ampliado: true
 ---
 
-La cantante estadounidense Miley Cyrus se ha casado con Maxx Morando, su pareja desde hace cuatro años y baterista de la banda Liily, en una ceremonia celebrada el sábado en Palm Springs, California. Según las fotografías difundidas, el enlace tuvo lugar junto a una piscina, con los novios bajo un arco cubierto de flores blancas. Cyrus lucía un vestido blanco.
+La cantante estadounidense Miley Cyrus se ha casado con su pareja desde hace cuatro años, el baterista Maxx Morando, en una ceremonia celebrada el sábado 21 de noviembre en Palm Springs, California. Se trató de un acto privado, según las primeras informaciones de medios de entretenimiento estadounidenses, y la confirmación llegó después con las fotografías que la propia cantante publicó en Instagram.
 
-Medios estadounidenses de entretenimiento informaron de que la celebración fue de carácter privado y de que a ella asistieron la madre de la cantante, Tish Cyrus, y su hermana, Noah Cyrus. Hasta el momento de redactar esta información, los representantes de ambos no habían respondido a las peticiones de comentario.
+La publicación incluye una serie de imágenes en blanco y negro en las que los novios se besan rodeados de rosas blancas. En la primera de ellas posan junto a un golden retriever. La foto iba acompañada del texto «M+M», un corazón blanco y la fecha de la ceremonia.
 
-Cyrus, de 33 años, ya estuvo casada con el actor australiano Liam Hemsworth. Se casaron en 2018, después de diez años de relación, pero se separaron en 2019, año en que Hemsworth solicitó el divorcio en Los Ángeles.
+Entre los presentes estuvieron la madre de la cantante y su hermana, Noah Cyrus, que aparece al fondo de una de las imágenes. Cyrus, ganadora de un Grammy y de 33 años, lució un vestido de seda blanca diseñado por Anthony Vaccarello para Saint Laurent. Morando, de 28 años, se puso un traje negro de la misma casa de moda.
 
-El compromiso con Morando, de 28 años, lo confirmó la cantante el año pasado en una entrevista con el programa estadounidense Good Morning America. Cyrus explicó que Morando le pidió matrimonio durante un viaje a Asia y que la sorprendió por completo. Morando, por su parte, contó en una entrevista con la publicación Wonderland que tuvo que ser muy sigiloso para guardar el secreto: primero viajaron a Tokio durante un par de días y después a Kyoto, y dejó la propuesta para el último momento del último día, para despistarla todo lo posible.
+En los comentarios de la publicación, la hermana de la cantante, Brandi Cyrus, la cantante Doechii y la diseñadora Donatella Versace felicitaron a la pareja.
 
-Morando y Cyrus interpretaron juntos el mes pasado «Let's Get Married» en el Hollywood Bowl. La canción aparece en Bass Persuades, el último álbum de estudio de la cantante, que también es autora de éxitos como «Flowers» y «Party in the U.S.A».
+Morando es baterista de Liily, una banda de rock alternativo con sede en Los Ángeles y vinculada a Atlantic Records, según indica la página web del grupo. Liily participó en 2022 en el especial de fin de año «Miley's New Year's Eve Party», presentado por Cyrus.
+
+Según contó la cantante en 2023, ambos se conocieron después de que alguien les propusiera una cita a ciegas. Cyrus confirmó su compromiso el año pasado en un programa de televisión estadounidense. Explicó que Morando se arrodilló para pedirle matrimonio durante un viaje a Asia y que la sorprendió por completo.
+
+Morando, por su parte, explicó en una entrevista con una publicación especializada que tuvo que ser muy discreto para guardar el secreto. Primero viajaron a Tokio durante un par de días y después a Kyoto. Dejó la propuesta para el último momento del último día, para despistar a Cyrus todo lo posible.
+
+La boda llegó un mes después de que ambos interpretaran juntos «Let's Get Married» en el Hollywood Bowl. La canción aparece en «Bass Persuades», el último álbum de estudio de la cantante, autora también de éxitos como «Flowers» y «Party in the U.S.A».
+
+Cyrus ya estuvo casada con el actor australiano Liam Hemsworth. Se casaron en 2018, después de diez años de relación, pero se separaron en 2019, año en que Hemsworth solicitó el divorcio en Los Ángeles.
+
+Los representantes de ambos no respondieron de inmediato a las peticiones de comentario.
+
+## Claves
+
+- **Qué ha pasado:** Miley Cyrus y Maxx Morando se casaron el sábado 21 de noviembre en una ceremonia privada en Palm Springs, California.
+- **Quiénes son:** Cyrus, de 33 años, cantante y ganadora de un Grammy. Morando, de 28, es baterista de la banda Liily.
+- **Por qué importa:** La boda culmina una relación de cuatro años y llega un mes después de que la pareja cantara juntos en el Hollywood Bowl.
+- **Antecedentes:** Cyrus estuvo casada con Liam Hemsworth entre 2018 y 2019, año en que él pidió el divorcio.
+- **Próximos pasos:** Los representantes de la cantante y de Morando no respondieron de inmediato a las peticiones de comentario.
