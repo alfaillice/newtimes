@@ -27,6 +27,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import loterias_historico as historico
+
 BASE = "https://www.combinacionganadora.com/"
 CACHE = Path("/srv/newtimes/.selae.json")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; NewTimesBot/1.0; +https://newtimes.news/como-trabajamos/)"}
@@ -218,10 +220,13 @@ def toca(id_juego: str, guardado: dict | None, dias: dict, ahora: datetime, revi
     return False
 
 
-def _dias() -> dict:
+def _config() -> list[dict]:
     import yaml
-    cfg = yaml.safe_load((RAIZ / "config" / "loterias.yaml").read_text(encoding="utf-8"))
-    return {j["id"]: {str(k): v for k, v in (j.get("dias") or {}).items()} for j in cfg["selae"]}
+    return yaml.safe_load((RAIZ / "config" / "loterias.yaml").read_text(encoding="utf-8"))["selae"]
+
+
+def _dias() -> dict:
+    return {j["id"]: {str(k): v for k, v in (j.get("dias") or {}).items()} for j in _config()}
 
 
 def main() -> int:
@@ -229,6 +234,7 @@ def main() -> int:
     ap.add_argument("--salida", required=True)
     ap.add_argument("--archivo", action="append", default=[], help="ID=fichero.html para probar sin red")
     ap.add_argument("--cache", default=str(CACHE))
+    ap.add_argument("--historico", default=str(historico.DIR))
     a = ap.parse_args()
     destino = Path(a.salida) / "loterias" / "selae.json"
     if not destino.parent.exists():
@@ -274,6 +280,12 @@ def main() -> int:
     salida = {"actualizado": ahora.isoformat(timespec="minutes"),
               "juegos": [juegos[k] for k in JUEGOS if k in juegos]}
     destino.write_text(json.dumps(salida, ensure_ascii=False), encoding="utf-8")
+    # Buscador de sorteos anteriores: cada resultado definitivo queda guardado por fecha
+    nombres = {j["id"]: j["nombre"] for j in _config()}
+    for id_juego, r in juegos.items():
+        if not r.get("provisional"):
+            historico.guardar(Path(a.historico), id_juego, nombres.get(id_juego, id_juego), r["fecha"], r)
+    historico.publicar(Path(a.historico), Path(a.salida))
     return 0
 
 
