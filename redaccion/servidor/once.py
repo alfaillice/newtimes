@@ -22,6 +22,8 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import loterias_historico as historico
+
 URL = "https://www.juegosonce.es/rss/sorteos2.xml"
 CACHE = Path("/srv/newtimes/.once.json")
 UA = {"User-Agent": "Mozilla/5.0 (compatible; NewTimesBot/1.0; +https://newtimes.news/como-trabajamos/)"}
@@ -70,6 +72,7 @@ def main() -> int:
     ap.add_argument("--salida", required=True)
     ap.add_argument("--archivo")
     ap.add_argument("--cache", default=str(CACHE))
+    ap.add_argument("--historico", default=str(historico.DIR))
     a = ap.parse_args()
     cache = Path(a.cache)
     destino = Path(a.salida) / "loterias" / "once.json"
@@ -92,6 +95,10 @@ def main() -> int:
                 cache.touch()  # no reintentar en cada pasada de 5 minutos
     if cache.exists():
         destino.write_text(cache.read_text(encoding="utf-8"), encoding="utf-8")
+        # Buscador de sorteos anteriores: cada resultado queda guardado por juego y fecha
+        for j in json.loads(cache.read_text(encoding="utf-8")).get("juegos", []):
+            historico.guardar(Path(a.historico), historico.clave_once(j["juego"]), j["juego"], j.get("fecha", ""), j)
+        historico.publicar(Path(a.historico), Path(a.salida))
     return 0
 
 

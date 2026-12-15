@@ -721,6 +721,12 @@ html { scroll-padding-top: 4rem; }
 .loto-bolas { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; }
 .loto-bola { display: inline-grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c) 45%, #fff); font-weight: 700; font-size: .92rem; color: color-mix(in srgb, var(--c) 75%, #000); background: color-mix(in srgb, var(--c) 20%, #fff); }
 .loto-bola--extra { background: #fff; border-style: dashed; }
+.loto-buscador { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .75rem 1rem; font-family: var(--sans); font-size: .9rem; margin: .5rem 0 1rem; }
+.loto-buscador[hidden] { display: none; }
+.loto-buscador label { display: flex; flex-direction: column; gap: .25rem; color: var(--suave); }
+.loto-buscador select { font: inherit; color: var(--texto); background: var(--superficie); border: 1px solid var(--linea); border-radius: 4px; padding: .45rem .6rem; min-width: 14rem; }
+.loto-buscador button { font: inherit; font-weight: 600; color: #fff; background: #14284B; border: 0; border-radius: 999px; padding: .55rem 1.2rem; cursor: pointer; }
+.loto-buscador__resultado { display: grid; grid-template-columns: minmax(0, 28rem); margin-bottom: 1rem; }
 .loterias__nota { font-family: var(--sans); font-size: .85rem; color: var(--suave); max-width: 60rem; }
 .loterias__titulo-historias { margin-top: .5rem; }
 @media (max-width: 40rem) { .secciones__loterias { margin-left: 0; } }
