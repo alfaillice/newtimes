@@ -21,6 +21,9 @@ Variables de entorno (en /etc/newtimes/redactor.env):
   NEWTIMES_MODELO     modelo (por defecto claude-haiku-5-5)
   NEWTIMES_MAX        noticias máximas por ejecución (por defecto 3)
   NEWTIMES_MAX_ENCARGOS  encargos máximos por ejecución (por defecto 6)
+  NEWTIMES_FUENTES_PUBLICAR  medios distintos para publicar una noticia nueva (por defecto 3)
+  NEWTIMES_BUSQUEDAS_DIA     tope diario de búsquedas web para noticias nuevas (por defecto 100, ≈ 1 $)
+  NEWTIMES_BUSQUEDAS_AMPLIAR tope diario de búsquedas web para --ampliar (por defecto 100, ≈ 1 $)
 
 Uso:  python3 redaccion/servidor/redactor.py [--prueba] [--max N] [--edicion es|en] [--encargos] [--titulares] [--salud-api]
       --salud-api  llamada mínima a la API; si falla, lo deja en docs/estado-api.md (alerta en GitHub)
@@ -69,6 +72,14 @@ FUENTES_MINIMAS = int(os.environ.get("NEWTIMES_FUENTES_MIN", 2))
 # Objetivo (13/12/2026, plan AdSense): contrastar el mismo hecho en varios medios, no en dos. El redactor
 # sigue buscando piezas del mismo hecho hasta tener este número de medios distintos (si las hay).
 FUENTES_OBJETIVO = int(os.environ.get("NEWTIMES_FUENTES_OBJETIVO", 4))
+# Mínimo para PUBLICAR una noticia nueva (seguimiento AdSense 15/12/2026: con 2 medios la mitad de las noticias
+# no cumplía el plan). Si los titulares no dan el 3.er medio, se busca en la web (buscar_en_web); si tampoco,
+# el tema se descarta. FUENTES_MINIMAS (2) sigue siendo el mínimo para indexar y para dar por buena una ampliación.
+FUENTES_PUBLICAR = int(os.environ.get("NEWTIMES_FUENTES_PUBLICAR", 3))
+# Topes diarios de búsquedas web (herramienta web_search de la API, ≈ 0,01 $ cada una), sumando ES y EN:
+# uno para las noticias nuevas y otro para --ampliar, para que la ampliación de madrugada no gaste el del día.
+BUSQUEDAS_DIA = {"nuevas": int(os.environ.get("NEWTIMES_BUSQUEDAS_DIA", 100)),
+                 "ampliar": int(os.environ.get("NEWTIMES_BUSQUEDAS_AMPLIAR", 100))}
 # Nombres de medios que una noticia no puede citar en el cuerpo (la fuente va solo al final, en «fuentes»).
 # Se comprueba en código: si el texto nombra alguno, el tema se descarta y no se publica.
 MEDIOS_NOMBRADOS = re.compile(
@@ -528,6 +539,112 @@ def candidatas_mismo_hecho(tema: dict, pool: list[dict]) -> list[dict]:
     return [it for _, it in sorted(puntuadas, key=lambda x: -x[0])]
 
 
+def _contar_busquedas(uso: str, n: int = 0) -> int:
+    """Búsquedas web hechas hoy para `uso` (nuevas o ampliar), todas las ediciones. Con n > 0, las suma."""
+    ruta = ESTADO / "busquedas-web.json"
+    hoy = datetime.now(TZ).date().isoformat()
+    try:
+        datos = json.loads(ruta.read_text())
+    except Exception:  # noqa: BLE001
+        datos = {}
+    if datos.get("dia") != hoy:
+        datos = {"dia": hoy}
+    if n:
+        datos[uso] = datos.get(uso, 0) + n
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(json.dumps(datos))
+    return datos.get(uso, 0)
+
+
+def _llamar_con_busqueda(usuario: str, max_usos: int) -> dict:
+    cuerpo = json.dumps({
+        "model": os.environ.get("NEWTIMES_MODELO", "claude-haiku-5-5"),
+        "max_tokens": 4000,
+        "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": max_usos}],
+        "messages": [{"role": "user", "content": usuario}],
+    }).encode()
+    pet = urllib.request.Request(API, data=cuerpo, headers={
+        "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
+        "content-type": "application/json"})
+    try:
+        with urllib.request.urlopen(pet, timeout=180) as r:
+            resp = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        raise Reintentar(f"API (búsqueda web): {_detalle_http(e)}") from e
+    except OSError as e:
+        raise Reintentar(f"API (búsqueda web): {e}") from e
+    uso = resp.get("usage", {})
+    GASTO["entrada"] += uso.get("input_tokens", 0)
+    GASTO["salida"] += uso.get("output_tokens", 0)
+    GASTO["busquedas"] = GASTO.get("busquedas", 0) + (uso.get("server_tool_use") or {}).get("web_search_requests", 0)
+    return resp
+
+
+def buscar_en_web(titulo: str, resumen: str, fecha: str, ya: set, maximo: int = 3, uso: str = "nuevas") -> list[dict]:
+    """Otras piezas del mismo hecho en medios admitidos distintos de `ya`, buscadas en la web.
+
+    Se usa cuando los titulares de los RSS no dan medios suficientes (sobre todo noticias antiguas y Curiosidades
+    cuya única fuente es un vídeo). Solo se aceptan URL que devolvió de verdad la búsqueda (no inventadas por el
+    modelo) y de dominios de config/fuentes_admitidas.yaml. Luego se leen y pasan la verificación de siempre."""
+    max_usos = 2
+    if _contar_busquedas(uso) + max_usos > BUSQUEDAS_DIA[uso]:
+        log(f"  búsqueda web omitida: tope diario de {BUSQUEDAS_DIA[uso]} búsquedas ({uso}) alcanzado")
+        return []
+    evitar = ", ".join(sorted(d for d in ya if d)) or "(ninguno)"
+    usuario = (f"Busca en la web otras noticias de medios de comunicación que cuenten EXACTAMENTE este mismo hecho "
+               f"(publicado hacia el {fecha}):\n«{titulo}»\n{resumen}\n\n"
+               f"Busca en el idioma del titular y, si hace falta, en inglés o español. No valen vídeos, redes sociales, "
+               f"agregadores ni piezas de estos medios, que ya tenemos: {evitar}. No valen piezas de otro hecho parecido.\n"
+               f'Responde solo con JSON: {{"urls": ["url de cada pieza que trate este mismo hecho, de medios distintos"]}}')
+    resp = _llamar_con_busqueda(usuario, max_usos)
+    hechas = (resp.get("usage", {}).get("server_tool_use") or {}).get("web_search_requests", 0)
+    _contar_busquedas(uso, hechas or 1)
+    vistas = {}
+    for b in resp.get("content", []):
+        if b.get("type") == "web_search_tool_result" and isinstance(b.get("content"), list):
+            for r in b["content"]:
+                if r.get("url"):
+                    vistas[r["url"]] = r.get("title") or ""
+    texto = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+    try:
+        elegidas = [str(u) for u in (extraer_json(texto).get("urls") or [])]
+    except Exception:  # noqa: BLE001
+        elegidas = []
+    halladas, doms = [], set(ya)
+    for u in elegidas:
+        if u not in vistas:   # solo URL que salieron en la búsqueda
+            continue
+        d = dominio(u)
+        if not d or d in doms:
+            continue
+        doms.add(d)
+        halladas.append({"url": u, "medio": d, "titulo": limpiar(vistas[u]), "resumen": ""})
+        if len(halladas) >= maximo:
+            break
+    log(f"  búsqueda web: {len(halladas)} medios nuevos ({hechas} búsquedas)")
+    return halladas
+
+
+def completar_con_web(fuentes: list[dict], titulo: str, resumen: str, fecha: str, objetivo: int, uso: str = "nuevas") -> None:
+    """Añade a `fuentes` piezas del mismo hecho halladas en la web hasta llegar a `objetivo` medios."""
+    if len(medios(fuentes)) >= objetivo:
+        return
+    try:
+        candidatas = buscar_en_web(titulo, resumen, fecha, medios(fuentes), objetivo - len(medios(fuentes)) + 1, uso)
+    except Reintentar as e:
+        log(f"  búsqueda web fallida: {e}")
+        return
+    for it in candidatas:
+        if len(medios(fuentes)) >= objetivo:
+            break
+        if dominio(it["url"]) in medios(fuentes):
+            continue
+        f = _fuente(it)
+        if f:
+            log(f"  fuente de la web ({f['medio']}): {f['url']}")
+            fuentes.append(f)
+
+
 def _numeros(texto: str) -> set[str]:
     t = re.sub(r"(\d{1,2}):(\d{2})\b", r"\1.\2", texto)
     t = re.sub(r"(?<=\d) (?=\d{3}\b)", "", t)
@@ -699,6 +816,9 @@ def redactar(tema, agente, guia) -> str | None:
         if f:
             log(f"  fuente más del mismo hecho ({f['medio']}): {f['url']}")
             fuentes.append(f)
+    if len(medios(fuentes)) < FUENTES_PUBLICAR and fuentes:
+        resumen = " ".join(i.get("titulo", "") for i in tema["items"])
+        completar_con_web(fuentes, tema["tema"], resumen, datetime.now(TZ).date().isoformat(), FUENTES_PUBLICAR)
     if sum(len(f["texto"]) for f in fuentes) < 800:
         descartar(f"sin texto suficiente en las fuentes: {tema['tema']}")
         return None
@@ -709,8 +829,8 @@ def redactar(tema, agente, guia) -> str | None:
     if orig:
         log(f"  fuente original enlazada por {orig['original_de']}: {orig['url']}")
         fuentes.append(orig)
-    if solidez(fuentes) != "ok":
-        descartar(f"menos de {FUENTES_MINIMAS} medios distintos: {tema['tema']}")
+    if len(medios(fuentes)) < max(FUENTES_MINIMAS, FUENTES_PUBLICAR):
+        descartar(f"menos de {max(FUENTES_MINIMAS, FUENTES_PUBLICAR)} medios distintos: {tema['tema']}")
         return None
 
     def cabecera(f):
@@ -1049,17 +1169,29 @@ def ampliar(agentes: dict, guia: str, maximo: int, prueba: bool) -> None:
                     fuentes.append(f)
         except Exception as e:  # noqa: BLE001
             log(f"  error buscando fuentes: {e}")
+        # Los titulares guardados no llegan a 3 medios en la mayoría de noticias antiguas: se busca en la web.
+        completar_con_web(fuentes, meta["titulo"], meta.get("entradilla", ""), str(meta.get("fecha", ""))[:10], FUENTES_PUBLICAR, "ampliar")
         if solidez(fuentes) != "ok" or sum(len(f["texto"]) for f in fuentes) < 1500:
             log(f"  sin fuentes suficientes ({len(medios(fuentes))} medios): se reintentará en {REINTENTO_AMPLIAR_DIAS} días")
             continue
         bloque = "\n\n".join(f"### FUENTE {n}: {f['medio']} — {f['titulo']}\nURL: {f['url']}\n{f['texto']}"
                               for n, f in enumerate(fuentes, 1))
         fecha = str(meta.get("fecha", ""))[:10]
+        # La guía pide «hechos nuevos de las últimas horas» para las noticias nuevas; una ampliación no los necesita
+        # (el 14 y 15/12 el agente descartó por eso 21 y 9 ampliaciones). Se le dice expresamente.
         nota = (f"This is an update of a story published on {fecha} with this headline: «{meta['titulo']}». Keep the same event and "
-                f"date; do not turn it into a different story. Previous text, for reference only:\n{cuerpo.strip()[:3000]}"
+                f"date; do not turn it into a different story. IMPORTANT: the guide's rule about new facts from the last few "
+                f"hours does NOT apply here. This is not breaking news: rewrite the story as of {fecha}, cross-checking what "
+                f"each outlet reported then. Do not reject it for lack of new developments. If the sources do not support "
+                f"450 words without padding, write a shorter story (at least {PALABRAS_AMPLIADA + 30} words). "
+                f"Previous text, for reference only:\n{cuerpo.strip()[:3000]}"
                 if EDICION == "en" else
                 f"Es la ampliación de una noticia publicada el {fecha} con este titular: «{meta['titulo']}». Mantén el mismo hecho "
-                f"y la misma fecha; no la conviertas en otra noticia. Texto anterior, solo como referencia:\n{cuerpo.strip()[:3000]}")
+                f"y la misma fecha; no la conviertas en otra noticia. IMPORTANTE: la norma de la guía sobre hechos nuevos de "
+                f"las últimas horas NO se aplica aquí. No es una noticia de última hora: reescríbela con fecha {fecha}, "
+                f"cruzando lo que contó cada medio entonces. No la descartes por falta de novedades. Si las fuentes no dan "
+                f"para 450 palabras sin relleno, escribe una noticia más corta (al menos {PALABRAS_AMPLIADA + 30} palabras). "
+                f"Texto anterior, solo como referencia:\n{cuerpo.strip()[:3000]}")
         tema = {"tema": meta["titulo"], "seccion": meta.get("seccion"), "destacado": meta.get("destacado", False), "nota": nota}
         sistema, usuario = _prompts(agente, tema, guia, datetime.now(TZ), bloque)
         try:
@@ -1427,7 +1559,9 @@ def salud_api(prueba: bool) -> None:
 def informar_gasto() -> None:
     coste = GASTO["entrada"] / 1e6 * float(os.environ.get("NEWTIMES_PRECIO_ENTRADA", 0.10)) + \
         GASTO["salida"] / 1e6 * float(os.environ.get("NEWTIMES_PRECIO_SALIDA", 0.50))
-    log(f"Tokens: {GASTO['entrada']} entrada, {GASTO['salida']} salida (≈ {coste:.4f} $)")
+    busquedas = GASTO.get("busquedas", 0)
+    coste += busquedas * float(os.environ.get("NEWTIMES_PRECIO_BUSQUEDA", 0.01))
+    log(f"Tokens: {GASTO['entrada']} entrada, {GASTO['salida']} salida, {busquedas} búsquedas web (≈ {coste:.4f} $)")
 
 
 def main():

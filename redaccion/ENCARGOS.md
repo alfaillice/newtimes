@@ -36,7 +36,7 @@ fuentes:
 ```
 
 - Entre 1 y 4 fuentes, con su URL `https` exacta y dominio en `config/fuentes_admitidas.yaml`. Deben ser páginas abiertas: el agente solo sabe lo que hay en ellas.
-- **Siempre dos dominios distintos** de `config/fuentes_admitidas.yaml` que cuenten el mismo hecho (una agencia y un medio, dos medios, o una agencia y el documento oficial; `cincodias.elpais.com` y `elpais.com` cuentan como uno). Desde el 22/11 el servidor descarta el encargo si, tras buscar en los titulares, no reúne dos (en la semana del 16 al 22/11, 4 descartes por este motivo), y una noticia con un solo medio no se indexa. Busca la segunda pieza en `titulares.yaml` o, si falta, en la web; si no existe, elige otro tema.
+- **Siempre tres dominios distintos** de `config/fuentes_admitidas.yaml` que cuenten el mismo hecho (agencias, medios o el documento oficial; `cincodias.elpais.com` y `elpais.com` cuentan como uno). Desde el 15/12/2026 el servidor exige 3 medios para publicar: si faltan, los busca en los titulares y después en la web, y si no los reúne descarta el encargo. Da todas las piezas que encuentres en `titulares.yaml` o en la web; si el hecho solo lo cuentan uno o dos medios, elige otro tema.
 - Las noticias no nombran medios en el texto (las fuentes van al final): no pidas en `tema` que se atribuya algo a un medio.
 - `destacado: true` en una como mucho.
 - Pon `tema` y `titulo` siempre **entre comillas dobles** (y escapa con `\"` las comillas interiores): un «: » sin comillas rompe el YAML. Antes del commit, comprueba los archivos con `python3 -c "import yaml,sys; [yaml.safe_load(open(f)) for f in sys.argv[1:]]" redaccion/encargos/pendientes/*.yaml`.
