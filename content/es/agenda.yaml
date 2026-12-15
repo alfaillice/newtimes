@@ -3,22 +3,8 @@
 # Cada evento: fecha (AAAA-MM-DD), hora (HH:MM, opcional, hora de Madrid), titulo, contexto (texto propio,
 # 40-90 palabras: qué pasa y por qué importa), seccion (slug de config/site.yaml), lugar (opcional),
 # etiquetas (para enlazar noticias previas) y fuente (medio + url que confirma la fecha).
-actualizado: 2026-12-13T08:50+01:00
+actualizado: 2026-12-15T08:50+01:00
 eventos:
-- fecha: '2026-12-14'
-  hora: '10:00'
-  titulo: Sánchez y Feijóo se reúnen en la Moncloa para empezar el traspaso de poderes
-  contexto: Primer encuentro entre el presidente en funciones y el ganador de las elecciones del 29 de noviembre. El objetivo declarado es abrir los cauces de comunicación entre el Gobierno saliente y el futuro Ejecutivo y dar acceso a la información necesaria para que la interinidad no paralice la Administración. El PP llega con una lista de exigencias para el traspaso.
-  seccion: espana
-  lugar: Palacio de la Moncloa, Madrid
-  etiquetas:
-  - Pedro Sánchez
-  - Alberto Núñez Feijóo
-  - traspaso de poderes
-  - Gobierno en funciones
-  fuente:
-    medio: Vozpópuli
-    url: https://www.vozpopuli.com/espana/politica/feijoo-y-sanchez-se-reuniran-en-moncloa-el-lunes-14-de-diciembre-para-iniciar-el-traspaso-de-poderes.html
 - fecha: '2026-12-15'
   titulo: La Comisión de Evaluación de la Seguridad Social se reúne por primera vez sobre conductores
   contexto: La Comisión de Evaluación del expediente de mercancías celebrará su primera reunión, a ocho días del inicio de la huelga de transporte convocada por CCOO. El encuentro busca desbloquear los coeficientes reductores que permitirían a los conductores profesionales adelantar su jubilación. Según los sindicatos y la patronal, su resultado influirá en que el paro de Navidad se mantenga o se desconvoque.
@@ -44,6 +30,18 @@ eventos:
   fuente:
     medio: Banco Central Europeo
     url: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+- fecha: '2026-12-18'
+  titulo: Se estrena en cines de España la película familiar polaca El elfo, de Krzysztof Komander
+  contexto: Es una producción de fantasía y familia rodada en Polonia, con una duración de 99 minutos. Llega a las salas españolas el 18 de diciembre, en el tramo previo a las fiestas navideñas. Su estreno amplía la oferta de cine europeo disponible en cartelera durante las semanas de mayor afluencia a los cines.
+  seccion: cultura
+  etiquetas:
+  - estreno de cine
+  - cine polaco
+  - películas familiares
+  - Navidad
+  fuente:
+    medio: Criticas Frikis
+    url: https://criticasfrikis.com/estrenos-de-cine-diciembre-2026/
 - fecha: '2026-12-19'
   hora: '21:00'
   titulo: El Barcelona recibe a la Real Sociedad en el Spotify Camp Nou en la jornada 17
@@ -69,6 +67,19 @@ eventos:
   fuente:
     medio: Loterías y Apuestas del Estado
     url: https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/Dossier%20de%20prensa/DOSSIER-NAVIDAD-2026.pdf
+- fecha: '2026-12-22'
+  titulo: La Diputación Permanente del Congreso vota los últimos cuatro decretos del Gobierno saliente
+  contexto: Es la última sesión de este órgano en la legislatura. Se votarán decretos sobre permisos de nacimiento y fallecimiento, ayudas al transporte público, fiscalidad de autónomos y pymes, y contratos de crédito al consumo. Al día siguiente se constituyen las nuevas Cortes, así que los textos no convalidados quedarían en manos del nuevo Parlamento. Importa porque determina qué medidas del Ejecutivo en funciones seguirán vigentes.
+  seccion: espana
+  lugar: Madrid
+  etiquetas:
+  - Congreso
+  - decretos-ley
+  - Gobierno en funciones
+  - legislatura
+  fuente:
+    medio: Infobae (EFE)
+    url: https://www.infobae.com/espana/agencias/2026/12/14/la-diputacion-permanente-vota-el-22-de-diciembre-los-ultimos-cuatro-decretos-del-gobierno/
 - fecha: '2026-12-23'
   hora: 00:00
   titulo: CCOO mantiene la huelga de transporte por carretera del 23 y 24 de diciembre
@@ -94,3 +105,40 @@ eventos:
   fuente:
     medio: El Demócrata
     url: https://www.democrata.es/politica/el-23-de-diciembre-vispera-de-nochebuena-sera-la-fecha-para-constituir-congreso-y-senado-y-elegir-sus-presidencias/
+- fecha: '2026-12-25'
+  titulo: Llega a los cines españoles el documental de Nathan Fielder sobre Elizabeth Holmes
+  contexto: El documental registra los últimos días de libertad de la fundadora de Silicon Valley antes de ingresar en prisión. Lo firman Nathan Fielder y Lance Oppenheim, y tiene una duración de 174 minutos. Su estreno en salas españolas tiene interés para quien siga el caso de la empresa Theranos y la condena de su fundadora.
+  seccion: cultura
+  etiquetas:
+  - documental
+  - Elizabeth Holmes
+  - estreno de cine
+  - Theranos
+  fuente:
+    medio: Criticas Frikis
+    url: https://criticasfrikis.com/estrenos-de-cine-diciembre-2026/
+- fecha: '2026-12-25'
+  titulo: HBO Max estrena en todo el mundo los dos primeros episodios de la serie de Harry Potter
+  contexto: La nueva adaptación televisiva de la saga de J. K. Rowling arranca con sus dos primeros capítulos, y el primero recupera la historia de la Piedra filosofal. El lanzamiento es global y se produce el mismo día de Navidad. Para el público español es uno de los estrenos de streaming más esperados del cierre de año, con impacto en el consumo de plataformas.
+  seccion: cultura
+  etiquetas:
+  - streaming
+  - Harry Potter
+  - series
+  - HBO Max
+  fuente:
+    medio: Publimetro
+    url: https://www.publimetro.co/entretenimiento/2026/12/03/de-avengers-doomsday-a-harry-potter-estos-son-los-estrenos-que-llegan-al-cine-y-streaming-en-diciembre/
+- fecha: '2026-12-27'
+  titulo: Serbia celebra elecciones presidenciales tras la convocatoria de la Asamblea Nacional
+  contexto: El presidente de la Asamblea Nacional, Aleksandar Cupic, confirmó la convocatoria de la votación para elegir jefe de Estado. La cita llega después de que Aleksandar Vucic dejara el cargo para concurrir a los comicios legislativos. El llamamiento busca un presidente con una legitimidad sólida tras un periodo de cambio político. Para el lector español, es una cita de la política europea de cierre de año con impacto en el equilibrio interno del país.
+  seccion: internacional
+  lugar: Serbia
+  etiquetas:
+  - elecciones presidenciales
+  - Serbia
+  - Europa
+  - política exterior
+  fuente:
+    medio: Infobae (agencias)
+    url: https://www.infobae.com/america/agencias/2026/11/26/serbia-convoca-elecciones-presidenciales-para-el-27-de-diciembre/
