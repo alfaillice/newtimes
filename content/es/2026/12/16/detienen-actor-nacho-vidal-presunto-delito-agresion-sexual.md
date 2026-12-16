@@ -36,6 +36,18 @@ imagenes:
   - Enguera
   alt: Vista del municipio valenciano de Enguera
   pie: Imagen de archivo de la localidad de Enguera (Valencia).
+short:
+  archivo: 20261216-detienen-actor-nacho-vidal-presunto-delito-agresion-sexual
+  duracion: 45.1
+  guion: La Guardia Civil ha detenido en Enguera a Nacho Vidal por un presunto delito de agresión sexual. El actor y empresario, de 52 años, reside en esa localidad valenciana. La investigación parte de una denuncia presentada en la comisaría de los Mossos d'Esquadra de Gavà. Según la Guardia Civil, los agentes lo llamaron para que compareciera en el cuartel de Enguera. Según fuentes de la investigación, en cambio, la detención se realizó en su vivienda. En abril fue condenado a tres años de prisión por tráfico de drogas, con la pena suspendida. Tiene pendiente otro juicio por un presunto homicidio imprudente. Pasará a disposición judicial en Gavà el próximo viernes, tras la derivación del juez de Xàtiva.
+  creditos:
+  - 'Foto: ABC (imagen de la fuente)'
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: laSexta (imagen de la fuente)'
+  - 'Foto: ABC (imagen de la fuente)'
+  - 'Foto: laSexta (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-16T19:41+01:00
 ---
 
 La Guardia Civil ha detenido este miércoles en Enguera (Valencia), municipio donde reside, al actor y empresario Nacho Vidal, de 52 años, por un supuesto delito de agresión sexual, según fuentes de la investigación. Se presume la inocencia de Vidal, cuyo nombre real es Ignacio Jordà.
