@@ -3,19 +3,8 @@
 # Cada evento: fecha (AAAA-MM-DD), hora (HH:MM, opcional, hora de Madrid), titulo, contexto (texto propio,
 # 40-90 palabras: qué pasa y por qué importa), seccion (slug de config/site.yaml), lugar (opcional),
 # etiquetas (para enlazar noticias previas) y fuente (medio + url que confirma la fecha).
-actualizado: 2026-12-15T08:50+01:00
+actualizado: 2026-12-16T08:50+01:00
 eventos:
-- fecha: '2026-12-15'
-  titulo: La Comisión de Evaluación de la Seguridad Social se reúne por primera vez sobre conductores
-  contexto: La Comisión de Evaluación del expediente de mercancías celebrará su primera reunión, a ocho días del inicio de la huelga de transporte convocada por CCOO. El encuentro busca desbloquear los coeficientes reductores que permitirían a los conductores profesionales adelantar su jubilación. Según los sindicatos y la patronal, su resultado influirá en que el paro de Navidad se mantenga o se desconvoque.
-  seccion: espana
-  etiquetas:
-  - Seguridad Social
-  - jubilación anticipada
-  - huelga
-  fuente:
-    medio: El Folio
-    url: https://elfolio.es/huelga-del-transporte-23-y-24-de-diciembre-de-2026/
 - fecha: '2026-12-17'
   hora: '14:15'
   titulo: El Banco Central Europeo anuncia su última decisión de tipos de interés del año
@@ -55,6 +44,34 @@ eventos:
   fuente:
     medio: Infobae (EFE)
     url: https://www.infobae.com/espana/agencias/2026/11/30/el-barcelona-real-sociedad-a-las-2100-del-sabado-19-de-diciembre/
+- fecha: '2026-12-21'
+  hora: '11:00'
+  titulo: Juicio en Valladolid contra un preso fugado de Villanubla por quebrantar su condena
+  contexto: El Juzgado de lo Penal número 3 de Valladolid ha fijado la vista contra un hombre que escapó de la prisión de Villanubla oculto en un paquete. Permaneció huido ocho meses, hasta su detención en octubre de 2025. La Fiscalía pide nueve meses de prisión y la causa también afecta a dos presuntos cómplices que ocupaban una celda cercana y salían en libertad ese mismo día. Interesa por la seguridad en los centros penitenciarios y por la respuesta judicial.
+  seccion: sociedad
+  lugar: Valladolid
+  etiquetas:
+  - juicio
+  - prisiones
+  - justicia penal
+  - Castilla y León
+  fuente:
+    medio: El Día de Valladolid (Europa Press)
+    url: https://www.eldiadevalladolid.com/noticia/zd528c6df-1d01-43ac-9a7cf18c8f010535/202611/el-juicio-contra-el-preso-fugado-comenzara-el-21-de-diciembre
+- fecha: '2026-12-21'
+  hora: '14:00'
+  titulo: Se retoma en Santo Domingo el juicio del caso Calamar contra el exministro Donald Guerrero
+  contexto: El tribunal aplazó la vista del juicio de fondo por motivos de salud de una de las acusadas y la retomará el 21 de diciembre, a las 9:00 de la mañana en hora dominicana. Según la acusación, la red habría desviado recursos públicos mediante pagos irregulares ligados a expropiaciones, con un perjuicio superior a 19.000 millones de pesos dominicanos. Hay también audiencias fijadas para el 28 de diciembre y el 6 de enero. Interesa por su dimensión de corrupción en Latinoamérica.
+  seccion: internacional
+  lugar: Santo Domingo
+  etiquetas:
+  - corrupción
+  - juicio
+  - caso Calamar
+  - República Dominicana
+  fuente:
+    medio: Listín Diario
+    url: https://listindiario.com/la-republica/justicia/20261214/aplazan-21-diciembre-juicio-donald-guerrero-imputados-caso-calamar_933706.html
 - fecha: '2026-12-22'
   hora: 08:30
   titulo: Sorteo Extraordinario de la Lotería de Navidad
@@ -142,3 +159,17 @@ eventos:
   fuente:
     medio: Infobae (agencias)
     url: https://www.infobae.com/america/agencias/2026/11/26/serbia-convoca-elecciones-presidenciales-para-el-27-de-diciembre/
+- fecha: '2026-12-30'
+  hora: 09:00
+  titulo: El INE publica el IPC adelantado de diciembre, el último dato de inflación de 2026
+  contexto: El Instituto Nacional de Estadística dará a conocer la primera estimación de la inflación de diciembre, que cierra el año. El avance de noviembre fue del 4,1 % y el dato definitivo de ese mes se conoce el 15 de diciembre. La cifra influye en las subidas de convenios colectivos y en la revisión de los sueldos públicos, así que interesa a trabajadores, empresas y hogares que siguen el coste de la vida.
+  seccion: economia
+  lugar: Madrid
+  etiquetas:
+  - IPC
+  - inflación
+  - INE
+  - datos económicos
+  fuente:
+    medio: Catalunyainfo (calendario del INE)
+    url: https://www.catalunyainfo.com/es/calculadoras/ipc/
