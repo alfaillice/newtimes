@@ -83,6 +83,10 @@ LICENSES_EN = {**LICENCIAS, "dominio-publico": "Public domain", "pexels": "Pexel
                "unsplash": "Unsplash licence", "uso-oficial": "Free use with attribution",
                "kit-de-prensa": "Press material", "video-oficial": "Still from the official video"}
 LICENCIAS_VALIDAS = set(LICENCIAS)
+# Auditoría de licencias (16/12/2026, orden de Jose): solo se publica una imagen descargada de otra web si su
+# licencia está acreditada (una de LICENCIAS, con autor). Las fotos de los medios fuente (og:image) y las URL
+# pegadas sin autor ni licencia ya no se publican: se sustituyen por Commons o por la viñeta de NewTimes.
+LICENCIAS_ACREDITADAS = LICENCIAS_VALIDAS
 
 
 def normalizar_video(v) -> dict | None:
@@ -735,8 +739,9 @@ def imagen_de_video(art: Articulo, salida: Path, cache: Path, avisos: list) -> d
 
 
 def completar_imagenes(a: Articulo, salida: Path, cache: Path, avisos: list, vistas: set) -> None:
-    """Hasta dos imágenes por noticia, sin repetir ninguna en otra noticia.
-    Orden: las propias de la noticia y después la imagen principal de cada fuente (og:image)."""
+    """Imágenes adicionales de la noticia, sin repetir ninguna en otra noticia.
+    Desde la auditoría de licencias (16/12/2026) ya no se toma la imagen principal de cada fuente
+    (og:image): es una foto del medio sin licencia para NewTimes."""
     extras = []
     for f in a.fotos_extra:
         if f["archivo"] not in vistas:
@@ -745,24 +750,6 @@ def completar_imagenes(a: Articulo, salida: Path, cache: Path, avisos: list, vis
     a.fotos_extra = extras
     if a.foto is None and a.fotos_extra:
         a.foto = a.fotos_extra.pop(0)
-    es_en = "/en/" in str(a.ruta_fuente)
-    for f in a.fuentes:
-        if a.foto is not None and a.fotos_extra:
-            break
-        url = str(f.get("url", ""))
-        og = og_de(url, cache) if url.startswith("https://") else ""
-        if not og:
-            continue
-        foto = _preparar_imagen(a, {"url": og, "autor": str(f.get("medio") or "Fuente"),
-                                    "licencia": "source image" if es_en else "imagen de la fuente",
-                                    "alt": a.titulo, "minimo": 600}, salida, cache, avisos)
-        if not foto or foto["archivo"] in vistas:
-            continue
-        vistas.add(foto["archivo"])
-        if a.foto is None:
-            a.foto = foto
-        else:
-            a.fotos_extra.append(foto)
 
 
 def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> None:
@@ -779,9 +766,13 @@ def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> Non
 
 def asegurar_foto(a: Articulo, propia: dict | None, salida: Path, cache: Path, avisos: list) -> None:
     """Ninguna noticia se queda sin imagen. Si no hay una nueva, se repite la propia
-    (aunque ya salga en otra noticia) y, en último caso, se genera una ilustración."""
+    (aunque ya salga en otra noticia) y, en último caso, se dibuja la viñeta de NewTimes (vinetas.py)."""
     if a.foto is None:
-        a.foto = propia or generar_imagen_articulo(a, salida, cache)
+        if propia is None:
+            import vinetas  # viñeta de NewTimes (estilo cómic) cuando no hay ninguna foto con licencia acreditada
+            a.foto = vinetas.generar(a, salida, cache)
+        else:
+            a.foto = propia
         if a.foto is None:
             avisos.append(f"{a.ruta_fuente}: la noticia se queda sin imagen")
 
@@ -831,6 +822,12 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
     return _descargar_y_optimizar(art, img, salida, cache, avisos)
 
 
+def imagen_acreditada(img: dict) -> bool:
+    """Una imagen de otra web se puede publicar si trae autor y una licencia de LICENCIAS
+    (Commons libre, Pexels, Unsplash, uso oficial, kit de prensa, propia o fotograma del vídeo insertado)."""
+    return bool(str(img.get("autor") or "").strip()) and str(img.get("licencia") or "").lower() in LICENCIAS_ACREDITADAS
+
+
 def _descargar_y_optimizar(art: Articulo, img: dict, salida: Path, cache: Path, avisos: list) -> dict | None:
     from PIL import Image, ImageOps
     origen = str(img.get("url") or img.get("archivo"))
@@ -840,6 +837,8 @@ def _descargar_y_optimizar(art: Articulo, img: dict, salida: Path, cache: Path, 
     try:
         if clave in reglas_imagenes()["claves"]:
             raise ValueError(f"/img/n/{clave} está vetada en config/imagenes_personas.yaml")
+        if img.get("url") and not imagen_acreditada(img):
+            raise ValueError("imagen sin licencia acreditada (falta autor o licencia libre); se sustituye")
         if not original.exists():
             if img.get("url"):
                 pet = urllib.request.Request(str(img["url"]), headers=AGENTE_CABECERA)
