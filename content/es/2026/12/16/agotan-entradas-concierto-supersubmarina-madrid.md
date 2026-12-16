@@ -34,6 +34,18 @@ imagenes:
   - Supersubmarina
   alt: Integrantes de la banda de pop indie Supersubmarina
   pie: Imagen de archivo de la banda Supersubmarina.
+short:
+  archivo: 20261216-agotan-entradas-concierto-supersubmarina-madrid
+  duracion: 48.1
+  guion: Se han agotado las entradas del concierto de Supersubmarina en el Movistar Arena de Madrid. El concierto será el martes 2 de marzo de 2027, a las 20.30 horas. Las entradas se agotaron este miércoles, 16 de diciembre, pocos minutos después de abrirse la venta digital. Las versiones no coinciden en cuánto tardaron en agotarse. La venta debía empezar a las 10.00, pero se retrasó media hora. Las webs de Baila.fm y del Movistar Arena se cayeron justo antes de esa hora. La cola virtual de Baila.fm superó los 45.900 usuarios al abrirse la taquilla a las 10.30. Según la información de la venta, llegó a 127.000 usuarios antes del cartel de «todo vendido».
+  creditos:
+  - 'Foto: El País (imagen de la fuente)'
+  - 'Foto: El Confidencial (imagen de la fuente)'
+  - 'Foto: ABC (imagen de la fuente)'
+  - 'Foto: El Confidencial (imagen de la fuente)'
+  - 'Foto: ABC (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-16T14:43+01:00
 ---
 
 Las entradas para el concierto de Supersubmarina en el Movistar Arena de Madrid se han agotado este miércoles, 16 de diciembre, pocos minutos después de abrirse la venta digital. El recinto lo anunció en sus redes sociales con la expresión «sold out». La cita es el martes 2 de marzo de 2027, a las 20.30 horas, y es la única fecha prevista para la banda de Baeza, según la información publicada.
