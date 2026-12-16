@@ -37,6 +37,17 @@ imagenes:
   - Council of the European Union building Brussels
   alt: Edificio Justus Lipsius, sede del Consejo de la Unión Europea en Bruselas
   pie: Imagen de archivo de la sede del Consejo de la Unión Europea en Bruselas.
+short:
+  archivo: 20261216-ue-prorroga-hasta-31-enero-sanciones-contra-delcy
+  duracion: 46.9
+  guion: Los Veintisiete han aprobado una prórroga técnica de las sanciones contra Delcy Rodríguez. La medida afecta también a otros 68 dirigentes del régimen venezolano. Las sanciones vencían el 10 de enero y se mantienen hasta el 31 de enero. La decisión se acordó a nivel de embajadores y se completa por procedimiento escrito. La propuesta inicial planteaba levantar las sanciones a Rodríguez y renovar las de los otros 68 dirigentes. La Moncloa pidió posponer la votación hasta que haya un nuevo Ejecutivo en España. Kaja Kallas, alta representante de la UE, defendió levantar las sanciones para facilitar el diálogo. El siguiente paso es el Consejo de Asuntos Exteriores del 25 de enero.
+  creditos:
+  - 'Foto: El País (imagen de la fuente)'
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: La Vanguardia (imagen de la fuente)'
+  - 'Foto: La Vanguardia (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-16T15:41+01:00
 ---
 
 Los Veintisiete han aprobado una prórroga técnica de las sanciones contra la presidenta encargada de Venezuela, Delcy Rodríguez, y otros 68 dirigentes del régimen venezolano. Las medidas iban a perder su vigencia el 10 de enero y seguirán en vigor hasta el 31 de enero. La decisión se acordó a nivel de embajadores y se completa por procedimiento escrito. Con ella, el futuro Gobierno de Alberto Núñez Feijóo dispone de tiempo para pronunciarse sobre el levantamiento de las sanciones.
