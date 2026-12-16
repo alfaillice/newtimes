@@ -47,6 +47,21 @@ acreditada. En 237 noticias la afectada era la foto principal.
 6. **Feijóo**: foto fija `File:Alberto Núñez Feijóo 2025a (cropped).jpg` (Partido Popular, CC0); la de
    Expansión queda vetada (`vetadas_web: 42e7dc59b0e213db`).
 
+## Resultado (construcción completa de prueba en el VPS con este PR)
+
+| Después del cambio | Cuántas |
+|---|---:|
+| Fotos no acreditadas | **0** (antes 784) |
+| Fotos principales de Commons con licencia libre | 1.364 |
+| Fotograma del vídeo insertado | 101 |
+| Viñetas de NewTimes (noticias sin ninguna foto libre) | 28 |
+| Fotos adicionales libres | 750 |
+| Vídeos con fotos de fuentes | 43 (se rehacen con `shorts.py --auditar` al desplegar) |
+
+La mayoría de las noticias afectadas ya tenían una segunda foto libre de Commons, que pasa a ser la
+principal; solo 28 se quedan sin ninguna y llevan viñeta. La primera construcción tras fusionar tarda
+unos 13 minutos (rehace las tarjetas para compartir); las siguientes, lo de siempre.
+
 ## Regla a partir de ahora (para todos los agentes)
 
 Solo se publica una imagen si es de Wikimedia Commons con licencia libre, de un organismo oficial con uso
