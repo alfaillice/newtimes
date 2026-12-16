@@ -32,6 +32,15 @@ imagenes:
   - Bilbao
   alt: Vista de Bilbao, capital vasca
   pie: Imagen de archivo de Bilbao, una de las capitales vascas.
+short:
+  archivo: 20261216-compraventa-viviendas-cae-22-4-octubre-30-3
+  duracion: 55.2
+  guion: La compraventa de viviendas cayó un 22,4 % en octubre, hasta 52.172 operaciones, según el INE. Es la mayor caída desde septiembre de 2023. En Euskadi, el descenso fue del 30,3 %, hasta 1.742 compraventas. La comunidad es la segunda que más retrocede, solo por detrás de Cantabria. Entre enero y octubre se cerraron 564.920 compraventas, un 5,7 % menos que en 2025. Las usadas, más del 77 % del total, bajaron un 23,6 %; las nuevas, un 17,7 %. La protegida bajó un 27 % en octubre y acumula un 11,9 % menos en el año. Los expertos citados apuntan a la financiación y a la incertidumbre electoral como factores.
+  creditos:
+  - 'Foto: El País (imagen de la fuente)'
+  - 'Foto: El Correo (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-16T13:41+01:00
 ---
 
 La compraventa de viviendas en España cayó un 22,4 % en octubre frente al mismo mes de 2025, hasta las 52.172 operaciones, según el Instituto Nacional de Estadística (INE). Es la mayor caída desde septiembre de 2023. En Euskadi, el descenso fue del 30,3 %, hasta 1.742 compraventas, y la comunidad es la segunda que más retrocede, solo por detrás de Cantabria.
