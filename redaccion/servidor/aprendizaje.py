@@ -73,6 +73,24 @@ CATEGORIAS = {
 }
 
 
+# Patrones de nombres de medios (los pone redactor.py al importar). El repositorio es público y la prensa es
+# confidencial: docs/aprendizaje.md nunca lleva nombres de medios ni dominios de prensa.
+PATRONES_MEDIOS: list = []
+_DOMINIO = re.compile(r"(?i)\b(?:https?://)?(?:[\w-]+\.)+(?:com|es|net|org|co\.uk|uk|fr|de|it|info|news|tv|cat|eus|gal|mx|ar|cl|co|pe)\b(?:/\S*)?")
+
+
+def anonimizar(texto: str) -> str:
+    """Quita nombres de medios y dominios web de un texto que va a un archivo público."""
+    import oficiales  # noqa: PLC0415  (mismo directorio)
+
+    def dominio(m):
+        return m.group(0) if oficiales.oficial("https://" + m.group(0).split("://")[-1]) else "[medio]"
+    texto = _DOMINIO.sub(dominio, texto or "")
+    for patron in PATRONES_MEDIOS:
+        texto = patron.sub("[medio]", texto)
+    return texto
+
+
 def categoria(motivo: str) -> str:
     for clave, (patron, *_resto) in CATEGORIAS.items():
         if re.search(patron, motivo or "", re.I):
@@ -201,5 +219,5 @@ def documentar(ediciones=("es", "en")) -> Path:
             if lec:
                 partes += ["", f"### Redactor de {sec}", "", lec.split("\n", 1)[1]]
     DOC.parent.mkdir(parents=True, exist_ok=True)
-    DOC.write_text("\n".join(partes) + "\n", encoding="utf-8")
+    DOC.write_text(anonimizar("\n".join(partes)) + "\n", encoding="utf-8")
     return DOC

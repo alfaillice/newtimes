@@ -102,6 +102,9 @@ MEDIOS_EXTRA = re.compile(
 )
 
 
+aprendizaje.PATRONES_MEDIOS = [MEDIOS_NOMBRADOS, MEDIOS_EXTRA]   # docs/aprendizaje.md es público: sin medios
+
+
 def quitar_parrafos_medios(texto: str) -> str:
     """Elimina del cuerpo los párrafos que nombran un medio (solo ese párrafo; el resto se conserva).
     Los medios solo van en `fuentes`, que se muestran al final de la noticia."""

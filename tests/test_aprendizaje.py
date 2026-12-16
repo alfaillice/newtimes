@@ -49,6 +49,21 @@ class AprendizajeTest(unittest.TestCase):
         self.assertIn("| cultura | 1 | 3 | pocas_fuentes (3) |", doc)
         self.assertIn("### Jefe de redacción", doc)
 
+    def test_documento_publico_sin_medios(self):
+        import re
+        aprendizaje.PATRONES_MEDIOS = [re.compile(r"El País|Reuters")]
+        try:
+            for _ in range(2):
+                aprendizaje.registrar("es", "espana", "alvaro-luna", "la verificación encontró datos sin sostén: "
+                                      "la cita solo está en El País (elpais.com/x) y no en Reuters; el INE (ine.es) da otra cifra")
+            doc = aprendizaje.documentar(("es",)).read_text(encoding="utf-8")
+        finally:
+            aprendizaje.PATRONES_MEDIOS = []
+        self.assertNotIn("El País", doc)
+        self.assertNotIn("elpais.com", doc)
+        self.assertNotIn("Reuters", doc)
+        self.assertIn("ine.es", doc)
+
 
 if __name__ == "__main__":
     unittest.main()
