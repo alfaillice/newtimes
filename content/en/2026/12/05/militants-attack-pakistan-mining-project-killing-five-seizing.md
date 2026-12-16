@@ -51,4 +51,3 @@ The Balochistan Liberation Front (BLF), a separatist group, claimed responsibili
 
 The provincial government accused India of supporting the militants. Pakistan has repeatedly made similar accusations against New Delhi, which denies backing separatist groups in Balochistan. Barrick confirmed the attack and said that “the safety of our people is our utmost priority”, adding that it was working with local government authorities. The British Foreign Office advises against all travel to Balochistan.
 
-**Sources for this story**

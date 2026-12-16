@@ -220,7 +220,7 @@ Sigue esta guía (manda sobre tu estilo):
 
 Usa ÚNICAMENTE los hechos de estas fuentes. No añadas ningún dato, cifra, nombre ni cita que no aparezca en ellas.
 Escribe con tus palabras y tu propia estructura. Citas literales: máximo dos, cortas, solo si están en la fuente.
-NUNCA nombres un medio de comunicación en el texto: las fuentes se listan aparte, al final.
+NUNCA nombres un medio de comunicación en el texto: las fuentes de prensa son confidenciales. Los organismos oficiales, archivos y museos sí se pueden citar por su nombre.
 El titular y la entradilla no afirman más que el cuerpo ni que las fuentes: sin precisiones de hora, lugar o resultado que no estén escritas en ellas.
 
 {bloque}
