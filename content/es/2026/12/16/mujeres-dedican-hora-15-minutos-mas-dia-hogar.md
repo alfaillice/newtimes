@@ -35,6 +35,15 @@ imagenes:
   - kitchen cooking household
   alt: Una mujer cocinando en una cocina
   pie: Imagen de archivo de una persona cocinando en casa.
+short:
+  archivo: 20261216-mujeres-dedican-hora-15-minutos-mas-dia-hogar
+  duracion: 52.9
+  guion: Según el INE, las mujeres dedican una hora y 15 minutos más al día al hogar. La Encuesta de Empleo del Tiempo 2024-2025 no se difundía desde hace 15 años. El 83,2 % de las mujeres y el 70,0 % de los hombres realizan tareas del hogar. Otras lecturas de la misma encuesta sitúan la diferencia en 84 minutos. La brecha se ha reducido desde los 133 minutos diarios de 2009-2010. En actividades culinarias participan el 70,0 % de ellas y el 48,1 % de ellos. En trabajo remunerado, el 38,7 % de ellos lo hizo, frente al 29,0 % de ellas. Ellos dedican más tiempo a deportes al aire libre, y la vida social está casi igualada.
+  creditos:
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - 'Foto: El País (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-16T17:41+01:00
 ---
 
 El Instituto Nacional de Estadística (INE) ha publicado este miércoles los resultados de la Encuesta de Empleo del Tiempo 2024-2025, la tercera edición de este sondeo, que no se difundía desde hace 15 años. Según el organismo, el 83,2 % de las mujeres realizó actividades relacionadas con el hogar y la familia en el periodo analizado, frente al 70,0 % de los hombres. Ellas dedicaron una hora y 15 minutos diarios más que ellos a estas tareas.
