@@ -1,0 +1,15 @@
+seccion: sociedad
+tema: 'La AEMET avisa de la llegada de lluvias, tormentas y nieve a varias zonas de España a partir de hoy: qué zonas se verán más afectadas y qué avisos hay. Solo con lo que digan las fuentes: sin horas, sin lugares que no figuren en ellas y sin alterar las citas.'
+destacado: true
+fuentes:
+- medio: El Confidencial
+  titulo: 'Giro radical del tiempo en España y la Aemet avisa: llegan las fuertes lluvias y la nieve a partir de hoy y estas son las zonas más afectadas'
+  url: https://www.elconfidencial.com/espana/2026-12-16/1qrt-giro-radical-tiempo-espana-aemet-avisa-lluvias-nieve-zonas-afectadas_4485305/
+- medio: ABC
+  titulo: 'Un frente llega a Sevilla: Aemet avisa de lluvias y tormentas y estas serán las peores horas del miércoles'
+  url: https://www.abc.es/sevilla/ciudad/frente-llega-sevilla-aemet-avisa-lluvias-tormentas-20261216080405-nts.html
+- medio: AEMET
+  titulo: Avisos meteorológicos
+  url: https://www.aemet.es/es/eltiempo/prediccion/avisos
+motivo: 'el agente descarta el tema: Solo hay dos fuentes con contenido sobre el hecho (El Confidencial y ABC, esta última centrada en Sevilla). La fuente oficial de la AEMET (avisos meteorológicos) solo devuelve el aviso de cookies, sin datos. La guía exige un mínimo de tres fuentes para publicar y que los datos importantes (zonas afectadas, cotas de nieve, avisos) estén respaldados por una agencia, una fuente oficial o dos medios. Con el material disponible, los datos sobre avisos y zonas dependen de una sola fuente, y no se puede contrastar la cobertura nacional.'
+descartado: '2026-12-16T09:10:28+01:00'
