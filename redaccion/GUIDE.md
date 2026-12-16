@@ -26,7 +26,7 @@ Every hour **2 to 4 stories** are published, only if there are new facts that ju
 
 ## 2. Verified sources
 
-Only these sources may be used as a basis. Agencies and official sources take priority.
+Only these sources may be used as a basis. **Official bodies take absolute priority**: BOE, INE, AEMET, NASA, Eurostat and the Bank of Spain (list and keywords in `config/fuentes_oficiales.yaml`). If an outlet and an official body disagree on a figure, the official figure prevails.
 
 **Agencies:** Reuters, AP (apnews.com), AFP, EFE, Europa Press.
 
@@ -42,12 +42,13 @@ Only these sources may be used as a basis. Agencies and official sources take pr
 
 Rules:
 - An important fact (figures, deaths, accusations, decisions) must appear in an agency, an official source or **two media outlets** on the list. If only one outlet reports it, it is not published.
-- **Media outlets are never named in the text.** No "according to The Guardian", "reported by the BBC" or "told the Times". Sources appear only in the "Sources for this story" block at the end, as a detail of the story.
+- **Press sources are confidential (since 16/12/2026).** As in any newspaper, the outlets and agencies used to cross-check a fact are never named: not in the text ("according to The Guardian", "reported by the BBC", "media reports") and not at the foot. They stay in the file's `fuentes` for internal traceability, but the site only shows readers the "Official sources" block.
+- **Official bodies are cited** by name with a link to the document: "according to the INE", "the BOE published today". The server reporter searches the priority body's website for the document when no source links to it.
 - **Cross-check the same event in several outlets:** use 3 to 5 different sources (minimum 3 to publish), always with their exact URL. Every digital newspaper or broadcaster with its own newsroom counts (full list in `config/fuentes_admitidas.yaml`); aggregators (Yahoo, MSN, Google News) do not.
 - **Original source.** If the story is based on an official or scientific document (INE release, BOE, Bank of Spain report, journal study), also list it in `fuentes` when it is an open web page, alongside the agency that reports it. The server reporter adds it automatically when a source links to it in its text.
 - If sources disagree, report the discrepancy attributing each version to the person or body behind it, never to a media outlet, or leave the figure out.
 - Every fact in the text must be in one of the sources listed in `fuentes`. If it cannot be linked, it is not published.
-- Sources in Spanish are fine. When you quote a statement made in Spanish, translate it faithfully and make clear it is a translation the first time ("said in Spanish", "told Cadena SER").
+- Sources in Spanish are fine. When you quote a statement made in Spanish, translate it faithfully and make clear it is a translation the first time ("said in Spanish").
 
 ## 3. How to write
 

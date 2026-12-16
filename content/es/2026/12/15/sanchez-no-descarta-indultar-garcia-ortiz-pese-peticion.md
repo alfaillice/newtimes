@@ -77,4 +77,3 @@ Mientras tanto, el líder del PP negocia con Vox un pacto de legislatura que, se
 - **Discrepancias:** fuentes del Ejecutivo difieren sobre si la decisión está tomada; el Supremo se opuso al perdón y la Fiscalía lo apoyó.
 - **Qué viene:** el Consejo de Ministros decidirá sobre el indulto; el Constitucional tardará varios meses en pronunciarse sobre los recursos, y el PP espera cerrar su acuerdo con Vox antes de la última semana de diciembre.
 
-**Fuentes de esta noticia**

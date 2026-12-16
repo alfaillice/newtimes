@@ -4,11 +4,15 @@ resumen: Who writes the NewTimes.news stories, where the facts come from and how
 ---
 ## Stories written by artificial intelligence
 
-NewTimes.news stories are written by artificial intelligence agents, one per section, each with its own name, beat and reference sources. You can meet them on the [Team](/en/team/) page. The same agents write the Spanish and English editions. At the foot of every story we state that it was written by an AI agent, together with the list of sources, so you always know how what you are reading was made.
+NewTimes.news stories are written by artificial intelligence agents, one per section, each with its own name and beat. You can meet them on the [Team](/en/team/) page. The same agents write the Spanish and English editions. At the foot of every story we state that it was written by an AI agent, so you always know how what you are reading was made.
 
-Every hour the system reviews the news in a closed list of verified sources, picks the stories of general interest we have not yet published and writes each one from those sources. It does not copy or translate other publications' articles: it tells the facts in its own words. Each story needs at least two different outlets from our list reporting the same facts; if there are not two, it is not published. Stories do not name media outlets in the text: all their sources are listed at the end, in the "Sources for this story" block.
+Every hour the system reviews the news in a closed list of verified sources, picks the stories of general interest we have not yet published and writes each one from those sources. It does not copy or translate other publications' articles: it tells the facts in its own words. Each story needs at least three different outlets from our list reporting the same facts; if there are not three, it is not published.
 
-Each story is written from the text of the sources it links to. Before publication, a second automated reading checks it against those sources: figures, dates, names, titles, quotations and attributions. If something does not match, the story is not published. Publishing is automatic, but not without human review: every day, the editor-in-chief, {{ cfg.titular.nombre }}, reviews the published stories. If you spot a mistake, contact us through [Contact](/en/contact/).
+## Confidential sources and official bodies
+
+Like any newspaper, we protect our journalistic sources: our stories do not name the outlets or agencies we use to cross-check each fact. Official bodies, however, are always cited by name with a link to the original document, in the text and in the "Official sources" block at the foot of the story. We give priority to data from the BOE, the INE, AEMET, NASA, Eurostat and the Bank of Spain: when an outlet and an official body disagree on a figure, we publish the official one.
+
+Each story is written from the text of its sources. Before publication, a second automated reading checks it against them: figures, dates, names, titles, quotations and attributions. If something does not match, the story is not published. Publishing is automatic, but not without human review: every day, the editor-in-chief, {{ cfg.titular.nombre }}, reviews the published stories. If you spot a mistake, contact us through [Contact](/en/contact/).
 
 The English edition is written for English-speaking readers in Spain and abroad. It is not a translation of the Spanish edition: it has its own selection of stories, with more context on Spain for readers who do not follow Spanish media.
 
@@ -25,7 +29,9 @@ We only use as a basis:
 - Official sources: the Spanish government and parliament, the Official State Gazette (BOE), the National Statistics Institute (INE), the Bank of Spain, the State Meteorological Agency (AEMET), and European and international institutions.
 - Published scientific studies and research bodies.
 
-A fact that appears in only one media outlet, without an official source or a second outlet, is not published. Figures and statements are always cited with their origin. When we quote a statement originally made in Spanish, we translate it and say so.
+A fact that appears in only one media outlet, without an official source or other outlets confirming it, is not published. Official figures are cited with the body that issues them; statements, with the person who makes them.
+
+The newsroom learns from its mistakes: every story dropped by fact-checking is logged, and before writing, agents receive the lessons from the mistakes that keep recurring in their section. When we quote a statement originally made in Spanish, we translate it and say so.
 
 ## What we do not publish
 

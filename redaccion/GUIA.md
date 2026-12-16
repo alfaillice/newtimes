@@ -25,7 +25,7 @@ En cada turno (el del jefe de redacción, cinco al día, y el del redactor autom
 
 ## 2. Fuentes verificadas
 
-Solo estas fuentes sirven de base. Las agencias y fuentes oficiales tienen prioridad.
+Solo estas fuentes sirven de base. **Los organismos oficiales tienen prioridad absoluta**: BOE, INE, AEMET, NASA, Eurostat y Banco de España (lista y palabras clave en `config/fuentes_oficiales.yaml`). Si un medio y un organismo oficial discrepan en una cifra, manda la oficial.
 
 **Agencias:** EFE (efe.com), Europa Press (europapress.es), Reuters, AFP, AP.
 
@@ -43,9 +43,10 @@ Solo estas fuentes sirven de base. Las agencias y fuentes oficiales tienen prior
 
 Reglas:
 - Un dato importante (cifras, muertos, acusaciones, decisiones) debe estar en una agencia, una fuente oficial o **dos medios** de la lista. Si solo lo publica un medio, no se publica.
-- **Los medios no se nombran en el texto.** Nada de «según El País», «informa El Mundo» ni «publica ABC». Las fuentes van solo en el bloque «Fuentes de esta noticia», al final, como detalle de la noticia.
+- **Fuentes de prensa confidenciales (desde el 16/12/2026).** Como en cualquier periódico, los medios y agencias con los que se contrasta un hecho no se nombran nunca: ni en el texto («según El País», «informa EFE», «según medios») ni al pie. Se guardan en `fuentes` del archivo para trazabilidad interna, pero la web solo muestra al lector el bloque «Fuentes oficiales».
+- **Los organismos oficiales sí se citan** por su nombre y con enlace al documento: «según el INE», «el BOE publica hoy». El redactor del servidor busca el documento del organismo prioritario que corresponda al tema si las fuentes no lo enlazan.
 - **Contrasta el mismo hecho en varios medios:** busca entre 3 y 5 fuentes distintas (mínimo 3 para publicar), siempre con su URL exacta.
-- **Fuente original.** Si la noticia se basa en un documento oficial o científico (nota del INE, BOE, informe del Banco de España, estudio en una revista), enlázalo también en `fuentes` cuando sea una página abierta, además de la agencia que lo cuenta. El redactor del servidor lo añade solo si la fuente lo enlaza en su texto.
+- **Fuente original.** Si la noticia se basa en un documento oficial o científico (nota del INE, BOE, informe del Banco de España, estudio en una revista), enlázalo también en `fuentes` cuando sea una página abierta, además de la agencia que lo cuenta. El redactor del servidor lo añade si una fuente lo enlaza en su texto y, para BOE, INE, AEMET, NASA, Eurostat y Banco de España, lo busca en la web del organismo aunque nadie lo enlace.
 - Si las fuentes discrepan, se cuenta la discrepancia atribuyendo cada versión a la persona u organismo que la sostiene, nunca a un medio, o no se da la cifra.
 - Todo dato del texto debe estar en alguna de las fuentes listadas en `fuentes`. Lo que no se puede enlazar, no se publica.
 
