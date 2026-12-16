@@ -19,6 +19,10 @@ import yaml
 
 import usuarios
 
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import revision_editorial as R  # noqa: E402  (raíz del repositorio)
+
 CLON = Path(os.environ.get("NEWTIMES_PANEL_CLON", str(usuarios.DATOS / "clon")))
 REMOTO = os.environ.get("NEWTIMES_PANEL_REMOTO", "git@github.com:alfaillice/newtimes.git")
 LOCK = usuarios.DATOS / ".lock"
@@ -611,6 +615,71 @@ def retirar(id_, u):
     ruta.unlink()
     publicar(f"Supervisión: retirar «{meta.get('titulo', id_)}» ({u['usuario']})", [ruta])
     return "Noticia retirada. Desaparecerá de la web en unos 5 minutos."
+
+
+# ---------------------------------------------------------------- revisión editorial humana (config/revision.yaml)
+
+@con_cerrojo
+def cola_revision():
+    """Noticias que esperan revisión humana: primero las retenidas (no publicadas), luego las publicadas."""
+    preparar()
+    ahora = datetime.now(TZ)
+    filas = []
+    for ruta in (CLON / "content").glob("*/*/*/*/*.md"):
+        try:
+            meta, cuerpo = front_matter(ruta.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        st = R.estado(meta, cuerpo, str(CLON))
+        if not st or st.get("estado") != "pendiente":
+            continue
+        rel = ruta.relative_to(CLON / "content")
+        filas.append({
+            "id": "/".join(rel.parts), "fecha": str(meta.get("fecha", ""))[:16].replace("T", " "),
+            "ed": rel.parts[0], "seccion": meta.get("seccion", ""), "titulo": str(meta.get("titulo", ruta.stem)),
+            "entradilla": str(meta.get("entradilla", "")), "firma": meta.get("agente") or meta.get("autor", ""),
+            "nivel": st["nivel"], "motivos": [R.motivo_legible(m, str(CLON)) for m in st.get("motivos") or []],
+            "caducada": st["nivel"] == "retener" and R.caducada(meta, ahora, str(CLON)),
+            "url": BASE.get(rel.parts[0], WEB) + "/" + "/".join(rel.parts[1:-1]) + "/" + ruta.stem + "/",
+        })
+    filas.sort(key=lambda f: f["fecha"], reverse=True)          # lo más reciente primero...
+    filas.sort(key=lambda f: (f["nivel"] != "retener", f["caducada"]))  # ...y las retenidas vigentes arriba
+    return filas
+
+
+@con_cerrojo
+def decidir_revision(id_, decision, u, nota=""):
+    """decision: 'aprobada' (se publica o se queda publicada) o 'rechazada' (no sale o se retira)."""
+    if decision not in ("aprobada", "rechazada"):
+        raise Error("decisión no válida")
+    preparar()
+    ruta = ruta_de(id_)
+    meta, cuerpo = leer(id_)
+    st = R.estado(meta, cuerpo, str(CLON)) or {"nivel": "revisar", "motivos": []}
+    ahora = datetime.now(TZ).replace(second=0, microsecond=0)
+    meta["revision"] = {"nivel": st["nivel"], "estado": decision, "motivos": st.get("motivos") or [],
+                        "revisor": u["usuario"], "revisado": ahora.isoformat()}
+    if nota.strip():
+        meta["revision"]["nota"] = nota.strip()[:500]
+    retenida = st["nivel"] == "retener" and st.get("estado") == "pendiente"
+    if decision == "aprobada" and retenida:
+        # Sale a la web ahora: la fecha de publicación es la de la aprobación (la carpeta no cambia para no romper nada
+        # si es el mismo día; si es otro día, se mueve a la carpeta de hoy)
+        meta["fecha"] = ahora.isoformat()
+        destino = CLON / "content" / id_.split("/")[0] / ahora.strftime("%Y/%m/%d") / ruta.name
+        if destino != ruta:
+            if destino.exists():
+                raise Error("ya hay una noticia con ese nombre hoy")
+            escribir(destino, meta, cuerpo)
+            ruta.unlink()
+            publicar(f"Revisión editorial: aprobada «{meta.get('titulo', id_)}» ({u['usuario']})", [ruta, destino])
+            return "Aprobada. Se publica en unos 5 minutos."
+    escribir(ruta, meta, cuerpo)
+    verbo = "aprobada" if decision == "aprobada" else "rechazada"
+    publicar(f"Revisión editorial: {verbo} «{meta.get('titulo', id_)}» ({u['usuario']})", [ruta])
+    if decision == "aprobada":
+        return "Aprobada. " + ("Se publica en unos 5 minutos." if retenida else "Sigue publicada.")
+    return "Rechazada. " + ("No se publicará." if retenida else "Desaparecerá de la web en unos 5 minutos.")
 
 
 # ---------------------------------------------------------------- agentes de IA (usuarios con rol redactor)

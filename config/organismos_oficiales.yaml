@@ -1,0 +1,34 @@
+# Organismos oficiales cuyos datos pueden alimentar los gráficos, tablas, cronologías y cálculos
+# de NewTimes (bloque `datos:` de una noticia, ver redaccion/GUIA.md, apartado 9).
+# `prioritarios` son los que pidió la dirección el 16/12/2026; `otros`, organismos públicos también válidos.
+# Se comprueba el dominio de la URL (también sus subdominios).
+
+prioritarios:
+  - {nombre: BOE, dominios: [boe.es]}
+  - {nombre: INE, dominios: [ine.es]}
+  - {nombre: AEMET, dominios: [aemet.es]}
+  - {nombre: NASA, dominios: [nasa.gov]}
+  - {nombre: Eurostat, dominios: [ec.europa.eu/eurostat]}
+  - {nombre: Banco de España, dominios: [bde.es]}
+
+otros:
+  - {nombre: Banco Central Europeo, dominios: [ecb.europa.eu]}
+  - {nombre: Comisión Europea, dominios: [ec.europa.eu, commission.europa.eu]}
+  - {nombre: Unión Europea, dominios: [europa.eu]}
+  - {nombre: Gobierno de España, dominios: [lamoncloa.gob.es, gob.es]}
+  - {nombre: Congreso de los Diputados, dominios: [congreso.es]}
+  - {nombre: Senado, dominios: [senado.es]}
+  - {nombre: Seguridad Social, dominios: [seg-social.es]}
+  - {nombre: SEPE, dominios: [sepe.es]}
+  - {nombre: CNMV, dominios: [cnmv.es]}
+  - {nombre: CNMC, dominios: [cnmc.es]}
+  - {nombre: Poder Judicial, dominios: [poderjudicial.es]}
+  - {nombre: CIS, dominios: [cis.es]}
+  - {nombre: ESA, dominios: [esa.int]}
+  - {nombre: OMS, dominios: [who.int]}
+  - {nombre: ONU, dominios: [un.org]}
+  - {nombre: FMI, dominios: [imf.org]}
+  - {nombre: OCDE, dominios: [oecd.org]}
+  - {nombre: Banco Mundial, dominios: [worldbank.org]}
+  - {nombre: NOAA, dominios: [noaa.gov]}
+  - {nombre: Copernicus, dominios: [copernicus.eu]}

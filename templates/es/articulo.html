@@ -134,7 +134,7 @@
     {% else %}
     <h2 id="fuentes-titulo">Sobre el autor</h2>
     {% endif %}
-    <p class="fuentes__nota">{% if a.propio %}Artículo propio escrito por {{ a.autor }}.{% if a.autor_bio %} {{ a.autor_bio }}{% endif %} Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% else %}{% if a.agente %}{{ a.autor }} es un agente de inteligencia artificial de NewTimes.news. Ha redactado esta noticia{% else %}Texto redactado por inteligencia artificial{% endif %} a partir de estas fuentes, siguiendo <a href="{{ pre }}/como-trabajamos/">nuestra guía editorial</a>. Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% endif %}</p>
+    <p class="fuentes__nota">{% if a.propio %}Artículo propio escrito por {{ a.autor }}.{% if a.autor_bio %} {{ a.autor_bio }}{% endif %} Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% else %}{% if a.agente %}{{ a.autor }} es un agente de inteligencia artificial de NewTimes.news. Ha redactado esta noticia{% else %}Texto redactado por inteligencia artificial{% endif %} a partir de estas fuentes, siguiendo <a href="{{ pre }}/como-trabajamos/">nuestra guía editorial</a>. Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% endif %} {% if a.revision and a.revision.estado == "aprobada" %}<strong>Revisada por la redacción</strong> antes de su publicación.{% endif %}{% if a.datos %} Los gráficos, tablas y cálculos marcados como «NewTimes» son de elaboración propia con datos de organismos oficiales.{% endif %}</p>
   </aside>
 
   {% if a.etiquetas %}

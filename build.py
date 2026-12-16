@@ -37,6 +37,9 @@ import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+import datos_newtimes
+import revision_editorial
+
 RAIZ = Path(__file__).resolve().parent
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
@@ -261,6 +264,8 @@ class Articulo:
     ruta_fuente: str = ""
     url: str = ""          # ruta relativa al sitio, empieza y acaba en /
     og: str = ""           # ruta de la imagen para compartir
+    datos: list = field(default_factory=list)   # gráficos, tablas, cronologías y cálculos NewTimes (datos_newtimes.py)
+    revision: dict | None = None   # estado de la revisión editorial humana (revision_editorial.py)
 
     @property
     def minutos(self) -> int:
@@ -435,9 +440,22 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
                     raise ValueError(f"agente desconocido '{meta.get('agente')}'. Válidos: {', '.join(por_slug)}")
                 if esperado and agente["slug"] != esperado["slug"]:
                     raise ValueError(f"la sección {meta['seccion']} la firma {esperado['slug']}, no {agente['slug']}")
+            # Revisión editorial humana (config/revision.yaml): las sensibles retenidas o rechazadas no salen
+            publicable, motivo_rev = revision_editorial.publicable(meta, cuerpo, str(RAIZ))
+            if not publicable:
+                avisos.append(f"{rel}: no se publica: {motivo_rev}")
+                continue
+            revision = revision_editorial.estado(meta, cuerpo, str(RAIZ))
+            # Datos elaborados por NewTimes con fuentes oficiales (gráficos, tablas, cronologías, cálculos)
+            datos = datos_newtimes.validar(meta.get("datos"), str(RAIZ))
+            if datos:
+                urls = {str(f.get("url")) for f in fuentes}
+                fuentes = fuentes + [f for f in datos_newtimes.fuentes_oficiales(datos) if f["url"] not in urls]
             cuerpo_html = md_a_html(cuerpo)
             cuerpo_html = enlazar_quienes_somos(cuerpo_html, "/sobre-nosotros/" if codigo == "es" else "/en/about/")
             palabras = len(texto_plano(cuerpo_html).split())
+            # Después de contar palabras: las tablas y gráficos no cuentan como texto
+            cuerpo_html = datos_newtimes.insertar(cuerpo_html, datos, codigo)
             if palabras < 120:
                 # Noticias cuyo cuerpo quedó corto (p. ej. tras quitar párrafos con nombres de medios):
                 # se mantienen para no romper sus URLs, pero no se indexan ni llevan anuncios.
@@ -467,7 +485,7 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
                 imagen=imagen or None, agente=agente, video=video, short=short, imagenes=extras,
                 autor=agente["nombre"] if agente else str(meta.get("autor") or "JM Triviño"),
                 propio=propio, autor_bio=str(meta.get("autor_bio") or "") if propio else "",
-                ruta_fuente=rel, url=url,
+                ruta_fuente=rel, url=url, datos=datos, revision=revision,
             ))
         except Exception as e:  # noqa: BLE001 — un artículo roto no debe tirar la web
             errores.append(f"{rel}: {e}")
