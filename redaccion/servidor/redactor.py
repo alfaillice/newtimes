@@ -55,6 +55,9 @@ from zoneinfo import ZoneInfo
 import yaml
 
 RAIZ = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(RAIZ))
+import revision_editorial  # noqa: E402  (revisión editorial humana, config/revision.yaml)
+import datos_newtimes  # noqa: E402  (gráficos, tablas, cronologías y cálculos con datos oficiales)
 TZ = ZoneInfo("Europe/Madrid")
 UA = {"User-Agent": "NewTimesBot/1.0 (+https://newtimes.news/como-trabajamos/)"}
 API = "https://api.anthropic.com/v1/messages"
@@ -893,6 +896,72 @@ If the sources are not enough for a rigorous story, answer {{"descartar": "reaso
     return sistema, usuario
 
 
+def _pedir_datos(bloque: str) -> str:
+    """Si alguna fuente es de un organismo oficial, se pide al agente un gráfico, tabla, cronología o cálculo
+    con sus cifras (redaccion/GUIA.md, apartado 9). Las cifras se comprueban después contra el texto de esa fuente."""
+    oficiales = sorted({u for u in re.findall(r"^URL: (\S+)", bloque, re.M) if datos_newtimes.es_oficial(u)})
+    if not oficiales:
+        return ""
+    return ("DATOS NEWTIMES (muy recomendable). Hay fuentes de organismos oficiales: " + ", ".join(oficiales) + ". "
+            "Añade en \"datos\" de 1 a 3 bloques elaborados por NewTimes con cifras que estén LITERALMENTE en esas fuentes "
+            "oficiales (nunca de medios): un gráfico (\"tipo\": \"grafico\", \"forma\": \"lineas\" o \"barras\", \"categorias\", "
+            "\"series\": [{\"nombre\", \"valores\"}], \"unidad\"), una tabla comparativa (\"tipo\": \"tabla\", \"columnas\", \"filas\"), "
+            "una cronología (\"tipo\": \"cronologia\", \"entradas\": [{\"fecha\", \"texto\"}]) o un cálculo (\"tipo\": \"calculo\", "
+            "\"operacion\": media|variacion|diferencia|proporcion|aplicar_porcentaje, \"valores\", \"explicacion\"). Cada bloque lleva "
+            "\"titulo\" y \"fuente\": {\"organismo\", \"url\"} con una de esas URL. Valores numéricos con punto decimal (4.9). "
+            "Pon [[datos:1]], [[datos:2]]... en una línea propia del cuerpo donde encaje cada bloque. Si no hay cifras oficiales útiles, deja \"datos\": [].\n")
+
+
+def datos_verificados(propuestos, fuentes: list[dict]) -> list[dict]:
+    """Se quedan los bloques de datos válidos cuya fuente es una de las fuentes oficiales de la noticia y cuyas
+    cifras aparecen en el texto de esa fuente. Los demás se descartan (la noticia sigue adelante sin ellos)."""
+    textos = {f["url"]: f.get("texto", "") for f in fuentes if datos_newtimes.es_oficial(f.get("url", ""))}
+    buenos = []
+    for i, b in enumerate(propuestos or [], 1):
+        try:
+            b = datos_newtimes.validar([b], str(RAIZ))[0]
+        except (ValueError, TypeError, AttributeError, KeyError) as e:
+            log(f"  datos {i} descartado: {e}")
+            continue
+        texto = textos.get(b["fuente"]["url"])
+        if texto is None:
+            log(f"  datos {i} descartado: su fuente no es una de las fuentes oficiales de la noticia")
+            continue
+        cifras = []
+        if b["tipo"] == "grafico":
+            cifras = [v for s in b["series"] for v in s["valores"] if v is not None]
+        elif b["tipo"] == "tabla":
+            cifras = [v for f_ in b["filas"] for v in f_ if isinstance(v, (int, float)) and not isinstance(v, bool)]
+        elif b["tipo"] == "calculo":
+            cifras = b["valores"]
+        sueltas = [v for v in cifras if not _cifra_en(v, texto)]
+        if sueltas:
+            log(f"  datos {i} descartado: cifras que no están en la fuente oficial: {sueltas[:5]}")
+            continue
+        b.pop("resultado", None)
+        b["fuente"].pop("prioritario", None)
+        buenos.append((i, b))
+    return buenos
+
+
+def renumerar_marcas(cuerpo: str, buenos: list[tuple]) -> str:
+    """Las marcas [[datos:N]] del cuerpo apuntan a los bloques propuestos; tras descartar alguno, se renumeran
+    y se quitan las que se quedan sin bloque."""
+    nuevo = {orig: n for n, (orig, _) in enumerate(buenos, 1)}
+
+    def cambiar(m):
+        n = nuevo.get(int(m.group(1)))
+        return f"[[datos:{n}]]" if n else ""
+    return re.sub(r"\n*\[\[datos:(\d+)\]\]\n*", lambda m: ("\n\n" + cambiar(m) + "\n\n") if cambiar(m) else "\n\n", cuerpo).strip()
+
+
+def _cifra_en(v, texto: str) -> bool:
+    v = float(v)
+    formas = {datos_newtimes.formato(v, d) for d in (0, 1, 2) if round(v, d) == v}
+    formas |= {f.replace(",", ".") for f in formas}
+    return any(re.search(r"(?<![\d,.])" + re.escape(f) + r"(?![\d]|[,.]\d)", texto) for f in formas)
+
+
 def _prompts_es(agente, tema, guia, ahora, bloque):
     sistema = f"""Eres {agente['nombre']}, redactor de la sección {tema['seccion']} de NewTimes.news.
 Tu estilo: {agente['estilo']}
@@ -914,7 +983,7 @@ Cierra el cuerpo con un apartado «## Claves» de 3 a 5 viñetas breves (qué ha
 fuentes lo dicen, próximos pasos), todo sostenido por las fuentes. Lo que las fuentes no digan se omite: nunca escribas «las fuentes no detallan» ni
 hables de las fuentes en el texto. Sin opinión, sin especular y sin relleno. Frases claras y concisas.
 {tema.get('nota', '')}
-
+{_pedir_datos(bloque)}
 {bloque}
 
 Responde solo con este JSON:
@@ -924,6 +993,7 @@ Responde solo con este JSON:
  "imagen2_buscar": ["búsqueda en Commons para una SEGUNDA foto de otro motivo (lugar, institución, otra persona implicada)", "..."],
  "imagen2_alt": "qué se ve", "imagen2_pie": "Imagen de archivo de ...",
  "video": "id de un vídeo de la lista VÍDEOS DE YOUTUBE que muestre exactamente este hecho, o vacío",
+ "datos": [],
  "cuerpo": "texto en Markdown, 450-800 palabras con el apartado Claves incluido (por debajo de 300 la noticia no se indexa), párrafos separados por línea en blanco; llega a esa extensión con contexto verificado de las fuentes (antecedentes, qué pasará ahora), nunca con relleno"}}
 Si las fuentes no bastan para una noticia rigurosa, responde {{"descartar": "motivo"}}."""
     return sistema, usuario
@@ -998,10 +1068,21 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entret
     elegido = next((v for v in tema.get("videos") or [] if v["id"] == str(d.get("video") or "").strip()), None)
     if elegido:
         meta["video"] = elegido
+    buenos = datos_verificados(d.get("datos"), fuentes) if not entretenimiento else []
+    cuerpo = renumerar_marcas(cuerpo, buenos)
+    if buenos:
+        meta["datos"] = [b for _, b in buenos]
+        log(f"  datos NewTimes: {len(buenos)} bloque(s) con fuentes oficiales")
     if extra:
         meta.update(extra)
     if original:
         return _reescribir(original, meta, cuerpo, ahora)
+    # Noticias sensibles: se anotan para la revisión humana del panel. Las de nivel «retener» quedan
+    # escritas en el repositorio pero build.py no las publica hasta que un supervisor las aprueba.
+    if not entretenimiento:
+        revision_editorial.anotar(meta, cuerpo, str(RAIZ))
+        if meta.get("revision"):
+            log(f"  revisión humana ({meta['revision']['nivel']}): {', '.join(meta['revision']['motivos'])}")
     carpeta = RAIZ / "content" / EDICION / ahora.strftime("%Y/%m/%d")
     carpeta.mkdir(parents=True, exist_ok=True)
     ruta = carpeta / f"{slugify(meta['titulo'])}.md"
