@@ -43,7 +43,38 @@ class AmpliarTests(unittest.TestCase):
         redactor.EDICION = "es"
         for ruta, meta, cuerpo in redactor.no_indexables("es")[:20]:
             self.assertFalse(meta.get("propio"))
-            self.assertTrue(redactor._palabras_md(cuerpo) < 300 or len(redactor.medios(meta["fuentes"])) < 2)
+            self.assertTrue(redactor._palabras_md(cuerpo) < 300 or len(redactor.medios(meta["fuentes"])) < 2
+                            or not redactor.aporta_valor(meta, cuerpo))
+
+    def test_aporta_valor(self):
+        dos = [{"url": "https://elpais.com/a.html"}, {"url": "https://www.elmundo.es/b.html"}]
+        self.assertFalse(redactor.aporta_valor({"fuentes": dos}, "Texto sin claves."))
+        self.assertTrue(redactor.aporta_valor({"fuentes": dos}, "Texto.\n\n## Claves\n\n- Uno"))
+        self.assertTrue(redactor.aporta_valor({"fuentes": dos + [{"url": "https://www.boe.es/x"}]}, "Texto."))
+        agencia = dos[:1] + [{"url": "https://www.efe.com/x"}]
+        self.assertFalse(redactor.aporta_valor({"fuentes": agencia}, "Texto."))
+
+    def test_retira_tras_varios_intentos(self):
+        import json, tempfile
+        tmp = Path(tempfile.mkdtemp())
+        noticia = tmp / "n.md"
+        noticia.write_text("---\ntitulo: T\nfuentes:\n- url: https://elpais.com/a.html\n---\n\nCuerpo corto.\n")
+        redactor.EDICION = "es"
+        clave = str(noticia).lstrip("/")
+        estado = {clave: {"ultimo": "2026-11-01", "intentos": redactor.INTENTOS_RETIRAR - 1}}
+        (tmp / "ampliar-es.json").write_text(json.dumps(estado))
+        meta = {"titulo": "T", "seccion": "espana", "agente": "x", "fuentes": [{"url": "https://elpais.com/a.html"}]}
+        with mock.patch.object(redactor, "ESTADO", tmp), mock.patch.object(redactor, "RAIZ", Path("/")), \
+             mock.patch.object(redactor, "no_indexables", return_value=[(noticia, meta, "Cuerpo corto.")]), \
+             mock.patch.object(redactor, "buscar_mismo_hecho", return_value=[]), \
+             mock.patch.object(redactor, "_fuente", return_value=None), \
+             mock.patch.object(redactor, "completar_con_web", return_value=None), \
+             mock.patch.object(redactor, "informar_gasto"), \
+             mock.patch.object(redactor, "_publicar") as publicar:
+            redactor.ampliar({"espana": {"slug": "x", "seccion": "espana"}}, "", 5, False)
+        self.assertIn("retirada:", noticia.read_text())
+        publicar.assert_called_once()
+        self.assertEqual(publicar.call_args[0][1], [clave])
 
 
 if __name__ == "__main__":
