@@ -6,11 +6,10 @@ Para cada noticia elegida:
      texto publicado. Se comprueba que cada cifra del guion está en la noticia; si no, o si la
      API falla, se usa un resumen extractivo (entradilla y primeras frases).
   2. Voz: Piper (local, gratis) con la voz es_ES «davefx», de licencia CC0.
-  3. Imagen: 1 o 2 fotos de CADA fuente de la noticia (las que la propia fuente publica con su
-     pieza: og:image, twitter:image, JSON-LD), que son las del hecho real; así lo pidió Jose el
-     13/12/2026 para asegurar que las imágenes son fiables. Se completan con las fotos libres
-     que encajan con el titular (Commons, Pexels, Unsplash, material de prensa, propias). Nunca
-     ilustraciones generadas. Cada foto lleva en pantalla su procedencia. Sin fotos no hay vídeo.
+  3. Imagen: solo fotos con licencia acreditada que encajan con el titular (Commons, Pexels, Unsplash,
+     material de prensa, propias). Desde la auditoría de licencias del 16/12/2026 (orden de Jose) ya
+     no se usan las fotos de los medios fuente (og:image), que eran fotos sin licencia para NewTimes.
+     Nunca ilustraciones generadas. Cada foto lleva en pantalla su autor y licencia. Sin fotos no hay vídeo.
   4. Montaje con ffmpeg: horizontal 1920x1080 (16:9), movimiento lento sobre la foto, marca,
      rótulo en el tercio inferior, créditos de cada foto y cierre con las fuentes.
   5. Publicación: el MP4, el póster y los subtítulos (.vtt) van a /srv/newtimes/videos/<ed>/
@@ -60,6 +59,7 @@ FUENTE_NORMAL = ["/usr/share/fonts/opentype/inter/Inter-Medium.otf",
 VOZ_CREDITO = "Voz sintética Piper (davefx, CC0)"
 FUENTE_LIC = "imagen de la fuente"     # etiqueta de las fotos tomadas de la pieza de cada fuente
 POR_FUENTE = 2                        # fotos como máximo de cada fuente
+USAR_FOTOS_DE_FUENTES = False         # desactivado por la auditoría de licencias del 16/12/2026
 MAX_FOTOS = 8                         # fotos como máximo en un vídeo
 
 
@@ -594,7 +594,8 @@ def fotos_libres(a) -> list[dict]:
     cache = RAIZ / ".cache" / "img"
     avisos: list = []
     huellas: list[int] = []
-    de_fuentes = fotos_de_fuentes(a, salida, cache, avisos, huellas)
+    # Auditoría de licencias (16/12/2026): las fotos de las fuentes no tienen licencia para NewTimes.
+    de_fuentes = fotos_de_fuentes(a, salida, cache, avisos, huellas) if USAR_FOTOS_DE_FUENTES else []
     deporte = deporte_de(a.titulo, a.entradilla, *[str(e) for e in a.etiquetas]) \
         if a.seccion.get("slug") == "deportes" else None
     palabras = palabras_titular(a.titulo)
@@ -662,6 +663,65 @@ def elegir(todos: list, horas: int, maximo: int) -> list:
     return cand[: maximo * 3]   # de sobra, por si alguna no tiene fotos libres
 
 
+def con_fotos_de_fuente(a) -> bool:
+    return any(FUENTE_LIC in str(c) or "source image" in str(c) for c in (a.short or {}).get("creditos") or [])
+
+
+def quitar_short(ruta: Path) -> None:
+    texto = ruta.read_text(encoding="utf-8")
+    cab, resto = texto.split("\n---", 1)
+    cab = re.sub(r"\nshort:\n(?:[ -].*\n?)*", "\n", cab + "\n").rstrip("\n")
+    ruta.write_text(f"{cab}\n---{resto}", encoding="utf-8")
+
+
+def auditar(args) -> int:
+    """Auditoría de licencias: cada vídeo con fotos de las fuentes se rehace solo con fotos libres
+    (mismo nombre de archivo) o, si no hay ninguna, se retira de la noticia y se borran sus archivos."""
+    import redactor
+    if not args.prueba:
+        redactor.git("pull", "-q", "--rebase", "origin", "main")
+    tocadas, rehechos, quitados = [], 0, 0
+    for edicion in ("es", "en"):
+        for a in articulos(edicion):
+            if not a.short or not con_fotos_de_fuente(a):
+                continue
+            nombre = a.short["archivo"]
+            fotos = fotos_libres(a)
+            if args.prueba:
+                log(f"{'rehacer' if fotos else 'quitar'}: {a.ruta_fuente} ({len(fotos)} fotos libres)")
+                continue
+            if not fotos:
+                quitar_short(RAIZ / a.ruta_fuente)
+                for f in (VIDEOS / edicion).glob(f"{nombre}*"):
+                    f.unlink()
+                log(f"quitado (sin fotos libres): {a.ruta_fuente}")
+                quitados += 1
+            else:
+                frases = [s for s in re.split(r"(?<=[.!?])\s+", str(a.short.get("guion") or "")) if s] \
+                    or guion_ia(a) or guion_extractivo(a)
+                datos = hacer_video(a, fotos, frases, VIDEOS / edicion, nombre)
+                marcar(RAIZ / a.ruta_fuente, {"archivo": nombre, "duracion": datos["duracion"],
+                                             "guion": " ".join(frases),
+                                             "creditos": [credito_de(f) for f in fotos] + [VOZ_CREDITO],
+                                             "generado": datetime.now(TZ).isoformat(timespec="minutes")})
+                log(f"rehecho con {len(fotos)} fotos libres: {a.ruta_fuente}")
+                rehechos += 1
+            tocadas.append(a.ruta_fuente)
+    log(f"Auditoría de vídeos: {rehechos} rehechos, {quitados} retirados")
+    if tocadas and not args.prueba:
+        ok, salida = redactor.check()
+        if not ok:
+            log("build.py --check falla; no se publica:\n" + salida)
+            redactor.git("checkout", "--", *tocadas)
+            return 1
+        redactor.git("add", *tocadas)
+        redactor.git("commit", "-q", "-m", f"Auditoría de licencias: {rehechos} vídeo(s) rehechos con fotos libres, {quitados} retirados [servidor]")
+        if redactor.git("push", "-q", "origin", "HEAD:main", ok=True).returncode:
+            redactor.git("pull", "-q", "--rebase", "origin", "main")
+            redactor.git("push", "-q", "origin", "HEAD:main")
+    return 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--prueba", action="store_true")
@@ -669,7 +729,11 @@ def main() -> int:
     p.add_argument("--horas", type=int, default=4)
     p.add_argument("--edicion", default="es")
     p.add_argument("--ruta", help="una noticia concreta (content/es/AAAA/MM/DD/slug.md)")
+    p.add_argument("--auditar", action="store_true",
+                   help="rehace los vídeos que llevan fotos de las fuentes (sin licencia); si no hay fotos libres, quita el vídeo")
     args = p.parse_args()
+    if args.auditar:
+        return auditar(args)
     if not args.prueba:
         import redactor
         redactor.git("pull", "-q", "--rebase", "origin", "main")

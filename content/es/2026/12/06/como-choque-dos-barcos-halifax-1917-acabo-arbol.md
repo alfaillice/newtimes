@@ -12,11 +12,9 @@ etiquetas:
 - Historia
 - Curiosidades
 imagen:
-  alt: Ruinas y edificios destruidos en la zona del puerto de Halifax tras la explosión de 1917
+  alt: Vista panorámica del puerto de Halifax destruido tras la explosión de 1917
   pie: Imagen de archivo de los daños causados por la explosión de Halifax en 1917.
-  archivo: subidas/2026/12/071137-images-1.jpg
-  autor: JM Triviño
-  licencia: propia
+  commons: "File:Panoramic view of damage to Halifax waterfront after Halifax Explosion, 1917.jpg"
   historica: true
 fuentes:
 - medio: OKDIARIO

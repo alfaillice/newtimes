@@ -61,10 +61,12 @@ class ImagenesPersonasTests(unittest.TestCase):
     def test_feijoo_usa_su_foto_fija_aunque_la_cache_tenga_otra(self):
         clave = 'commons:buscar:["Alberto Núñez Feijóo", "Feijóo portrait"]'
         (self.cache / "commons.json").write_text(json.dumps({clave: {"archivo_commons": "File:Logo PP.png"}}, ensure_ascii=False))
-        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("no debe buscar")):
+        with mock.patch("urllib.request.urlopen", side_effect=lambda *a, **k: respuesta("File:Alberto Núñez Feijóo 2025a (cropped).jpg")):
             r = build.resolver_commons({"buscar": ["Alberto Núñez Feijóo", "Feijóo portrait"]}, self.cache)
-        self.assertEqual(build.hashlib.sha1(r["url"].encode()).hexdigest()[:16], "42e7dc59b0e213db")
-        self.assertNotIn("alt", r)  # se conserva el texto alternativo del artículo
+        # Desde la auditoría de licencias (16/12/2026) su foto fija es el retrato CC0 de Commons, no la de Expansión
+        self.assertEqual(r["archivo_commons"], "File:Alberto Núñez Feijóo 2025a (cropped).jpg")
+        self.assertEqual(r["licencia"], "cc0")
+        self.assertIn("42e7dc59b0e213db", build.reglas_imagenes()["claves"])
         self.assertEqual(build.persona_de("Feijoo Congreso")["nombre"], "Alberto Núñez Feijóo")
 
     def test_imagen_web_vetada_no_se_publica(self):
@@ -107,6 +109,56 @@ class CandidatasTests(unittest.TestCase):
         f = build.generar_imagen_articulo(art, Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp()))
         self.assertIn("Titular de prueba", f["alt"])
         self.assertEqual((f["ancho"], f["alto"]), (1200, 800))
+
+    def test_vineta_de_newtimes_cuando_no_hay_foto(self):
+        from types import SimpleNamespace
+        import vinetas
+        art = SimpleNamespace(titulo="Titular de prueba", fecha_iso="x", lugar="Madrid", edicion="es",
+                              ruta_fuente="content/es/prueba.md", entradilla="e",
+                              seccion={"slug": "economia", "nombre": "Economía", "color": "#7A5A12"})
+        with mock.patch.object(vinetas, "VINETAS_DIR", Path(tempfile.mkdtemp())):
+            f = vinetas.generar(art, Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp()))
+            pend = json.loads((vinetas.VINETAS_DIR / "pendientes.json").read_text())
+        self.assertTrue(f["ilustracion"])
+        self.assertEqual(f["autor"], "Viñeta de NewTimes.news")
+        self.assertEqual((f["ancho"], f["alto"]), (1200, 800))
+        self.assertEqual(list(pend.values())[0]["titulo"], "Titular de prueba")
+
+    def test_dibujo_ia_valido_y_no_valido(self):
+        import vinetas
+        bien = [{"t": "rect", "p": [0, 0, 10, 10], "c": "#ffffff"}, {"t": "elipse", "p": [1, 1, 5, 5], "c": "#000000"},
+                {"t": "linea", "p": [[0, 0], [5, 5]], "g": 4}]
+        self.assertTrue(vinetas.validar(bien))
+        self.assertFalse(vinetas.validar(bien + [{"t": "texto", "p": [1, 1], "texto": "Pedro Sánchez"}]))
+        self.assertFalse(vinetas.validar(bien + [{"t": "imagen", "p": [1, 1]}]))
+
+
+class LicenciasTests(unittest.TestCase):
+    """Auditoría de licencias (16/12/2026): solo se publican imágenes con autor y licencia acreditados."""
+
+    def test_url_sin_licencia_no_se_publica(self):
+        from types import SimpleNamespace
+        art = SimpleNamespace(ruta_fuente="x", edicion="es", titulo="t")
+        avisos = []
+        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("no debe descargar")):
+            foto = build._descargar_y_optimizar(art, {"url": "https://www.europapress.es/foto.jpg", "autor": "Europa Press",
+                                                      "licencia": "imagen de la fuente"}, Path(tempfile.mkdtemp()),
+                                                Path(tempfile.mkdtemp()), avisos)
+        self.assertIsNone(foto)
+        self.assertIn("licencia acreditada", avisos[0])
+
+    def test_licencias_acreditadas(self):
+        self.assertTrue(build.imagen_acreditada({"autor": "Autor / Wikimedia Commons", "licencia": "cc-by-sa"}))
+        self.assertFalse(build.imagen_acreditada({"autor": "", "licencia": "cc0"}))
+        self.assertFalse(build.imagen_acreditada({"url": "https://ejemplo/x.jpg"}))
+
+    def test_no_usa_las_fotos_de_las_fuentes(self):
+        from types import SimpleNamespace
+        a = SimpleNamespace(foto=None, fotos_extra=[], fuentes=[{"url": "https://elpais.com/x.html", "medio": "El País"}],
+                            ruta_fuente="content/es/x.md")
+        with mock.patch.object(build, "og_de", side_effect=AssertionError("no debe pedir og:image")):
+            build.completar_imagenes(a, Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp()), [], set())
+        self.assertIsNone(a.foto)
 
 
 if __name__ == "__main__":

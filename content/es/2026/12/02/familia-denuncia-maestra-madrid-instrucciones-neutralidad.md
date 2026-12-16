@@ -13,10 +13,7 @@ etiquetas:
 imagen:
   alt: Aula de un colegio con pupitres vacíos
   pie: Imagen de archivo de un aula de colegio.
-  archivo: subidas/2026/12/041727-01795205695026-1.jpg
-  autor: JM TRIVINO
-  licencia: propia
-  historica: true
+  commons: "File:Empty classroom 2020.jpg"
 fuentes:
 - medio: El País
   titulo: Unos padres denuncian a una maestra de Madrid con las polémicas instrucciones de neutralidad ideológica
@@ -25,8 +22,6 @@ fuentes:
   titulo: 'Primera denuncia y docentes que se sienten "vigilados": las instrucciones de "neutralidad" de Ayuso empiezan a surtir efecto'
   url: https://www.eldiario.es/sociedad/primera-denuncia-docentes-sienten-vigilados-instrucciones-ayuso-empiezan-surtir-efecto_1_13698698.html
 lugar: Madrid
-imagenes:
-- url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvXszJL6hGB0RdC6X5P5Frco7fRweolWyvnizK1HVxHw
 actualizado: '2026-12-04T17:27:26+01:00'
 ---
 

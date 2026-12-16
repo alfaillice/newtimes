@@ -110,18 +110,18 @@ def campos_medios(meta):
             f"<p>Actual: <strong>{e(actual)}</strong><br><small>Para cambiarla usa un solo origen.</small></p>"
             '<label for="subida">Subir un archivo (JPG, PNG o WebP, máximo 12 MB)</label>'
             '<input id="subida" type="file" name="subida" accept="image/jpeg,image/png,image/webp">'
-            + campo("Autor de la imagen subida", "autor")
-            + desplegable("Licencia de la imagen subida", "licencia", list(N.LICENCIAS.items()), "propia")
+            + campo("Autor de la imagen (subida o URL)", "autor")
+            + desplegable("Licencia de la imagen (subida o URL)", "licencia", list(N.LICENCIAS.items()), "propia")
             + campo("Dirección donde figura la licencia (si no es foto propia ni kit de prensa)", "fuente", "", "url")
             + '<label class="casilla"><input type="checkbox" name="derechos" value="1"> Confirmo que tengo derecho a publicar el archivo que subo</label>'
             + desplegable("O elegir de la biblioteca", "biblioteca", biblioteca, str(im.get("archivo") or ""))
             + area("O buscar en Wikimedia Commons (una búsqueda por línea)", "buscar", buscar, 2)
             + campo("O archivo exacto de Commons (empieza por File:)", "commons", im.get("commons", ""))
-            + campo("O URL directa de una imagen (https)", "url", im.get("url", ""))
+            + campo("O URL directa de una imagen (https; exige autor y licencia arriba)", "url", im.get("url", ""))
             + campo("Texto alternativo (qué se ve)", "alt", im.get("alt", ""))
             + campo("Pie de foto", "pie", im.get("pie", ""))
             + "</fieldset><fieldset><legend>Más imágenes y vídeo</legend>"
-            + area("Imágenes adicionales (máximo 4, una por línea: subidas/…, File:Nombre.jpg, https://… o buscar: términos)",
+            + area("Imágenes adicionales (máximo 4, una por línea: subidas/…, File:Nombre.jpg o buscar: términos)",
                    "extras", N.lineas_extras(meta.get("imagenes")), 3)
             + campo("Vídeo de YouTube (dirección o identificador)", "video", v.get("id", ""))
             + campo("Canal que publica el vídeo", "video_autor", v.get("autor", ""))
