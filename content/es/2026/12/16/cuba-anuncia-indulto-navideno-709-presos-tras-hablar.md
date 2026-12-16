@@ -34,6 +34,16 @@ imagenes:
   - Havana Cuba
   alt: Edificio del Capitolio en La Habana
   pie: Imagen de archivo del Capitolio de La Habana.
+short:
+  archivo: 20261216-cuba-anuncia-indulto-navideno-709-presos-tras-hablar
+  duracion: 52.1
+  guion: 'El Gobierno cubano anuncia un indulto para 709 personas sancionadas y lo vincula al papa León XIV. La decisión se comunicó el pasado martes y no fija fecha para las excarcelaciones. Es el tercer proceso del año; si se completan, el total de 2026 sería de 2.770 personas indultadas. El comunicado no precisa cuántos beneficiarios son presos políticos. Prisoners Defenders sostiene que al menos 1.360 presos políticos permanecen en prisión. Un día antes, Venezuela anunció el indulto más grande de su historia, según su presidenta encargada, Delcy Rodríguez. Los obispos cubanos citan «interminables apagones», la violencia y la inflación. Trump ha afirmado: «Algo va a pasar en Cuba en los dos próximos años y será muy positivo».'
+  creditos:
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: El Español (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-16T09:41+01:00
 ---
 
 El Gobierno de Cuba ha anunciado un indulto presidencial para 709 personas sancionadas, con motivo de las fiestas navideñas. La decisión, comunicada el pasado martes, la enmarca en las relaciones de La Habana con la Santa Sede y en la comunicación mantenida con el papa León XIV, a quien, según el Ejecutivo, le ha trasladado la decisión. El comunicado no fija una fecha para el inicio de las excarcelaciones.
