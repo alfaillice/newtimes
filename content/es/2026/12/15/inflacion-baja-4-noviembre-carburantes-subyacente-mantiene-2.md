@@ -36,15 +36,6 @@ imagenes:
   - supermarket shopping cart
   alt: Carrito de la compra en un supermercado
   pie: Imagen de archivo de un supermercado.
-short:
-  archivo: 20261215-inflacion-baja-4-noviembre-carburantes-subyacente-mantiene-2
-  duracion: 48.5
-  guion: La inflación se moderó hasta el 4 % interanual en noviembre, según el INE. La causa principal fue la caída de los carburantes, gracias al descuento de 20 céntimos por litro. En términos mensuales, los precios bajaron un 0,6 %, la mayor caída desde septiembre de 2024. La inflación subyacente bajó cinco décimas, hasta el 2,6 %, el mismo nivel de enero. Los economistas la consideran la inflación de fondo. Su estabilidad indica que la subida de la energía no se ha trasladado de forma generalizada. La referencia para subir las pensiones en 2027 se mantiene en el 3,5 %. Fuentes de la Vicepresidencia primera señalan que las rebajas de 20 céntimos seguirán hasta el 31 de diciembre.
-  creditos:
-  - 'Foto: El Español (imagen de la fuente)'
-  - 'Foto: El Correo (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-15T12:41+01:00
 ---
 
 La inflación se moderó nueve décimas en noviembre, hasta el 4 % interanual, según el dato definitivo del Índice de Precios de Consumo (IPC) que el Instituto Nacional de Estadística (INE) publicó este martes. La cifra es una décima inferior a la que se había adelantado hace dos semanas. La causa principal fue la caída de los carburantes, que se abarataron tras el descenso del petróleo y gracias al descuento de 20 céntimos por litro en gasolina y diésel.

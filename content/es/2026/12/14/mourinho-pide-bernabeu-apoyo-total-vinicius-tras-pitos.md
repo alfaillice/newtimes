@@ -36,18 +36,6 @@ imagenes:
   - Santiago Bernabeu Stadium
   alt: Vista del estadio Santiago Bernabéu en Madrid
   pie: Imagen de archivo del estadio Santiago Bernabéu, en Madrid.
-short:
-  archivo: 20261214-mourinho-pide-bernabeu-apoyo-total-vinicius-tras-pitos
-  duracion: 42.5
-  guion: José Mourinho pidió al Bernabéu que deje en paz a Vinicius y le dé un apoyo sin fisuras. El técnico del Real Madrid habló tras la goleada al Osasuna (5-0). Se refirió a los silbidos que se oyeron tras una ocasión clara fallada en la segunda parte. Vinicius volvió al once titular tras no jugar ni un minuto contra el Arsenal, en Londres. Sobre el césped respondió con un gol desde fuera del área. El técnico lo calificó de «gol a lo Vinicius». Mourinho destacó también su trabajo defensivo y su conducta, según su valoración. «La gente no debe tener memoria corta», dijo, sobre lo que Vinicius ha aportado al club.
-  creditos:
-  - 'Foto: El País (imagen de la fuente)'
-  - 'Foto: El Mundo (imagen de la fuente)'
-  - 'Foto: ABC (imagen de la fuente)'
-  - 'Foto: Mundo Deportivo (imagen de la fuente)'
-  - 'Foto: ABC (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-14T13:41+01:00
 ---
 
 José Mourinho pidió el pasado domingo al público del Santiago Bernabéu que deje en paz a Vinicius y le dé un apoyo sin fisuras. El técnico del Real Madrid habló tras la goleada al Osasuna (5-0) y se refirió a los silbidos que se oyeron cuando el brasileño falló una ocasión clara en la segunda parte. «Es tiempo de dejarlo en paz», dijo.

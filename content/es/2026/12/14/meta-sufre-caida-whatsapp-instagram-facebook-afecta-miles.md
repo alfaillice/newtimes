@@ -33,17 +33,6 @@ imagenes:
   - Meta Platforms office
   alt: Edificio de una sede de Meta
   pie: Imagen de archivo de una sede de Meta, compañía propietaria de los servicios afectados.
-short:
-  archivo: 20261214-meta-sufre-caida-whatsapp-instagram-facebook-afecta-miles
-  duracion: 48.2
-  guion: Una caída de WhatsApp, Instagram y Facebook afectó este lunes a miles de usuarios en todo el mundo. Según Downdetector, los primeros avisos llegaron hacia las 5.00 y el pico se produjo a las 7.00. Downdetector llegó a contabilizar más de 32.900 avisos sobre Instagram pasadas las cuatro de la madrugada. En España, la misma web registró cientos de reportes. Algunos usuarios no pueden enviar mensajes con fotos o vídeos, y otros no logran publicar contenido. Un portavoz de Meta ha pedido disculpas por las molestias. La compañía trabaja para que todo vuelva a la normalidad lo antes posible. Meta no ha explicado las causas de la caída ni ha fijado un plazo para la recuperación total.
-  creditos:
-  - 'Foto: Europa Press (imagen de la fuente)'
-  - 'Foto: El Mundo (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-14T09:41+01:00
 ---
 
 Una caída de los servicios de Meta afectó este lunes a miles de usuarios en todo el mundo. WhatsApp, Instagram y Facebook registraron incidencias durante varias horas, y también se vieron afectados Messenger y Muse, un agente de inteligencia artificial (un asistente que funciona con esta tecnología) lanzado recientemente por la compañía.

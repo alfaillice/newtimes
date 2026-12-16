@@ -35,17 +35,6 @@ imagenes:
   - futsal indoor
   alt: Partido de fútbol sala en un pabellón
   pie: Imagen de archivo de un partido de fútbol sala.
-short:
-  archivo: 20261215-coi-debate-programa-brisbane-2032-futbol-sala
-  duracion: 46.7
-  guion: El COI debate qué disciplinas formarán parte de los Juegos de Brisbane 2032. El programa tendrá como máximo 47 disciplinas, frente a las 52 de Los Ángeles 2028. El fútbol sala aspira a estrenarse en el programa olímpico. El waterpolo y el hockey sobre hierba, dos deportes con gran tradición en Cataluña, podrían quedar fuera. Nueve disciplinas consolidadas se enfrentan a nueve aspirantes. Las versiones no coinciden sobre el punto en el que se encuentra el proceso. La votación definitiva de la Sesión será en abril de 2027, en Punta Cana (República Dominicana). Kirsty Coventry preside el COI, que busca contener costes y simplificar la organización.
-  creditos:
-  - 'Foto: El País (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
-  - 'Foto: OKDiario (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-15T18:41+01:00
 ---
 
 El Comité Olímpico Internacional (COI) debate qué disciplinas formarán parte de los Juegos de Brisbane 2032. El fútbol sala aspira a estrenarse en el programa olímpico, mientras el waterpolo y el hockey sobre hierba, dos deportes con gran tradición en Cataluña, podrían quedar fuera. La decisión definitiva se tomará en abril de 2027, en la Sesión del COI que se celebrará en Punta Cana (República Dominicana).

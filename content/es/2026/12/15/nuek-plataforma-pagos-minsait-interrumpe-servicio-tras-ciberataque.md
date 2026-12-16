@@ -33,17 +33,6 @@ imagenes:
   - computer server racks
   alt: Filas de servidores en una sala de datos
   pie: Imagen de archivo de una sala de servidores.
-short:
-  archivo: 20261215-nuek-plataforma-pagos-minsait-interrumpe-servicio-tras-ciberataque
-  duracion: 42.8
-  guion: Nuek, la plataforma de pagos de Minsait, filial tecnológica de Indra, ha sufrido un incidente de ciberseguridad. La compañía ha suspendido de forma preventiva el servicio, que afecta a varios de sus clientes. Según la compañía, sus equipos han trabajado durante la noche en la investigación. Ya se ha restablecido el servicio en algunos de ellos. La empresa espera que todos estén operativos a lo largo del día. Según sus análisis hasta ahora, no hay indicios de intrusión ni de robo de datos. Nuek ha informado directamente a los clientes afectados, y la investigación continúa abierta. El caso llega poco después de que Redsys reconociera un ciberataque propio.
-  creditos:
-  - 'Foto: Xataka (imagen de la fuente)'
-  - 'Foto: La Vanguardia (imagen de la fuente)'
-  - 'Foto: Xataka (imagen de la fuente)'
-  - 'Foto: La Vanguardia (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-15T17:41+01:00
 ---
 
 Nuek, la compañía de pagos de Minsait, filial tecnológica de Indra, ha sufrido un incidente de ciberseguridad en determinados servidores de su plataforma de pagos. El incidente ha obligado a interrumpir el servicio de forma preventiva y ha afectado a su disponibilidad para varios de sus clientes, según ha comunicado la propia compañía este martes.

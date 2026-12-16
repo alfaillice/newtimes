@@ -38,17 +38,6 @@ imagenes:
   - DNA double helix
   alt: Ilustración de una molécula de ADN
   pie: Imagen de archivo de una ilustración de ADN, técnica en la que se basa la terapia de edición genética.
-short:
-  archivo: 20261216-nature-retira-estudio-terapia-genica-china-no-revelo
-  duracion: 48.6
-  guion: Nature ha retirado un estudio sobre una terapia génica experimental. El tratamiento había causado la muerte de una niña de seis años en China. Ni los autores ni la revista lo sabían cuando se publicó el estudio. Los editores explican que han perdido confianza en la fiabilidad del trabajo. La nota cita inconsistencias en los datos, los protocolos y la autorización ética de los experimentos con animales. Tres autores, entre ellos el investigador principal, Zilong Qiu, discrepan de la decisión. La familia contactó con Qiu en 2023 y costeó la investigación con al menos 800.000 dólares. Qiu ha sido destituido e inhabilitado cinco años; las instituciones solo han recibido sanciones administrativas.
-  creditos:
-  - 'Foto: El País (imagen de la fuente)'
-  - 'Foto: ABC (imagen de la fuente)'
-  - 'Foto: El Correo (imagen de la fuente)'
-  - 'Foto: ABC (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-16T21:41+01:00
 ---
 
 La revista Nature ha retirado un estudio que presentaba como un avance una terapia génica experimental. El tratamiento había causado la muerte de una niña de seis años en China, y ni los autores ni la revista lo sabían cuando se publicó. Los editores anunciaron la retirada el martes y explican que han perdido confianza en la fiabilidad del trabajo.

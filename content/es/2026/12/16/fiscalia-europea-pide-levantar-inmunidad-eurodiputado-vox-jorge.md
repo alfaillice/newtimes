@@ -39,14 +39,12 @@ imagenes:
   pie: Imagen de archivo del Parlamento Europeo en Estrasburgo.
 short:
   archivo: 20261216-fiscalia-europea-pide-levantar-inmunidad-eurodiputado-vox-jorge
-  duracion: 50.0
+  duracion: 49.7
   guion: La Fiscalía Europea pide levantar la inmunidad de Jorge Buxadé, jefe de la delegación de Vox. La petición busca investigarle y también afecta a tres eurodiputados de Alternativa para Alemania. La presidenta de la Eurocámara, Metsola, lo anunció este miércoles en Estrasburgo. Según un portavoz, la solicitud busca investigar presunto fraude en contratación pública y malversación de fondos. Vox sostiene que todos los contratos de su delegación en Europa son «perfectamente legales». El partido atribuye la petición a «un último coletazo de persecución» del Gobierno de Pedro Sánchez. La comisión de Asuntos Jurídicos examinará el caso antes de que el pleno decida por mayoría simple. Las previsiones sitúan la votación final en torno a mayo o junio.
   creditos:
-  - 'Foto: El Español (imagen de la fuente)'
-  - 'Foto: El Correo (imagen de la fuente)'
   - 'Foto: Elekes Andor / Wikimedia Commons, CC BY-SA'
   - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-16T16:41+01:00
+  generado: 2026-12-16T22:55+01:00
 ---
 
 Metsola anunció este miércoles, al inicio de la sesión plenaria en Estrasburgo, que la Fiscalía Europea contra el Fraude (EPPO) ha pedido levantar la inmunidad parlamentaria de Jorge Buxadé, jefe de la delegación de Vox en la Eurocámara, para poder investigarle. La petición incluye también a tres eurodiputados de Alternativa para Alemania (AfD): Arno Bausemer, Petr Bystron y Tomasz Froelich. Son casos separados que se han anunciado a la vez, y la institución no ha explicado el motivo en el caso de los diputados alemanes.

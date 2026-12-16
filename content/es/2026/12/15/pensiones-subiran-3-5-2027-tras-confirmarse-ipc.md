@@ -36,18 +36,6 @@ imagenes:
   - Euro banknotes
   alt: Billetes de euro
   pie: Imagen de archivo de billetes de euro.
-short:
-  archivo: 20261215-pensiones-subiran-3-5-2027-tras-confirmarse-ipc
-  duracion: 48.3
-  guion: El Gobierno en funciones aprobará este martes una subida del 3,5 % en las pensiones para 2027. La medida llega tras el dato definitivo del IPC de noviembre, situado en el 4 %. La media de la inflación interanual de doce meses se mantiene en el 3,5 %. La subida alcanza a más de 9,5 millones de personas que cobran pensiones contributivas. Según el Ministerio, la pensión media de jubilación crecerá unos 774 euros al año. Las pensiones mínimas y no contributivas suben entre un 8,8 % y un 14,2 %. La subida se aplicará desde la nómina de enero. El real decreto-ley deberá convalidarse en la Diputación Permanente del Congreso.
-  creditos:
-  - 'Foto: laSexta (imagen de la fuente)'
-  - 'Foto: Expansión (imagen de la fuente)'
-  - 'Foto: El Mundo (imagen de la fuente)'
-  - 'Foto: laSexta (imagen de la fuente)'
-  - 'Foto: Expansión (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-15T09:41+01:00
 ---
 
 El Gobierno en funciones aprobará este martes el real decreto que fija en un 3,5 % la subida de las pensiones contributivas y de clases pasivas para 2027. La medida llega después de que el Instituto Nacional de Estadística diera a conocer el dato definitivo del IPC de noviembre, situado en el 4 %. La subida se aplicará desde la nómina de enero.
