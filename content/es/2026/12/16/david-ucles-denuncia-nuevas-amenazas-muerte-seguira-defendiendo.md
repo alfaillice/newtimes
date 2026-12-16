@@ -37,6 +37,18 @@ imagenes:
   - Iglesia de San Lorenzo Úbeda
   alt: Fachada de la iglesia de San Lorenzo, en Úbeda
   pie: Imagen de archivo de la iglesia de San Lorenzo, en Úbeda.
+short:
+  archivo: 20261216-david-ucles-denuncia-nuevas-amenazas-muerte-seguira-defendiendo
+  duracion: 46.5
+  guion: David Uclés, autor de La península de las casas vacías, ha denunciado nuevas amenazas de muerte. Ha presentado cinco denuncias por amenazas, según explica en su cuenta de Instagram. Uclés asegura que seguirá defendiendo los valores antifascistas que plasma en su novela. Según el escritor, un comisario de policía de Cataluña avisó a la editorial y a él. El agente advirtió de que podría pasarle algo durante su visita a Úbeda, su localidad natal. Uclés sostiene que las denuncias están en trámite ante la Fiscalía de delitos de odio. La Policía Nacional mantiene contacto con el escritor antes de su próxima visita a Úbeda. Allí tiene previsto un acto el 28 de diciembre en la iglesia de San Lorenzo.
+  creditos:
+  - 'Foto: El País (imagen de la fuente)'
+  - 'Foto: La Vanguardia (imagen de la fuente)'
+  - 'Foto: El Mundo (imagen de la fuente)'
+  - 'Foto: El Correo (imagen de la fuente)'
+  - 'Foto: La Vanguardia (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-16T22:41+01:00
 ---
 
 David Uclés, autor de *La península de las casas vacías* (Siruela), ha denunciado nuevas amenazas de muerte y ha asegurado que seguirá defendiendo los valores antifascistas que plasma en esa novela. El escritor, natural de Úbeda (Jaén), ha expuesto su preocupación en su cuenta de Instagram, donde afirma que ya ha presentado cinco denuncias por amenazas.
