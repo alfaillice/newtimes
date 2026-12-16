@@ -13,7 +13,10 @@ etiquetas:
 imagen:
   alt: Aula de un colegio con pupitres vacíos
   pie: Imagen de archivo de un aula de colegio.
-  commons: "File:Empty classroom 2020.jpg"
+  archivo: subidas/2026/12/041727-01795205695026-1.jpg
+  autor: JM Triviño
+  licencia: propia
+  historica: true
 fuentes:
 - medio: El País
   titulo: Unos padres denuncian a una maestra de Madrid con las polémicas instrucciones de neutralidad ideológica

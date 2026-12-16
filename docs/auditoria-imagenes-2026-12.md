@@ -72,7 +72,6 @@ una viñeta de NewTimes. Nunca la foto que publica un medio con su noticia.
 
 - Desplegar: fusionar el PR, `sudo bash /srv/newtimes/redactor/deploy/instalar-vinetas.sh` y
   `shorts.py --auditar` (lo hace Claude tras el sí de Jose).
-- Jose: confirmar si las tres subidas (aula de colegio, fondo de GTA VI, Halifax 1917) son fotos suyas; si lo
-  son, se vuelven a poner.
+- Hecho (16/12/2026): Jose confirmó que las tres subidas (aula, fondo de GTA VI, Halifax 1917) son suyas; repuestas.
 - Los fotogramas de YouTube (103) se mantienen como portada del vídeo insertado; si Jose prefiere no usarlos
   como foto principal, se cambian por viñeta.
