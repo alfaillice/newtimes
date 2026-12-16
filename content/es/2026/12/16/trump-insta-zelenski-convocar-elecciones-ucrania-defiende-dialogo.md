@@ -35,6 +35,18 @@ imagenes:
   - Volodymyr Zelenskyy
   alt: Volodímir Zelenski, presidente de Ucrania
   pie: Imagen de archivo de Volodímir Zelenski.
+short:
+  archivo: 20261216-trump-insta-zelenski-convocar-elecciones-ucrania-defiende-dialogo
+  duracion: 42.7
+  guion: Donald Trump instó a Volodímir Zelenski a convocar elecciones en Ucrania pese a la guerra. Trump cuestionó que el mandato de Zelenski se haya prolongado bajo la ley marcial. Según Trump, Estados Unidos ha celebrado elecciones en plena guerra. Defendió su relación con ambos pese a las críticas de casi todos los mandatarios del G20. «Me llevo bien con Zelenski y me llevo bien con Putin», dijo. Añadió que criticar duramente a uno de los dos le impediría influir en un acuerdo. Trump reprochó a Zelenski que exigiera «de forma muy brusca» la devolución de Crimea. Trump citó la tregua navideña ampliada a los días 24, 25 y 26 de diciembre.
+  creditos:
+  - 'Foto: Europa Press (imagen de la fuente)'
+  - 'Foto: laSexta (imagen de la fuente)'
+  - 'Foto: Expansión (imagen de la fuente)'
+  - 'Foto: laSexta (imagen de la fuente)'
+  - 'Foto: Expansión (imagen de la fuente)'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-16T10:41+01:00
 ---
 
 Donald Trump instó este martes a Volodímir Zelenski a convocar elecciones en Ucrania pese a la guerra y defendió su interlocución con Vladímir Putin como vía para poner fin al conflicto. Lo hizo en una rueda de prensa celebrada en Doral (Florida), al término de la cumbre de líderes del G20.
