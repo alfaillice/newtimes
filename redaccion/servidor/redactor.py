@@ -1026,6 +1026,20 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entret
 
 PALABRAS_AMPLIADA = 320
 REINTENTO_AMPLIAR_DIAS = 7
+# Tras este número de intentos sin fuentes suficientes la noticia se retira: se marca `retirada: true` y build.py
+# deja de publicarla (404). Auditoría de contenido del 16/12/2026: una página fina sin arreglo resta más que suma.
+INTENTOS_RETIRAR = 3
+AGENCIAS = {"efe.com", "europapress.es", "reuters.com", "afp.com", "apnews.com"}
+
+
+def aporta_valor(meta: dict, cuerpo: str) -> bool:
+    """Misma regla que build.aporta_valor: apartado Claves, 3 o más medios, 450 palabras o una fuente oficial (no agencia)."""
+    if re.search(r"^##\s*(Claves|Key points)\s*$", cuerpo, re.M | re.I):
+        return True
+    fuentes = [f for f in meta.get("fuentes") or [] if isinstance(f, dict) and f.get("url")]
+    if len(medios(fuentes)) >= 3 or _palabras_md(cuerpo) >= 450:
+        return True
+    return any((c := clasificar(str(f["url"]))) and c[0] == "fuerte" and c[1] not in AGENCIAS for f in fuentes)
 
 
 def _palabras_md(cuerpo: str) -> int:
@@ -1038,7 +1052,7 @@ def _noindex_lista() -> set:
 
 
 def no_indexables(edicion: str) -> list[tuple[Path, dict, str]]:
-    """Noticias que hoy no se indexan por cortas o por tener un solo medio, de la más reciente a la más antigua."""
+    """Noticias que hoy no se indexan (cortas, de un solo medio o sin aportación propia), de la más reciente a la más antigua."""
     lista, fuera = [], _noindex_lista()
     for ruta in sorted((RAIZ / "content" / edicion).glob("20*/*/*/*.md"), reverse=True):
         texto = ruta.read_text(encoding="utf-8")
@@ -1049,9 +1063,10 @@ def no_indexables(edicion: str) -> list[tuple[Path, dict, str]]:
             meta = yaml.safe_load(cab) or {}
         except ValueError:
             continue
-        if meta.get("propio") or f"{edicion}/{ruta.stem}" in fuera or not meta.get("fuentes"):
+        if meta.get("propio") or meta.get("retirada") or f"{edicion}/{ruta.stem}" in fuera or not meta.get("fuentes"):
             continue
-        if _palabras_md(cuerpo) >= 300 and len(medios(meta["fuentes"])) >= FUENTES_MINIMAS:
+        if (_palabras_md(cuerpo) >= 300 and len(medios(meta["fuentes"])) >= FUENTES_MINIMAS
+                and aporta_valor(meta, cuerpo)):
             continue
         lista.append((ruta, meta, cuerpo))
     return lista
@@ -1146,20 +1161,24 @@ def ampliar(agentes: dict, guia: str, maximo: int, prueba: bool) -> None:
     ruta_estado, estado = _estado_ampliar()
     hoy = datetime.now(TZ).date()
     log(f"Ampliar: {len(pendientes)} noticias {EDICION} sin indexar (cortas o de un solo medio)")
-    hechas, intentos = [], 0
+    hechas, intentos, retiradas = [], 0, []
     for ruta, meta, cuerpo in pendientes:
         if len(hechas) >= maximo or intentos >= maximo * 2:
             break
         clave = str(ruta.relative_to(RAIZ))
-        ultimo = estado.get(clave)
+        previo = estado.get(clave)
+        # Formato antiguo: solo la fecha del último intento (cuenta como un intento)
+        previo = {"ultimo": previo, "intentos": 1} if isinstance(previo, str) else (previo or {})
+        ultimo = previo.get("ultimo")
         if ultimo and (hoy - datetime.fromisoformat(ultimo).date()).days < REINTENTO_AMPLIAR_DIAS:
             continue
         agente = next((a for a in agentes.values() if a["slug"] == meta.get("agente")), None) or agentes.get(meta.get("seccion"))
         if not agente:
             continue
         intentos += 1
-        estado[clave] = hoy.isoformat()
-        log(f"Ampliando {clave}")
+        n_intento = int(previo.get("intentos", 0)) + 1
+        estado[clave] = {"ultimo": hoy.isoformat(), "intentos": n_intento}
+        log(f"Ampliando {clave} (intento {n_intento})")
         fuentes = [f for f in (_fuente({**x, "resumen": ""}) for x in meta["fuentes"] if str(x.get("url", "")).startswith("http")) if f]
         try:
             for it in buscar_mismo_hecho(meta, medios(fuentes), FUENTES_OBJETIVO):
@@ -1172,7 +1191,12 @@ def ampliar(agentes: dict, guia: str, maximo: int, prueba: bool) -> None:
         # Los titulares guardados no llegan a 3 medios en la mayoría de noticias antiguas: se busca en la web.
         completar_con_web(fuentes, meta["titulo"], meta.get("entradilla", ""), str(meta.get("fecha", ""))[:10], FUENTES_PUBLICAR, "ampliar")
         if solidez(fuentes) != "ok" or sum(len(f["texto"]) for f in fuentes) < 1500:
-            log(f"  sin fuentes suficientes ({len(medios(fuentes))} medios): se reintentará en {REINTENTO_AMPLIAR_DIAS} días")
+            if n_intento >= INTENTOS_RETIRAR and not prueba:
+                retirar(ruta)
+                retiradas.append(clave)
+                log(f"  sin fuentes suficientes tras {n_intento} intentos: retirada")
+            else:
+                log(f"  sin fuentes suficientes ({len(medios(fuentes))} medios): se reintentará en {REINTENTO_AMPLIAR_DIAS} días")
             continue
         bloque = "\n\n".join(f"### FUENTE {n}: {f['medio']} — {f['titulo']}\nURL: {f['url']}\n{f['texto']}"
                               for n, f in enumerate(fuentes, 1))
@@ -1205,11 +1229,24 @@ def ampliar(agentes: dict, guia: str, maximo: int, prueba: bool) -> None:
         ruta_estado.parent.mkdir(parents=True, exist_ok=True)
         ruta_estado.write_text(json.dumps(estado, ensure_ascii=False, indent=1))
     informar_gasto()
-    if not hechas or prueba:
+    if (not hechas and not retiradas) or prueba:
         log(f"{len(hechas)} noticias ampliadas" + (" (modo prueba, sin commit)" if prueba else ""))
         return
-    _publicar(hechas, [], "Ampliación de noticias sin indexar" if EDICION == "es" else "Expanded non-indexed stories")
-    log(f"Ampliadas {len(hechas)} noticias")
+    etiqueta = "Ampliación de noticias sin indexar" if EDICION == "es" else "Expanded non-indexed stories"
+    if retiradas:
+        etiqueta += f" ({len(retiradas)} retiradas)" if EDICION == "es" else f" ({len(retiradas)} withdrawn)"
+    _publicar(hechas, retiradas, etiqueta)
+    log(f"Ampliadas {len(hechas)} noticias, retiradas {len(retiradas)}")
+
+
+def retirar(ruta: Path) -> None:
+    """Marca una noticia como retirada (build.py no la publica). El archivo se conserva para poder recuperarla."""
+    texto = ruta.read_text(encoding="utf-8")
+    _, cab, cuerpo = texto.split("---", 2)
+    meta = yaml.safe_load(cab) or {}
+    meta["retirada"] = datetime.now(TZ).date().isoformat()
+    ruta.write_text("---\n" + yaml.safe_dump(meta, allow_unicode=True, sort_keys=False, width=1000) + "---" + cuerpo,
+                    encoding="utf-8")
 
 
 def _reescribir(original, meta_nueva, cuerpo, ahora) -> str | None:
