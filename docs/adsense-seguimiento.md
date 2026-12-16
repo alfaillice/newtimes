@@ -3,6 +3,22 @@
 Lo escribe cada mañana la tarea «AdSense: seguimiento diario de NewTimes». Un bloque por día, el más reciente arriba.
 Criterio para pedir la revisión: 3-4 semanas estables con >90 % de noticias nuevas con Claves y ≥3 medios, y la mayoría del archivo ampliado e indexable.
 
+## 2026-12-16
+
+**El PR #19 funciona: la ampliación sube a 15 noticias de 61 intentadas (ayer 2 de 79) y todas las noticias nuevas desde el PR llevan Claves y ≥3 medios.** Lo único que empeora: EN suma 1 noticia sin indexar (europe-takes-260m, 162 palabras).
+
+- Archivo ES: 1150 noticias, 675 indexables (58,7 %, ayer 56,1 %), 475 sin indexar (325 cortas <300 palabras, 391 con un solo medio, 2 en la lista temporal; se solapan).
+- Archivo EN: 319 noticias, 280 indexables (87,8 %, ayer 87,7 %), 39 sin indexar (14 cortas, 28 de un solo medio, 0 en la lista temporal; ayer 38).
+- Últimas 24 h: ES 36 noticias, 36 con Claves, media 3,0 medios y 647 palabras, 20 cumplen todo (56 %, ayer 56 %). EN 11, 11 con Key points, 2,5 medios y 569 palabras, 3 cumplen todo (27 %, ayer 21 %).
+- Desde el PR #19 (15/12, 19:30): ES 15 noticias, 15 con ≥3 medios, 13 cumplen todo. EN 3, 3 con ≥3 medios, 2 cumplen todo. Las de 2 medios de las 24 h son todas anteriores al PR.
+- Ahora el fallo es la extensión: constitucional-suspende-ley-concebido 383, lamine-yamal-250-millones 400, audiencia-nacional-condena-fernandez-diaz 393, nuek-minsait 441 (indexables, pero bajo 450) y europe-takes-260m-astronaut 162 (EN, sin indexar).
+- Ampliación (fa6248a, 05:19): 15 ES ampliadas, las 15 indexables ahora (10 con ≥3 medios, 5 con 2; una, dos-aviones-jfk, queda en 391 palabras). EN: 1 intento, 0 ampliadas.
+- Por qué no rinde más (journalctl, 61 intentos): 27 «sin fuentes suficientes», 19 descartadas por la verificación (3 por nombrar a El País en el texto), 38 lecturas con 403 (sobre todo El País) y el tope de 100 búsquedas web se agotó (8 noticias sin búsqueda). Coste de la pasada ≈ 1,34 $.
+- Al ritmo de hoy (15 al día) el archivo sin indexar (514) tardaría unas 5 semanas, frente a casi 9 meses ayer.
+- Foto de Feijóo: correcta. /img/n/42e7dc59b0e213db-1200.jpg sale en es/11-10 renta activación, es/12-14 Alma Ezcurra, en/12-01 govern all Spaniards y en las demás páginas que lo nombran. El logo vetado d21cc98075cc9802 no aparece en ninguna página.
+
+**Siguiente acción:** pedir a los redactores el mínimo de 450 palabras antes de publicar (hoy solo exige medios), que la ampliación procese también EN (39 pendientes, solo 1 intento) y no lea El País (403). Valorar subir el tope de búsquedas de `--ampliar`. Criterio de AdSense: aún no se cumple (día 3; primer día con 100 % de noticias nuevas con Claves y ≥3 medios).
+
 ## 2026-12-15
 
 **La ampliación empeora: 2 noticias de 79 intentadas (ayer 4 de 80). Al ritmo actual el archivo sin indexar (527) tardaría casi 9 meses.** Las noticias nuevas mejoran mucho: Claves en el 100 %, pero solo el 46 % llega a ≥3 medios + ≥450 palabras.
