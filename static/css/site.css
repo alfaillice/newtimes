@@ -284,6 +284,10 @@ ul, ol { margin: 0; padding: 0; }
 .pie a { color: var(--texto); text-decoration: none; }
 .pie a:hover { text-decoration: underline; color: var(--enlace-hover); }
 .pie__ia a { text-decoration: underline; }
+.pie .pie__redes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.1rem; }
+.pie__redes a { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .4rem; background: var(--suave); color: var(--superficie); }
+.pie__redes a:hover, .pie__redes a:focus-visible { background: var(--texto); color: var(--superficie); text-decoration: none; }
+.pie__redes svg { fill: currentColor; }
 .pie__copy { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--linea); font-size: .8125rem; color: var(--suave); }
 
 /* ---------- Pantallas estrechas */
