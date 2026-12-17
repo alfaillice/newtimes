@@ -9,9 +9,12 @@ portada, a «Lo último», a la hemeroteca ni al RSS general. Cada ejecución:
      y un vídeo si hay uno en las fuentes, y lo verifica contra ellas;
   4. si pasa build.py --check, hace commit y push: el servidor publica en unos minutos.
 
-Uso: python3 redaccion/servidor/curiosidades.py [--max 3] [--canal 1] [--prueba]
-  --canal N  hasta N curiosidades de vídeos del canal de config/curiosidades.yaml, sin Shorts
-             y todavía sin artículo (--max 0 desactiva la búsqueda web)
+Uso: python3 redaccion/servidor/curiosidades.py [--total 1] [--max 3] [--canal 1] [--prueba]
+  --total N  objetivo fijo de N curiosidades por ejecución: primero vídeos del canal propio
+             (hasta --canal) y, si no hay o se descartan, la búsqueda web completa el resto
+  --canal N  hasta N curiosidades de vídeos del canal de config/curiosidades.yaml todavía sin
+             artículo (con Shorts si la configuración lo permite)
+  --max N    sin --total: N curiosidades de la búsqueda web, aparte del canal (0 la desactiva)
   --prueba   escribe los archivos pero no hace commit ni push
 """
 import argparse
@@ -125,7 +128,7 @@ CONFIG_CANAL = R.RAIZ / "config" / "curiosidades.yaml"
 _TEXTOS_PROPIOS: dict = {}   # url -> texto de la fuente del canal propio (no admitida, pero necesaria para traducir)
 
 
-def buscar_fuentes_video(video: dict) -> dict:
+def buscar_fuentes_video(video: dict, ya_publicadas: list) -> dict:
     """Para un vídeo del canal propio: busca las fuentes oficiales o de archivo que confirman su hecho central."""
     ahora = datetime.now(R.TZ)
     dominios = ", ".join(R._admitidas()["fuertes"] + R._admitidas()["medios"])
@@ -138,6 +141,9 @@ cuenta un hecho de historia. Descripción del vídeo:
 Busca en la web las fuentes que confirmen el hecho central: archivos, bibliotecas, museos, BOE, universidades,
 organismos oficiales u obras académicas; también vale la web de curiosidades supercurioso.com, porque es entretenimiento. Las URL tienen que ser de estos dominios, y de ningún otro: {dominios}.
 Indica la URL exacta de cada página que hayas abierto (1 a 3).
+Estas curiosidades ya están publicadas: si el hecho central del vídeo es el mismo que alguna de ellas,
+responde {{"tema": "", "fuentes": [], "repetido": true}} sin buscar nada.
+{chr(10).join("- " + t for t in ya_publicadas) or "- (ninguna)"}
 Responde solo con este JSON:
 {{"tema": "frase que describe el hecho central", "fuentes": [{{"medio": "nombre", "url": "https://..."}}]}}
 Si no encuentras fuentes que confirmen el hecho, responde {{"tema": "", "fuentes": []}}."""
@@ -163,22 +169,33 @@ def candidatas_canal(n: int) -> list:
     recientes = []
     try:
         recientes = [v for v in R.videos_canal({"nombre": cfg["nombre"], "canal": cfg["canal"],
-                                                "canal_id": cfg["canal_id"]})
+                                                "canal_id": cfg["canal_id"]}, shorts=bool(cfg.get("shorts")))
                      if v["id"] not in ya and v["publicado"] >= limite]
     except Exception as e:  # noqa: BLE001
         R.log(f"AVISO no se pudo leer el canal de curiosidades: {e}")
-    recientes.sort(key=lambda v: v["publicado"], reverse=True)
-    candidatas = []
+    # Los vídeos horizontales primero; el canal sube a veces el mismo vídeo dos veces: solo uno por título.
+    recientes.sort(key=lambda v: (v.get("vertical", False), -v["publicado"].timestamp()))
+    vistos, unicos = set(), []
     for v in recientes:
+        clave = R.slugify(v["titulo"].split("#")[0])
+        if clave not in vistos:
+            vistos.add(clave)
+            unicos.append(v)
+    publicadas = publicados_recientes()
+    candidatas = []
+    for v in unicos:
         if len(candidatas) >= n:
             break
         if not insertable(v["id"]):
             R.log(f"vídeo no insertable, se reintenta otro día: {v['titulo']}")
             continue
         try:
-            datos = buscar_fuentes_video(v)
+            datos = buscar_fuentes_video(v, publicadas)
         except (R.ErrorAPI, R.Reintentar, ValueError) as e:
             R.log(f"no se pudieron buscar fuentes para {v['id']}: {e}")
+            continue
+        if datos.get("repetido"):
+            R.log(f"vídeo sobre un tema ya publicado: {v['titulo']}")
             continue
         if not datos.get("fuentes"):
             R.log(f"vídeo sin fuentes oficiales o de archivo: {v['titulo']}")
@@ -269,6 +286,8 @@ def escribir(candidata: dict, agente: dict, ahora: datetime):
                         "url": propio["url"], "texto": texto})
         videos = []
         extra = {"video": {"id": propio["id"], "autor": propio["artista"], "titulo": propio["titulo"]}}
+        if propio.get("vertical"):
+            extra["video"]["vertical"] = True
     else:
         videos = R.videos_fuentes(fuentes)
     sistema, usuario = prompts(agente, tema, fuentes, videos, ahora, propio)
@@ -390,6 +409,8 @@ def main() -> None:
     ap.add_argument("--max", type=int, default=3, help="curiosidades por ejecución (cada una en dos idiomas)")
     ap.add_argument("--canal", type=int, default=0,
                     help="curiosidades de vídeos recientes de los canales propios (config/curiosidades.yaml)")
+    ap.add_argument("--total", type=int, default=0,
+                    help="objetivo de curiosidades por ejecución: canal propio primero y la búsqueda web completa el resto")
     ap.add_argument("--prueba", action="store_true", help="no hace commit ni push")
     a = ap.parse_args()
     ahora = datetime.now(R.TZ)
@@ -404,14 +425,17 @@ def main() -> None:
             canal = candidatas_canal(a.canal)
         except Exception as e:  # noqa: BLE001
             R.log(f"no se pudieron preparar los vídeos del canal propio: {e}")
-    web = []
-    if a.max > 0:
+    tope_canal = min(a.canal, a.total) if a.total else a.canal
+    pares = _escribir_pares(canal, tope_canal, agente, agente_en)
+    # Con --total, la búsqueda web solo cubre lo que el canal no ha dado; sin él, su cupo es --max.
+    cupo_web = max(a.total - len(pares), 0) if a.total else a.max
+    if cupo_web > 0:
+        web = []
         try:
-            web = buscar_candidatas(a.max, publicados_recientes())
+            web = buscar_candidatas(cupo_web, publicados_recientes())
         except (R.ErrorAPI, R.Reintentar, ValueError) as e:
             R.log(f"no se pudo buscar candidatas: {e}")
-    pares = (_escribir_pares(canal, a.canal, agente, agente_en)
-             + _escribir_pares(web, a.max, agente, agente_en))
+        pares += _escribir_pares(web, cupo_web, agente, agente_en)
     R.informar_gasto()
     if not pares or a.prueba:
         R.log(f"{len(pares)} curiosidades escritas en español e inglés" + (" (modo prueba, sin commit)" if a.prueba else ""))

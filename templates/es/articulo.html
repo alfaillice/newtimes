@@ -86,7 +86,7 @@
 
   {% if a.video_arriba %}
   <figure class="articulo__foto articulo__video">
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ a.video.id }}?rel=0&amp;playsinline=1" title="{{ a.titulo }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video{% if a.video.vertical %} video--vertical{% endif %}"><iframe src="https://www.youtube-nocookie.com/embed/{{ a.video.id }}?rel=0&amp;playsinline=1" title="{{ a.titulo }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     {% set im = a.foto or a.imagen or {} %}<figcaption>{% if im.pie %}{{ im.pie }} {% endif %}<span class="credito">Vídeo: {{ a.video.autor or im.autor }}, <a href="https://www.youtube.com/watch?v={{ a.video.id }}" rel="nofollow noopener" target="_blank">Ver en YouTube</a></span></figcaption>
   </figure>
   {% elif a.foto %}
@@ -113,7 +113,7 @@
     <figcaption>{% if f.pie %}{{ f.pie }} {% endif %}{% if f.autor %}<span class="credito">{{ "Ilustración" if f.ilustracion else "Foto" }}: {% if f.fuente %}<a href="{{ f.fuente }}" rel="nofollow noopener" target="_blank">{{ f.autor }}</a>{% else %}{{ f.autor }}{% endif %}{% if f.licencia %}, {% if f.licencia_url %}<a href="{{ f.licencia_url }}" rel="license nofollow noopener" target="_blank">{{ f.licencia }}</a>{% else %}{{ f.licencia }}{% endif %}{% endif %}</span>{% endif %}</figcaption>
   </figure>{% endmacro %}
   {% macro figura_video(v) %}<figure class="articulo__foto articulo__foto--cuerpo articulo__video">
-    <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}?rel=0&amp;playsinline=1" title="{{ v.titulo or a.titulo }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <div class="video{% if v.vertical %} video--vertical{% endif %}"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.id }}?rel=0&amp;playsinline=1" title="{{ v.titulo or a.titulo }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <figcaption>{% if v.titulo %}{{ v.titulo }}. {% endif %}<span class="credito">Vídeo: {% if v.autor %}{{ v.autor }} / {% endif %}YouTube, <a href="https://www.youtube.com/watch?v={{ v.id }}" rel="nofollow noopener" target="_blank">Ver en YouTube</a></span></figcaption>
   </figure>{% endmacro %}
   {% set medios = [] %}{% if a.video and not a.video_arriba %}{% set _ = medios.append(figura_video(a.video)) %}{% endif %}{% for f in a.fotos_extra %}{% set _ = medios.append(figura(f)) %}{% endfor %}

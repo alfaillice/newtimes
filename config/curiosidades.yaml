@@ -1,5 +1,7 @@
-# Canal de YouTube de NewTimes Files: cada vídeo (sin Shorts) genera una curiosidad, en español e inglés.
-# La revisión es diaria (curiosidades.timer): primero publica los vídeos que ya tiene, después los nuevos.
+# Canal de YouTube de NewTimes Files: sus vídeos generan curiosidades, en español e inglés.
+# El temporizador (deploy/newtimes-curiosidades.timer) corre a las 8:17 y 15:17 con --total 1:
+# dos curiosidades al día. Cada turno usa primero un vídeo del canal sin artículo y, si no hay
+# ninguno o se descarta, la búsqueda web encuentra una curiosidad nueva.
 # El vídeo se inserta en el artículo y el texto cuenta la historia con fuentes oficiales o de archivo que la confirmen.
 canal:
   nombre: NewTimes Files
@@ -7,3 +9,4 @@ canal:
   canal_id: UCFYi7Dzoqr-ETrc_tR3JcHg
   dias: 0            # 0 = sin límite de antigüedad
   maximo: 10         # vídeos por ejecución (la primera publica los que ya están)
+  shorts: true       # también los Shorts (9:16), en un marco vertical; los vídeos horizontales van primero

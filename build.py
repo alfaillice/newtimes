@@ -98,7 +98,10 @@ def normalizar_video(v) -> dict | None:
     vid = str(v.get("id") or "").strip()
     if not VIDEO_RE.match(vid):
         raise ValueError(f"'video' debe llevar el identificador de YouTube de 11 caracteres, no '{vid}'")
-    return {"id": vid, "autor": str(v.get("autor") or "").strip(), "titulo": str(v.get("titulo") or "").strip()}
+    datos = {"id": vid, "autor": str(v.get("autor") or "").strip(), "titulo": str(v.get("titulo") or "").strip()}
+    if v.get("vertical"):   # Short de YouTube (9:16): se inserta en un marco vertical
+        datos["vertical"] = True
+    return datos
 
 
 SHORT_RE = re.compile(r"^[0-9]{8}-[a-z0-9-]+$")
