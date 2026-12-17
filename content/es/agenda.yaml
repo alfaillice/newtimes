@@ -3,7 +3,7 @@
 # Cada evento: fecha (AAAA-MM-DD), hora (HH:MM, opcional, hora de Madrid), titulo, contexto (texto propio,
 # 40-90 palabras: qué pasa y por qué importa), seccion (slug de config/site.yaml), lugar (opcional),
 # etiquetas (para enlazar noticias previas) y fuente (medio + url que confirma la fecha).
-actualizado: 2026-12-16T08:50+01:00
+actualizado: 2026-12-17T11:50+01:00
 eventos:
 - fecha: '2026-12-17'
   hora: '14:15'
@@ -97,6 +97,18 @@ eventos:
   fuente:
     medio: Infobae (EFE)
     url: https://www.infobae.com/espana/agencias/2026/12/14/la-diputacion-permanente-vota-el-22-de-diciembre-los-ultimos-cuatro-decretos-del-gobierno/
+- fecha: '2026-12-22'
+  titulo: El Consejo de Ministros decidirá sobre el mando único y el decreto de Ceuta
+  contexto: El Gobierno en funciones debatirá el martes 22 de diciembre si mantiene, prorroga o deja caer el mando único en Ceuta y el decreto que declaró a la ciudad asunto de seguridad nacional. El delegado del Gobierno, David de la Encina, ha cifrado en unas 2.300 las personas que siguen en campamentos y dispositivos, y en cerca de 3.900 los menores alojados en centros municipales. La decisión marcará la gestión de la crisis en la ciudad autónoma durante las fiestas.
+  seccion: espana
+  lugar: Madrid
+  etiquetas:
+  - Ceuta
+  - Consejo de Ministros
+  - seguridad nacional
+  fuente:
+    medio: Beloud
+    url: https://www.beloud.com/news/152887491
 - fecha: '2026-12-23'
   hora: 00:00
   titulo: CCOO mantiene la huelga de transporte por carretera del 23 y 24 de diciembre
