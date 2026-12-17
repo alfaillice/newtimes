@@ -37,6 +37,14 @@ imagenes:
   - Anish Kapoor sculpture
   alt: Retrato del escultor Anish Kapoor
   pie: Imagen de archivo del escultor Anish Kapoor, autor de la escenografía.
+short:
+  archivo: 20261217-teatro-real-estrena-simon-boccanegra-verdi-escenografia-anish
+  duracion: 45.7
+  guion: El Teatro Real estrenó el pasado miércoles, 16 de diciembre, Simon Boccanegra, con escenografía de Anish Kapoor. El barítono Daniel Luis de Vicente sustituyó a Ludovic Tézier, que causó baja por indisposición. Es su debut en España como protagonista. La producción fue concebida por Pierre Audi, que murió de forma súbita en 2025. El público aplaudió largamente al elenco y al director musical Nicola Luisotti. La reacción no fue unánime respecto a la puesta en escena. La producción es una coproducción con la Ópera de Tokio y la Ópera Nacional de Finlandia. Antes de morir, Boccanegra se reconcilia con Jacopo Fiesco y nombra sucesor a Gabriele Adorno.
+  creditos:
+  - 'Foto: team art in berlin / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-17T19:41+01:00
 ---
 
 El Teatro Real estrenó el pasado miércoles, 16 de diciembre, la producción de *Simon Boccanegra*, de Giuseppe Verdi, con escenografía del escultor anglo indio Anish Kapoor. La función cambió de protagonista a última hora: el barítono Daniel Luis de Vicente sustituyó a Ludovic Tézier, que causó baja por indisposición, y asumió el papel titular en su debut en España.
