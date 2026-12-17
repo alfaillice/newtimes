@@ -1,0 +1,10 @@
+[Unit]
+Description=NewTimes.news: dos curiosidades al día (08:17 y 15:17 Madrid)
+
+[Timer]
+OnCalendar=*-*-* 08:17:00 Europe/Madrid
+OnCalendar=*-*-* 15:17:00 Europe/Madrid
+Persistent=false
+
+[Install]
+WantedBy=timers.target

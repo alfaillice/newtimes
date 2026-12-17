@@ -1253,15 +1253,19 @@ def _es_short(vid: str) -> bool:
         return True
 
 
-def videos_canal(artista: dict) -> list[dict]:
-    """Vídeos recientes de un canal oficial de YouTube, por su RSS público (sin API ni IA). Sin Shorts."""
+def videos_canal(artista: dict, shorts: bool = False) -> list[dict]:
+    """Vídeos recientes de un canal oficial de YouTube, por su RSS público (sin API ni IA).
+    Sin Shorts, salvo con shorts=True: entonces se incluyen marcados con vertical=True."""
     raiz = ET.fromstring(descargar(f"https://www.youtube.com/feeds/videos.xml?channel_id={artista['canal_id']}"))
     videos = []
     for e in raiz.findall("a:entry", YT):
         vid = e.findtext("yt:videoId", "", YT)
         nodo = e.find("a:link", YT)
         enlace = (nodo.get("href") if nodo is not None else "") or ""
-        if not vid or "/shorts/" in enlace or _es_short(vid):   # un short no es un lanzamiento
+        if not vid:
+            continue
+        vertical = "/shorts/" in enlace or _es_short(vid)
+        if vertical and not shorts:   # un short no es un lanzamiento
             continue
         grupo = e.find("media:group", YT)
         videos.append({
@@ -1270,6 +1274,7 @@ def videos_canal(artista: dict) -> list[dict]:
             "publicado": datetime.fromisoformat(e.findtext("a:published", "", YT)).astimezone(TZ),
             "descripcion": (grupo.findtext("media:description", "", YT) if grupo is not None else "").strip(),
             "url": f"https://www.youtube.com/watch?v={vid}",
+            "vertical": vertical,
         })
     return sorted(videos, key=lambda v: v["publicado"], reverse=True)
 

@@ -12,7 +12,7 @@ Inventario y decisiones del 12/12/2026 (reorganización como director general). 
 | newtimes-redactor (ES) | :20, 7-23 h y 0/3/6 h | Redactor autónomo, hasta 2 noticias | Se mantiene y se mejora: memoria de descartes (ver abajo) |
 | newtimes-redactor-en | :35 (UTC), 7-23 h y 0/3/6 h | Redactor autónomo EN | Se mantiene (2 noticias por turno) |
 | newtimes-titulares | 8:50, 11:50, 14:50, 17:50, 20:50 | titulares.yaml para el jefe | Se mantiene |
-| newtimes-curiosidades | 8:17 y **15:17** | Curiosidades del canal Newtimes Files | Se añade un segundo intento: el RSS de YouTube da 503 a menudo y el turno único se perdía |
+| newtimes-curiosidades | 8:17 y **15:17** | Una curiosidad por turno (dos al día): vídeo del canal Newtimes Files, incluidos Shorts, y si no hay, búsqueda web (`--total 1 --canal 1`) | 17/12: antes solo leía el canal sin Shorts y la mayoría de turnos no publicaba nada |
 | newtimes-salud | 23:30 | docs/salud-seo.md para la revisión semanal | Se mantiene |
 | newtimes-salud-api | cada hora :02 | Alerta si la API no responde | Se mantiene (sustituye al vigilante de Claude) |
 | cron newtimes-imgcache | 4:17 | Limpia la caché de imágenes | Se mantiene |
