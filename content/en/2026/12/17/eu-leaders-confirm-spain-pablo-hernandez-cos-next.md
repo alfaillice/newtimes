@@ -12,11 +12,9 @@ etiquetas:
 - EU summit
 - interest rates
 imagen:
-  buscar:
-  - Pablo Hernández de Cos
-  - Pablo Hernandez de Cos
   alt: Pablo Hernández de Cos, Spanish economist and incoming president of the European Central Bank
   pie: File image of Pablo Hernández de Cos.
+  url: https://www.rte.ie/images/0025882b-500.jpg
 fuentes:
 - medio: Euronews
   titulo: EU leaders confirm Pablo Hernández de Cos as next ECB president
@@ -34,6 +32,7 @@ imagenes:
   - ECB headquarters Frankfurt
   alt: The European Central Bank headquarters in Frankfurt
   pie: File image of the ECB headquarters in Frankfurt.
+actualizado: '2026-12-18T19:29:01+01:00'
 ---
 
 EU leaders gave their final approval on Wednesday to the appointment of Spanish economist Pablo Hernández de Cos as president of the European Central Bank (ECB), the institution that sets interest rates for the 21 countries that use the euro. The decision was formalised at a summit in Brussels. He will take over from French incumbent Christine Lagarde on 8 February 2027, for a non-renewable eight-year term.
