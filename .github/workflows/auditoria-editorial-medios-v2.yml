@@ -17,6 +17,8 @@ jobs:
       - run: pip install pillow pyyaml jinja2 markdown
       - name: Hemeroteca completa (solo lectura)
         run: python redaccion/auditar_hemeroteca_v2.py --out resultados-auditoria
+      - name: Desglose por agente
+        run: cat resultados-auditoria/resumen.json
       - uses: actions/upload-artifact@v4
         with:
           name: hemeroteca-editorial-medios
@@ -25,3 +27,5 @@ jobs:
         run: python build.py --check
       - name: Pruebas de regresión
         run: python -m unittest discover -s tests -p test_control_v2.py -v
+      - name: Suite histórica
+        run: python -m unittest discover -s tests -v

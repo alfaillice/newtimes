@@ -931,7 +931,42 @@ def redactar(tema, agente, guia) -> str | None:
 
 
 def _prompts(agente, tema, guia, ahora, bloque):
-    return (_prompts_en if EDICION == "en" else _prompts_es)(agente, tema, guia, ahora, bloque)
+    sistema, usuario = (_prompts_en if EDICION == "en" else _prompts_es)(agente, tema, guia, ahora, bloque)
+    return sistema + lecciones_calidad(agente), usuario
+
+
+def lecciones_calidad(agente):
+    """Aprendizaje acotado: señales de las últimas 50 lecturas de ese agente.
+
+    Nunca reinyecta texto de fuentes/IA ni cambia la política o los umbrales.
+    """
+    from collections import Counter, deque
+    reglas = {
+        "grupos": "Antes de redactar, contrasta si los medios dependen de la misma agencia y consigue evidencia independiente.",
+        "aporte": "Identifica una explicación, cronología o comparación comprobable antes de redactar.",
+        "primaria": "Localiza primero el documento primario del organismo competente.",
+        "extracto": "Relee el pasaje exacto de las fuentes y elimina las afirmaciones no sostenidas."
+    }
+    contador = Counter()
+    try:
+        with (ESTADO / "calidad" / f"incidencias-{EDICION}.jsonl").open(encoding="utf-8") as f:
+            registros = deque(maxlen=50)
+            for linea in f:
+                try:
+                    d = json.loads(linea)
+                    if d.get("agente") == agente.get("slug"):
+                        registros.append(d)
+                except (ValueError, AttributeError):
+                    continue
+        for d in registros:
+            problemas = " ".join(map(str, d.get("problemas", []))).lower()
+            for clave in reglas:
+                if clave in problemas:
+                    contador[clave] += 1
+    except OSError:
+        return ""
+    acciones = [reglas[k] for k, n in contador.most_common() if n >= 2]
+    return ("\n\nRecordatorios de calidad basados en incidencias anteriores: " + " ".join(acciones)) if acciones else ""
 
 
 def _prompts_en(agente, tema, guia, ahora, bloque):

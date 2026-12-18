@@ -720,6 +720,10 @@ def main() -> int:
     for a in cand:
         if len(hechos) >= args.max:
             break
+        control = getattr(a, "control_editorial", {}) or {}
+        if not a.propio and (control.get("version") != 2 or control.get("tipo") != "editorial" or not build.es_indexable(a)):
+            log(f"  short aplazado: falta revisión editorial V2: {a.ruta_fuente}")
+            continue
         fotos = fotos_libres(a)
         if not fotos:
             log(f"  sin fotos (ni de las fuentes ni libres), no hay vídeo: {a.ruta_fuente}")

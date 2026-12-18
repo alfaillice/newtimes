@@ -42,10 +42,12 @@ def auditar(raiz):
             row["palabras"] = len(cuerpo.split())
             if row["palabras"] < 150:
                 r.append("texto_breve_revisar_valor")
+            if m.get("propio") is True and not row["agente"]:
+                row["agente"] = "autor-humano"
             if not all(row[k] for k in ("titulo", "agente", "seccion")):
                 b.append("metadatos_incompletos")
             control = m.get("control_editorial") or {}
-            if not isinstance(control, dict) or control.get("version") != 2:
+            if m.get("propio") is not True and (not isinstance(control, dict) or control.get("version") != 2):
                 r.append("sin_verificacion_v2")
             fuentes = [f for f in (m.get("fuentes") or []) if isinstance(f, dict)]
             urls = [CE.canonica(f.get("url")) for f in fuentes]
@@ -128,6 +130,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=RAIZ)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--public", type=Path, help="opcional: comprueba además HTML y archivos del directorio generado del VPS")
     args = p.parse_args()
     filas = auditar(args.root)
     if not filas:
@@ -138,6 +141,41 @@ def main():
         w.writeheader()
         w.writerows({**r, "bloqueos": " | ".join(r["bloqueos"]), "revision": " | ".join(r["revision"])} for r in filas)
     datos = resumen(filas)
+    if args.public:
+        from servidor.auditar_imagenes import piezas, NO_ACREDITADAS
+        medias = list(piezas(args.public))
+        if not medias:
+            raise SystemExit("Directorio público sin medios: no se acredita la revisión de producción")
+        huellas, apariciones = {}, defaultdict(set)
+        for m in medias:
+            src = m.get("src", "")
+            flags = []
+            if m["clase"] in NO_ACREDITADAS or m["clase"] == "fotograma-youtube":
+                flags.append("credito_no_acredita_derechos")
+            if m["tipo"] == "video":
+                flags.append("comprobar_fotogramas_y_manifiesto")
+            archivo = (args.public / src.lstrip("/").split("?")[0]).resolve()
+            if not archivo.is_relative_to(args.public.resolve()) or not src.startswith("/") or not archivo.is_file():
+                flags.append("archivo_local_no_verificado")
+            elif m["tipo"] != "video":
+                try:
+                    if src not in huellas:
+                        huellas[src] = CM.huella(archivo)
+                    apariciones[huellas[src]].add(m["pagina"])
+                except Exception:
+                    flags.append("imagen_no_decodificable")
+            m["alertas"] = flags
+        for m in medias:
+            h = huellas.get(m["src"])
+            if h is not None and len(apariciones[h]) > 1:
+                m["alertas"].append("huella_repetida_revisar")
+            m["alertas"].append("pertinencia_visual_y_licencia_real_pendientes")
+        with (args.out / "medios_renderizados.csv").open("w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=list(medias[0]))
+            w.writeheader()
+            w.writerows({**m, "alertas": " | ".join(m["alertas"])} for m in medias)
+        datos["medios_renderizados"] = {"recursos": len(medias), "paginas": len({m["pagina"] for m in medias}),
+            "alertas": dict(Counter(x for m in medias for x in m["alertas"]))}
     (args.out / "resumen.json").write_text(json.dumps(datos, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: v for k, v in datos.items() if k != "por_agente"}, ensure_ascii=False, indent=2))
 

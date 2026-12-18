@@ -241,7 +241,7 @@ Responde solo con este JSON:
  "video": "id de la lista de vídeos o vacío",
  "cuerpo": "texto en Markdown, 250-450 palabras, párrafos separados por línea en blanco"}}
 Si las fuentes no bastan para un artículo riguroso, responde {{"descartar": "motivo"}}."""
-    return sistema, usuario
+    return sistema + R.lecciones_calidad(agente), usuario
 
 
 def dos_imagenes(ruta: Path) -> bool:

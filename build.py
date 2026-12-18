@@ -251,6 +251,7 @@ class Articulo:
     short: dict | None = None    # vídeo corto propio (redaccion/servidor/shorts.py): {archivo, duracion, guion, creditos}
     imagenes: list = field(default_factory=list)      # imágenes adicionales (mismo formato que 'imagen')
     fotos_extra: list = field(default_factory=list)   # imágenes adicionales ya optimizadas
+    control_editorial: dict = field(default_factory=dict)
 
     @property
     def video_arriba(self) -> bool:
@@ -300,6 +301,10 @@ def es_indexable(a) -> bool:
     """Una noticia se indexa y lleva anuncios solo si tiene texto propio suficiente y al menos dos medios,
     y no está en la lista temporal de noindex (config/noindex_temporal.yaml)."""
     if f"{a.edicion}/{a.slug}" in _noindex_temporal():
+        return False
+    control = getattr(a, "control_editorial", {}) or {}
+    if control.get("version") == 2 and (control.get("tipo") == "servicio" or
+            (not a.propio and (control.get("grupos_evidencia", 0) < FUENTES_MINIMAS_INDEXAR or not control.get("aporte")))):
         return False
     if a.propio:  # artículo escrito por una persona (panel de supervisión): las fuentes son opcionales
         return a.palabras >= PALABRAS_MINIMAS_INDEXAR
@@ -473,7 +478,7 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
                 imagen=imagen or None, agente=agente, video=video, short=short, imagenes=extras,
                 autor=agente["nombre"] if agente else str(meta.get("autor") or "JM Triviño"),
                 propio=propio, autor_bio=str(meta.get("autor_bio") or "") if propio else "",
-                ruta_fuente=rel, url=url,
+                 ruta_fuente=rel, url=url, control_editorial=meta.get("control_editorial") or {},
             ))
         except Exception as e:  # noqa: BLE001 — un artículo roto no debe tirar la web
             errores.append(f"{rel}: {e}")
