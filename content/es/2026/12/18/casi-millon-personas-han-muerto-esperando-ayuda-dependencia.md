@@ -10,12 +10,9 @@ etiquetas:
 - listas de espera
 - servicios sociales
 imagen:
-  buscar:
-  - elderly care home Spain
-  - elderly care
-  - nursing home
   alt: Persona mayor atendida por una cuidadora en un entorno doméstico
   pie: Imagen de archivo de atención a personas mayores en un domicilio.
+  url: https://www.publico.es/files/image_horizontal_mobile/uploads/2026/06/11/6a2af445bd87a.webp
 fuentes:
 - medio: Europa Press
   titulo: Más de 4 millones de personas han recibido ayuda a dependencia en 20 años y 1 millón falleció a la espera, según estudio
@@ -32,6 +29,7 @@ imagenes:
   - Ministry of Social Rights Spain
   alt: Fachada del Congreso de los Diputados en Madrid
   pie: Imagen de archivo del Congreso de los Diputados.
+actualizado: '2026-12-18T19:15:53+01:00'
 ---
 
 Más de cuatro millones de personas se han beneficiado del Sistema de Atención a la Dependencia desde que se aprobó la ley, hace 20 años. En el mismo periodo, casi un millón ha fallecido mientras esperaba recibir esas ayudas. Son los datos de un informe del Observatorio Estatal de la Dependencia que la Asociación de Directoras y Gerentes de Servicios Sociales ha dado a conocer este viernes, 18 de diciembre.
