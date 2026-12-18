@@ -13,11 +13,9 @@ etiquetas:
 - Lana Nusseibeh
 - Rebeca Grynspan
 imagen:
-  buscar:
-  - United Nations Security Council chamber
-  - United Nations headquarters New York
   alt: Sala del Consejo de Seguridad de la ONU en Nueva York
   pie: Imagen de archivo de la sala del Consejo de Seguridad de la ONU.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM23ttGW75kiCxwzn7UqeMNdAGtCYjcVGEW_CES3Ki5g
 fuentes:
 - medio: El País
   titulo: 'Se agota el tiempo en la carrera por la ONU: el bloqueo de las potencias aumenta la posibilidad de un liderazgo interino'
@@ -37,6 +35,7 @@ imagenes:
   - Antonio Guterres portrait
   alt: António Guterres, secretario general de la ONU
   pie: Imagen de archivo de António Guterres.
+actualizado: '2026-12-18T19:09:19+01:00'
 ---
 
 El Consejo de Seguridad de la ONU no ha conseguido este miércoles elegir sucesor de António Guterres, cuyo mandato como secretario general termina dentro de dos semanas. La votación, celebrada después de la cumbre del G20 en Miami, ha vuelto a fracasar: ninguno de los candidatos ha reunido los apoyos necesarios. Con el plazo casi agotado, crece la posibilidad de que la organización inicie 2027 con un liderazgo interino, algo que solo ha ocurrido una vez en sus más de 80 años de historia.
