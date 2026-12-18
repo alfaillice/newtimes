@@ -78,7 +78,7 @@ class FotosDelTitular(unittest.TestCase):
 
         with mock.patch.object(shorts.build, "preparar_foto", lambda *a, **k: None), \
              mock.patch.object(shorts, "buscar_commons", fake_buscar), \
-             mock.patch.object(shorts.build, "_preparar_imagen", fake_preparar):
+             mock.patch.object(shorts.build, "_preparar_imagen", fake_preparar), mock.patch.object(shorts, "_huella", return_value=12345):
             fotos = shorts.fotos_libres(a)
         nombres = [f["archivo"] for f in fotos]
         self.assertEqual(nombres, ["File:Selección femenina balonmano España.jpg"])
@@ -87,3 +87,4 @@ class FotosDelTitular(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

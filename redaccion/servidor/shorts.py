@@ -42,6 +42,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "redaccion" / "servidor"))
 import build  # noqa: E402
+import control_medios as CM  # noqa: E402
 
 TZ = ZoneInfo("Europe/Madrid")
 VIDEOS = Path(os.environ.get("NEWTIMES_VIDEOS", "/srv/newtimes/videos"))
@@ -52,6 +53,7 @@ AZUL, ROJO, BLANCO = (20, 40, 75), (210, 31, 43), (255, 255, 255)
 # Licencias que se pueden usar en un vídeo (etiquetas tal como las devuelve build._preparar_imagen)
 LIBRES = {build.LICENCIAS[k] for k in ("cc0", "cc-by", "cc-by-sa", "dominio-publico", "pexels",
                                        "unsplash", "uso-oficial", "kit-de-prensa", "propia")}
+LIBRES |= {build.LICENSES_EN[k] for k in CM.LIBRES}
 FUENTE_NEGRITA = ["/usr/share/fonts/opentype/inter/Inter-Bold.otf",
                   "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
 FUENTE_NORMAL = ["/usr/share/fonts/opentype/inter/Inter-Medium.otf",
@@ -233,6 +235,8 @@ def capa(destino: Path, a, texto: str, credito: str, color, tipo: str = "frase")
 def credito_de(f: dict) -> str:
     autor = re.sub(r"\s+", " ", str(f.get("autor") or "")).strip()
     lic = f.get("licencia") or ""
+    if f.get("ilustracion"):
+        return f"Ilustración editorial: {autor}, {lic}"
     if f.get("procedencia") == "fuente":
         return f"Foto: {autor} (imagen de la fuente)"
     return f"Foto: {autor}, {lic}" if autor else (f"Foto: {lic}" if lic else "")
@@ -460,7 +464,7 @@ def buscar_commons(consulta: str, n: int = 12) -> list[dict]:
             build._limpiar_html((meta.get("ImageDescription") or {}).get("value", "")),
             " ".join(c.get("title", "") for c in pag.get("categories") or []),
         ])
-        salida.append({"url": info.get("thumburl") or info.get("url"), "autor": autor[:100] + " / Wikimedia Commons",
+        salida.append({"commons": pag.get("title", ""), "url": info.get("thumburl") or info.get("url"), "autor": autor[:100] + " / Wikimedia Commons",
                        "licencia": lic, "archivo_commons": pag.get("title", ""), "minimo": 800, "texto": texto})
         if len(salida) >= n:
             break
@@ -595,7 +599,7 @@ def fotos_libres(a) -> list[dict]:
     avisos: list = []
     huellas: list[int] = []
     # Auditoría de licencias (16/12/2026): las fotos de las fuentes no tienen licencia para NewTimes.
-    de_fuentes = fotos_de_fuentes(a, salida, cache, avisos, huellas) if USAR_FOTOS_DE_FUENTES else []
+    de_fuentes = []  # nunca descargar imágenes de los artículos de terceros
     deporte = deporte_de(a.titulo, a.entradilla, *[str(e) for e in a.etiquetas]) \
         if a.seccion.get("slug") == "deportes" else None
     palabras = palabras_titular(a.titulo)
@@ -623,11 +627,17 @@ def fotos_libres(a) -> list[dict]:
             texto = cand.pop("texto", "")
             if cand["archivo_commons"] in vistos or not encaja(texto, palabras, deporte):
                 continue
+            cand["buscar"] = [consulta]
             f = build._preparar_imagen(a, cand, salida, cache, avisos)
             if f and f.get("licencia") in LIBRES:
                 f["archivo"] = cand["archivo_commons"]
                 vistos.add(cand["archivo_commons"])
                 anadir(f)
+    if not libres:
+        import vinetas
+        ilustracion = vinetas.generar(a, salida, cache)
+        if ilustracion:
+            libres.append(ilustracion)
     shutil.rmtree(salida, ignore_errors=True)
     # Primero la 1.ª foto de cada fuente, después la 2.ª: si no caben todas, ninguna fuente se queda
     # fuera. Las libres van intercaladas (una cada dos de fuentes) y rellenan hasta MAX_FOTOS.
@@ -675,50 +685,14 @@ def quitar_short(ruta: Path) -> None:
 
 
 def auditar(args) -> int:
-    """Auditoría de licencias: cada vídeo con fotos de las fuentes se rehace solo con fotos libres
-    (mismo nombre de archivo) o, si no hay ninguna, se retira de la noticia y se borran sus archivos."""
-    import redactor
-    if not args.prueba:
-        redactor.git("pull", "-q", "--rebase", "origin", "main")
-    tocadas, rehechos, quitados = [], 0, 0
+    """Inventario de reparación, sin modificar archivos, empujar commits ni eliminar vídeos."""
+    pendientes = 0
     for edicion in ("es", "en"):
         for a in articulos(edicion):
-            if not a.short or not con_fotos_de_fuente(a):
-                continue
-            nombre = a.short["archivo"]
-            fotos = fotos_libres(a)
-            if args.prueba:
-                log(f"{'rehacer' if fotos else 'quitar'}: {a.ruta_fuente} ({len(fotos)} fotos libres)")
-                continue
-            if not fotos:
-                quitar_short(RAIZ / a.ruta_fuente)
-                for f in (VIDEOS / edicion).glob(f"{nombre}*"):
-                    f.unlink()
-                log(f"quitado (sin fotos libres): {a.ruta_fuente}")
-                quitados += 1
-            else:
-                frases = [s for s in re.split(r"(?<=[.!?])\s+", str(a.short.get("guion") or "")) if s] \
-                    or guion_ia(a) or guion_extractivo(a)
-                datos = hacer_video(a, fotos, frases, VIDEOS / edicion, nombre)
-                marcar(RAIZ / a.ruta_fuente, {"archivo": nombre, "duracion": datos["duracion"],
-                                             "guion": " ".join(frases),
-                                             "creditos": [credito_de(f) for f in fotos] + [VOZ_CREDITO],
-                                             "generado": datetime.now(TZ).isoformat(timespec="minutes")})
-                log(f"rehecho con {len(fotos)} fotos libres: {a.ruta_fuente}")
-                rehechos += 1
-            tocadas.append(a.ruta_fuente)
-    log(f"Auditoría de vídeos: {rehechos} rehechos, {quitados} retirados")
-    if tocadas and not args.prueba:
-        ok, salida = redactor.check()
-        if not ok:
-            log("build.py --check falla; no se publica:\n" + salida)
-            redactor.git("checkout", "--", *tocadas)
-            return 1
-        redactor.git("add", *tocadas)
-        redactor.git("commit", "-q", "-m", f"Auditoría de licencias: {rehechos} vídeo(s) rehechos con fotos libres, {quitados} retirados [servidor]")
-        if redactor.git("push", "-q", "origin", "HEAD:main", ok=True).returncode:
-            redactor.git("pull", "-q", "--rebase", "origin", "main")
-            redactor.git("push", "-q", "origin", "HEAD:main")
+            if a.short and not CM.short_acreditado(a.short):
+                log(f"PENDIENTE: {a.ruta_fuente} — short sin manifiesto verificable")
+                pendientes += 1
+    log(f"Auditoría de vídeos: {pendientes} pendientes; no se ha borrado ni publicado nada")
     return 0
 
 
@@ -730,7 +704,7 @@ def main() -> int:
     p.add_argument("--edicion", default="es")
     p.add_argument("--ruta", help="una noticia concreta (content/es/AAAA/MM/DD/slug.md)")
     p.add_argument("--auditar", action="store_true",
-                   help="rehace los vídeos que llevan fotos de las fuentes (sin licencia); si no hay fotos libres, quita el vídeo")
+                   help="inventario de vídeos sin manifiesto de licencias (solo lectura)")
     args = p.parse_args()
     if args.auditar:
         return auditar(args)
@@ -753,7 +727,7 @@ def main() -> int:
         log(f"Short: {a.titulo} ({len(fotos)} fotos)")
         frases = guion_ia(a) or guion_extractivo(a)
         origen = "ia" if frases and os.environ.get("ANTHROPIC_API_KEY") else "extractivo"
-        nombre = f"{a.fecha:%Y%m%d}-{a.slug}"[:90]
+        nombre = f"{a.fecha:%Y%m%d}-{a.slug}"[:85] + "-v2"
         destino = Path(tempfile.gettempdir()) / "shorts-prueba" if args.prueba else VIDEOS / args.edicion
         datos = hacer_video(a, fotos, frases, destino, nombre)
         log(f"  hecho: {destino / nombre}.mp4 ({datos['duracion']} s, {datos['tamano'] // 1024} KB)")
@@ -761,6 +735,7 @@ def main() -> int:
             marcar(RAIZ / a.ruta_fuente, {"archivo": nombre, "duracion": datos["duracion"],
                                          "guion": " ".join(frases),
                                          "creditos": [credito_de(f) for f in fotos] + [VOZ_CREDITO],
+                                          "medios": CM.manifiesto(fotos),
                                          "generado": datetime.now(TZ).isoformat(timespec="minutes")})
             hechos.append(a.ruta_fuente)
     if hechos and not args.prueba:
@@ -780,3 +755,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

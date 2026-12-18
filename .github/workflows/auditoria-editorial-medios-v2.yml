@@ -1,0 +1,27 @@
+name: Auditoría editorial y multimedia V2 (sin despliegue)
+on:
+  push:
+    branches: [auditoria-editorial-medios-2026-12-18]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow pyyaml jinja2 markdown
+      - name: Hemeroteca completa (solo lectura)
+        run: python redaccion/auditar_hemeroteca_v2.py --out resultados-auditoria
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hemeroteca-editorial-medios
+          path: resultados-auditoria/
+      - name: Validación del constructor
+        run: python build.py --check
+      - name: Pruebas de regresión
+        run: python -m unittest discover -s tests -p test_control_v2.py -v

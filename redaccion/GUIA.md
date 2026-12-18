@@ -192,3 +192,12 @@ La firma es obligatoria en los metadatos: `agente: <slug>`. El generador rechaza
 ## 8. Correcciones
 
 Si detectas un error en una noticia ya publicada, corrígelo en su archivo, añade `actualizado:` con la hora y, al final del texto, una línea: `*Corrección: en una versión anterior se decía X; lo correcto es Y.*`
+
+
+
+## Control editorial V2 (prevalece sobre las reglas anteriores)
+
+- Dos grupos de evidencia independientes como mínimo: una reproducción de una agencia no es una corroboración independiente. No utilizar un resumen RSS, titular o vídeo propio como prueba factual suficiente. Cada fuente debe contribuir al texto y tener un extracto localizado. Para una decisión o dato oficial, documento primario. No inventar fuentes ni entrevistas confidenciales. Guardar la trazabilidad; citar explícitamente organismos oficiales y atribuir citas, primicias y afirmaciones exclusivas de terceros.
+- La segunda lectura es obligatoria también en Curiosidades y traducciones. Los asuntos de alto impacto se retienen en borrador hasta supervisión humana; no se presume realizada. Las piezas promocionales o de servicio se identifican como tales.
+- Ofrecer explicación, contexto, comparativa, cronología o consecuencias verificables; no añadir relleno para alcanzar longitud. El editor multimedia controla licencias y coherencia de cada imagen/vídeo. Si faltan pruebas, sustituir por una viñeta editorial específica; si se genera mediante IA, declararlo. No descargar miniaturas ni fotografías de fuentes. No forzar segunda foto sin derechos.
+- Revisar periódicamente las incidencias de calidad y sugerir correcciones verificables, sin autoalterar las políticas ni publicar cambios sin aprobación.

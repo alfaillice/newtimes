@@ -220,7 +220,7 @@ Sigue esta guía (manda sobre tu estilo):
 
 Usa ÚNICAMENTE los hechos de estas fuentes. No añadas ningún dato, cifra, nombre ni cita que no aparezca en ellas.
 Escribe con tus palabras y tu propia estructura. Citas literales: máximo dos, cortas, solo si están en la fuente.
-NUNCA nombres un medio de comunicación en el texto: las fuentes se listan aparte, al final.
+Evita menciones innecesarias a medios, pero atribuye citas, primicias y afirmaciones específicas de terceros; las fuentes oficiales se enlazan y la trazabilidad interna se conserva.
 El titular y la entradilla no afirman más que el cuerpo ni que las fuentes: sin precisiones de hora, lugar o resultado que no estén escritas en ellas.
 
 {bloque}
@@ -231,7 +231,7 @@ VÍDEOS DE YOUTUBE insertados en las fuentes (elige uno solo si muestra exactame
 Es la sección de entretenimiento de NewTimes.news, no de noticias: si la historia es una leyenda o un cuento popular,
 cuéntala como tal y di que es una leyenda; no inventes nombres, fechas, cifras ni citas que no estén en las fuentes.
 
-Imágenes: son obligatorias DOS búsquedas en Wikimedia Commons (en inglés, 2-5 palabras, de la más precisa a la más general),
+Imágenes: propón una o dos búsquedas específicas en Wikimedia Commons (en inglés, 2-5 palabras, de la más precisa a la más general),
 una para la foto principal y otra para una segunda foto de un motivo distinto relacionado con el hecho.
 
 Responde solo con este JSON:
@@ -255,8 +255,8 @@ def escribir(candidata: dict, agente: dict, ahora: datetime):
     if not tema:
         return None
     fuentes = fuentes_legibles(candidata)
-    if not fuentes:   # entretenimiento: basta una fuente admitida y legible
-        R.log(f"descartada (sin fuente legible): {tema}")
+    if len(fuentes) < R.FUENTES_MINIMAS:
+        R.log(f"descartada (sin suficientes fuentes legibles): {tema}")
         return None
     propio = candidata.get("video")   # vídeo del canal propio: se inserta y su descripción cuenta como fuente
     extra = None
@@ -266,7 +266,7 @@ def escribir(candidata: dict, agente: dict, ahora: datetime):
                  f"{propio['descripcion'] or '(sin descripción)'}")
         _TEXTOS_PROPIOS[propio["url"]] = texto
         fuentes.append({"medio": f"{propio['artista']} (canal propio en YouTube)", "titulo": propio["titulo"],
-                        "url": propio["url"], "texto": texto})
+                         "url": propio["url"], "texto": texto, "medio_propio": True})
         videos = []
         extra = {"video": {"id": propio["id"], "autor": propio["artista"], "titulo": propio["titulo"]}}
     else:
@@ -275,10 +275,6 @@ def escribir(candidata: dict, agente: dict, ahora: datetime):
     # El mismo flujo que las noticias: texto, cifras frente a fuentes, verificación y build --check.
     ruta = R._escribir({"seccion": SECCION, "destacado": False, "videos": videos},
                        agente, fuentes, sistema, usuario, ahora, extra=extra, entretenimiento=True)
-    if ruta and not dos_imagenes(R.RAIZ / ruta):
-        (R.RAIZ / ruta).unlink()
-        R.log(f"descartada (menos de dos imágenes): {tema}")
-        return None
     return ruta
 
 
@@ -298,7 +294,7 @@ def traducir(ruta_es: str, agente_en: dict, ahora: datetime):
         return None
     sistema = f"""You are {agente_en['nombre']}, author of the Curiosities section of NewTimes.news (English edition). Your style: {agente_en['estilo']}
 
-You translate and adapt the Spanish article below into British English for English-speaking readers. It must say exactly what the Spanish says: no new facts, figures, names or quotes, and the same sources. Keep dates and figures identical. Never name a media outlet in the text. Respond only with JSON."""
+You translate and adapt the Spanish article below into British English for English-speaking readers. It must say exactly what the Spanish says: no new facts, figures, names or quotes, and the same sources. Keep dates and figures identical. Preserve attribution of quotations and exclusive claims; avoid unnecessary outlet mentions. Respond only with JSON."""
     usuario = f"""ARTICLE (Spanish)
 Titular: {meta['titulo']}
 Entradilla: {meta.get('entradilla', '')}
@@ -315,9 +311,11 @@ Respond only with this JSON:
     if not d.get("titulo") or not d.get("cuerpo"):
         R.log("  versión inglesa sin titular o texto")
         return None
-    problemas = []   # entretenimiento: la versión inglesa no pasa la segunda lectura de las fuentes
-    if problemas:
-        R.log("  versión inglesa no verificada: " + "; ".join(problemas)[:300])
+    d["seccion"] = "curiosities"
+    control = R.verificar_editorial(d, fuentes, R.FUENTES_MINIMAS)
+    R._registrar_calidad(agente_en, d, control)
+    if control["problemas"] or control["revision_humana"]:
+        R.log("  versión inglesa no verificada: " + "; ".join(control["problemas"])[:300])
         return None
 
     def pie(texto_pie):
@@ -325,6 +323,8 @@ Respond only with this JSON:
         return texto_pie if texto_pie.startswith("File image") else "File image. " + texto_pie
 
     en = dict(meta)
+    en["fuentes"] = [{"medio": f["medio"], "titulo": f["titulo"], "url": f["url"], "rol": f["rol_editorial"]} for f in control["usadas"]]
+    en["control_editorial"] = {"version": 2, "grupos_evidencia": control["grupos"], "primarias": control["primarias"], "aporte": (control["aporte"] or {}).get("tipo"), "revisado_humano": False, "tipo": "editorial"}
     en.update({"titulo": d["titulo"].strip(), "entradilla": d.get("entradilla", "").strip(),
                "seccion": "curiosities", "agente": agente_en["slug"],
                "etiquetas": d.get("etiquetas") or meta.get("etiquetas") or []})
@@ -422,3 +422,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
