@@ -35,6 +35,14 @@ imagenes:
   - Spanish consulate building Mexico
   alt: Edificio de una sede consular de España en México
   pie: Imagen de archivo de una sede consular de España en México.
+short:
+  archivo: 20261218-audiencia-nacional-investiga-irregularidades-ley-nietos-mexico
+  duracion: 51.2
+  guion: El juez Santiago Pedraz abre causa por presuntas irregularidades en la ley de nietos en Ciudad de México. El magistrado asume la causa a petición de la Fiscalía. Admite las denuncias y la querella de Vox, Iustitia Europa y la Asociación Eleuteria. Según la Fiscalía, los hechos podrían constituir falsedad en documento público, prevaricación e infidelidad en custodia de documentos. Según Iustitia Europa, se habrían alterado fechas para figurar como presentadas el 22 de octubre de 2025. Según ese partido, la cónsul adjunta María Prada González habría dado instrucciones para modificar fechas. Vox denuncia que se habría modificado con corrector la fecha, o sustituido formularios originales. Los denunciantes tienen diez días para depositar una fianza de 10.000 euros y personarse.
+  creditos:
+  - 'Foto: Fundación Internacional Baltasar Garzón / Wikimedia Commons, CC BY'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-18T13:41+01:00
 ---
 
 El juez de la Audiencia Nacional Santiago Pedraz ha abierto una causa penal para investigar presuntas irregularidades en la aplicación de la llamada ley de nietos en el Consulado General de España en Ciudad de México. El magistrado, titular del Juzgado Central de Instrucción número 5, ha asumido la competencia a petición de la Fiscalía y ha admitido las denuncias y la querella presentadas por Iustitia Europa, la Asociación Eleuteria Libertades y Derechos Fundamentales y Vox.
