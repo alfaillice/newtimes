@@ -1,0 +1,12 @@
+[Unit]
+Description=NewTimes.news: auditoría editorial y multimedia de solo lectura
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=newtimes
+Group=newtimes
+WorkingDirectory=/srv/newtimes/redactor
+ExecStart=/usr/bin/python3 /srv/newtimes/redactor/redaccion/auditar_hemeroteca_v2.py --out /srv/newtimes/redactor/.estado/calidad/hemeroteca --public /srv/newtimes/public
+TimeoutStartSec=900
+Nice=15

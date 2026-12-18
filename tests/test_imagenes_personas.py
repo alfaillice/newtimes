@@ -100,7 +100,7 @@ class CandidatasTests(unittest.TestCase):
         self.assertEqual(foto["archivo"], "File:Color.jpg")
         self.assertEqual(llamadas, ["File:Gris.jpg", "File:Color.jpg"])
         guardado = json.loads((cache / "commons.json").read_text())
-        self.assertEqual(guardado['commons:buscar:["Abu Dhabi skyline"]']["archivo_commons"], "File:Color.jpg")
+        self.assertEqual(guardado['commons-v2:es:buscar:["Abu Dhabi skyline"]']["archivo_commons"], "File:Color.jpg")
 
     def test_portada_de_marca_sin_fondo_vacio(self):
         from types import SimpleNamespace
@@ -148,7 +148,7 @@ class LicenciasTests(unittest.TestCase):
         self.assertIn("licencia acreditada", avisos[0])
 
     def test_licencias_acreditadas(self):
-        self.assertTrue(build.imagen_acreditada({"autor": "Autor / Wikimedia Commons", "licencia": "cc-by-sa"}))
+        self.assertFalse(build.imagen_acreditada({"autor": "Autor / Wikimedia Commons", "licencia": "cc-by-sa"}))
         self.assertFalse(build.imagen_acreditada({"autor": "", "licencia": "cc0"}))
         self.assertFalse(build.imagen_acreditada({"url": "https://ejemplo/x.jpg"}))
 
@@ -163,3 +163,4 @@ class LicenciasTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

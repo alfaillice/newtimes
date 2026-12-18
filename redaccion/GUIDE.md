@@ -140,3 +140,12 @@ The English edition is written by the **same agents** as the Spanish one, each i
 ## 8. Corrections
 
 If you find a mistake in a published story, fix it in its file, add `actualizado:` with the time and, at the end of the text, a line: `*Correction: an earlier version of this story said X; it is Y.*`
+
+
+
+## Editorial control V2 (takes precedence over earlier instructions)
+
+- Require at least two independent evidence groups, not two copies of the same wire story. Use readable source material, not RSS summaries, headlines or our own videos as factual corroboration. Record the sources that actually contribute and locate supporting excerpts. Seek primary documents for official or sensitive claims. Preserve internal traceability; link official bodies and attribute quotations, exclusive reporting and claims to their actual origin.
+- Verify Curiosities and translations with a separate second reading. Hold high-impact drafts for genuine human review. Identify promotional/service pieces as such.
+- Add meaningful and verifiable context, chronology, comparison or consequences. The multimedia editor checks rights and relevance; if uncertain, use an original editorial cartoon clearly labelled, including AI assistance where applicable. Do not copy source imagery or rehost video thumbnails. A second unlicensed photo is not required.
+- Learn from quality incidents; propose tested improvements, never modify your own policies or deploy without approval.

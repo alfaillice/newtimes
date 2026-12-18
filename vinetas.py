@@ -20,13 +20,15 @@ import json
 import math
 import os
 import re
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 VINETAS_DIR = Path(os.environ.get("NEWTIMES_VINETAS", "/srv/newtimes/vinetas"))
 if not VINETAS_DIR.parent.exists():
     VINETAS_DIR = RAIZ / ".cache" / "vinetas"
-VERSION = "v1"  # cambiarla obliga a redibujar todas las viñetas
+VERSION = "v2"  # cambiarla obliga a redibujar todas las viñetas
 W, H = 1200, 800
 TINTA = (17, 17, 17)
 AMARILLO = (255, 222, 89)
@@ -127,19 +129,57 @@ def dibujo_ia(ruta_fuente: str) -> dict | None:
         return None
 
 
+def _json_atomico(path: Path, datos):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
+        f.write(json.dumps(datos, ensure_ascii=False))
+        temporal = Path(f.name)
+    temporal.replace(path)
+
+
+@contextmanager
+def bloqueo_cola():
+    VINETAS_DIR.mkdir(parents=True, exist_ok=True)
+    with (VINETAS_DIR / "pendientes.lock").open("a+b") as f:
+        try:
+            import fcntl
+        except ImportError:  # pruebas locales en Windows; el VPS es Linux
+            yield
+            return
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+
+
+def leer_cola():
+    f = VINETAS_DIR / "pendientes.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def limpiar_cola():
+    # No conservar la copia inicial de pendientes: mezclar con las entradas añadidas por build.
+    with bloqueo_cola():
+        datos = leer_cola()
+        for clave in list(datos):
+            if (VINETAS_DIR / f"{clave}.json").exists():
+                datos.pop(clave)
+        _json_atomico(VINETAS_DIR / "pendientes.json", datos)
+        return len(datos)
+
+
 def pendiente(art) -> None:
-    """Apunta la noticia para que vinetas_ia.py le haga un dibujo propio."""
+    """Apunta la noticia y conserva las entradas de la otra copia del repositorio."""
     try:
-        VINETAS_DIR.mkdir(parents=True, exist_ok=True)
-        f = VINETAS_DIR / "pendientes.json"
-        datos = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-        clave = clave_de(art.ruta_fuente)
-        if clave not in datos:
-            datos[clave] = {"ruta": str(art.ruta_fuente), "titulo": art.titulo, "entradilla": art.entradilla,
-                            "seccion": art.seccion.get("nombre", ""), "edicion": art.edicion,
-                            "fecha": art.fecha_iso}
-            f.write_text(json.dumps(datos, ensure_ascii=False, indent=0), encoding="utf-8")
-    except Exception:  # noqa: BLE001 — sin cola, se queda el pictograma de la sección
+        with bloqueo_cola():
+            datos = leer_cola()
+            clave = clave_de(art.ruta_fuente)
+            if clave not in datos and not (VINETAS_DIR / f"{clave}.json").exists():
+                datos[clave] = {"ruta": str(art.ruta_fuente), "titulo": art.titulo, "entradilla": art.entradilla,
+                                "seccion": art.seccion.get("nombre", ""), "edicion": art.edicion,
+                                "fecha": art.fecha_iso}
+                _json_atomico(VINETAS_DIR / "pendientes.json", datos)
+    except Exception:  # noqa: BLE001 — sin cola, se queda la ilustración local
         pass
 
 
@@ -161,6 +201,12 @@ def validar(formas) -> bool:
                 return False
         elif not (isinstance(p, list) and len(p) >= 2 and all(isinstance(q, list) and len(q) == 2 for q in p)):
             return False
+        puntos = p if f["t"] in ("rect", "elipse", "texto") else [v for q in p for v in q]
+        if len(puntos) > 400 or any(type(v) not in (int, float) or not math.isfinite(v) or not -20 <= v <= 420 for v in puntos):
+            return False
+        for campo, limite in (("g", 40), ("tam", 140)):
+            if campo in f and (type(f[campo]) not in (int, float) or not math.isfinite(f[campo]) or not 1 <= f[campo] <= limite):
+                return False
     return True
 
 
@@ -306,7 +352,7 @@ def generar(art, salida: Path, cache: Path) -> dict | None:
         pendiente(art)
     slug = art.seccion.get("slug", "")
     huella = json.dumps(ia.get("formas"), sort_keys=True) if ia else "pictograma"
-    clave = hashlib.sha1(f"vineta|{VERSION}|{art.titulo}|{slug}|{huella}".encode()).hexdigest()[:16]
+    clave = hashlib.sha1(f"vineta|{VERSION}|{art.ruta_fuente}|{art.titulo}|{slug}|{huella}".encode()).hexdigest()[:16]
     cache.mkdir(parents=True, exist_ok=True)
     original = cache / f"{clave}.orig"
     destino = salida / "img" / "n"
@@ -337,8 +383,10 @@ def generar(art, salida: Path, cache: Path) -> dict | None:
         licencia = "ilustración hecha con IA" if ia else "ilustración propia"
     return {
         "src": f"/img/n/{clave}-1200.jpg", "src_peq": f"/img/n/{clave}-640.jpg",
-        "ancho": tamanos[1200][0], "alto": tamanos[1200][1], "alt": alt, "pie": "",
+        "ancho": tamanos[1200][0], "alto": tamanos[1200][1], "alt": alt,
+        "pie": (("AI-assisted editorial illustration; not a photograph of the event." if ia else "Editorial illustration; not a photograph of the event.") if en else ("Ilustración editorial generada con IA; no es una fotografía del acontecimiento." if ia else "Ilustración editorial propia; no es una fotografía del acontecimiento.")),
         "autor": "Viñeta de NewTimes.news" if not en else "NewTimes.news cartoon", "licencia": licencia,
         "licencia_url": "", "fuente": "", "ilustracion": True,
         "original": original, "archivo": f"vineta:{clave}",
     }
+

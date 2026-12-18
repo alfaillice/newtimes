@@ -1,0 +1,10 @@
+[Unit]
+Description=Auditoría multimedia diaria NewTimes.news
+
+[Timer]
+OnCalendar=*-*-* 06:20:00 Europe/Madrid
+Persistent=true
+Unit=newtimes-editor-multimedia.service
+
+[Install]
+WantedBy=timers.target
