@@ -12,11 +12,9 @@ etiquetas:
 - abogados
 - financiación del partido
 imagen:
-  buscar:
-  - Audiencia Nacional building Madrid
-  - Spanish National Court building
   alt: Fachada del edificio de la Audiencia Nacional
   pie: Imagen de archivo de la sede de la Audiencia Nacional.
+  url: https://sta.articulo14.es/main-files/uploads/2026/12/PSOE-1200x675.jpg
 fuentes:
 - medio: elDiario.es
   titulo: El PSOE entrega al juez Pedraz las hojas de encargo con alrededor de 200 despachos de abogados
@@ -36,6 +34,7 @@ imagenes:
   - Calle Ferraz Madrid building
   alt: Fachada de la sede del PSOE en la calle Ferraz
   pie: Imagen de archivo de la sede del PSOE en la calle Ferraz.
+actualizado: '2026-12-18T19:05:53+01:00'
 ---
 
 El PSOE ha entregado este viernes al juez Santiago Pedraz, que instruye el caso Leire Díez, la documentación que le había requerido sobre los despachos de abogados que contrató el partido entre 2021 y 2025. La entrega se produce antes del 21 de diciembre, fecha límite que el magistrado había fijado tras advertir al partido de que, en caso contrario, podría ser imputado por un delito de desobediencia.
