@@ -27,5 +27,9 @@ jobs:
         run: python build.py --check
       - name: Pruebas de regresión
         run: python -m unittest discover -s tests -p test_control_v2.py -v
-      - name: Suite histórica
-        run: python -m unittest discover -s tests -v
+      - name: Suite editorial histórica
+        timeout-minutes: 3
+        run: |
+          for test in test_ampliar.py test_busqueda_web.py test_curiosidades_canal.py test_imagenes_personas.py test_portada.py test_redactor_fuentes.py test_shorts_fotos.py; do
+            python -m unittest discover -s tests -p "$test" -v || exit 1
+          done
