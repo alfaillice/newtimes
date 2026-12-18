@@ -36,6 +36,14 @@ imagenes:
   - euro banknotes close up
   alt: Billetes de euro
   pie: Imagen de archivo de billetes de euro.
+short:
+  archivo: 20261218-banco-espana-rebaja-inflacion-2027-preve-ipc-supere
+  duracion: 46.2
+  guion: 'El Banco de España rebaja medio punto su previsión de inflación para 2027. Sitúa el IPC armonizado en el 3,2 %, la referencia de la Unión Europea. Pero el IPC del INE se mantendrá por encima del 3 %, en el 3,1 %. Atribuye el recorte a tres factores. Primero, los menores precios de la energía en el último trimestre de 2026. Segundo, la prórroga de los descuentos al transporte público durante todo 2027. Tercero, la moderación de la inflación subyacente, que excluye energía y alimentos frescos. El paro no bajará del 10 %: será del 10,1 % en 2027.'
+  creditos:
+  - 'Foto: Asqueladd / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx, CC0)
+  generado: 2026-12-18T12:41+01:00
 ---
 
 El Banco de España rebaja medio punto su previsión de inflación para 2027, hasta el 3,2 % en el IPC armonizado, la referencia de la Unión Europea. Pero prevé que el IPC que calcula el INE se mantenga por encima del 3 % el próximo año, en el 3,1 %. El supervisor lo ha publicado este viernes en su informe trimestral de la economía española, en el que mantiene sin cambios sus previsiones de crecimiento.
