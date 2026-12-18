@@ -13,12 +13,9 @@ etiquetas:
 - Christine Lagarde
 - ECB presidency
 imagen:
-  buscar:
-  - Pablo Hernández de Cos
-  - Pablo Hernandez de Cos Bank of Spain
-  - Hernández de Cos portrait
   alt: Pablo Hernández de Cos, a grey-haired man in a dark suit, photographed in a formal setting
   pie: File image of Pablo Hernández de Cos, the nominee for European Central Bank president.
+  url: https://www.rte.ie/images/0025882b-500.jpg
 fuentes:
 - medio: Politico Europe
   titulo: MEPs back Pablo Hernández de Cos for ECB president
@@ -40,6 +37,7 @@ video:
   id: E258Joig3B4
   autor: EL PAÍS
   titulo: European Parliament economic committee backs Hernández de Cos for the ECB presidency
+actualizado: '2026-12-18T19:39:18+01:00'
 ---
 
 MEPs on the European Parliament's economic affairs committee, known as ECON, have backed Pablo Hernández de Cos as the next president of the European Central Bank (ECB), the institution that sets interest rates for the euro. The committee voted in Brussels on Monday evening: 41 members in favour, one against and four abstentions. If confirmed, the former governor of the Bank of Spain would be the first Spaniard to lead the bank, which was created in 1998.
