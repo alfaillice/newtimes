@@ -57,6 +57,9 @@ import yaml
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 import control_editorial as CE  # noqa: E402
+# Importación desde la ruta del servidor, también cuando se importa redactor en pruebas.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import autonomia as AU
 TZ = ZoneInfo("Europe/Madrid")
 UA = {"User-Agent": "NewTimesBot/1.0 (+https://newtimes.news/como-trabajamos/)"}
 API = "https://api.anthropic.com/v1/messages"
@@ -565,6 +568,9 @@ def _contar_busquedas(uso: str, n: int = 0) -> int:
         datos = {"dia": hoy}
     if n:
         datos[uso] = datos.get(uso, 0) + n
+        if uso == "nuevas":
+            clave = f"nuevas_{EDICION}"
+            datos[clave] = datos.get(clave, 0) + n
         ruta.parent.mkdir(parents=True, exist_ok=True)
         ruta.write_text(json.dumps(datos))
     return datos.get(uso, 0)
@@ -604,6 +610,13 @@ def buscar_en_web(titulo: str, resumen: str, fecha: str, ya: set, maximo: int = 
     if _contar_busquedas(uso) + max_usos > BUSQUEDAS_DIA[uso]:
         log(f"  búsqueda web omitida: tope diario de {BUSQUEDAS_DIA[uso]} búsquedas ({uso}) alcanzado")
         return []
+    if uso == "nuevas":
+        ahora = datetime.now(TZ)
+        datos = AU.leer_json(ESTADO / "busquedas-web.json", {})
+        consumidas = datos.get(f"nuevas_{EDICION}", 0) if isinstance(datos, dict) and datos.get("dia") == ahora.date().isoformat() else 0
+        if not AU.cupo_edicion(BUSQUEDAS_DIA[uso], consumidas, max_usos, ahora.hour):
+            log(f"  búsqueda web omitida: reserva del presupuesto compartido para la otra edición ({EDICION})")
+            return []
     evitar = ", ".join(sorted(d for d in ya if d)) or "(ninguno)"
     usuario = (f"Busca en la web otras noticias de medios de comunicación que cuenten EXACTAMENTE este mismo hecho "
                f"(publicado hacia el {fecha}):\n«{titulo}»\n{resumen}\n\n"
@@ -806,7 +819,8 @@ Stories per section in the last 12 h: {json.dumps(cobertura)}
 
 Choose between 0 and {maximo} new stories of general interest for English-speaking readers interested in Spain,
 Europe and the world: concrete, confirmed facts, at most 2 per section, priority to sections with little coverage and
-to Spain-related news. No opinion, rumours, horoscopes, offers, morbid crime stories or live blogs without facts.
+to Spain-related news. Prefer original official documents, independently corroborated stories, practical information, science and health
+when reliable; avoid duplicate syndicated stories. Three independent sources are the publication target. No opinion, rumours, horoscopes, offers, morbid crime stories or live blogs without facts.
 If nothing deserves it, return an empty list.
 For each story give the ids of 2 or 3 headlines about that same event, from DIFFERENT outlets (required: every story must be covered by at least two outlets).
 Valid sections: {", ".join(secciones)}. Mark destacado=true on at most one, only if it is clearly the most important.
@@ -822,7 +836,9 @@ Ya publicado en las últimas 48 horas (NO repetir el mismo asunto salvo novedad 
 Noticias por sección en las últimas 12 h: {json.dumps(cobertura)}
 
 Elige entre 0 y {maximo} temas nuevos de interés general para lectores en España: hechos concretos y confirmados,
-máximo 2 por sección, prioridad a secciones con poca cobertura. Nada de opinión, rumores, horóscopos, ofertas,
+máximo 2 por sección, prioridad a secciones con poca cobertura (ciencia/salud, sociedad, tecnología si hay hechos fiables).
+Prioriza documentos originales oficiales, hechos de servicio verificables y cobertura independiente en tres grupos;
+no selecciones un tema solo por volumen de republicaciones ni por viralidad. Nada de opinión, rumores, horóscopos, ofertas,
 sucesos morbosos ni directos sin hechos. Si no hay nada que lo merezca, devuelve una lista vacía.
 Para cada tema da los ids de 2 o 3 titulares que traten ese mismo hecho, de medios distintos (obligatorio: cada tema debe estar cubierto por al menos dos medios).
 Secciones válidas: {", ".join(secciones)}. Marca destacado=true en como mucho uno, solo si es claramente lo más importante.
@@ -835,16 +851,24 @@ Responde solo con: {{"temas": [{{"seccion": "...", "ids": [n, ...], "destacado":
 def _elegir(items, por_id_lista, ya, cobertura, secciones, maximo, sistema, usuario) -> list[dict]:
     datos = extraer_json(claude(sistema, usuario, 6000))
     por_id = {i["id"]: i for i in items}
-    temas, cuenta, destacado = [], {}, False
+    temas, cuenta, destacado, usados = [], {}, False, set()
     for t in datos.get("temas", []):
-        sec, ids = t.get("seccion"), [i for i in t.get("ids", []) if i in por_id][:3]
+        if not isinstance(t, dict) or not isinstance(t.get("ids"), list):
+            continue
+        sec, ids = t.get("seccion"), list(dict.fromkeys(i for i in t["ids"] if type(i) is int and i in por_id))[:3]
         if sec not in secciones or not ids or cuenta.get(sec, 0) >= 2 or len(temas) >= maximo:
             continue
+        if any(i in usados for i in ids):
+            continue
+        grupos = {dominio(por_id[i].get("url", "")) for i in ids} - {None}
+        if len(grupos) < 2:
+            continue
+        usados.update(ids)
         cuenta[sec] = cuenta.get(sec, 0) + 1
         t["destacado"] = bool(t.get("destacado")) and not destacado
         destacado = destacado or t["destacado"]
         temas.append({"seccion": sec, "items": [por_id[i] for i in ids], "destacado": t["destacado"], "tema": t.get("tema", "")})
-    return temas
+    return sorted(temas, key=lambda t: (not t["destacado"], -len({dominio(i["url"]) for i in t["items"]})))
 
 
 def _fuente(it: dict) -> dict | None:
@@ -885,20 +909,14 @@ def redactar(tema, agente, guia) -> str | None:
         if f:
             log(f"  fuente más del mismo hecho ({f['medio']}): {f['url']}")
             fuentes.append(f)
-    if len(medios(fuentes)) < FUENTES_PUBLICAR and fuentes:
-        resumen = " ".join(i.get("titulo", "") for i in tema["items"])
-        completar_con_web(fuentes, tema["tema"], resumen, datetime.now(TZ).date().isoformat(), FUENTES_PUBLICAR)
-    if sum(len(f["texto"]) for f in fuentes) < 800:
-        descartar(f"sin texto suficiente en las fuentes: {tema['tema']}")
-        return None
-    if solidez(fuentes) == "no":
-        descartar(f"ninguna fuente admitida: {tema['tema']}")
-        return None
     fuentes = list({CE.canonica(f["url"]): f for f in fuentes if CE.canonica(f["url"])}.values())
     orig = fuente_original(fuentes)
     if orig:
         log(f"  fuente original enlazada por {orig['original_de']}: {orig['url']}")
         fuentes.append(orig)
+    if len(medios(fuentes)) < FUENTES_PUBLICAR and fuentes:
+        resumen = " ".join(i.get("titulo", "") for i in tema["items"])
+        completar_con_web(fuentes, tema["tema"], resumen, datetime.now(TZ).date().isoformat(), FUENTES_PUBLICAR)
     if CE.necesita_primaria(tema["tema"], " ".join(i.get("titulo", "") for i in tema["items"]), tema["seccion"]) and not any(CE.es_primaria(f["url"], _admitidas()["fuertes"]) for f in fuentes):
         try:
             primarias = buscar_en_web(tema["tema"], "Documento, resolución, aviso o dato del organismo competente; no otros periódicos.", datetime.now(TZ).date().isoformat(), medios(fuentes), 3, solo_primaria=True)
@@ -908,6 +926,12 @@ def redactar(tema, agente, guia) -> str | None:
                     fuentes.append(f)
         except Reintentar as e:
             log(f"  búsqueda primaria no disponible: {e}")
+    if sum(len(f["texto"]) for f in fuentes) < 800:
+        descartar(f"sin texto suficiente en las fuentes: {tema['tema']}")
+        return None
+    if solidez(fuentes) == "no":
+        descartar(f"ninguna fuente admitida: {tema['tema']}")
+        return None
     if len(medios(fuentes)) < max(FUENTES_MINIMAS, FUENTES_PUBLICAR):
         descartar(f"menos de {max(FUENTES_MINIMAS, FUENTES_PUBLICAR)} medios distintos: {tema['tema']}")
         return None
@@ -1535,6 +1559,18 @@ def _publicar(hechas: list[tuple], extra: list[str], etiqueta: str) -> None:
 
 def procesar_encargos(secciones, agentes, guia, prueba: bool) -> None:
     pendientes = sorted(PENDIENTES.glob("*.yaml"))
+    if AU.fase(RAIZ) == "servidor":
+        permitidos = []
+        for ruta in pendientes:
+            try:
+                datos = cargar_encargo(ruta.read_text(encoding="utf-8"))
+            except (OSError, yaml.YAMLError):
+                datos = None
+            if AU.autorizado(ruta, datos, "servidor"):
+                permitidos.append(ruta)
+            else:
+                log(f"Encargo externo retenido sin borrar: {ruta.name}")
+        pendientes = permitidos
     if not pendientes:
         return
     tope = int(os.environ.get("NEWTIMES_MAX_ENCARGOS", 6))
@@ -1724,12 +1760,24 @@ def main():
                 log(f"agenda: error {e}")
         return
     if a.encargos:
+        modo = AU.fase(RAIZ)
+        if not a.prueba and EDICION == "es":
+            AU.preparar_mensual(RAIZ, datetime.now(TZ), modo, _publicar)
+        habia_encargos = any(AU.encargo_procesable(p, modo) for p in PENDIENTES.glob("*.yaml"))
         procesar_encargos(secciones, agentes, guia, a.prueba)
+        if not a.prueba and EDICION == "es" and not habia_encargos:
+            AU.auditar_diario(RAIZ, datetime.now(TZ), modo, _publicar, log)
         return
     if a.ampliar:
         ampliar(agentes, guia, a.max, a.prueba)
         return
-    log(f"Edición: {EDICION}")
+    log(f"Edición: {EDICION}; autonomía: {AU.fase(RAIZ)}")
+    def registrar(candidatos, publicados, resultado):
+        if not a.prueba:
+            try:
+                AU.registrar_ciclo(RAIZ, datetime.now(TZ), EDICION, candidatos, publicados, resultado, _contar_busquedas("nuevas"))
+            except OSError as e:
+                log(f"Autonomía: no se pudo guardar telemetría ({type(e).__name__})")
 
     # Ventana amplia para encontrar la segunda fuente del mismo hecho (ver FUENTES_MINIMAS).
     items = leer_feeds(max(a.horas, VENTANA_FUENTES_H))
@@ -1746,12 +1794,14 @@ def main():
         i["id"] = n
     log(f"{len(items)} piezas legibles")
     if not items:
+        registrar(0, 0, "sin_fuentes_legibles")
         return
     try:
         # Se piden 2 temas de más: si la verificación descarta alguno, el turno no se pierde
         temas = elegir_temas(items, recientes(48), secciones, a.max + 2)
     except (Reintentar, ValueError) as e:
         log(f"Fallo de la API al elegir temas: {e}")
+        registrar(0, 0, "fallo_seleccion")
         return
     log(f"{len(temas)} temas elegidos: " + " | ".join(f"[{t['seccion']}] {t['tema']}" for t in temas))
 
@@ -1774,8 +1824,10 @@ def main():
     informar_gasto()
     if not hechas or a.prueba:
         log(f"{len(hechas)} noticias escritas" + (" (modo prueba, sin commit)" if a.prueba else ""))
+        registrar(len(temas), 0, "sin_publicacion")
         return
     _publicar(hechas, [], "")
+    registrar(len(temas), len(hechas), "publicado")
     log(f"Publicadas {len(hechas)} noticias")
 
 
