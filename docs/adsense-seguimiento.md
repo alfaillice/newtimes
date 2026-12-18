@@ -3,6 +3,21 @@
 Lo escribe cada mañana la tarea «AdSense: seguimiento diario de NewTimes». Un bloque por día, el más reciente arriba.
 Criterio para pedir la revisión: 3-4 semanas estables con >90 % de noticias nuevas con Claves y ≥3 medios, y la mayoría del archivo ampliado e indexable.
 
+## 2026-12-17
+
+**La ampliación rinde menos: 7 noticias (ayer 15), todas ES, y EN sigue sin procesarse (39 pendientes, 0 intentos). EN suma 1 noticia sin indexar (40, ayer 39).** Las noticias nuevas mejoran: ES 85 % y EN 80 % cumplen todo (ayer 56 % y 27 %). Medido el 18/12 a las 04:00 (la pasada del 17 se cortó).
+
+- Archivo ES: 1202 noticias, 733 indexables (61,0 %, ayer 58,7 %), 469 sin indexar (323 cortas <300 palabras, 385 con un solo medio, 2 en la lista temporal; se solapan).
+- Archivo EN: 334 noticias, 294 indexables (88,0 %, ayer 87,8 %), 40 sin indexar (14 cortas, 29 de un solo medio, 0 en la lista temporal).
+- Últimas 24 h: ES 26 noticias, 25 con Claves, media 3,6 medios y 643 palabras, 22 cumplen todo (85 %). EN 10, 9 con Key points, 3,1 medios y 612 palabras, 8 cumplen todo (80 %).
+- No cumplen por extensión (<450, todas indexables): ue-abre-dos-ultimos-grupos 436, burnham-propone-abolir-lores 318, telefonica-cierra-venta-mexico 399, netflix-wins-us-rights 411 (EN).
+- Curiosidades sigue sin reglas: poyais (ES 417 y EN 408 palabras) sin Claves y con 1 medio, ambas sin indexar.
+- Ampliación (d8b8a22, 05:12): 7 ES ampliadas, las 7 indexables ahora (6 con 3 medios; davidovich-copa-davis 2 medios y 370 palabras; subida-smi 447).
+- Por qué no rinde más (journalctl): el tope de 100 búsquedas se agotó otra vez (≈1,32 $), 25 «sin fuentes suficientes», 30 lecturas con 403 y 4 rechazos de la verificación. La pasada EN listó 39 noticias y no gastó ni un token.
+- Foto de Feijóo: la foto de Expansión (/img/n/42e7dc59b0e213db) ya no sale en ninguna página, a propósito: el PR #26 (16/12) la vetó por falta de licencia y la cambió por el retrato CC0 de Commons «Alberto Núñez Feijóo 2025a (cropped)». Sale en 12 noticias que lo nombran (p. ej. es/12-06 acuerdo con Vox, es/12-14 Alma Ezcurra, es/11-10 renta activación). El logo vetado d21cc98075cc9802 no aparece.
+
+**Siguiente acción:** arreglar la pasada EN de `--ampliar` (no hace nada), subir el tope de búsquedas o repartirlo entre ES y EN, exigir 450 palabras al redactor y aplicar Claves y ≥3 medios a Curiosidades. Desde mañana, comprobar la foto nueva de Feijóo en vez de 42e7dc59b0e213db. Criterio de AdSense: día 2 de la racha (94 % de noticias nuevas con Claves y ≥3 medios); el archivo aún no está mayoritariamente ampliado (509 sin indexar).
+
 ## 2026-12-16
 
 **El PR #19 funciona: la ampliación sube a 15 noticias de 61 intentadas (ayer 2 de 79) y todas las noticias nuevas desde el PR llevan Claves y ≥3 medios.** Lo único que empeora: EN suma 1 noticia sin indexar (europe-takes-260m, 162 palabras).
