@@ -160,7 +160,13 @@ def auditar_diario(root: Path, ahora: datetime, modo: str, publicar, log, public
                    'semanal': f'{ahora.isocalendar().year}-W{ahora.isocalendar().week:02d}',
                    'ciclos': resultados, 'hemeroteca': datos, 'prioridades': prioridades,
                    'alcance': 'Auditoría técnica diaria y prioridades SEO; no certifica licencias, veracidad, tráfico ni aprobación AdSense.'}
-        guardar_json(root / INFORME, reporte)
+        # GitHub es público. Mantener el auditor y su desglose interno en el VPS;
+        # publicar solo el pulso técnico mínimo, sin titulares, URLs ni desglose de fallos/agentes.
+        guardar_json(salida / 'informe-interno.json', reporte)
+        pulso = {k: reporte[k] for k in ('version', 'generado', 'fase', 'semanal', 'ciclos')}
+        pulso['auditoria'] = {'completada': True, 'articulos': datos['articulos'],
+                             'recursos_renderizados': medios['recursos'], 'paginas_renderizadas': medios.get('paginas')}
+        guardar_json(root / INFORME, pulso)
         publicar([], [INFORME], 'Autonomía: auditoría editorial, multimedia y SEO')
         guardar_json(estado, {'intento': ahora.isoformat(), 'dia_ok': ahora.date().isoformat()})
         log(f'Autonomía: informe {modo}, {datos["articulos"]} artículos y {medios["recursos"]} recursos')

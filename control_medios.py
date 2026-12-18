@@ -72,7 +72,7 @@ def correspondencia(art, solicitud, resuelta):
 def evidencia_licencia(img, *, commons_api=False):
     lic = str(img.get("licencia") or "").lower()
     autor = str(img.get("autor") or "").strip()
-    if lic not in LIBRES or not autor:
+    if lic not in LIBRES or not autor or any(x in normal(autor) for x in ("autor desconocido", "unknown author", "author unknown")):
         return False
     # Wikimedia must supply file page and (for attribution/share-alike) licence URI.
     fuente = str(img.get("fuente") or "")

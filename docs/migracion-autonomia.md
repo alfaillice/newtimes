@@ -20,9 +20,9 @@ de rehosting. La sección de cultura se conserva, no se garantiza un lanzamiento
 
 ## Control diario y revisión
 
-`docs/autonomia-estado.json` recoge ciclos de las últimas 48 horas, inspección de la
-hemeroteca y medios publicados y prioridades de mejora. Los CSV detallados se quedan en
-`/srv/newtimes/redactor/.estado/autonomia/hemeroteca`. El informe es técnico y no sustituye
+`docs/autonomia-estado.json` recoge únicamente el pulso de ciclos de las últimas 48 horas y cobertura técnica de la auditoría. El informe interno, prioridades y CSV detallados se quedan en
+`/srv/newtimes/redactor/.estado/autonomia/hemeroteca`; no se suben al repositorio público.
+El constructor acota las nuevas solicitudes de imágenes (75 s y 48 solicitudes por construcción); conserva las imágenes cacheadas de Commons cuando mantienen evidencia y pasan los controles V2, y usa viñeta provisional si no puede verificarlas. El informe es técnico y no sustituye
 Search Console, examen visual ni acreditación jurídica. El supervisor comprueba las
 alarmas de portada, API y los resultados de GitHub Actions. No se toca el límite diario
 de búsquedas ni se relajan umbrales de contrastación.

@@ -22,6 +22,7 @@ import re
 from collections import Counter
 import shutil
 import sys
+import time
 import unicodedata
 import urllib.request
 from io import BytesIO
@@ -39,6 +40,22 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 import control_medios as CM
 
 RAIZ = Path(__file__).resolve().parent
+# Límite de trabajo de red por construcción: el temporizador impone 600 segundos.
+# Los módulos que importan build (shorts/tests) conservan sus propios límites.
+_LIMITE_RED = None
+_RESTANTES_RED = None
+
+
+def timeout_imagen(maximo=20):
+    global _RESTANTES_RED
+    if _LIMITE_RED is None:
+        return maximo
+    resto = _LIMITE_RED - time.monotonic()
+    if resto <= 1 or _RESTANTES_RED <= 0:
+        raise TimeoutError("presupuesto de red de imágenes agotado: ilustración provisional")
+    _RESTANTES_RED -= 1
+    return min(maximo, resto)
+
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
@@ -590,7 +607,8 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
     Respeta config/imagenes_personas.yaml: nunca usa un archivo vetado y, para las personas
     con foto fija, usa esa foto (o su imagen de recurso si Commons no la sirve)."""
     reglas = reglas_imagenes()
-    clave = "commons-v2:" + edicion + ":" + (str(img.get("commons")) if img.get("commons") else "buscar:" + json.dumps(img.get("buscar"), ensure_ascii=False))
+    sufijo = str(img.get("commons")) if img.get("commons") else "buscar:" + json.dumps(img.get("buscar"), ensure_ascii=False)
+    clave = "commons-v2:" + edicion + ":" + sufijo
     registro = cache / "commons.json"
     datos = json.loads(registro.read_text()) if registro.exists() else {}
     excluidas = reglas["vetadas"] | set(descartar)
@@ -615,6 +633,18 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
     if (clave in datos and en_cache not in excluidas and not any(x in en_cache.lower() for x in reglas["patrones"])
             and not (fija and fija.get("commons") and en_cache != str(fija["commons"]))):
         return datos[clave]
+    # Reutilizar solo el resultado de la API anterior SI sigue acreditado y existe el archivo en la caché.
+    # La comprobación de correspondencia/autor/huella V2 se ejecuta igualmente; no se hereda un visto bueno.
+    viejo = datos.get("commons:" + sufijo) or {}
+    archivo_viejo = str(viejo.get("archivo_commons", ""))
+    url_vieja = str(viejo.get("url", ""))
+    if (clave not in datos and archivo_viejo.startswith("File:") and archivo_viejo not in excluidas
+            and not any(x in archivo_viejo.lower() for x in reglas["patrones"])
+            and not (fija and fija.get("commons") and archivo_viejo != str(fija["commons"]))
+            and urlparse(url_vieja).hostname == "upload.wikimedia.org"
+            and CM.evidencia_licencia(viejo, commons_api=True)
+            and (cache / (hashlib.sha1(url_vieja.encode()).hexdigest()[:16] + ".orig")).is_file()):
+        return viejo
     from urllib.parse import urlencode
     base = {"action": "query", "format": "json", "prop": "imageinfo",
              "iiprop": "url|size|extmetadata|mime", "iiurlwidth": "1600", "iiextmetadatalanguage": edicion}
@@ -646,7 +676,7 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
     for params, exacto in consultas[:8]:
         try:
             pet = urllib.request.Request(COMMONS_API + "?" + urlencode(params), headers=AGENTE_CABECERA)
-            with urllib.request.urlopen(pet, timeout=20) as r:
+            with urllib.request.urlopen(pet, timeout=timeout_imagen(20)) as r:
                 respuesta = json.load(r)
         except Exception:  # noqa: BLE001 — si hay respaldo (imagen de recurso), se usa; si no, se informa abajo
             if personas:
@@ -706,7 +736,7 @@ def _buscar_og(url: str) -> str:
     """Imagen principal (og:image o twitter:image) de una página de fuente. Vacío si no hay o falla."""
     try:
         pet = urllib.request.Request(url, headers=AGENTE_CABECERA)
-        with urllib.request.urlopen(pet, timeout=8) as r:
+        with urllib.request.urlopen(pet, timeout=timeout_imagen(8)) as r:
             texto = r.read(400 * 1024).decode("utf-8", "ignore")
         m = (re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']', texto, re.I)
              or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\']', texto, re.I))
@@ -852,7 +882,7 @@ def _descargar_y_optimizar(art: Articulo, img: dict, salida: Path, cache: Path, 
                 if img.get("_commons_api") and urlparse(str(img["url"])).hostname != "upload.wikimedia.org":
                     raise ValueError("CDN de Commons no reconocido")
                 pet = urllib.request.Request(str(img["url"]), headers=AGENTE_CABECERA)
-                with urllib.request.urlopen(pet, timeout=20) as r:
+                with urllib.request.urlopen(pet, timeout=timeout_imagen(20)) as r:
                     if img.get("_commons_api") and urlparse(r.geturl()).hostname != "upload.wikimedia.org":
                         raise ValueError("redirección fuera de Commons")
                     datos = r.read(25 * 1024 * 1024 + 1)
@@ -1459,6 +1489,9 @@ def main() -> int:
     temporal = final.with_name(final.name + ".nuevo")
     shutil.rmtree(temporal, ignore_errors=True)
     temporal.mkdir(parents=True)
+    global _LIMITE_RED, _RESTANTES_RED
+    _LIMITE_RED = time.monotonic() + 75
+    _RESTANTES_RED = 48
     c = Constructor(cfg, temporal)
     for codigo, arts in ediciones.items():
         c.edicion(codigo, arts)

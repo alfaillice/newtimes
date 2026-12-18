@@ -79,6 +79,8 @@ class Autonomia(unittest.TestCase):
             self.assertFalse(a.auditar_diario(self.root, self.now + timedelta(hours=1), 'observacion', self.publicar, lambda _: None))
         self.assertEqual(self.commits[0][1], [a.INFORME])
         self.assertEqual(json.loads((self.root / a.INFORME).read_text())['fase'], 'observacion')
+        self.assertNotIn('hemeroteca', json.loads((self.root / a.INFORME).read_text()))
+        self.assertTrue((self.root / '.estado/autonomia/hemeroteca/informe-interno.json').is_file())
 
 
 if __name__ == '__main__':
