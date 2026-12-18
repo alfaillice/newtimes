@@ -12,11 +12,9 @@ etiquetas:
 - seguridad alimentaria
 - pollo a las cinco pimientas
 imagen:
-  buscar:
-  - Abrus precatorius seeds
-  - Abrus precatorius
   alt: Semillas de la planta Abrus precatorius, de color rojo y negro
   pie: Imagen de archivo de semillas de Abrus precatorius.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyzRtflSoNzO0RT_GA9ZkL7Mhm-OpJiYkfel1mk1dKDlACFQD8PXZZUM3w
 fuentes:
 - medio: El Confidencial
   titulo: 'Retiran de Carrefour el pollo a las 5 pimientas por sospecha de semillas tóxicas: AESAN pide no consumirlo y cuáles son los lotes'
@@ -33,6 +31,7 @@ imagenes:
   - Carrefour store
   alt: Fachada de un supermercado Carrefour
   pie: Imagen de archivo de un supermercado Carrefour.
+actualizado: '2026-12-18T19:24:38+01:00'
 ---
 
 Carrefour ha retirado de la venta lotes de su plato de pollo a las cinco pimientas por la sospecha de que contengan semillas de la planta *Abrus precatorius*. La Agencia Española de Seguridad Alimentaria y Nutrición (Aesan), dependiente del Ministerio de Consumo, las califica de “altamente tóxicas” y recomienda no consumir el producto afectado.
