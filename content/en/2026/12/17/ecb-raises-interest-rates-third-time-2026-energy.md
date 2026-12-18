@@ -35,6 +35,10 @@ imagenes:
   - Euro banknotes
   alt: ECB President Christine Lagarde at a public event.
   pie: File image of ECB President Christine Lagarde.
+video:
+  id: XqN9vSBeHjA
+  autor: European Central Bank
+  titulo: Lagarde presents the monetary policy decisions of 17 December 2026
 ---
 
 The European Central Bank (ECB) raised its three key interest rates by a quarter of a percentage point on Thursday, its third increase this year. The move comes as an energy shock linked to the Iran war keeps inflation in the eurozone, the countries that use the euro, well above target. The deposit facility rate, the bank's main policy benchmark, rises to 2.75% from 2.50%. The main refinancing rate goes up to 2.90% and the marginal lending facility rate to 3.15%. The changes take effect on 23 December, and the deposit rate is now at its highest level since February 2025.

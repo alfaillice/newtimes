@@ -33,6 +33,10 @@ imagenes:
   - Athletic Club Bilbao football
   alt: Vista del estadio San Mamés de Bilbao
   pie: Imagen de archivo del estadio San Mamés, en Bilbao.
+video:
+  id: Aguomwbg0Us
+  autor: Real Federación Española de Fútbol
+  titulo: Resumen del Granada-Athletic Club (0-6) de la Copa del Rey
 ---
 
 El Athletic Club se clasificó el jueves para los octavos de final de la Copa del Rey tras vencer por 0-6 al Granada en el Nuevo Los Cármenes, en un partido de dieciseisavos que quedó prácticamente decidido en la primera media hora. Marcaron Beñat Gerenabarrena, Robert Navarro en dos ocasiones, Nico Williams, Jesús Areso y Maroan Sannadi.

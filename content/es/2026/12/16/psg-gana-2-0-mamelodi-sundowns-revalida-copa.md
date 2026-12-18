@@ -35,6 +35,10 @@ imagenes:
   alt: Ferran Torres, delantero autor de uno de los goles
   pie: Imagen de archivo de Ferran Torres.
 actualizado: '2026-12-18T20:08:21+01:00'
+video:
+  id: nk832jDMHfI
+  autor: FIFA
+  titulo: 'Resumen de la final de la Copa Intercontinental: PSG-Mamelodi Sundowns'
 ---
 
 El París Saint-Germain ha revalidado la Copa Intercontinental de la FIFA al imponerse por 2-0 al Mamelodi Sundowns sudafricano en la final, disputada en el estadio Ahmad Bin Ali de Al Rayyan, en Catar. Ferran Torres marcó antes del descanso y Quentin Ndjantou, recién salido del banquillo, cerró el marcador en los minutos finales.

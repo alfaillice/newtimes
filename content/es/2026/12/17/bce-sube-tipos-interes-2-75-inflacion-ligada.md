@@ -36,6 +36,10 @@ imagenes:
   - Pablo Hernández de Cos
   alt: Retrato de Christine Lagarde, presidenta del BCE
   pie: Imagen de archivo de Christine Lagarde, presidenta del Banco Central Europeo.
+video:
+  id: XqN9vSBeHjA
+  autor: Banco Central Europeo
+  titulo: Lagarde presenta las decisiones de política monetaria del 17 de diciembre de 2026
 ---
 
 El Banco Central Europeo (BCE) ha subido este jueves los tipos de interés en 25 puntos básicos. La facilidad de depósito pasa al 2,75 %, el tipo de las operaciones principales de financiación se sitúa en el 2,90 % y la facilidad marginal de crédito en el 3,15 %. Es la tercera subida del año, tras las de junio y septiembre, y responde a una crisis energética que, según el propio organismo, ha resultado más persistente de lo previsto.
