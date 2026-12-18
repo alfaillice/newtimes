@@ -29,7 +29,9 @@ imagenes:
   - Paris Olympia theatre
   alt: Fachada de una sala de conciertos de París
   pie: Imagen de archivo de una sala de conciertos de París.
-actualizado: '2026-12-18T20:03:20+01:00'
+actualizado: '2026-12-18T20:13:29+01:00'
+video:
+  id: QYhXIG5W3kE
 ---
 
 El cantante franco-estadounidense William Sheller murió el jueves 17 de diciembre a los 80 años, según confirmó su hija, Johanna Hand, a través de la red social Facebook. Al día siguiente, la hija publicó un mensaje de despedida en el que escribió que el artista «se llevó consigo lo que amaba».
