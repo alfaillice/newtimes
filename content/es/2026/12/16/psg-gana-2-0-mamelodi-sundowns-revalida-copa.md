@@ -11,11 +11,9 @@ etiquetas:
 - Ferran Torres
 - Mamelodi Sundowns
 imagen:
-  buscar:
-  - Ahmad Bin Ali Stadium
-  - Al Rayyan Stadium Qatar
   alt: Estadio Ahmad Bin Ali, en Al Rayyan (Catar), sede de la final
   pie: Imagen de archivo del estadio Ahmad Bin Ali, en Catar.
+  url: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL2OSI2qRY6CUs6QsU7RY44DFQed-ETR0ktTapkDcX1bnUCY43es4p0pI
 fuentes:
 - medio: Mundo Deportivo
   titulo: '2-0: El PSG completa otro año espectacular con la Copa Intercontinental'
@@ -36,6 +34,7 @@ imagenes:
   - Ferran Torres footballer
   alt: Ferran Torres, delantero autor de uno de los goles
   pie: Imagen de archivo de Ferran Torres.
+actualizado: '2026-12-18T19:20:29+01:00'
 ---
 
 El París Saint-Germain ha revalidado la Copa Intercontinental de la FIFA al imponerse por 2-0 al Mamelodi Sundowns sudafricano en la final, disputada en el estadio Ahmad Bin Ali de Al Rayyan, en Catar. Ferran Torres marcó antes del descanso y Quentin Ndjantou, recién salido del banquillo, cerró el marcador en los minutos finales.
