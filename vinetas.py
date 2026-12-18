@@ -20,6 +20,8 @@ import json
 import math
 import os
 import re
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
@@ -127,19 +129,57 @@ def dibujo_ia(ruta_fuente: str) -> dict | None:
         return None
 
 
+def _json_atomico(path: Path, datos):
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
+        f.write(json.dumps(datos, ensure_ascii=False))
+        temporal = Path(f.name)
+    temporal.replace(path)
+
+
+@contextmanager
+def bloqueo_cola():
+    VINETAS_DIR.mkdir(parents=True, exist_ok=True)
+    with (VINETAS_DIR / "pendientes.lock").open("a+b") as f:
+        try:
+            import fcntl
+        except ImportError:  # pruebas locales en Windows; el VPS es Linux
+            yield
+            return
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+
+
+def leer_cola():
+    f = VINETAS_DIR / "pendientes.json"
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+def limpiar_cola():
+    # No conservar la copia inicial de pendientes: mezclar con las entradas añadidas por build.
+    with bloqueo_cola():
+        datos = leer_cola()
+        for clave in list(datos):
+            if (VINETAS_DIR / f"{clave}.json").exists():
+                datos.pop(clave)
+        _json_atomico(VINETAS_DIR / "pendientes.json", datos)
+        return len(datos)
+
+
 def pendiente(art) -> None:
-    """Apunta la noticia para que vinetas_ia.py le haga un dibujo propio."""
+    """Apunta la noticia y conserva las entradas de la otra copia del repositorio."""
     try:
-        VINETAS_DIR.mkdir(parents=True, exist_ok=True)
-        f = VINETAS_DIR / "pendientes.json"
-        datos = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
-        clave = clave_de(art.ruta_fuente)
-        if clave not in datos:
-            datos[clave] = {"ruta": str(art.ruta_fuente), "titulo": art.titulo, "entradilla": art.entradilla,
-                            "seccion": art.seccion.get("nombre", ""), "edicion": art.edicion,
-                            "fecha": art.fecha_iso}
-            f.write_text(json.dumps(datos, ensure_ascii=False, indent=0), encoding="utf-8")
-    except Exception:  # noqa: BLE001 — sin cola, se queda el pictograma de la sección
+        with bloqueo_cola():
+            datos = leer_cola()
+            clave = clave_de(art.ruta_fuente)
+            if clave not in datos and not (VINETAS_DIR / f"{clave}.json").exists():
+                datos[clave] = {"ruta": str(art.ruta_fuente), "titulo": art.titulo, "entradilla": art.entradilla,
+                                "seccion": art.seccion.get("nombre", ""), "edicion": art.edicion,
+                                "fecha": art.fecha_iso}
+                _json_atomico(VINETAS_DIR / "pendientes.json", datos)
+    except Exception:  # noqa: BLE001 — sin cola, se queda la ilustración local
         pass
 
 

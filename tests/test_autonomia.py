@@ -9,6 +9,9 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'redaccion/servidor'))
 import autonomia as a
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import vinetas
+from types import SimpleNamespace
 
 
 class Autonomia(unittest.TestCase):
@@ -51,6 +54,21 @@ class Autonomia(unittest.TestCase):
         self.assertIsNone(a.plan_mensual(self.root, self.now, 'servidor'))
         self.assertTrue(p.exists())
         self.assertTrue(a.autorizado(p, {'origen':'manual','aprobado_por':'editor'}, 'servidor'))
+
+    def test_cola_vinetas_no_pierde_entradas(self):
+        cola = self.root / 'vinetas'
+        def art(n):
+            return SimpleNamespace(ruta_fuente=f'content/es/2027/01/01/{n}.md', titulo=n, entradilla='', seccion={'nombre':'Cultura'}, edicion='es', fecha_iso='2027-01-01')
+        with patch.object(vinetas, 'VINETAS_DIR', cola):
+            vinetas.pendiente(art('uno'))
+            vinetas.pendiente(art('dos'))
+            vinetas.pendiente(art('uno'))
+            previa = vinetas.leer_cola()
+            self.assertEqual(len(previa), 2)
+            clave = next(iter(previa))
+            vinetas._json_atomico(cola / f'{clave}.json', {'formas':[]})
+            self.assertEqual(vinetas.limpiar_cola(), 1)
+            self.assertNotIn(clave, vinetas.leer_cola())
 
     def test_reserva_sin_subir_tope(self):
         self.assertTrue(a.cupo_edicion(100, 73, 2, 20))

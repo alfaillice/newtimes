@@ -73,8 +73,8 @@ def main() -> int:
             vinetas.dibujar(args.prueba, "España", "espana", "#c8102e", "", d["formas"]).save("/tmp/vineta-prueba.jpg")
             print("Hecho: /tmp/vineta-prueba.jpg ·", d["descripcion"])
         return 0 if d else 1
-    cola = vinetas.VINETAS_DIR / "pendientes.json"
-    pendientes = json.loads(cola.read_text(encoding="utf-8")) if cola.exists() else {}
+    with vinetas.bloqueo_cola():
+        pendientes = vinetas.leer_cola()
     # Las más recientes primero (las que se ven en portada)
     orden = sorted(pendientes.items(), key=lambda kv: kv[1].get("fecha", ""), reverse=True)
     hechos = fallos = 0
@@ -92,18 +92,15 @@ def main() -> int:
             if fallos >= 3:
                 break
             continue
-        destino.write_text(json.dumps({**d, "ruta": n.get("ruta")}, ensure_ascii=False), encoding="utf-8")
+        vinetas._json_atomico(destino, {**d, "ruta": n.get("ruta")})
         pendientes.pop(clave, None)
         hechos += 1
-    # Se vuelve a leer la cola por si build.py ha apuntado otras mientras tanto
-    actual = json.loads(cola.read_text(encoding="utf-8")) if cola.exists() else {}
-    for clave in list(actual):
-        if (vinetas.VINETAS_DIR / f"{clave}.json").exists():
-            actual.pop(clave)
-    cola.write_text(json.dumps(actual, ensure_ascii=False, indent=0), encoding="utf-8")
-    print(f"{hechos} dibujos nuevos; quedan {len(actual)} en la cola")
+    # La lectura y la limpieza se hacen bajo el mismo bloqueo del constructor.
+    quedan = vinetas.limpiar_cola()
+    print(f"{hechos} dibujos nuevos; quedan {quedan} en la cola")
     return 0
 
 
 if __name__ == "__main__":
     sys.exit(main())
+

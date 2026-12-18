@@ -21,9 +21,10 @@ fi
 VIEJA=1
 if [ -f "$MARCA" ] && [ -n "$(find "$MARCA" -mmin -60)" ]; then VIEJA=0; fi
 
-if [ "$CAMBIOS" = 1 ] || [ "$VIEJA" = 1 ] || [ ! -d "$WEB" ]; then
+ULTIMO_OK=$(cat "$MARCA" 2>/dev/null || true)
+if [ "$CAMBIOS" = 1 ] || [ "$VIEJA" = 1 ] || [ ! -d "$WEB" ] || [ "$ULTIMO_OK" != "$DESPUES" ]; then
   python3 "$REPO/build.py" --out "$WEB"
-  touch "$MARCA"
+  printf '%s\n' "$DESPUES" > "$MARCA"
   python3 "$REPO/deploy/indexnow.py" "$WEB" "/srv/newtimes/.indexnow.json" || true
 fi
 
