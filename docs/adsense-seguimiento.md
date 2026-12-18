@@ -3,6 +3,21 @@
 Lo escribe cada mañana la tarea «AdSense: seguimiento diario de NewTimes». Un bloque por día, el más reciente arriba.
 Criterio para pedir la revisión: 3-4 semanas estables con >90 % de noticias nuevas con Claves y ≥3 medios, y la mayoría del archivo ampliado e indexable.
 
+## 2026-12-18
+
+**La ampliación EN sigue sin correr (0 de 40) y ya se sabe por qué: la pasada ES gasta las 100 búsquedas del tope diario y la EN arranca con el tope agotado.** El resto mejora: ES amplía 9 (ayer 7) y las noticias nuevas cumplen todo al 86 % en ES y EN (ayer 85 % y 80 %).
+
+- Archivo ES: 1206 noticias, 746 indexables (61,9 %, ayer 61,0 %), 460 sin indexar (321 cortas <300 palabras, 376 con un solo medio, 2 en la lista temporal; se solapan).
+- Archivo EN: 338 noticias, 298 indexables (88,2 %, ayer 88,0 %), 40 sin indexar (14 cortas, 29 de un solo medio, 0 en la lista temporal; igual que ayer).
+- Últimas 24 h (hasta las 10:14): ES 28 noticias, 27 con Claves, media 3,5 medios y 636 palabras, 24 cumplen todo (86 %). EN 14, 13 con Key points, 3,1 medios y 608 palabras, 12 cumplen todo (86 %). La ventana se solapa con la de ayer, que se midió a las 04:00.
+- No cumplen por extensión (<450, todas indexables): ue-abre-dos-ultimos-grupos 436, burnham-propone-abolir-lores 318, telefonica-cierra-venta-mexico 399, netflix-wins-us-rights 411 (EN). Son las mismas de ayer: no hay fallos nuevos.
+- Curiosidades sigue sin reglas: poyais (ES 417 y EN 408) sin Claves y con 1 medio, sin indexar. Es la única que falla en Claves o medios.
+- Ampliación (b05a6bc6, 05:21): 9 ES ampliadas, las 9 indexables ahora (6 con 3 medios y 3 con 2; lluvias-persistentes queda en 449 palabras).
+- Por qué no rinde más (journalctl): tope de 100 búsquedas agotado a las 05:21 (≈1,35 $); desde ahí todas las ES salen «sin fuentes suficientes». Siguen los 403 de El País y The Objective y un descarte de la verificación. La pasada EN listó 40, probó una (poyais, fuente YouTube) sin búsqueda y gastó 0 tokens.
+- Foto de Feijóo: ya no se comprueba 42e7dc59b0e213db (vetada por licencia en el PR #26) y no sale en ninguna página. El retrato CC0 de Commons «Alberto Núñez Feijóo 2025a (cropped)» sale en 13 noticias (ayer 12), p. ej. es/11-20 hierro y mando único, es/11-15 derogar, es/11-13 nacionalidad. El logo vetado d21cc98075cc9802 no aparece.
+
+**Siguiente acción:** repartir el tope de búsquedas entre ES y EN (o dar a EN su propio tope) para que la pasada EN amplíe; exigir 450 palabras al redactor y Claves y ≥3 medios a Curiosidades. Criterio de AdSense: día 3 de la racha (95 % de noticias nuevas con Claves y ≥3 medios); el archivo aún no está mayoritariamente ampliado (500 sin indexar, ayer 509).
+
 ## 2026-12-17
 
 **La ampliación rinde menos: 7 noticias (ayer 15), todas ES, y EN sigue sin procesarse (39 pendientes, 0 intentos). EN suma 1 noticia sin indexar (40, ayer 39).** Las noticias nuevas mejoran: ES 85 % y EN 80 % cumplen todo (ayer 56 % y 27 %). Medido el 18/12 a las 04:00 (la pasada del 17 se cortó).
