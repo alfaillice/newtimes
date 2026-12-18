@@ -10,11 +10,9 @@ etiquetas:
 - música francesa
 - fallecimientos
 imagen:
-  buscar:
-  - William Sheller
-  - Sheller singer piano
   alt: Retrato del cantante y compositor William Sheller
   pie: Imagen de archivo de William Sheller.
+  url: https://d6isf1yxni2j5.cloudfront.net/large_INFO_7_UNA_FOTO_20_57c2250b2c.jpg
 fuentes:
 - medio: El Mundo
   titulo: Muere el cantante franco-estadounidense William Sheller a los 80 años
@@ -31,6 +29,7 @@ imagenes:
   - Paris Olympia theatre
   alt: Fachada de una sala de conciertos de París
   pie: Imagen de archivo de una sala de conciertos de París.
+actualizado: '2026-12-18T20:03:20+01:00'
 ---
 
 El cantante franco-estadounidense William Sheller murió el jueves 17 de diciembre a los 80 años, según confirmó su hija, Johanna Hand, a través de la red social Facebook. Al día siguiente, la hija publicó un mensaje de despedida en el que escribió que el artista «se llevó consigo lo que amaba».
