@@ -115,6 +115,7 @@ def normalizar_short(s) -> dict | None:
     return {"archivo": str(s["archivo"]), "duracion": float(s.get("duracion") or 0),
             "guion": str(s.get("guion") or ""), "creditos": [str(c) for c in s.get("creditos") or []],
             "medios": s.get("medios") or [],
+             "audio": s.get("audio") or {}, "sha256_video": str(s.get("sha256_video") or ""),
             "generado": str(s.get("generado") or "")}
 
 
@@ -1141,6 +1142,10 @@ class Constructor:
         mp4 = origen.with_suffix(".mp4")
         if not mp4.is_file():
             self.avisos.append(f"{a.ruta_fuente}: el short {mp4} no está en el servidor; no se muestra")
+            a.short = None
+            return
+        if CM.sha256_archivo(mp4) != a.short["sha256_video"]:
+            self.avisos.append(f"{a.ruta_fuente}: short no coincide con el archivo inventariado; oculto")
             a.short = None
             return
         destino = self.salida / "v"

@@ -136,8 +136,22 @@ def manifiesto(fotos):
     return salida
 
 
+def sha256_archivo(ruta):
+    h = hashlib.sha256()
+    with Path(ruta).open("rb") as f:
+        for bloque in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(bloque)
+    return h.hexdigest()
+
+
 def short_acreditado(short):
     if not isinstance(short, dict):
+        return False
+    audio = short.get("audio")
+    if not re.fullmatch(r"[a-f0-9]{64}", str(short.get("sha256_video", ""))):
+        return False
+    if (not isinstance(audio, dict) or not audio.get("modelo") or not audio.get("licencia")
+            or not url_publica(audio.get("fuente")) or not re.fullmatch(r"[a-f0-9]{64}", str(audio.get("sha256_modelo", "")))):
         return False
     fotos = short.get("medios")
     if not isinstance(fotos, list) or not fotos:

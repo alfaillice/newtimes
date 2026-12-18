@@ -34,7 +34,7 @@ class ControlMedios(unittest.TestCase):
         self.assertTrue(CM.repetida({"archivo": "B", "huella": 1025}, {"A"}, [1024]))
         self.assertFalse(CM.short_acreditado({"creditos": ["Foto: autor"]}))
         self.assertFalse(CM.short_acreditado({"medios": [{"archivo": "A", "autor": "A", "licencia": "CC BY", "sha256": "a"*64}]}))
-        self.assertTrue(CM.short_acreditado({"medios": [{"archivo": "vineta:a", "autor": "NewTimes.news", "licencia": "ilustración propia", "sha256": "a"*64, "ilustracion": True}]}))
+        self.assertTrue(CM.short_acreditado({"sha256_video": "a"*64, "audio": {"modelo":"piper","licencia":"CC0","fuente":"https://example.org/modelo","sha256_modelo":"a"*64}, "medios": [{"archivo": "vineta:a", "autor": "NewTimes.news", "licencia": "ilustración propia", "sha256": "a"*64, "ilustracion": True}]}))
 
     def test_vineta_rechaza_nan(self):
         self.assertFalse(vinetas.validar([{"t":"rect", "p":[0,0,float("nan"),10],"c":"#000000"}]*3))

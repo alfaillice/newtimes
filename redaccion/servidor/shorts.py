@@ -58,7 +58,8 @@ FUENTE_NEGRITA = ["/usr/share/fonts/opentype/inter/Inter-Bold.otf",
                   "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
 FUENTE_NORMAL = ["/usr/share/fonts/opentype/inter/Inter-Medium.otf",
                  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
-VOZ_CREDITO = "Voz sintética Piper (davefx, CC0)"
+VOZ_CREDITO = "Voz sintética Piper (davefx; dataset CC0)"
+VOZ_FICHA = "https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD"
 FUENTE_LIC = "imagen de la fuente"     # etiqueta de las fotos tomadas de la pieza de cada fuente
 POR_FUENTE = 2                        # fotos como máximo de cada fuente
 USAR_FOTOS_DE_FUENTES = False         # desactivado por la auditoría de licencias del 16/12/2026
@@ -708,6 +709,11 @@ def main() -> int:
     args = p.parse_args()
     if args.auditar:
         return auditar(args)
+    if Path(VOZ).name != "es_ES-davefx-medium.onnx" or not Path(VOZ).is_file():
+        log("Sin modelo de voz inventariado: no se genera vídeo hasta acreditar el modelo configurado")
+        return 1
+    audio = {"modelo": Path(VOZ).name, "licencia": "Dataset CC0; repositorio de modelos MIT",
+             "fuente": VOZ_FICHA, "sha256_modelo": CM.sha256_archivo(VOZ)}
     if not args.prueba:
         import redactor
         redactor.git("pull", "-q", "--rebase", "origin", "main")
@@ -740,6 +746,7 @@ def main() -> int:
                                          "guion": " ".join(frases),
                                          "creditos": [credito_de(f) for f in fotos] + [VOZ_CREDITO],
                                           "medios": CM.manifiesto(fotos),
+                                          "audio": audio, "sha256_video": CM.sha256_archivo(destino / (nombre + ".mp4")),
                                          "generado": datetime.now(TZ).isoformat(timespec="minutes")})
             hechos.append(a.ruta_fuente)
     if hechos and not args.prueba:
