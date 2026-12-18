@@ -12,11 +12,9 @@ etiquetas:
 - propaganda electoral
 - elecciones generales
 imagen:
-  buscar:
-  - Junta Electoral Central Madrid
-  - Spanish Congress of Deputies building
   alt: Fachada de un edificio institucional en Madrid, sede de órganos de la Administración electoral
   pie: Imagen de archivo de una sede institucional en Madrid.
+  url: https://www.democrata.es/uploads/s1/37/21/72/0/fotonoticia-20261217163333-1920.jpeg
 fuentes:
 - medio: El Confidencial
   titulo: La JEC no ve delito en el mensaje de Ester Muñoz con su papeleta del PP el 29N y lo deja en expediente sancionador
@@ -34,6 +32,7 @@ imagenes:
   - Spanish ballot paper voting
   alt: Urna y papeletas de votación en un colegio electoral
   pie: Imagen de archivo de una jornada electoral en España.
+actualizado: '2026-12-18T19:07:03+01:00'
 ---
 
 La Junta Electoral Central (JEC) ha descartado que el mensaje que la portavoz parlamentaria del PP, Ester Muñoz, publicó el día de las elecciones generales con su papeleta del partido constituya delito electoral. En una resolución adoptada este jueves, el máximo órgano electoral corrige a la Junta Electoral Provincial de León, que había trasladado el asunto a la Fiscalía, y deja el caso en la vía administrativa: la junta leonesa deberá valorar si abre un expediente sancionador.
