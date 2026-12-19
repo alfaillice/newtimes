@@ -321,7 +321,7 @@ def es_indexable(a) -> bool:
     if f"{a.edicion}/{a.slug}" in _noindex_temporal():
         return False
     control = getattr(a, "control_editorial", {}) or {}
-    if control.get("version") == 2 and (control.get("tipo") == "servicio" or
+    if control.get("version") == 2 and (control.get("tipo") in {"servicio", "avance"} or
             (not a.propio and (control.get("grupos_evidencia", 0) < FUENTES_MINIMAS_INDEXAR or not control.get("aporte")))):
         return False
     if a.propio:  # artículo escrito por una persona (panel de supervisión): las fuentes son opcionales
