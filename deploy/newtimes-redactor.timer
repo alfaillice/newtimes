@@ -1,5 +1,9 @@
 [Unit]
 Description=NewTimes.news: redactor autónomo en español, cada hora entre los turnos del jefe de redacción
 
-[Timer]\nOnCalendar=*-*-* *:20:00 Europe/Madrid\nPersistent=true\n\n[Install]
+[Timer]
+OnCalendar=*-*-* *:20:00 Europe/Madrid
+Persistent=true
+
+[Install]
 WantedBy=timers.target

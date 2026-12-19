@@ -1,5 +1,9 @@
 [Unit]
 Description=NewTimes.news: redactar noticias en inglés cada hora (media hora después de la española)
 
-[Timer]\nOnCalendar=*-*-* *:50:00 Europe/Madrid\nPersistent=true\n\n[Install]
+[Timer]
+OnCalendar=*-*-* *:50:00 Europe/Madrid
+Persistent=true
+
+[Install]
 WantedBy=timers.target
