@@ -18,7 +18,7 @@ internacional:
   - {medio: Euronews, url: "https://www.euronews.com/rss"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
   - {medio: RTVE, url: "https://www.rtve.es/rss/temas_mundo.xml"}
-  - {medio: France 24, url: "https://www.france24.com/es/rss"}
+  # France 24: RSS bloqueado (403 en los ciclos del 19/12); mantiene dominio admitido.
   - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=69"}
   - {medio: El País, url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada"}
 economia:
@@ -69,7 +69,7 @@ deportes:
   - {medio: The Guardian, url: "https://www.theguardian.com/football/rss"}
 # Portada general de Europa Press: el redactor la reparte por sección según el tema.
 general:
-  - {medio: 20minutos, url: "https://www.20minutos.es/rss/"}
+  # 20minutos: 0/15 artículos legibles repetidamente (403, 19/12). No gastar rondas en su RSS.
   - {medio: El Debate, url: "https://www.eldebate.com/rss/home.xml"}
   - {medio: COPE, url: "https://www.cope.es/api/es/news/rss.xml"}
   - {medio: Libertad Digital, url: "https://www.libertaddigital.com/rss/portada.xml"}

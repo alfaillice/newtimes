@@ -1,9 +1,9 @@
 # NewTimes.news editorial guide: English edition
 
-## Binding freshness and photography policy (19 December 2026)
+## Binding immediate-news and photography policy (19 December 2026, owner's authorization)
 
 - News must describe a genuinely new event first published today in Madrid, at most 120 minutes old, with verifiable timezone-aware publication timestamp. No updated, republished or yesterday's stories unless there is a materially new event today with evidence. Older primary documents may support context, never freshness.
-- Review only the latest publications from the section's RSS catalog. Group the same event, require at least two independent outlets within the window, and rank by public impact, urgency and independent coverage. No random selection, quota filling, syndicated duplicates or repeated stories without new facts. Return zero if nothing qualifies. Curiosities and lottery services remain separate from breaking news.
+- Review RSS, textual article links on the publishers' digital front pages, and discover fresh events on the web when needed. Group the same event and prefer two independent fresh outlets; one reliable legible original source suffices for an attributed low-risk initial report after independent editorial fact-checking, not independent corroboration. For local or regional events confirm the same story is linked on at least two publishers' digital front pages. Printed covers and Kiosko.net are discovery pointers only; never reproduce cover imagery. Rank by public impact, urgency, freshness and coverage. No random selection, quota filling, syndicated duplicates or repeated stories without new facts. Return zero if nothing qualifies. Curiosities and lottery services remain separate from breaking news.
 - Prefer the source's photograph only if commercial reuse rights and relevance are verified. Otherwise search licensed public images (Wikimedia Commons or Google Images Usage Rights, checking original licence). Public visibility is not permission. Publish without a photo when none qualifies. No automatic cartoon fallback in articles or shorts; at most two explicitly requested manual editorial illustration attempts per Madrid day. Do not force a second image.
 - Report only checked, relevant proposals to the editor-in-chief; retain human approval for high-impact cases.
 - Daily balance: aim for one verified relevant story per agent/section and edition per day, maximum two current-news stories per section and edition. Give uncovered sections preference among equally important topics; never lower freshness or evidence thresholds. Curiosities: one verified NewTimes Files Short as the primary editorial topic and up to one original curiosity daily, both independently sourced and published in ES/EN. Lottery service/history stays outside breaking news.
@@ -21,7 +21,7 @@ The English edition is **not a translation** of the Spanish edition. It has its 
 Every hour **2 to 4 stories** are published, only if there are new facts that justify them. One solid story is better than four weak ones. If nothing new and relevant has happened, nothing is published.
 
 ### Selection criteria
-1. New facts first published today within the previous two hours, corroborated by two independent recent outlets.
+1. New facts first published today within the previous two hours with a verifiable time. Prefer two independent recent outlets; one reliable source may support an attributed, low-risk initial report after independent editorial verification.
 2. Impact on many people or clear public relevance, with priority to Spain and Europe.
 3. Not already published in the English edition: always check `python3 redaccion/recientes.py 48 en` before choosing. If a published story has important new developments, write a new piece on the development.
 4. Variety: no more than 2 pieces from the same section per hour.
@@ -51,9 +51,9 @@ Only these sources may be used as a basis. Agencies and official sources take pr
 **Science:** peer-reviewed journals (Nature, Science, The Lancet, NEJM, PNAS…) and press releases from universities and research councils.
 
 Rules:
-- An important fact (figures, deaths, accusations, decisions) must appear in an agency, an official source or **two media outlets** on the list. If only one outlet reports it, it is not published.
-- **Attribute quotations, exclusive reporting and claims to the responsible source when necessary.** No "according to The Guardian", "reported by the BBC" or "told the Times". Sources appear only in the "Sources for this story" block at the end, as a detail of the story.
-- **Cross-check the same event in several outlets:** use 2 to 5 different sources (minimum 2 independent and recent to publish), always with their exact URL. Every digital newspaper or broadcaster with its own newsroom counts (full list in `config/fuentes_admitidas.yaml`); aggregators (Yahoo, MSN, Google News) do not.
+- Every fact must be directly supported by an admitted source. Single-source reports are allowed only for low-risk current news from an explicitly reliable source, with clear attribution. Sensitive cases retain mandatory human review and official claims require primary documents.
+- **Attribute quotations, exclusive reporting and claims to the responsible source when necessary.** Exclusive single-source reporting and claims must be attributed clearly; avoid redundant mentions and always link the source.
+- **Cross-check the same event in several outlets:** use 2 to 5 different sources (prefer two independent and recent; one trusted source suffices for an attributed initial current-news report), always with their exact URL. Every digital newspaper or broadcaster with its own newsroom counts (full list in `config/fuentes_admitidas.yaml`); aggregators (Yahoo, MSN, Google News) do not.
 - **Original source.** If the story is based on an official or scientific document (INE release, BOE, Bank of Spain report, journal study), also list it in `fuentes` when it is an open web page, alongside the agency that reports it. The server reporter adds it automatically when a source links to it in its text.
 - If sources disagree, report the discrepancy attributing each version to the person or body behind it, never to a media outlet, or leave the figure out.
 - Every fact in the text must be in one of the sources listed in `fuentes`. If it cannot be linked, it is not published.
@@ -61,13 +61,13 @@ Rules:
 
 ## 3. How to write
 
-- **Own contribution (required).** Every paper runs the same story in its own way. Ours cross-checks several versions of the same event: what each source adds, where they agree and where they differ, ordered for the reader. Never a summary of someone else's article. No opinion or speculation: every fact still comes from the sources.
+- **Own contribution (required).** Every paper runs the same story in its own way. Ours cross-checks several versions when available; initial reports organise verified facts in our own structure and language, without padding or claiming independent corroboration. Explain what each source adds, where they agree and where they differ, ordered for the reader. Never a summary of someone else's article. No opinion or speculation: every fact still comes from the sources.
 - **A final "## Key points" section** with 3 to 5 short bullets: what happened, why it matters, who is affected (if the sources say so), what comes next.
 - **Be concise:** short, clear sentences. Length comes from cross-checking, not repetition.
 
 - **Original text.** Never copy or translate paragraphs from other media, in English or Spanish. Read the sources, understand the facts and write them with your own structure and words.
 - **Direct quotes:** only statements by protagonists, short (under 25 words), in double quotation marks, attributed. At most two per story. Never invent or alter a quote.
-- **Length:** body of 450 to 800 words including Key points (technical minimum: 120). Under 300 words the story is published but not indexed: reach the length with verified context from the sources (background, what happens next), never with padding or repetition.
+- **Length:** body of 450 to 800 words when evidence suffices; an initial report can be 120–350 words, never padded (technical minimum: 120). Under 300 words the story is published but not indexed: reach the length with verified context from the sources (background, what happens next), never with padding or repetition.
 - **Structure:** first paragraph with the essentials (what, who, when, where); then context, attributed reactions and what happens next. Subheadings (`## Subheading`) only above 450 words.
 - **Headline:** informative, sentence case (only the first word and proper nouns capitalised), no clickbait, no questions. Maximum ~110 characters.
 - **Standfirst (`entradilla`):** one or two sentences that add information to the headline. Maximum ~250 characters.
@@ -155,7 +155,7 @@ If you find a mistake in a published story, fix it in its file, add `actualizado
 
 ## Editorial control V2 (takes precedence over earlier instructions)
 
-- Require at least two independent evidence groups, not two copies of the same wire story. Use readable source material, not RSS summaries, headlines or our own videos as factual corroboration. Record the sources that actually contribute and locate supporting excerpts. Seek primary documents for official or sensitive claims. Preserve internal traceability; link official bodies and attribute quotations, exclusive reporting and claims to their actual origin.
+- Prefer two independent evidence groups, not two copies of the same wire story. In low-risk current news alone, an attributed initial report from one explicitly reliable source may be published after editorial review; mark it as such and keep it out of indexing/advertising until corroborated. Curiosities, expansions and other content retain the two-source minimum. Use readable source material, not RSS summaries, headlines or our own videos as factual corroboration. Record the sources that actually contribute and locate supporting excerpts. Seek primary documents for official or sensitive claims. Preserve internal traceability; link official bodies and attribute quotations, exclusive reporting and claims to their actual origin.
 - Verify Curiosities and translations with a separate second reading. Hold high-impact drafts for genuine human review. Identify promotional/service pieces as such.
 - Add meaningful and verifiable context, chronology, comparison or consequences. The multimedia editor checks rights and relevance; if uncertain, publish without an image. Do not copy unlicensed source imagery or rehost video thumbnails. A second unlicensed photo is not required.
 - Learn from quality incidents; propose tested improvements, never modify your own policies or deploy without approval.

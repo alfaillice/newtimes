@@ -1,0 +1,34 @@
+# Portadas digitales: exploración de enlaces de titulares en webs propias, no copia de portadas impresas.
+# Los candidatos deben superar los mismos filtros de fecha, legibilidad y verificación que el RSS.
+# Kiosko.net solo orienta: nunca es fuente factual ni se descargan/republican imágenes de portadas.
+kiosko: https://es.kiosko.net/es/
+portadas:
+  - {medio: "OKDiario", url: "https://www.okdiario.com/", regional: false}
+  - {medio: "El País", url: "https://www.elpais.com/", regional: false}
+  - {medio: "La Vanguardia", url: "https://www.lavanguardia.com/", regional: false}
+  - {medio: "ABC", url: "https://www.abc.es/", regional: false}
+  - {medio: "La Razón", url: "https://www.larazon.es/", regional: false}
+  - {medio: "El Mundo", url: "https://www.elmundo.es/", regional: false}
+  - {medio: "El Periódico", url: "https://www.elperiodico.com/", regional: false}
+  - {medio: "RTVE", url: "https://www.rtve.es/", regional: false}
+  - {medio: "Europa Press", url: "https://www.europapress.es/", regional: false}
+  - {medio: "La Voz de Galicia", url: "https://www.lavozdegalicia.es/", regional: true}
+  - {medio: "Diario Vasco", url: "https://www.diariovasco.com/", regional: true}
+  - {medio: "El Diario Montañés", url: "https://www.eldiariomontanes.es/", regional: true}
+  - {medio: "El Comercio", url: "https://www.elcomercio.es/", regional: true}
+  - {medio: "Heraldo de Aragón", url: "https://www.heraldo.es/", regional: true}
+  - {medio: "Canarias7", url: "https://www.canarias7.es/", regional: true}
+  - {medio: "Mediterráneo", url: "https://www.elperiodicomediterraneo.com/", regional: true}
+  - {medio: "El Periódico de Aragón", url: "https://www.elperiodicodearagon.com/", regional: true}
+  - {medio: "La Región", url: "https://www.laregion.es/", regional: true}
+  - {medio: "Atlántico Diario", url: "https://www.atlantico.net/", regional: true}
+  - {medio: "La Verdad", url: "https://www.laverdad.es/", regional: true}
+  - {medio: "Información", url: "https://www.informacion.es/", regional: true}
+  - {medio: "El Correo", url: "https://www.elcorreo.com/", regional: true}
+  - {medio: "Marca", url: "https://www.marca.com/", regional: false}
+  - {medio: "AS", url: "https://www.as.com/", regional: false}
+  - {medio: "Mundo Deportivo", url: "https://www.mundodeportivo.com/", regional: false}
+  - {medio: "Sport", url: "https://www.sport.es/", regional: false}
+  - {medio: "Cinco Días", url: "https://cincodias.elpais.com/", regional: false}
+  - {medio: "Expansión", url: "https://www.expansion.com/", regional: false}
+  - {medio: "El Economista", url: "https://www.eleconomista.es/", regional: false}
