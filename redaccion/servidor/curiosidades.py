@@ -90,8 +90,7 @@ def claude_con_busqueda(sistema: str, usuario: str, max_tokens: int = 8000) -> s
     except OSError as e:
         raise R.Reintentar(f"API: {e}") from e
     uso = resp.get("usage", {})
-    R.GASTO["entrada"] += uso.get("input_tokens", 0)
-    R.GASTO["salida"] += uso.get("output_tokens", 0)
+    R.registrar_uso(uso, "curiosidades")
     if resp.get("stop_reason") not in ("end_turn", "stop_sequence", None):
         raise ValueError(f"respuesta incompleta de la API: {resp.get('stop_reason')}")
     return "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
