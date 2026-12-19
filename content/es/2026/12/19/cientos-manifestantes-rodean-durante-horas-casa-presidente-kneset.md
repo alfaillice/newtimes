@@ -12,11 +12,12 @@ etiquetas:
 - Gadi Eisenkot
 - protestas
 imagen:
-  buscar:
-  - Knesset building Jerusalem
-  - Knesset
   alt: Fachada de la Knéset, el Parlamento israelí, en Jerusalén
   pie: Imagen de archivo de la sede de la Knéset, en Jerusalén.
+  archivo: subidas/2026/12/192346-img-20261209-195437-640x400-1-1.jpg
+  autor: JM TRIVINO
+  licencia: propia
+  historica: true
 fuentes:
 - medio: laSexta
   titulo: Cientos de manifestantes pro Netanyahu acorralan al presidente del Parlamento israelí
@@ -73,6 +74,9 @@ imagenes:
   - Tel Aviv highway
   alt: Autopista en Tel Aviv
   pie: Imagen de archivo de la autopista Ayalon en Tel Aviv.
+video:
+  id: IJC4J1bOgAo
+actualizado: '2026-12-19T23:46:10+01:00'
 ---
 
 Cientos de manifestantes contrarios al nuevo Gobierno israelí de Gadi Eisenkot acorralaron durante horas al presidente de la Knéset, Matan Kahane, en su casa de Bnei Dekalim, en el sur de Israel. Según informó la Agencia EFE, en paralelo miles de personas se concentraron en Tel Aviv en una nueva jornada de protestas.
