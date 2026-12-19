@@ -3,20 +3,8 @@
 # Cada evento: fecha (AAAA-MM-DD), hora (HH:MM, opcional, hora de Madrid), titulo, contexto (texto propio,
 # 40-90 palabras: qué pasa y por qué importa), seccion (slug de config/site.yaml), lugar (opcional),
 # etiquetas (para enlazar noticias previas) y fuente (medio + url que confirma la fecha).
-actualizado: 2026-12-18T08:50+01:00
+actualizado: 2026-12-19T08:50+01:00
 eventos:
-- fecha: '2026-12-18'
-  titulo: Se estrena en cines de España la película familiar polaca El elfo, de Krzysztof Komander
-  contexto: Es una producción de fantasía y familia rodada en Polonia, con una duración de 99 minutos. Llega a las salas españolas el 18 de diciembre, en el tramo previo a las fiestas navideñas. Su estreno amplía la oferta de cine europeo disponible en cartelera durante las semanas de mayor afluencia a los cines.
-  seccion: cultura
-  etiquetas:
-  - estreno de cine
-  - cine polaco
-  - películas familiares
-  - Navidad
-  fuente:
-    medio: Criticas Frikis
-    url: https://criticasfrikis.com/estrenos-de-cine-diciembre-2026/
 - fecha: '2026-12-19'
   hora: '21:00'
   titulo: El Barcelona recibe a la Real Sociedad en el Spotify Camp Nou en la jornada 17
