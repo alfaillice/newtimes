@@ -1,8 +1,8 @@
 [Unit]
-Description=NewTimes.news: redactar noticias en inglés cada hora (media hora después de la española)
+Description=NewTimes.news: redactar noticias en inglés cada media hora, escalonado con la española
 
 [Timer]
-OnCalendar=*-*-* *:50:00 Europe/Madrid
+OnCalendar=*-*-* *:20,50:00 Europe/Madrid
 Persistent=true
 
 [Install]

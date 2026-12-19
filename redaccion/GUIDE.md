@@ -67,7 +67,7 @@ Rules:
 
 - **Original text.** Never copy or translate paragraphs from other media, in English or Spanish. Read the sources, understand the facts and write them with your own structure and words.
 - **Direct quotes:** only statements by protagonists, short (under 25 words), in double quotation marks, attributed. At most two per story. Never invent or alter a quote.
-- **Length:** aim for 450 to 800 words including Key points. A complete, substantive and corroborated breaking-news story runs 400 to 850 words, expanding relevant verified context without padding. Minimum 400 words for new breaking news; evidence and independent contribution requirements remain unchanged. Never add filler or repetition.
+- **Length:** aim for 400 to 700 words including Key points. A complete, substantive and corroborated breaking-news story runs 300 to 950 words, expanding relevant verified context without padding. Minimum 300 words for new breaking news; evidence and independent contribution requirements remain unchanged. Never add filler or repetition.
 - **Structure:** first paragraph with the essentials (what, who, when, where); then context, attributed reactions and what happens next. Subheadings (`## Subheading`) only above 450 words.
 - **Headline:** informative, sentence case (only the first word and proper nouns capitalised), no clickbait, no questions. Maximum ~110 characters.
 - **Standfirst (`entradilla`):** one or two sentences that add information to the headline. Maximum ~250 characters.

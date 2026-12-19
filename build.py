@@ -323,7 +323,7 @@ def es_indexable(a) -> bool:
     control = getattr(a, "control_editorial", {}) or {}
     agencia_valida = (control.get("modo_corroboracion") == "agencia_atribuida"
                       and control.get("agencia") in {"efe.com", "europapress.es", "reuters.com", "afp.com", "apnews.com"}
-                      and a.palabras >= 400 and len(set(control.get("agencia_urls") or [])) >= 2)
+                      and a.palabras >= PALABRAS_MINIMAS_INDEXAR and len(set(control.get("agencia_urls") or [])) >= 2)
     if control.get("version") == 2 and (control.get("tipo") == "servicio" or
             (not a.propio and ((control.get("grupos_evidencia", 0) < FUENTES_MINIMAS_INDEXAR and not agencia_valida) or not control.get("aporte")))):
         return False
@@ -1108,38 +1108,28 @@ def generar_og(art: Articulo, salida: Path, cache: Path) -> str:
 
 # ---------------------------------------------------------------- construcción
 
-# Portada: actualidad, no archivo. Ventana de 24 h (36 h si hay pocas noticias),
-# nunca más: una noticia de hace días no puede abrir la portada aunque esté marcada.
-PORTADA_VENTANA_H = (24, 36)
-PORTADA_MINIMO = 3
+# La portada y los flujos de actualidad nunca se rellenan con hemeroteca.
+PORTADA_HORAS = 24
 PORTADA_MAX = 5
 PORTADA_MAX_POR_SECCION = 2
-PORTADA_BONUS_DESTACADO_H = 6  # una marcada «destacado» equivale a 6 h más reciente
-PORTADA_APERTURA_H = 12        # la noticia que abre la portada debe tener menos de 12 h si existe alguna
+PORTADA_BONUS_DESTACADO_H = 6
+PORTADA_APERTURA_H = 12
 
 
 def vigencia(a, tope: datetime | None = None) -> datetime:
-    """Hora que cuenta para la portada: la de la última actualización si la hay (una futura no cuenta)."""
-    act = getattr(a, "actualizado", None)
-    return act if act and act > a.fecha and (tope is None or act <= tope) else a.fecha
+    """Una ampliación editorial no cambia la fecha original de la noticia."""
+    return a.fecha
+
+
+def actualidad_portada(articulos: list, ahora: datetime) -> list:
+    """Ventana móvil de 24 horas desde la publicación original, sin excepciones."""
+    return [a for a in articulos if ahora - timedelta(hours=PORTADA_HORAS) <= a.fecha <= ahora]
 
 
 def elegir_portada(articulos: list, ahora: datetime) -> list:
-    """Noticias del carrusel: las más recientes y relevantes, nunca de días anteriores.
-
-    Orden: fecha de publicación (la hora manda) con un bonus de 6 h para las marcadas
-    como destacado, de modo que la más importante de las últimas horas abre la portada,
-    pero una marcada de hace 20 h no desplaza a una noticia de hace 1 h.
-    """
-    tope = ahora + timedelta(minutes=5)
-    candidatas: list = []
-    for horas in PORTADA_VENTANA_H:
-        limite = ahora - timedelta(hours=horas)
-        candidatas = [a for a in articulos if limite <= vigencia(a, tope) and a.fecha <= tope]
-        if len(candidatas) >= PORTADA_MINIMO:
-            break
-    if not candidatas:  # redacción parada: mejor lo último que una portada vacía
-        candidatas = sorted([a for a in articulos if a.fecha <= tope], key=lambda a: vigencia(a, tope), reverse=True)[:PORTADA_MINIMO]
+    """Las historias más relevantes de las últimas 24 horas; nunca archivo."""
+    tope = ahora
+    candidatas = actualidad_portada(articulos, ahora)
     bonus = timedelta(hours=PORTADA_BONUS_DESTACADO_H)
     orden = sorted(candidatas, key=lambda a: vigencia(a, tope) + (bonus if a.destacado else timedelta(0)), reverse=True)
     # Apertura: si hay alguna noticia de menos de 12 h, abre una de ellas (una destacada vieja no abre)
@@ -1305,12 +1295,13 @@ class Constructor:
         por_seccion = {s["slug"]: [a for a in todos if a.seccion["slug"] == s["slug"]] for s in ed["secciones"]}
 
         # Portada
-        destacados = elegir_portada(articulos, self.ahora)
-        resto = [a for a in articulos if a not in destacados]
+        actuales = actualidad_portada(articulos, self.ahora)
+        destacados = elegir_portada(actuales, self.ahora)
+        resto = [a for a in actuales if a not in destacados]
         hoy = self.ahora.date()
-        de_hoy = [a for a in articulos if a.fecha.date() == hoy]
+        de_hoy = [a for a in actuales if a.fecha.date() == hoy]
         # «Hora a hora»: ventana móvil de 12 h (a las 00:30 «de hoy» quedaba casi vacío)
-        ventana = [a for a in articulos if self.ahora - timedelta(hours=12) <= a.fecha <= self.ahora + timedelta(minutes=5)]
+        ventana = [a for a in actuales if self.ahora - timedelta(hours=12) <= a.fecha]
         horas = {}
         for a in sorted(ventana, key=lambda x: x.fecha):
             horas.setdefault((a.fecha.date(), a.fecha.hour), []).append(a)
@@ -1321,7 +1312,7 @@ class Constructor:
         for s in ed["secciones"]:
             if s.get("sin_portada"):
                 continue
-            lista = [a for a in por_seccion[s["slug"]] if a not in destacados and id(a) not in vistas_portada][:PORTADA_POR_SECCION]
+            lista = [a for a in actuales if a.seccion["slug"] == s["slug"] and a not in destacados and id(a) not in vistas_portada][:PORTADA_POR_SECCION]
             if lista:
                 bloques.append((s, lista, mapa_banner.get(s["slug"])))
         ruta_creditos = RAIZ / "static/img/banners/creditos.json"
@@ -1359,7 +1350,7 @@ class Constructor:
             relacionados = relacionados_de(a, pool, por_seccion[a.seccion["slug"]],
                                            veces_todas if a.seccion.get("independiente") else veces_etiqueta)
             suficiente = es_indexable(a)
-            nacional, ultimas = columna_lateral(a, articulos, seccion_nacional)
+            nacional, ultimas = columna_lateral(a, actuales, seccion_nacional)
             self.escribir(a.url, self.render(f"{t}/articulo.html", **base_ctx, a=a, relacionados=relacionados,
                                              nacional=nacional, ultimas=ultimas, seccion_nacional=seccion_nacional,
                                              temas=self.temas, extension_suficiente=suficiente),
@@ -1407,12 +1398,12 @@ class Constructor:
 
         # Directo: vídeo y noticias minuto a minuto (el feed lo refresca el navegador)
         feed = [{"t": a.titulo, "e": a.entradilla, "u": a.url, "s": a.seccion["nombre"], "c": a.seccion["color"],
-                 "h": a.fecha_iso, "a": a.autor, "f": a.foto["src_peq"] if a.foto else ""} for a in articulos[:40]]
+                 "h": a.fecha_iso, "a": a.autor, "f": a.foto["src_peq"] if a.foto else ""} for a in actuales[:40]]
         (self.salida / pre.lstrip("/") / r["directo"]).mkdir(parents=True, exist_ok=True)
         (self.salida / pre.lstrip("/") / r["directo"] / "feed.json").write_text(
             json.dumps({"generado": self.ahora.isoformat(), "noticias": feed}, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8")
-        self.escribir(f"{pre}/{r['directo']}/", self.render(f"{t}/directo.html", **base_ctx, lista=articulos[:40],
+        self.escribir(f"{pre}/{r['directo']}/", self.render(f"{t}/directo.html", **base_ctx, lista=actuales[:40],
                                                       seccion_actual="directo"), sitemap=False)  # lleva noindex
 
         # Equipo: una página general y una por agente

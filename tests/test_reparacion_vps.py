@@ -45,3 +45,28 @@ class Reparacion(unittest.TestCase):
         self.assertEqual(len(res),1)
         self.assertEqual(len({r.dominio(i["url"]) for i in res[0]["items"]}),2)
         self.assertEqual(res[0]["seccion"],"cultura")
+
+    def test_fecha_novedad_independiente_del_rss(self):
+        from datetime import timedelta
+        ahora=datetime(2026,12,19,18,0,tzinfo=a.TZ)
+        f={"url":"https://abc.es/a","texto":"El museo ha abierto este sábado sus nuevas salas.","publicada":"2026-12-19T17:00:00+01:00","publicada_verificada":True}
+        usadas=[{**f,"rol_editorial":"hecho"}]
+        prueba={"id":1,"fecha":"2026-12-19","evidencia":"ha abierto este sábado sus nuevas salas"}
+        self.assertTrue(r.validar_novedad(prueba,[f],usadas,ahora))
+        for fecha in ("2026-12-17","2026-12-18","2026-12-18T17:59:59+01:00","2026-12-19T18:01:00+01:00","2026-12-19T17:30:00+01:00"):
+            self.assertIsNone(r.validar_novedad({**prueba,"fecha":fecha},[f],usadas,ahora),fecha)
+        self.assertIsNone(r.validar_novedad({**prueba,"evidencia":"una frase inventada por el verificador"},[f],usadas,ahora))
+        self.assertIsNone(r.validar_novedad(prueba,[f],[{**f,"rol_editorial":"contexto"}],ahora))
+        self.assertIsNone(r.validar_novedad(prueba, [{**f,"publicada_verificada":False}],usadas,ahora))
+
+    def test_portada_ventana_y_fuentes_sin_contador(self):
+        from datetime import timedelta
+        from types import SimpleNamespace
+        import build
+        ahora=datetime(2026,12,19,18,0,tzinfo=a.TZ)
+        arts=[SimpleNamespace(fecha=ahora-timedelta(hours=h), actualizado=ahora) for h in (1,24,24.01,48,-1)]
+        self.assertEqual(build.actualidad_portada(arts,ahora),arts[:2])
+        root=Path(__file__).resolve().parents[1]
+        for codigo in ("es","en"):
+            self.assertNotIn("meta__fuentes",(root/f"templates/{codigo}/_macros.html").read_text())
+            self.assertIn("for f in a.fuentes",(root/f"templates/{codigo}/articulo.html").read_text())

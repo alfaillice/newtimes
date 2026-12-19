@@ -30,6 +30,17 @@ def reciente(valor, ahora=None, horas=MAX_HORAS):
     return bool(d and timedelta(0) <= ahora - d <= timedelta(hours=min(horas, MAX_HORAS)))
 
 
+
+def fecha_minima_novedad(valor):
+    """Si solo conocemos el día, usamos su comienzo, nunca una hora inventada."""
+    if isinstance(valor, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", valor):
+        try:
+            return datetime.fromisoformat(valor).replace(tzinfo=TZ)
+        except ValueError:
+            return None
+    return fecha_publicacion(valor)
+
+
 class Metadatos(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
