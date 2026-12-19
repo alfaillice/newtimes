@@ -73,6 +73,29 @@ imagenes:
   - Vatican Apostolic Palace facade
   alt: Fachada del Palacio Apostólico en el Vaticano
   pie: Imagen de archivo del Palacio Apostólico del Vaticano.
+short:
+  archivo: 20261219-rey-juan-carlos-i-reune-privado-papa-leon-v2
+  duracion: 46.7
+  guion: El rey emérito Juan Carlos I ha sido recibido en audiencia privada por el papa León XIV. Es el primer encuentro entre ambos, y la audiencia no figuraba en la agenda pública del pontífice. La Santa Sede ha confirmado la reunión, pero no ha difundido imágenes ni detalles de lo tratado. Según EFE, Juan Carlos entró en el Vaticano por la puerta del Perugino hacia las 12.00 horas. Salió a las 13.21 horas en un coche con cristales tintados, escoltado por policías italianos de paisano. OKDiario, único medio que da su duración, habla de más de una hora en el Palacio Apostólico. Según El Debate y COPE, es la primera vez que un papa recibe al exjefe del Estado.
+  creditos:
+  - 'Foto: derivative work: Niabot Juan_Carlos_I_of_Spain_2007.jpg : א (Aleph) / Wikimedia Commons, CC BY-SA'
+  - Voz sintética Piper (davefx; dataset CC0)
+  medios:
+  - archivo: File:Juan Carlos I of Spain 2007-2.jpg
+    autor: 'derivative work: Niabot Juan_Carlos_I_of_Spain_2007.jpg : א (Aleph) / Wikimedia Commons'
+    licencia: CC BY-SA
+    fuente: https://commons.wikimedia.org/wiki/File:Juan_Carlos_I_of_Spain_2007-2.jpg
+    licencia_url: https://creativecommons.org/licenses/by-sa/2.5
+    evidencia_licencia: {}
+    sha256: ea2a23b974da804d6edf50e75ab18ac67082f506b2f7a9a729de84da67500cf4
+    ilustracion: false
+  audio:
+    modelo: es_ES-davefx-medium.onnx
+    licencia: Dataset CC0; repositorio de modelos MIT
+    fuente: https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD
+    sha256_modelo: d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07
+  sha256_video: 8127a8b64c679a0a3505f912b6236324fd498612be490e98bc59358d851cad7a
+  generado: 2026-12-19T18:41+01:00
 ---
 
 El rey emérito Juan Carlos I ha sido recibido este sábado en audiencia privada por el papa León XIV en el Vaticano. Es el primer encuentro entre ambos. La audiencia no figuraba en la agenda pública del pontífice. La Santa Sede ha confirmado que se produjo, pero no se han distribuido fotografías ni vídeos del encuentro, según El Debate y COPE. La Vanguardia, citando a EFE, indica que el Vaticano no ha informado de lo tratado.
