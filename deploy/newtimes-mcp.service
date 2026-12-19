@@ -1,0 +1,21 @@
+[Unit]
+Description=NewTimes.news: conector MCP de solo lectura para ChatGPT (conector_mcp/servidor.py)
+After=network-online.target
+
+[Service]
+Type=simple
+User=newtimes
+Environment=NEWTIMES_MCP_ORIGEN=/srv/newtimes/public
+Environment=NEWTIMES_MCP_HOSTS=newtimes.news,www.newtimes.news
+Environment=NEWTIMES_MCP_PUERTO=3003
+ExecStart=/srv/newtimes/mcp-venv/bin/python /srv/newtimes/repo/conector_mcp/servidor.py --host 127.0.0.1
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadOnlyPaths=/srv/newtimes
+
+[Install]
+WantedBy=multi-user.target
