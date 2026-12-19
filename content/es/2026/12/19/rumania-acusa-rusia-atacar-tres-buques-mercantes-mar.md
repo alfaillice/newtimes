@@ -12,11 +12,9 @@ etiquetas:
 - Unión Europea
 - Ucrania
 imagen:
-  buscar:
-  - Nicușor Dan
-  - Nicusor Dan president Romania
   alt: Retrato del presidente de Rumanía, Nicusor Dan
   pie: Imagen de archivo de Nicusor Dan, presidente de Rumanía.
+  url: https://elcomercio.pe/resizer/v2/T2I4P6ZDOFDRLBZTJ3MSQQ2GAA.jpg?auth=3e91f45b6e44d1a7d4ee00782fc462a648eba87f20dda6599f35b8888196dd7b&width=980&height=653&quality=75&smart=true
 fuentes:
 - medio: El Debate
   titulo: Rumanía acusa a Rusia de atacar a tres buques mercantes en un puerto cercano a Ucrania en el mar Negro
@@ -74,6 +72,7 @@ imagenes:
   - Sulina Romania
   alt: Puerto de Sulina, en el delta del Danubio
   pie: Imagen de archivo del puerto de Sulina, cerca del que se produjeron los ataques.
+actualizado: '2026-12-19T23:11:28+01:00'
 ---
 
 El Gobierno de Rumanía atribuye a Rusia los ataques con drones del viernes contra tres buques mercantes en el mar Negro, cerca del puerto rumano de Sulina, donde desemboca uno de los brazos del Danubio y próximo a la frontera con Ucrania. El presidente, Nicusor Dan, afirmó en Bucarest, tras una reunión de seguridad, que «es innegable que se trata de una agresión rusa contra buques mercantes» (La Vanguardia).
