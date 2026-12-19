@@ -11,11 +11,9 @@ etiquetas:
 - ciberseguridad
 - sector público
 imagen:
-  buscar:
-  - Ministry of Digital Transformation Spain
-  - cybersecurity data breach
   alt: Edificio de la administración pública española
   pie: Imagen de archivo de un edificio de la administración pública española.
+  url: https://e00-xlk-ue-expansion.uecdn.es/files/article_main_microformat_4_3/uploads/2026/12/18/6b25690a56f0b.jpeg
 fuentes:
 - medio: El Mundo
   titulo: El ciberataque masivo al sector público español continúa con una intrusión en Red.es | Empresas
@@ -79,6 +77,7 @@ imagenes:
   - Madrid ministry building
   alt: Fachada de un edificio oficial en Madrid
   pie: Imagen de archivo de un edificio oficial en Madrid.
+actualizado: '2026-12-19T23:09:15+01:00'
 ---
 
 Red.es ha detectado un acceso no autorizado a determinados sistemas tecnológicos por parte de «un agente externo», según un comunicado de la propia entidad publicado este sábado. Red.es es una empresa pública dependiente del Ministerio para la Transformación Digital y de la Función Pública. Asegura que, por el momento, no se ha detectado exfiltración de datos personales.
