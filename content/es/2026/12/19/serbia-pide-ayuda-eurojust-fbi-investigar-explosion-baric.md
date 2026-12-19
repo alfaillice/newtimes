@@ -12,11 +12,12 @@ etiquetas:
 - Prva Iskra
 - Baric
 imagen:
-  buscar:
-  - Belgrade Serbia skyline
-  - Belgrade
   alt: Vista de la ciudad de Belgrado
   pie: Imagen de archivo de Belgrado.
+  archivo: subidas/2026/12/192348-images-1.jpg
+  autor: JM TRIVINO
+  licencia: propia
+  historica: true
 fuentes:
 - medio: El Mundo
   titulo: Estados Unidos atribuye al espionaje ruso las explosiones que arrasaron la fábrica de TNT en Serbia | Internacional
@@ -81,6 +82,9 @@ imagenes:
   - Eurojust
   alt: Edificio de la sede de Eurojust
   pie: Imagen de archivo de la sede de Eurojust.
+video:
+  id: 1Ou3JGfx4pU
+actualizado: '2026-12-19T23:48:06+01:00'
 ---
 
 La Fiscalía General de Serbia ha solicitado asistencia internacional para investigar la explosión de la fábrica de armamento Prva Iskra, en Baric, a las afueras de Belgrado, ocurrida el 12 de diciembre. Según informa Europa Press, ha pedido ayuda a Eurojust y a la Oficina Federal de Investigación (FBI) de Estados Unidos, y las autoridades no descartan ninguna hipótesis sobre las causas.
