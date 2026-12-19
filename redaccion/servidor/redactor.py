@@ -509,8 +509,14 @@ def descartar(motivo: str) -> None:
     log(f"  descartado: {motivo}")
 
 
+@functools.lru_cache(maxsize=4)
+def _catalogo_admitidas(ruta: Path, version: int) -> dict:
+    return yaml.safe_load(ruta.read_text(encoding="utf-8"))
+
+
 def _admitidas() -> dict:
-    return yaml.safe_load((RAIZ / "config/fuentes_admitidas.yaml").read_text(encoding="utf-8"))
+    ruta = RAIZ / "config/fuentes_admitidas.yaml"
+    return _catalogo_admitidas(ruta, ruta.stat().st_mtime_ns)
 
 
 def clasificar(url: str) -> tuple[str, str] | None:
