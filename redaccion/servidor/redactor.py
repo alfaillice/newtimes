@@ -2076,6 +2076,12 @@ def _publicar(hechas: list[tuple], extra: list[str], etiqueta: str) -> None:
     if git("push", "-q", "origin", "HEAD:main", ok=True).returncode:
         git("pull", "-q", "--rebase", "origin", "main")
         git("push", "-q", "origin", "HEAD:main")
+    # Solo en el VPS: despertar el despliegue después de un push exitoso.
+    if RAIZ == Path("/srv/newtimes/redactor"):
+        try:
+            (RAIZ.parent / ".publicacion-pendiente").touch()
+        except OSError as e:
+            log(f"  despliegue por evento no disponible; el temporizador sigue activo: {e}")
 
 
 def vigentes_al_publicar(hechas):
@@ -2313,7 +2319,7 @@ def reserva_portada_ok(items, publicadas, secciones, temas, ahora=None):
     candidatos = []
     for it in items:
         sec = it.get("seccion")
-        if sec not in secciones or cobertura_hoy(sec) >= MAX_DIARIO_SECCION or dominio(it.get("url","")) != "okdiario.com":
+        if dominio(it.get("url","")) != "okdiario.com" or sec not in secciones or cobertura_hoy(sec) >= MAX_DIARIO_SECCION:
             continue
         if not CE.portada_valida(it, dominio) or not CE.portada_ordinaria(it["titulo"], "", sec) or not AC.reciente(it.get("publicada"), ahora):
             continue
@@ -2331,7 +2337,7 @@ def reserva_portada_ok(items, publicadas, secciones, temas, ahora=None):
     return {"seccion":it["seccion"],"items":[it],"tema":it["titulo"],"destacado":False}
 
 
-def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=False, pool=None):
+def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=False, pool=None, publicar_ahora=False):
     """El cupo limita publicaciones, no intentos; hasta tres rondas, sin rebajar controles."""
     hechas, intentados, urls = [], [], set()
     pool = items if pool is None else pool
@@ -2386,7 +2392,14 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
                 log(f"  fallo aislado en el tema, la redacción continúa: {type(e).__name__}: {e}")
                 continue
             if r:
-                hechas.append((agentes[t["seccion"]]["slug"], r))
+                registro = (agentes[t["seccion"]]["slug"], r)
+                if publicar_ahora and not prueba:
+                    vigentes = vigentes_al_publicar([registro])
+                    if not vigentes:
+                        continue
+                    _publicar(vigentes, [], "")
+                    log(f"  publicación inmediata enviada al repositorio: {r}")
+                hechas.append(registro)
             elif not prueba:
                 guardar_descartes(memoria, [i["url"] for i in t["items"]])
         if len(hechas) < maximo and ronda < 2:
@@ -2409,7 +2422,14 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
                 log(f"  fallo aislado en el tema, la redacción continúa: {type(e).__name__}: {e}")
                 continue
             if r:
-                hechas.append((agentes[t["seccion"]]["slug"], r))
+                registro = (agentes[t["seccion"]]["slug"], r)
+                if publicar_ahora and not prueba:
+                    vigentes = vigentes_al_publicar([registro])
+                    if not vigentes:
+                        continue
+                    _publicar(vigentes, [], "")
+                    log(f"  publicación inmediata enviada al repositorio: {r}")
+                hechas.append(registro)
             elif not prueba:
                 guardar_descartes(memoria, [i["url"] for i in t["items"]])
     return len(intentados), hechas
@@ -2568,7 +2588,7 @@ def main():
         registrar(0, 0, "sin_fuentes_legibles")
         return
     try:
-        hechos, hechas = redactar_turno(items, secciones, agentes, guia, a.max, memoria, a.prueba, pool=pool)
+        hechos, hechas = redactar_turno(items, secciones, agentes, guia, a.max, memoria, a.prueba, pool=pool, publicar_ahora=not a.prueba)
     except (Reintentar, ValueError) as e:
         log(f"Fallo de la API al elegir temas: {e}")
         registrar(0, 0, "fallo_seleccion")
@@ -2579,11 +2599,7 @@ def main():
         log(f"{len(hechas)} noticias escritas" + (" (modo prueba, sin commit)" if a.prueba else ""))
         registrar(hechos, 0, "sin_publicacion")
         return
-    hechas = vigentes_al_publicar(hechas)
-    if not hechas:
-        registrar(hechos, 0, "fuentes_caducadas")
-        return
-    _publicar(hechas, [], "")
+    # Cada noticia ya se verificó y publicó en el momento de estar lista.
     registrar(hechos, len(hechas), "publicado")
     log(f"Publicadas {len(hechas)} noticias")
 

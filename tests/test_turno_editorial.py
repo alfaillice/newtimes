@@ -37,3 +37,14 @@ class TurnoTests(unittest.TestCase):
         self.assertEqual((n, hechas), (1, [("agente", "uno.md")]))
         self.assertEqual(elegir.call_count, 1)
         self.assertEqual(redactar.call_count, 1)
+
+    def test_publicacion_inmediata_por_pieza(self):
+        with mock.patch.object(r,"recientes",return_value=[]), mock.patch.object(r,"elegir_temas",return_value=[self.tema(0),self.tema(1)]), mock.patch.object(r,"vigentes_al_publicar",side_effect=lambda x:x), mock.patch.object(r,"_publicar") as publicar:
+            def escribir(t,*a):
+                if t["tema"]=="1":
+                    publicar.assert_called_once_with([("agente","0.md")],[],"")
+                return t["tema"]+".md"
+            with mock.patch.object(r,"redactar",side_effect=escribir):
+                n,hechas=r.redactar_turno(self.items,["espana"],self.agentes,"",2,{},publicar_ahora=True)
+        self.assertEqual(len(hechas),2)
+        self.assertEqual(publicar.call_count,2)
