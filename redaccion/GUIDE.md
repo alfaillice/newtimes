@@ -52,10 +52,10 @@ Only these sources may be used as a basis. Agencies and official sources take pr
 
 Rules:
 - An important fact (figures, deaths, accusations, decisions) must appear in an agency, an official source or **two media outlets** on the list. If only one outlet reports it, it is not published.
-- **Attribute quotations, exclusive reporting and claims to the responsible source when necessary.** No "according to The Guardian", "reported by the BBC" or "told the Times". Sources appear only in the "Sources for this story" block at the end, as a detail of the story.
+- **Transparent attribution.** Avoid redundant media mentions, but explicitly name the responsible wire agency or outlet when its exclusive reporting, interview or claim requires attribution. Never imply NewTimes conducted another outlet’s interview or investigation. Link every used source in the "Sources for this story" block; syndication does not imply independent corroboration.
 - **Cross-check the same event in several outlets:** use 2 to 5 different sources (minimum 2 independent and recent to publish), always with their exact URL. Every digital newspaper or broadcaster with its own newsroom counts (full list in `config/fuentes_admitidas.yaml`); aggregators (Yahoo, MSN, Google News) do not.
 - **Original source.** If the story is based on an official or scientific document (INE release, BOE, Bank of Spain report, journal study), also list it in `fuentes` when it is an open web page, alongside the agency that reports it. The server reporter adds it automatically when a source links to it in its text.
-- If sources disagree, report the discrepancy attributing each version to the person or body behind it, never to a media outlet, or leave the figure out.
+- If sources disagree, attribute each version to the responsible person or body, or to the reporting outlet if the direct origin is unavailable; omit the figure where it cannot be contextualised rigorously.
 - Every fact in the text must be in one of the sources listed in `fuentes`. If it cannot be linked, it is not published.
 - Sources in Spanish are fine. When you quote a statement made in Spanish, translate it faithfully and make clear it is a translation the first time ("said in Spanish", "told Cadena SER").
 

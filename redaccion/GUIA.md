@@ -53,10 +53,10 @@ Solo estas fuentes sirven de base. Las agencias y fuentes oficiales tienen prior
 
 Reglas:
 - Un dato importante (cifras, muertos, acusaciones, decisiones) debe estar en una agencia, una fuente oficial o **dos medios** de la lista. Si solo lo publica un medio, no se publica.
-- **Los medios no se nombran en el texto.** Nada de «según El País», «informa El Mundo» ni «publica ABC». Las fuentes van solo en el bloque «Fuentes de esta noticia», al final, como detalle de la noticia.
+- **Atribución transparente.** Evita menciones redundantes a periódicos, pero identifica expresamente la agencia o el medio cuando originó una información exclusiva, una declaración recogida por ese medio o un dato cuya atribución sea necesaria. No atribuyas a NewTimes entrevistas ni investigación de terceros. Enlaza todas las fuentes utilizadas en el bloque «Fuentes de esta noticia» y no confundas varias reproducciones de una agencia con fuentes independientes.
 - **Contrasta el mismo hecho en varios medios:** busca entre 2 y 5 fuentes distintas (mínimo 2 independientes y recientes para publicar), siempre con su URL exacta.
 - **Fuente original.** Si la noticia se basa en un documento oficial o científico (nota del INE, BOE, informe del Banco de España, estudio en una revista), enlázalo también en `fuentes` cuando sea una página abierta, además de la agencia que lo cuenta. El redactor del servidor lo añade solo si la fuente lo enlaza en su texto.
-- Si las fuentes discrepan, se cuenta la discrepancia atribuyendo cada versión a la persona u organismo que la sostiene, nunca a un medio, o no se da la cifra.
+- Si las fuentes discrepan, se atribuye cada versión a la persona u organismo responsable o al medio que la reporta cuando no se dispone del origen directo; si no se puede contextualizar con rigor, se omite la cifra.
 - Todo dato del texto debe estar en alguna de las fuentes listadas en `fuentes`. Lo que no se puede enlazar, no se publica.
 
 ## 3. Cómo se escribe
