@@ -11,11 +11,9 @@ etiquetas:
 - derbi de filiales
 - fútbol
 imagen:
-  buscar:
-  - Ciudad Deportiva Luis del Sol
-  - Benito Villamarin Stadium
   alt: Vista de un estadio de fútbol de Sevilla
   pie: Imagen de archivo de un estadio de fútbol en Sevilla.
+  url: https://www.muchodeporte.com/jpg-media/articulos-369566-social.jpg
 fuentes:
 - medio: ABC
   titulo: El Betis Deportivo se lleva por delante al Sevilla Atlético en el tramo final del derbi chico (3-0)
@@ -72,6 +70,7 @@ imagenes:
   - Sevilla FC stadium
   alt: Fachada del estadio Ramón Sánchez-Pizjuán, en Sevilla
   pie: Imagen de archivo del estadio Ramón Sánchez-Pizjuán, en Sevilla.
+actualizado: '2026-12-19T23:06:10+01:00'
 ---
 
 El Betis Deportivo ganó 3-0 al Sevilla Atlético en el primer derbi chico de la temporada, disputado en la Ciudad Deportiva Luis del Sol. El gol de Antonio González, en el minuto 18, abrió el marcador; Rica firmó el 2-0 en el minuto 90 y Rafa Oya cerró el encuentro en el tiempo añadido.
