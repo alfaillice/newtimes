@@ -113,4 +113,11 @@
 </section>
 {% if loop.index % 3 == 0 and not loop.last %}<div class="envoltura">{{ anuncio(cfg, 'portada') }}</div>{% endif %}
 {% endfor %}
+{% if archivo_portada %}
+<section class="bloque bloque--tienda envoltura" aria-labelledby="archivo-portada">
+  <div class="bloque__cabecera bloque__cabecera--sencilla"><h2 id="archivo-portada" class="titulo-bloque">Archive</h2><a class="bloque__mas" href="/en/archive/">Browse the archive</a></div>
+  <p class="meta">Stories published more than 24 hours ago</p>
+  <div class="rejilla-tienda">{% for a in archivo_portada %}{{ tarjeta(a, pre, con_cubierta=true, con_entradilla=false, seccion=true) }}{% endfor %}</div>
+</section>
+{% endif %}
 {% endblock %}

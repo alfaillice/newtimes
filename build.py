@@ -676,15 +676,25 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
                     vistas.add(q.lower())
                     consultas.append(({**base, "generator": "search", "gsrnamespace": "6", "gsrlimit": "25",
                                        "gsrsearch": f"{q} filetype:bitmap"}, False))
+    def api(url, parametros):
+        pet = urllib.request.Request(url + "?" + urlencode(parametros), headers=AGENTE_CABECERA)
+        with urllib.request.urlopen(pet, timeout=timeout_imagen(12)) as r:
+            return json.load(r)
+
+    buscador_saturado = False
     for params, exacto in consultas[:8]:
         try:
-            pet = urllib.request.Request(COMMONS_API + "?" + urlencode(params), headers=AGENTE_CABECERA)
-            with urllib.request.urlopen(pet, timeout=timeout_imagen(20)) as r:
-                respuesta = json.load(r)
-        except Exception:  # noqa: BLE001 — si hay respaldo (imagen de recurso), se usa; si no, se informa abajo
-            if personas:
-                continue
-            raise
+            if params.get("generator") == "search":
+                q = params["gsrsearch"].replace(" filetype:bitmap", "")
+                respuesta = {} if buscador_saturado else api(COMMONS_API, params)
+                if buscador_saturado or respuesta.get("error"):
+                    buscador_saturado = True
+                    respuesta = api(COMMONS_API, {**base, "generator": "prefixsearch", "gpsnamespace": "6",
+                                                "gpslimit": "15", "gpssearch": "File:" + q})
+            else:
+                respuesta = api(COMMONS_API, params)
+        except (OSError, ValueError):
+            continue
         paginas = sorted((respuesta.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
         paginas = [p for p in paginas if p.get("title") not in excluidas
                    and not any(x in str(p.get("title", "")).lower() for x in reglas["patrones"])]
@@ -694,6 +704,39 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
             cache.mkdir(parents=True, exist_ok=True)
             registro.write_text(json.dumps(datos, ensure_ascii=False, indent=1))
             return encontrado
+    # La búsqueda de Commons no cubre toda la actualidad y su índice puede
+    # saturarse; las páginas enciclopédicas ofrecen nombres de archivos libres
+    # que se verifican de nuevo como archivos exactos en Commons.
+    if not img.get("commons"):
+        terminos = img.get("buscar") or []
+        if isinstance(terminos, str):
+            terminos = [terminos]
+        titulos = []
+        for termino in terminos:
+            palabras = str(termino).split()
+            for n in (len(palabras), min(3, len(palabras)), min(2, len(palabras))):
+                titulo = " ".join(palabras[:n])
+                if titulo and titulo not in titulos:
+                    titulos.append(titulo)
+        for idioma in (edicion, "en" if edicion == "es" else "es"):
+            try:
+                resultado = api(f"https://{idioma}.wikipedia.org/w/api.php",
+                                {"action":"query","format":"json","redirects":"1","titles":"|".join(titulos[:7]),
+                                 "prop":"pageimages","piprop":"name","pilicense":"free"})
+                archivos = list(dict.fromkeys("File:" + x["pageimage"].replace("_"," ") for x in
+                            (resultado.get("query") or {}).get("pages",{}).values() if x.get("pageimage")))
+                archivos = [a for a in archivos if a not in excluidas and not any(p in a.lower() for p in reglas["patrones"])]
+                if not archivos:
+                    continue
+                resultado = api(COMMONS_API, {**base, "titles":"|".join(archivos)})
+                encontrado = _elegir_commons(list((resultado.get("query") or {}).get("pages", {}).values()), True)
+                if encontrado:
+                    datos[clave] = encontrado
+                    cache.mkdir(parents=True, exist_ok=True)
+                    registro.write_text(json.dumps(datos, ensure_ascii=False, indent=1))
+                    return encontrado
+            except (OSError, ValueError):
+                continue
     for persona in personas:
         defecto = persona.get("por_defecto") or {}
         if defecto.get("archivo"):
@@ -1268,8 +1311,8 @@ class Constructor:
             base_ctx["loterias_cfg"] = especiales.cargar_loterias()
         cache_og = RAIZ / ".cache" / "og"
         hoy_local = self.ahora.date()
-        fotos_vistas = self.fotos_vistas
-        huellas_vistas = self.huellas_vistas
+        fotos_vistas = set()
+        huellas_vistas = []
         for a in todos:
             # En portada y listas, la hora sola solo vale para lo de hoy; lo anterior lleva la fecha
             a.de_hoy = a.fecha.date() == hoy_local
@@ -1318,8 +1361,11 @@ class Constructor:
         ruta_creditos = RAIZ / "static/img/banners/creditos.json"
         creditos_banner = json.loads(ruta_creditos.read_text(encoding="utf-8")) if ruta_creditos.exists() else {}
         agenda_portada = especiales.preparar_agenda(self, ed, articulos)[0][:4] if codigo == "es" else []
+        # No se disfraza el archivo de actualidad. Si escasea la actualidad, una
+        # sección separada permite navegar por la hemeroteca con fechas reales.
+        archivo_portada = [a for a in articulos if a.fecha < self.ahora - timedelta(hours=PORTADA_HORAS)][:6] if len(actuales) < 8 else []
         self.escribir(f"{pre}/", self.render(f"{t}/portada.html", **base_ctx, destacados=destacados, agenda=agenda_portada,
-                                               ultima=resto[:12], horas=horas, bloques=bloques,
+                                               ultima=resto[:12], horas=horas, bloques=bloques, archivo_portada=archivo_portada,
                                                creditos=creditos_banner,
                                                ultimo=ultimo, total_hoy=len(de_hoy)), prioridad="1.0", lastmod=ultimo)
 

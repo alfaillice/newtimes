@@ -22,8 +22,10 @@ VIEJA=1
 if [ -f "$MARCA" ] && [ -n "$(find "$MARCA" -mmin -60)" ]; then VIEJA=0; fi
 
 ULTIMO_OK=$(cat "$MARCA" 2>/dev/null || true)
-if [ "$CAMBIOS" = 1 ] || [ "$VIEJA" = 1 ] || [ ! -d "$WEB" ] || [ "$ULTIMO_OK" != "$DESPUES" ]; then
-  python3 "$REPO/build.py" --out "$WEB"
+MEDIA=0
+if [ -f /srv/newtimes/.media-pendiente ] && [ /srv/newtimes/.media-pendiente -nt "$MARCA" ]; then MEDIA=1; fi
+if [ "$CAMBIOS" = 1 ] || [ "$VIEJA" = 1 ] || [ "$MEDIA" = 1 ] || [ ! -d "$WEB" ] || [ "$ULTIMO_OK" != "$DESPUES" ]; then
+  /usr/bin/flock -w 110 /srv/newtimes/.multimedia.lock python3 "$REPO/build.py" --out "$WEB"
   printf '%s\n' "$DESPUES" > "$MARCA"
   python3 "$REPO/deploy/indexnow.py" "$WEB" "/srv/newtimes/.indexnow.json" || true
 fi

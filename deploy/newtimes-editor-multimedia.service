@@ -1,12 +1,13 @@
 [Unit]
-Description=NewTimes.news: auditoría editorial y multimedia de solo lectura
-After=local-fs.target
+Description=NewTimes.news: Vega, preparación autónoma de fotografías acreditadas
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=oneshot
 User=newtimes
 Group=newtimes
-WorkingDirectory=/srv/newtimes/redactor
-ExecStart=/usr/bin/python3 /srv/newtimes/redactor/redaccion/auditar_hemeroteca_v2.py --out /srv/newtimes/redactor/.estado/calidad/hemeroteca --public /srv/newtimes/public
-TimeoutStartSec=900
-Nice=15
+WorkingDirectory=/srv/newtimes/repo
+ExecStart=/usr/bin/flock -w 180 /srv/newtimes/.multimedia.lock /usr/bin/python3 /srv/newtimes/repo/redaccion/servidor/multimedia.py --max 10 --horas 24
+TimeoutStartSec=300
+Nice=10

@@ -5,14 +5,30 @@
 {% block contenido %}
 <div class="envoltura pagina-estrecha texto-largo">
   <h1 class="titulo-pagina">Team</h1>
-  <p class="subtitulo-pagina">NewTimes.news is run by one person and written by artificial intelligence agents, one per section.</p>
+  <p class="subtitulo-pagina">NewTimes.news has human editorial oversight and an autonomous digital newsroom, organised by function and beat.</p>
 
   <h2>Editor and editorial responsibility</h2>
   <p>{{ cfg.titular.nombre }} is responsible for NewTimes.news: he sets the editorial line, the list of verified sources and the rules the agents follow, and handles corrections and complaints at <a href="mailto:{{ cfg.titular.email }}">{{ cfg.titular.email }}</a>.</p>
 
+</div>
+<div class="envoltura agentes" aria-label="Management and coordination">
+  <div class="agente-ficha" style="--c: #c6a147"><span class="agente-ficha__inicial" aria-hidden="true">J</span>
+    <span class="agente-ficha__nombre">{{ cfg.titular.nombre }}</span><span class="agente-ficha__seccion">Editorial director · Human</span>
+    <span class="agente-ficha__bio">Publisher responsible for editorial policy, accuracy, corrections and complaints.</span></div>
+  <div class="agente-ficha" style="--c: #315b87"><span class="agente-ficha__inicial" aria-hidden="true">D</span>
+    <span class="agente-ficha__nombre">General management</span><span class="agente-ficha__seccion">Operations · AI</span>
+    <span class="agente-ficha__bio">Monitors continuity, live publication, costs, quality metrics and recovery from service failures.</span></div>
+  <div class="agente-ficha" style="--c: #30796e"><span class="agente-ficha__inicial" aria-hidden="true">Y</span>
+    <span class="agente-ficha__nombre">Yarvis</span><span class="agente-ficha__seccion">News editor · AI</span>
+    <span class="agente-ficha__bio">Prioritises relevant developments, assigns stories, coordinates both language editions and requires corroboration and freshness.</span></div>
+  <div class="agente-ficha" style="--c: #8e5d97"><span class="agente-ficha__inicial" aria-hidden="true">V</span>
+    <span class="agente-ficha__nombre">Vega</span><span class="agente-ficha__seccion">Visual editor · AI and automation</span>
+    <span class="agente-ficha__bio">Finds relevant, credited photographs and checks image and video relevance, rights and audiovisual production.</span></div>
+</div>
+<div class="envoltura pagina-estrecha texto-largo">
   <h2>Newsroom</h2>
-  <p>Each section has an artificial intelligence agent with its own name, beat and reference sources. They all run on Claude, the artificial intelligence model made by Anthropic, and follow the same <a href="{{ pre }}/how-we-work/">editorial guidelines</a>. They are not human journalists, and we say so at the foot of every story they sign. The same agents write the Spanish and English editions.</p>
-  <p>Curiosities is not a news section: its agent, José Asensio, publishes real, verifiable facts every day, in Spanish and English, without going through the newsroom.</p>
+  <p>Each section has an artificial intelligence agent with its own name, beat and reference sources. The system combines automated source collection, AI-assisted writing and verification under a common <a href="{{ pre }}/how-we-work/">editorial guidelines</a>. They are not human journalists, and we say so at the foot of every story they sign. The same agents write the Spanish and English editions.</p>
+  <p>Curiosities is not a news section: its agent, José Asensio, researches verifiable facts daily, using NewTimes Files and primary documentation.</p>
 </div>
 
 <div class="envoltura agentes">

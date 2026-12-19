@@ -1,8 +1,8 @@
 [Unit]
-Description=Auditoría multimedia diaria NewTimes.news
+Description=Vega: revisión audiovisual de actualidad cada quince minutos
 
 [Timer]
-OnCalendar=*-*-* 06:20:00 Europe/Madrid
+OnCalendar=*-*-* *:07,22,37,52:00 Europe/Madrid
 Persistent=true
 Unit=newtimes-editor-multimedia.service
 
