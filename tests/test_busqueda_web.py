@@ -125,7 +125,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
         buscar.assert_called_once()
         escribir.assert_not_called()
 
-    def test_seleccion_maximo_un_provisional(self):
+    def test_seleccion_admite_varios_avances_y_no_reutiliza_ids(self):
         items = [{**f, "id": i} for i, f in enumerate((self.a, self.b, self.c))]
         datos = {"temas": [
             {"seccion":"espana","ids":[0],"tema":"a"},
@@ -134,7 +134,8 @@ class RecuperacionEditorialTests(unittest.TestCase):
         with mock.patch.object(redactor, "claude", return_value=json.dumps(datos)), \
              mock.patch.object(redactor.AC, "reciente", return_value=True):
             temas = redactor._elegir(items, "", "", {}, ["espana","cultura"], 3, "", "")
-        self.assertEqual([t["tema"] for t in temas], ["a", "c"])
+        self.assertEqual([t["tema"] for t in temas], ["a", "b"])
+        self.assertTrue(all(t["fuente_unica_autorizada"] for t in temas))
 
     def test_fuente_caducada_no_cuenta_en_busqueda(self):
         vieja = {**self.b, "publicada": (self.ahora - timedelta(hours=3)).isoformat()}
@@ -258,6 +259,97 @@ class RecuperacionEditorialTests(unittest.TestCase):
             fuente = redactor._fuente_actual(self.a)
         self.assertTrue(fuente["publicada_verificada"])
         self.assertIn(fuente["publicada"], redactor.fecha_evidencia(fuente))
+
+    def test_fuente_unica_fiable_y_fecha(self):
+        self.assertTrue(redactor.autorizado_actualidad([self.a], self.ahora, permite_unica=True))
+        self.assertFalse(redactor.autorizado_actualidad([self.a], self.ahora, permite_unica=False))
+        no_fiable = dict(self.a, url="https://supercurioso.com/a")
+        self.assertFalse(redactor.autorizado_actualidad([no_fiable], self.ahora, permite_unica=True))
+        vieja = dict(self.a, publicada=(self.ahora - timedelta(hours=3)).isoformat())
+        self.assertFalse(redactor.autorizado_actualidad([vieja], self.ahora, permite_unica=True))
+
+    def test_local_requiere_dos_portadas_originales(self):
+        a = dict(self.a, portada=True, origen_agencia="efe")
+        b = dict(self.b, portada=True, origen_agencia="efe")
+        self.assertFalse(redactor.autorizado_actualidad([a], self.ahora, permite_unica=True, local=True))
+        self.assertFalse(redactor.autorizado_actualidad([a, dict(b, portada=False)], self.ahora, permite_unica=True, local=True))
+        self.assertTrue(redactor.autorizado_actualidad([a,b], self.ahora, permite_unica=True, local=True))
+
+    def test_portada_solo_enlaces_directos_y_no_kiosko_como_evidencia(self):
+        pagina = '<a href="/espana/noticia-real-de-actualidad.html">Noticia nueva concreta de importancia para los lectores</a>' \
+                 '<a href="https://bad.example/noticia-no-admitida.html">Titular de sitio no admitido suficientemente largo</a>'
+        p = redactor.candidatos_portada(pagina, "https://elpais.com/", "El País")
+        self.assertEqual(len(p), 1)
+        self.assertTrue(p[0]["portada"])
+        self.assertIsNone(p[0]["publicada"])
+        q = redactor.candidatos_portada('<a href="https://elpais.com/espana/noticia-real-de-actualidad.html">Noticia nueva concreta de gran importancia</a>',
+                                       "https://es.kiosko.net/es/", "Kiosko", kiosko=True)
+        self.assertEqual(len(q), 1)
+        self.assertFalse(q[0]["portada"])
+        f = redactor.fusionar_candidatas([dict(self.a, url=p[0]["url"])], p)
+        self.assertEqual(len(f), 1)
+        self.assertTrue(f[0]["portada"])
+        self.assertEqual(f[0]["publicada"], self.a["publicada"])
+
+    def test_avance_no_espera_a_corrobora_si_fuente_legible_fiable(self):
+        tema = {"tema":"Informe nuevo", "seccion":"espana", "items":[self.a], "destacado":False,
+                "fuente_unica_autorizada":True}
+        with mock.patch.object(redactor, "fuentes_ya_publicadas", return_value=set()), \
+             mock.patch.object(redactor, "cobertura_hoy", return_value=0), \
+             mock.patch.object(redactor, "_fuente_actual", return_value=self.a), \
+             mock.patch.object(redactor, "fuente_original", return_value=None), \
+             mock.patch.object(redactor, "videos_fuentes", return_value=[]), \
+             mock.patch.object(redactor, "_prompts", return_value=("s","u")), \
+             mock.patch.object(redactor.CE, "necesita_primaria", return_value=False), \
+             mock.patch.object(redactor, "buscar_en_web") as buscar, \
+             mock.patch.object(redactor, "_escribir", return_value="borrador.md") as escribir:
+            self.assertEqual(redactor.redactar(tema, {}, ""), "borrador.md")
+        buscar.assert_not_called()
+        escribir.assert_called_once()
+
+    def test_avance_lleva_marca_y_siguen_los_controles(self):
+        import yaml
+        from types import SimpleNamespace
+        import build
+        d = {"titulo":"Informe reciente", "entradilla":"Resumen", "cuerpo":"Explicación contrastada con datos sustentados. " * 40}
+        tema = {"tema":"Informe","seccion":"espana","destacado":False,"actualidad_estricta":True,
+                "fuente_unica_autorizada":True}
+        f = dict(self.a, rol_editorial="hecho")
+        control = {"problemas":[],"usadas":[f],"grupos":1,"primarias":[],"revision_humana":False,"aporte":{"tipo":"contexto"}}
+        with tempfile.TemporaryDirectory() as tmp, \
+             mock.patch.object(redactor, "RAIZ", Path(tmp)), \
+             mock.patch.object(redactor, "fuente_unica_fiable", return_value=True), \
+             mock.patch.object(redactor, "claude", return_value=json.dumps(d)), \
+             mock.patch.object(redactor, "verificar_editorial", return_value=control) as ver, \
+             mock.patch.object(redactor, "_registrar_calidad"), \
+             mock.patch.object(redactor, "cifras_sin_fuente", return_value=[]), \
+             mock.patch.object(redactor, "html_pagina", return_value=""), \
+             mock.patch.object(redactor, "check", return_value=(True,"")):
+            ruta = redactor._escribir(tema, {"slug":"test"}, [f], "s","u", self.ahora)
+            self.assertTrue(ruta)
+            texto = (Path(tmp)/ruta).read_text()
+            meta = yaml.safe_load(texto.split("---",2)[1])
+            self.assertEqual(meta["control_editorial"]["tipo"], "avance")
+            self.assertIn("único origen informativo", texto)
+            self.assertEqual(ver.call_args.args[2], 1)
+            art = SimpleNamespace(edicion="es", slug="x", control_editorial=meta["control_editorial"], propio=False, palabras=480, fuentes=[f])
+            self.assertFalse(build.es_indexable(art))
+        self.assertTrue(redactor.titulo_repetido("Informe reciente", [(self.ahora,"espana","Informe reciente")]))
+    
+    def test_publicacion_no_incluye_archivos_ajenos(self):
+        ruta = "content/es/2026/12/19/informe.md"
+        with mock.patch.object(redactor, "git", return_value=mock.Mock(returncode=0)) as git:
+            redactor._publicar([("agente",ruta)], [], "")
+        self.assertEqual(git.call_args_list[0].args, ("add","-A","--",ruta))
+        self.assertEqual(git.call_args_list[1].args[-2:], ("--",ruta))
+    
+    def test_descubrimiento_web_respeta_urls_reales_y_presupuesto(self):
+        url = "https://elpais.com/espana/noticia.html"
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(redactor, "ESTADO", Path(tmp)), \
+             mock.patch.object(redactor, "_llamar_con_busqueda", return_value=respuesta([url],[url,"https://abc.es/falsa.html"])) as m:
+            r = redactor.buscar_en_web("actualidad","","2026-12-19",set(),descubrimiento=True)
+        self.assertEqual([i["url"] for i in r],[url])
+        self.assertIn("hechos NUEVOS",m.call_args.args[0])
 
 
 if __name__ == "__main__":
