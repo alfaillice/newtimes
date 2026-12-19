@@ -2301,6 +2301,36 @@ def parejas_reserva(items, secciones, excluidas, maximo=2):
     return res
 
 
+def reserva_portada_ok(items, publicadas, secciones, temas, ahora=None):
+    """Una plaza de investigación preferente si existe un titular ordinario de portada OKDiario.
+    No se autoriza publicación; el redactor comprueba hecho, texto, novedad y aportación.
+    """
+    ahora = ahora or datetime.now(TZ)
+    if EDICION != "es" or any(dominio(i.get("url","")) == "okdiario.com" and i.get("portada")
+                              for t in temas for i in t["items"]):
+        return None
+    ya = [palabras_clave(t) for _,_,t in publicadas] + [palabras_clave(t.get("tema","")) for t in temas]
+    candidatos = []
+    for it in items:
+        sec = it.get("seccion")
+        if sec not in secciones or cobertura_hoy(sec) >= MAX_DIARIO_SECCION or dominio(it.get("url","")) != "okdiario.com":
+            continue
+        if not CE.portada_valida(it, dominio) or not CE.portada_ordinaria(it["titulo"], "", sec) or not AC.reciente(it.get("publicada"), ahora):
+            continue
+        pos = it["portada"]["posicion"]
+        if pos > 12:
+            continue
+        palabras = palabras_clave(it["titulo"])
+        if any(len(palabras & v) >= 3 and len(palabras & v)/max(1,min(len(palabras),len(v))) >= .65 for v in ya):
+            continue
+        reciente = ahora - AC.fecha_publicacion(it["publicada"]) <= timedelta(hours=4)
+        candidatos.append((not reciente, pos, it))
+    if not candidatos:
+        return None
+    it = min(candidatos,key=lambda x:x[:2])[2]
+    return {"seccion":it["seccion"],"items":[it],"tema":it["titulo"],"destacado":False}
+
+
 def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=False, pool=None):
     """El cupo limita publicaciones, no intentos; hasta tres rondas, sin rebajar controles."""
     hechas, intentados, urls = [], [], set()
@@ -2328,6 +2358,13 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
             temas = elegir_temas(elegibles, publicadas, secciones, maximo - len(hechas), excluidos=tuple(intentados))
             if not temas and elegibles is not pendientes:
                 temas = elegir_temas(pendientes, publicadas, secciones, maximo - len(hechas), excluidos=tuple(intentados))
+            if ronda == 0:
+                reserva_ok = reserva_portada_ok(pendientes, publicadas, secciones, temas)
+                if reserva_ok:
+                    # No duplicar el tema y no aumentar el cupo. Garantizar que se investigue primero.
+                    temas = [reserva_ok, *temas][:maximo-len(hechas)]
+                    log(f"  plaza prioritaria de portada OKDiario: {reserva_ok['tema']}")
+
         except (Reintentar, ValueError) as e:
             if not intentados:
                 raise
@@ -2515,6 +2552,9 @@ def main():
     usadas = fuentes_ya_publicadas()
     pool = [i for i in items if clasificar(i["url"]) and CE.canonica(i["url"]) not in usadas]
     items = solo_legibles(limitar_seleccion(pool))
+    # Reutilizar las lecturas ya verificadas también al cotejar la noticia de portada.
+    verificadas = {CE.canonica(i["url"]):i for i in items}
+    pool = [verificadas.get(CE.canonica(i["url"]),i) for i in pool]
     log(f"{len(items)} titulares seleccionables (máx. 5 por medio y sección); {len(pool)} disponibles para cotejo")
     memoria = cargar_descartes()
     if memoria:

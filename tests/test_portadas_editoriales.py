@@ -28,6 +28,13 @@ class Portadas(unittest.TestCase):
             self.assertTrue(CE.evaluar_verificacion(d,[self.f],self.resp,R.dominio,[],2)["problemas"])
         sin={**self.f,"portada":None}
         self.assertTrue(CE.evaluar_verificacion(self.d,[sin],self.resp,R.dominio,[],2)["problemas"])
+    def test_reserva_ok(self):
+        item={**self.f, "seccion":"sociedad"}
+        with mock.patch.object(R,"cobertura_hoy",return_value=0):
+            t=R.reserva_portada_ok([item],[],["sociedad"],[])
+            self.assertEqual(t["items"][0]["url"],self.url)
+            self.assertIsNone(R.reserva_portada_ok([item],[(datetime.now(R.TZ),"sociedad",item["titulo"])],["sociedad"],[]))
+            self.assertIsNone(R.reserva_portada_ok([{**item,"titulo":"Un estudio del hospital sobre diagnósticos"}],[],["sociedad"],[]))
     def test_limite(self):
         x=[{**self.f,"id":n,"url":self.url+str(n)} for n in range(10)]
         self.assertEqual(len(R.limitar_seleccion(x)),5)

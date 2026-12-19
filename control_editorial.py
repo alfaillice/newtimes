@@ -163,7 +163,7 @@ def corroboracion(fuentes, grupo_de, minimo=2, permite_agencia=False, cuerpo="")
 
 # Una portada válida indica relevancia, no fiabilidad ni independencia.
 PORTADAS_ADMITIDAS = {"okdiario.com": "https://okdiario.com/", "larazon.es": "https://www.larazon.es/", "elmundo.es": "https://www.elmundo.es/"}
-SENSIBLE_UNICA = re.compile(r"\b(presunt[oa]s?|denunci[ae]\w*|acus\w*|imput\w*|fiscal[ií]a|juez|juzgado|tribunal|investigaci[oó]n judicial|corrupci[oó]n|fraude|delito[s]?|terroris\w*|eta|proetarr\w*|agresi\w*|violaci[oó]n|asesin\w*|homicidi\w*|muert[oa]s?|herid[oa]s?|detenid\w*|polic[ií]a|acusation|alleg\w*|prosecut\w*|court|murder|terroris\w*|death[s]?|injur\w*|attack[s]?|medical|health advice|war crimes)\b", re.I)
+SENSIBLE_UNICA = re.compile(r"\b(presunt[oa]s?|denunci[ae]\w*|acus\w*|imput\w*|fiscal[ií]a|juez|juzgado|tribunal|investigaci[oó]n judicial|corrupci[oó]n|fraude|delito[s]?|terroris\w*|eta|proetarr\w*|agresi\w*|violaci[oó]n|asesin\w*|homicidi\w*|muert[oa]s?|herid[oa]s?|detenid\w*|polic[ií]a|acusation|alleg\w*|prosecut\w*|court|murder|terroris\w*|death[s]?|injur\w*|attack[s]?|medical|health advice|war crimes|diagn[oó]stic\w*|tratamient\w*|enfermedad\w*|trastorn\w*|pacient\w*|hospital\w*|cl[ií]nic\w*|medicamento\w*|inmunodeficienci\w*|f[aá]rmac\w*|cirug[ií]a|estudio m[eé]dico|se estar[ií]a|fuentes an[oó]nimas|intervenci[oó]n militar)\b", re.I)
 
 def portada_valida(f, grupo_de):
     p = f.get("portada")
