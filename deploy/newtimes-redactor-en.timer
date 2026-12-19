@@ -1,9 +1,9 @@
 [Unit]
-Description=NewTimes.news: redactar noticias en inglés cada hora (media hora después de la española)
+Description=NewTimes.news: redactor autónomo EN cada 15 minutos, desfasado de ES
 
 [Timer]
-OnCalendar=*-*-* 07..23:35:00
-OnCalendar=*-*-* 00..06/3:35:00
+OnCalendar=*-*-* *:07/15:00 Europe/Madrid
+AccuracySec=30s
 Persistent=false
 
 [Install]
