@@ -200,6 +200,65 @@ class RecuperacionEditorialTests(unittest.TestCase):
         redactar.assert_called_once()
         check.assert_not_called()
 
+    def test_sondeo_solo_si_seleccion_vacia_y_maximo_un_candidato(self):
+        items = [{**f, "id": i, "seccion": "espana"} for i, f in enumerate((self.a, self.b))]
+        propuesta = {"temas":[{"seccion":"espana","ids":[0],"tema":"a"},
+                             {"seccion":"espana","ids":[1],"tema":"b"}]}
+        for edicion in ("es", "en"):
+            with self.subTest(edicion=edicion), \
+                 mock.patch.object(redactor, "EDICION", edicion), \
+                 mock.patch.object(redactor.AC, "reciente", return_value=True), \
+                 mock.patch.object(redactor, "claude", side_effect=[json.dumps({"temas":[]}), json.dumps(propuesta)]) as claude:
+                temas = redactor.elegir_temas(items, [], ["espana"], 3)
+                self.assertEqual(len(temas), 1)
+                self.assertEqual(claude.call_count, 2)
+                self.assertEqual(temas[0]["items"][0]["id"], 0)
+
+    def test_sondeo_no_obliga_a_elegir_ni_se_repite(self):
+        items = [{**self.a, "id":0, "seccion":"espana"}]
+        with mock.patch.object(redactor.AC, "reciente", return_value=True), \
+             mock.patch.object(redactor, "claude", return_value=json.dumps({"temas":[]})) as claude:
+            self.assertEqual(redactor.elegir_temas(items, [], ["espana"], 3), [])
+        self.assertEqual(claude.call_count, 2)
+
+    def test_seleccion_existente_no_hace_sondeo(self):
+        items = [{**self.a, "id":0, "seccion":"espana"}]
+        propuesta = {"temas":[{"seccion":"espana","ids":[0],"tema":"a"}]}
+        with mock.patch.object(redactor.AC, "reciente", return_value=True), \
+             mock.patch.object(redactor, "claude", return_value=json.dumps(propuesta)) as claude:
+            self.assertEqual(len(redactor.elegir_temas(items, [], ["espana"], 3)), 1)
+        claude.assert_called_once()
+
+    def test_dos_dominios_aparentes_intentan_tercera_fuente_sin_subir_minimo(self):
+        a, b = [{**f, "publicada_verificada":True} for f in (self.a,self.b)]
+        tema = {"tema":"Informe","seccion":"espana","items":[a,b],"destacado":False}
+        with mock.patch.object(redactor, "fuentes_ya_publicadas", return_value=set()), \
+             mock.patch.object(redactor, "cobertura_hoy", return_value=0), \
+             mock.patch.object(redactor, "FUENTES_MINIMAS", 2), \
+             mock.patch.object(redactor, "FUENTES_PUBLICAR", 2), \
+             mock.patch.object(redactor, "_fuente_actual", side_effect=lambda it: it), \
+             mock.patch.object(redactor, "buscar_en_web", return_value=[]) as buscar, \
+             mock.patch.object(redactor, "fuente_original", return_value=None), \
+             mock.patch.object(redactor, "videos_fuentes", return_value=[]), \
+             mock.patch.object(redactor, "_prompts", return_value=("s","u")) as prompts, \
+             mock.patch.object(redactor, "_escribir", return_value="borrador.md") as escribir, \
+             mock.patch.object(redactor, "grupos_actuales", return_value=2):
+            self.assertEqual(redactor.redactar(tema, {}, ""), "borrador.md")
+        buscar.assert_called_once()
+        self.assertEqual(len(escribir.call_args.args[2]), 2)
+        self.assertIn(a["publicada"], prompts.call_args.args[-1])
+        self.assertIn("Verified original publication", prompts.call_args.args[-1])
+
+    def test_metadato_fecha_solo_si_comprobada(self):
+        self.assertEqual(redactor.fecha_evidencia(self.a), "")
+        with mock.patch.object(redactor, "_fuente", return_value=dict(self.a)), \
+             mock.patch.object(redactor, "html_pagina", return_value=""), \
+             mock.patch.object(redactor.AC, "datetime", wraps=datetime) as reloj:
+            reloj.now.return_value = self.ahora
+            fuente = redactor._fuente_actual(self.a)
+        self.assertTrue(fuente["publicada_verificada"])
+        self.assertIn(fuente["publicada"], redactor.fecha_evidencia(fuente))
+
 
 if __name__ == "__main__":
     unittest.main()
