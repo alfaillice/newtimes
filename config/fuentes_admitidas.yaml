@@ -1,8 +1,8 @@
 # Dominios que acepta el redactor del servidor (redaccion/servidor/redactor.py).
 # Refleja el apartado 2 de redaccion/GUIA.md y redaccion/GUIDE.md.
 # Un subdominio cuenta como su dominio (www.bbc.co.uk -> bbc.co.uk).
-# fuertes: agencias y fuentes oficiales o científicas; una sola basta.
-# medios: medios de referencia; hacen falta dos distintos, o atribuir el dato al único que lo publica.
+# fuertes: agencias y fuentes oficiales o científicas.
+# medios: lista de lectura admisible; una sola fuente de referencia solo permite un avance atribuido de actualidad, según la guía. No equivale a contraste independiente.
 fuertes:
   # Agencias
   - efe.com
@@ -198,6 +198,7 @@ medios:
   - laopinioncoruna.es
   - elcorreogallego.es
   - laregion.es
+  - atlantico.net
   - lne.es
   - elcomercio.es
   - eldiariomontanes.es
