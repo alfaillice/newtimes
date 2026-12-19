@@ -11,11 +11,9 @@ etiquetas:
 - Cajasol Sevilla BM Proin
 - Atlético Valladolid
 imagen:
-  buscar:
-  - handball match
-  - balonmano
   alt: Partido de balonmano con jugadores en pista
   pie: Imagen de archivo de un partido de balonmano.
+  url: https://static.grupojoly.com/clip/9a4818b9-464d-4397-a2bf-d8382ea6ee93_16-9-aspect-ratio_25p_0.jpg
 fuentes:
 - medio: Diario de Sevilla
   titulo: El Cajasol Sevilla BM Proin también le gana ya a los grandes (31-23)
@@ -62,6 +60,7 @@ imagenes:
   - Seville
   alt: Vista de la ciudad de Sevilla
   pie: Imagen de archivo de Sevilla.
+actualizado: '2026-12-19T23:04:47+01:00'
 ---
 
 El Cajasol Sevilla BM Proin venció 31-23 al Recoletas Salud Atlético Valladolid en el Amate, en un partido de la jornada 14 de la Liga Asobal. Según Diario de Sevilla, es la primera vez esta temporada que el equipo sevillano logra imponerse a un club de la zona alta de la clasificación. El rival, cuarto clasificado, aspiraba a meterse entre los cuatro primeros a mitad de temporada y a la clasificación para la Copa, según ABC.
