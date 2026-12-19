@@ -352,6 +352,20 @@ class RecuperacionEditorialTests(unittest.TestCase):
         self.assertEqual([i["url"] for i in r],[url])
         self.assertIn("hechos NUEVOS",m.call_args.args[0])
 
+    def test_avance_de_agencia_replicada_sigue_pendiente_de_ampliacion(self):
+        import yaml
+        from datetime import date
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ruta = root / "content/es/2026/12/19/informe.md"
+            ruta.parent.mkdir(parents=True)
+            meta = {"fuentes":[{"url":self.a["url"]},{"url":self.b["url"]}],
+                    "control_editorial":{"tipo":"avance","grupos_evidencia":1}}
+            ruta.write_text("---\n" + yaml.safe_dump(meta) + "---\n\n" + "palabra " * 400)
+            with mock.patch.object(redactor, "RAIZ", root), mock.patch.object(redactor, "_noindex_lista", return_value=set()), \
+                 mock.patch.object(redactor, "medios", return_value={"a","b"}):
+                self.assertEqual(len(redactor.no_indexables("es")),1)
+
 
 if __name__ == "__main__":
     unittest.main()
