@@ -12,12 +12,9 @@ etiquetas:
 - paquetería
 - ciberseguridad
 imagen:
-  buscar:
-  - GLS delivery van
-  - delivery van parcel Spain
-  - delivery van
   alt: Furgoneta de reparto de paquetería aparcada en una calle
   pie: Imagen de archivo de una furgoneta de reparto de paquetería.
+  url: https://cdn2.ondavasca.com/f86d94cd-6406-434d-95b9-ce7075430cd2_16-9-aspect-r.jpg
 fuentes:
 - medio: Libertad Digital
   titulo: GLS sufre un ciberataque y roban nombres, direcciones y teléfonos de destinatarios de sus paquetes - Libertad Digital
@@ -66,6 +63,7 @@ imagenes:
   - cybersecurity padlock laptop
   alt: Candado sobre un teclado de ordenador portátil
   pie: Imagen de archivo sobre seguridad informática.
+actualizado: '2026-12-19T23:10:27+01:00'
 ---
 
 GLS Spain ha confirmado un ciberataque contra su extranet, la plataforma que algunas empresas clientes utilizan para gestionar sus envíos. Según la compañía, terceros accedieron sin autorización a ese sistema y extrajeron parte de la información almacenada: nombres y apellidos, direcciones postales, correos electrónicos y números de teléfono de algunos destinatarios y proveedores.
