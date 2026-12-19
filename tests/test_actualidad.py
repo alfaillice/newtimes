@@ -62,7 +62,7 @@ class ActualidadTest(unittest.TestCase):
         with mock.patch.object(redactor, "claude", return_value=datos):
             temas = redactor._elegir(items, "", "", {"economia":1,"cultura":0}, ["economia","cultura"], 2, "", "")
             self.assertEqual([t["seccion"] for t in temas], ["cultura","economia"])
-            temas = redactor._elegir(items, "", "", {"economia":2,"cultura":0}, ["economia","cultura"], 2, "", "")
+            temas = redactor._elegir(items, "", "", {"economia":redactor.MAX_DIARIO_SECCION,"cultura":0}, ["economia","cultura"], 2, "", "")
             self.assertEqual([t["seccion"] for t in temas], ["cultura"])
 
     def test_foto_fuente_y_fallback(self):

@@ -161,6 +161,20 @@ def corroboracion(fuentes, grupo_de, minimo=2, permite_agencia=False, cuerpo="")
     return "", "", []
 
 
+# Una portada válida indica relevancia, no fiabilidad ni independencia.
+PORTADAS_ADMITIDAS = {"okdiario.com": "https://okdiario.com/", "larazon.es": "https://www.larazon.es/", "elmundo.es": "https://www.elmundo.es/"}
+SENSIBLE_UNICA = re.compile(r"\b(presunt[oa]s?|denunci[ae]\w*|acus\w*|imput\w*|fiscal[ií]a|juez|juzgado|tribunal|investigaci[oó]n judicial|corrupci[oó]n|fraude|delito[s]?|terroris\w*|eta|proetarr\w*|agresi\w*|violaci[oó]n|asesin\w*|homicidi\w*|muert[oa]s?|herid[oa]s?|detenid\w*|polic[ií]a|acusation|alleg\w*|prosecut\w*|court|murder|terroris\w*|death[s]?|injur\w*|attack[s]?|medical|health advice|war crimes)\b", re.I)
+
+def portada_valida(f, grupo_de):
+    p = f.get("portada")
+    dom = grupo_de(f.get("url", ""))
+    return bool(isinstance(p, dict) and dom in PORTADAS_ADMITIDAS and p.get("url") == PORTADAS_ADMITIDAS[dom]
+                and type(p.get("posicion")) is int and 1 <= p["posicion"] <= 24
+                and f.get("publicada_verificada") is True)
+
+def portada_ordinaria(titulo, texto="", seccion=""):
+    return not (necesita_primaria(titulo, texto, seccion) or SENSIBLE_UNICA.search(f"{titulo} {texto}"))
+
 def evaluar_verificacion(d, fuentes, respuesta, grupo_de, fuertes, minimo=2):
     """Segundo lector: verifica estructura, extractos literales y grupos. No autoriza revisión humana."""
     if not isinstance(respuesta, dict) or not isinstance(respuesta.get("problemas"), list) or not isinstance(respuesta.get("fuentes"), list):
@@ -202,10 +216,20 @@ def evaluar_verificacion(d, fuentes, respuesta, grupo_de, fuertes, minimo=2):
         problemas.append("no hay aporte editorial concreto localizado fuera del resumen Claves")
     sensible = riesgo(d.get("titulo", ""), str(d.get("entradilla", "")) + " " + texto)
     modo, agencia, agencia_urls = corroboracion(hechos, grupo_de, minimo, bool(d.get("actualidad_estricta")) and not sensible, texto)
+    portada = None
+    if not modo and d.get("actualidad_estricta") and portada_ordinaria(d.get("titulo",""), str(d.get("entradilla",""))+" "+texto, d.get("seccion","")):
+        for f in hechos:
+            nombre = normal(f.get("medio", ""))
+            if portada_valida(f, grupo_de) and portada_ordinaria(f.get("titulo",""), "", d.get("seccion","")) and nombre and nombre in normal(texto):
+                # Si hay otras fuentes de hecho, deben estar igualmente verificadas; nunca
+                # confundir las dos versiones no independientes con independencia.
+                portada = f
+                modo = "portada_atribuida"
+                break
     if not modo:
         problemas.append(f"faltan dos medios independientes o dos versiones concordantes de agencia identificada y atribuida; grupos: {len(grupos)}")
     primarias = [f["url"] for f in hechos if es_primaria(f["url"], fuertes)]
     if (sensible or necesita_primaria(d.get("titulo", ""), d.get("entradilla", ""), d.get("seccion", ""))) and not primarias:
         problemas.append("falta documento primario para el hecho oficial o sensible")
     return {"problemas": problemas, "usadas": usadas, "grupos": len(grupos), "primarias": primarias,
-            "aporte": aporte, "pruebas": pruebas, "revision_humana": sensible, "modo_corroboracion": modo, "agencia": agencia, "agencia_urls": agencia_urls}
+            "aporte": aporte, "pruebas": pruebas, "revision_humana": sensible, "modo_corroboracion": modo, "agencia": agencia, "agencia_urls": agencia_urls, "portada_url": canonica(portada["url"]) if portada else None}

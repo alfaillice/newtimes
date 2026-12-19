@@ -39,6 +39,8 @@
         <p class="loto-tarjeta__dato"><span>{% if j.id in ['LAQU', 'QGOL'] %}Jornada{% else %}Último sorteo{% endif %}</span> <strong data-ultimo-{{ j.id }}>—</strong></p>
         <div class="loto-tarjeta__resultado" data-resultado-{{ j.id }}><p class="loto-tarjeta__cargando">Resultado pendiente de publicar.</p></div>
         {% if j.dias %}<p class="loto-tarjeta__dato"><span>Próximo sorteo</span> <strong data-proximo-{{ j.id }}>—</strong></p>{% endif %}
+        {% if j.aviso_calendario %}<p class="loterias__nota" data-aviso-calendario-{{ j.id }}>{{ j.aviso_calendario.texto }} <a href="{{ j.aviso_calendario.fuente }}" target="_blank" rel="noopener">Calendario oficial de SELAE</a>.</p>{% endif %}
+
       </div>
     </article>
     {% endfor %}

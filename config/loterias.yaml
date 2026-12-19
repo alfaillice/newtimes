@@ -35,6 +35,13 @@ selae:
     color: "#14284B"
     icono: decimo
     dias: {4: "21:30", 6: "14:30"}
+    excepciones: {"2026-12-19": null}
+    aviso_calendario:
+      desde: "2026-12-19"
+      hasta: "2026-12-22"
+      texto: "El sábado 19 de diciembre de 2026 no hay sorteo ordinario. La próxima cita extraordinaria es el sorteo de Navidad, el martes 22; el siguiente sorteo ordinario es el jueves 24."
+      fuente: "https://www.loteriasyapuestas.es/f/loterias/documentos/Loter%C3%ADa%20Nacional/Calendarios/CALENDARIO_CUARTO_TRIMESTRE_2026_SABADO.pdf"
+
   - id: NINO
     nombre: Lotería del Niño
     color: "#B5446E"
