@@ -120,7 +120,7 @@ MOTIVO = ""   # por qué se descartó la última noticia
 # Memoria de temas descartados por el redactor autónomo: sus enlaces no se vuelven a ofrecer al elegir temas
 # durante MEMORIA_DESCARTES_H horas. Antes el mismo tema se elegía y se descartaba turno tras turno (hasta 8 veces).
 ESTADO = RAIZ / ".estado"
-MEMORIA_DESCARTES_H = 24
+MEMORIA_DESCARTES_H = 2
 
 
 class Reintentar(Exception):

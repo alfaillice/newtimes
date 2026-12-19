@@ -9,6 +9,6 @@ User=newtimes
 Group=newtimes
 EnvironmentFile=/etc/newtimes/redactor.env
 WorkingDirectory=/srv/newtimes/redactor
-ExecStart=/usr/bin/flock -w 240 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/redactor.py --titulares --horas 12
+ExecStart=/usr/bin/flock -w 240 /srv/newtimes/.redactor.lock /usr/local/sbin/newtimes-run-redactor --titulares --horas 24
 TimeoutStartSec=600
 Nice=10

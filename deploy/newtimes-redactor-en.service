@@ -10,6 +10,6 @@ Group=newtimes
 EnvironmentFile=/etc/newtimes/redactor.env
 WorkingDirectory=/srv/newtimes/redactor
 # El candado evita que coincida con la edición española (comparten copia de trabajo)
-ExecStart=/usr/bin/flock -w 900 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/redactor.py --edicion en
+ExecStart=/usr/bin/flock -w 900 /srv/newtimes/.redactor.lock /usr/local/sbin/newtimes-run-redactor --edicion en --max 2 --horas 24
 TimeoutStartSec=1800
 Nice=10
