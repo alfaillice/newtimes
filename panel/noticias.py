@@ -748,8 +748,7 @@ def retirar(id_, u):
     ruta = ruta_de(id_)
     meta, _ = leer(id_)
     ruta.unlink()
-    publicar(f"Supervisión: retirar «{meta.get('titulo', id_)}» ({u['usuario']})", [ruta])
-    return "Noticia retirada. Desaparecerá de la web en unos 5 minutos."
+    return publicar(f"Supervisión: retirar «{meta.get('titulo', id_)}» ({u['usuario']})", [ruta])
 
 
 # ---------------------------------------------------------------- agentes de IA (usuarios con rol redactor)

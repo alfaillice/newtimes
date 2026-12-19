@@ -10,11 +10,12 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path[:0] = [str(ROOT), str(ROOT / "panel"), str(ROOT / "deploy")]
+sys.path[:0] = [str(ROOT), str(ROOT / "panel"), str(ROOT / "deploy"), str(ROOT / "redaccion" / "servidor")]
 import preparar_editorial_local as migracion
 import noticias as N
 import control_medios as CM
 import build
+import multimedia
 
 
 class DiarioLocal(unittest.TestCase):
@@ -91,6 +92,25 @@ class Supervision(unittest.TestCase):
                 foto = build._preparar_imagen(art, im, raiz / "public", raiz / "cache", avisos)
                 self.assertIsNotNone(foto, avisos)
                 self.assertTrue((raiz / "public" / foto["src"].lstrip("/")).exists())
+
+    def test_vega_invalida_revision_y_alterna_ediciones(self):
+        from datetime import datetime, timedelta
+        from types import SimpleNamespace
+        ahora = datetime.now(N.TZ)
+        ventana = timedelta(hours=24)
+        def art(ed, nombre, img, supervisado=False):
+            return SimpleNamespace(edicion=ed, ruta_fuente=nombre, fecha=ahora-timedelta(hours=48),
+                                   imagen={"url": img}, imagenes=[], titulo=nombre, entradilla="", etiquetas=[],
+                                   supervision={"medios": ahora.isoformat()} if supervisado else {})
+        antiguo = art("es", "es/cambio", "https://example.org/antes")
+        editado = art("es", "es/cambio", "https://example.org/nueva", True)
+        en = art("en", "en/story", "https://example.org/ing")
+        otro = art("es", "es/otro", "https://example.org/otro")
+        ready = {antiguo.ruta_fuente: {"firma": multimedia.firma_medios(antiguo)}}
+        self.assertNotEqual(multimedia.firma_medios(editado), multimedia.firma_medios(antiguo))
+        self.assertTrue(multimedia.supervision_reciente(editado, ahora, ventana))
+        orden = multimedia.ordenar_candidatos([otro, editado, en], ready, {}, ahora, ventana, 3)
+        self.assertEqual([x.ruta_fuente for x in orden], ["es/cambio", "en/story", "es/otro"])
 
     def test_estado_no_confirma_revision_ni_imagen_equivocada(self):
         revision = "a" * 64

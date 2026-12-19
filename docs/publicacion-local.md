@@ -9,7 +9,7 @@ requisito de publicación. No se cambia `config/autonomia.yaml`.
 Esta primera fase **no implementa render incremental**: se solicita el render
 existente por evento y se conserva el temporizador como recuperación. Se
 prioriza el material supervisado reciente en el presupuesto de preparación
-multimedia, sin cambiar la portada ni eximir derechos o duplicados. El panel
+multimedia, sin cambiar la portada ni eximir derechos o duplicados. Vega invalida estados de preparación al cambiar el medio, incluye correcciones recientes de hemeroteca y reparte su cuota entre ES y EN; el render reserva también presupuesto de red para cada edición. El panel
 informa de guardado y comprueba la huella exacta del Markdown público, la imagen
 principal y el número de fotos adicionales. Los vídeos y el resto de páginas
 siguen sujetos a sus controles normales. Las fotos externas deben documentar
@@ -21,7 +21,7 @@ los derechos de uso; no se inventa acreditación de una foto manual.
   No activar con la PR abierta. Verificar el HEAD efectivo de producción, del
   redactor y del clon de supervisión. No usar GitHub como prueba de despliegue.
 - Identificar las unidades efectivamente instaladas (incluido panel, wrapper
-  `/usr/local/sbin/newtimes-run-redactor`, vigilancia, tareas cron y todos los
+  `/usr/local/sbin/newtimes-run-redactor`, vigilancia, recuperación ES, tareas cron y todos los
   escritores exteriores). Verificar que sus configuraciones usan los clones
   previstos y este código, sin imprimir credenciales.
 - Confirmación explícita de Jose de que todas las tareas Claude, incluidas las
@@ -71,3 +71,11 @@ dos ediciones, varias publicaciones, auditorías y colas limpias. La fase 2
 será render incremental con índices de dependencias y pruebas de portadas,
 secciones, feeds, sitemap y deduplicación. No se promete latencia de segundos
 hasta medirla en producción. La auditoría no garantiza AdSense.
+
+### Incidencia material detectada en CI inicial
+La primera revisión de la PR generó 12 páginas de muestra (6 ES y 6 EN),
+pero la auditoría solo encontró recursos multimedia en dos. El control de
+render falló. Se observaron URL sin evidencia y búsquedas sin resultado
+acreditable. No se rebaja la aserción, ni se añaden derechos ficticios, ni
+se fuerza una nueva publicación para conseguir un verde. Se requiere
+resolver las imágenes afectadas con evidencia y validar en producción.

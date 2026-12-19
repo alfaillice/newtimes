@@ -21,7 +21,7 @@ UNIDADES = (
     "newtimes-actualizar", "newtimes-redactor", "newtimes-redactor-en", "newtimes-encargos",
     "newtimes-ampliar", "newtimes-titulares", "newtimes-salud", "newtimes-salud-api",
     "newtimes-editor-multimedia", "newtimes-vinetas", "newtimes-shorts", "newtimes-curiosidades",
-    "newtimes-vigilancia",
+    "newtimes-vigilancia", "newtimes-recuperacion-es",
 )
 
 

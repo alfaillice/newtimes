@@ -1574,10 +1574,12 @@ def main() -> int:
     shutil.rmtree(temporal, ignore_errors=True)
     temporal.mkdir(parents=True)
     global _LIMITE_RED, _RESTANTES_RED
-    _LIMITE_RED = time.monotonic() + 75
-    _RESTANTES_RED = 48
     c = Constructor(cfg, temporal)
     for codigo, arts in ediciones.items():
+        # No dejar que la primera edición agote toda la cuota de la segunda.
+        # Conservamos los topes agregados de red (75 s y 48 solicitudes).
+        _LIMITE_RED = time.monotonic() + 75 / max(1, len(ediciones))
+        _RESTANTES_RED = 48 // max(1, len(ediciones))
         c.edicion(codigo, arts)
     c.finalizar()
     for a in c.avisos:
