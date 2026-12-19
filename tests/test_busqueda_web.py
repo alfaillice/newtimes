@@ -56,7 +56,7 @@ class BusquedaWebTests(unittest.TestCase):
             self.assertIsNone(redactor.redactar(tema, {"nombre": "A", "estilo": "x"}, ""))
         esc.assert_not_called()
         buscar.assert_not_called()
-        self.assertIn("menos de dos orígenes recientes", desc.call_args[0][0])
+        self.assertIn("menos de dos medios recientes", desc.call_args[0][0])
 
 
 class RecuperacionEditorialTests(unittest.TestCase):
@@ -166,7 +166,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
         self.assertEqual([t["tema"] for t in temas], ["a", "c"])
 
     def test_fuente_caducada_no_cuenta_en_busqueda(self):
-        vieja = {**self.b, "publicada": (self.ahora - timedelta(hours=3)).isoformat()}
+        vieja = {**self.b, "publicada": (self.ahora - timedelta(hours=25)).isoformat()}
         with mock.patch.object(redactor, "_fuente", return_value=vieja), \
              mock.patch.object(redactor, "html_pagina", return_value=""), \
              mock.patch.object(redactor.AC, "datetime", wraps=datetime) as reloj:
@@ -174,7 +174,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
             self.assertIsNone(redactor._fuente_actual(vieja))
 
     def test_revision_correctiva_vuelve_a_verificar_y_solo_publica_si_supera(self):
-        d = {"titulo": "Informe reciente", "entradilla": "Resumen", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 65}
+        d = {"titulo": "Informe reciente", "entradilla": "Resumen", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 85}
         segundo = {**d, "titulo": "Informe revisado"}
         tema = {"tema":"Informe","seccion":"espana","destacado":False,"actualidad_estricta":True}
         fuentes = [self.a, self.b]
@@ -189,6 +189,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
              mock.patch.object(redactor, "_registrar_calidad"), \
              mock.patch.object(redactor, "cifras_sin_fuente", return_value=[]), \
              mock.patch.object(redactor, "grupos_actuales", return_value=2), \
+             mock.patch.object(redactor, "medios_actuales", return_value=2), \
              mock.patch.object(redactor, "html_pagina", return_value=""), \
              mock.patch.object(redactor, "check", return_value=(True,"")) as check:
             ruta = redactor._escribir(tema, {"slug":"test"}, fuentes, "s","u", self.ahora)
@@ -200,7 +201,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
         check.assert_called_once()
 
     def test_revision_no_publica_si_verificador_rechaza_ambas_versiones(self):
-        d = {"titulo": "Informe reciente", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 65}
+        d = {"titulo": "Informe reciente", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 85}
         tema = {"tema":"Informe","seccion":"espana","destacado":False,"actualidad_estricta":True}
         fallo = {"problemas":["sin sustento"],"usadas":[self.a,self.b],"grupos":2,
                  "primarias":[],"revision_humana":False,"aporte":{}}
@@ -209,6 +210,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
              mock.patch.object(redactor, "_registrar_calidad"), \
              mock.patch.object(redactor, "cifras_sin_fuente", return_value=[]), \
              mock.patch.object(redactor, "grupos_actuales", return_value=2), \
+             mock.patch.object(redactor, "medios_actuales", return_value=2), \
              mock.patch.object(redactor, "check") as check:
             self.assertIsNone(redactor._escribir(tema, {}, [self.a,self.b], "s","u", self.ahora))
         self.assertEqual(redactar.call_count, 2)
@@ -216,7 +218,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
         check.assert_not_called()
 
     def test_revision_humana_no_se_sortea(self):
-        d = {"titulo": "Alerta alimentaria", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 65}
+        d = {"titulo": "Alerta alimentaria", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 85}
         tema = {"tema":"Informe","seccion":"espana","destacado":False,"actualidad_estricta":True}
         fallo = {"problemas":["sin sustento"],"usadas":[self.a,self.b],"grupos":2,
                  "primarias":[],"revision_humana":True,"aporte":{}}

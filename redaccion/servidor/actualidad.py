@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 from zoneinfo import ZoneInfo
 
 TZ = ZoneInfo("Europe/Madrid")
-MAX_HORAS = 2
+MAX_HORAS = 24
 
 
 def fecha_publicacion(valor):
@@ -27,7 +27,7 @@ def fecha_publicacion(valor):
 def reciente(valor, ahora=None, horas=MAX_HORAS):
     ahora = (ahora or datetime.now(TZ)).astimezone(TZ)
     d = fecha_publicacion(valor)
-    return bool(d and d.date() == ahora.date() and timedelta(0) <= ahora - d <= timedelta(hours=min(horas, MAX_HORAS)))
+    return bool(d and timedelta(0) <= ahora - d <= timedelta(hours=min(horas, MAX_HORAS)))
 
 
 class Metadatos(HTMLParser):

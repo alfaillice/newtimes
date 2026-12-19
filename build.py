@@ -321,8 +321,11 @@ def es_indexable(a) -> bool:
     if f"{a.edicion}/{a.slug}" in _noindex_temporal():
         return False
     control = getattr(a, "control_editorial", {}) or {}
+    agencia_valida = (control.get("modo_corroboracion") == "agencia_atribuida"
+                      and control.get("agencia") in {"efe.com", "europapress.es", "reuters.com", "afp.com", "apnews.com"}
+                      and a.palabras >= 400 and len(set(control.get("agencia_urls") or [])) >= 2)
     if control.get("version") == 2 and (control.get("tipo") == "servicio" or
-            (not a.propio and (control.get("grupos_evidencia", 0) < FUENTES_MINIMAS_INDEXAR or not control.get("aporte")))):
+            (not a.propio and ((control.get("grupos_evidencia", 0) < FUENTES_MINIMAS_INDEXAR and not agencia_valida) or not control.get("aporte")))):
         return False
     if a.propio:  # artículo escrito por una persona (panel de supervisión): las fuentes son opcionales
         return a.palabras >= PALABRAS_MINIMAS_INDEXAR

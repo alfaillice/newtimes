@@ -19,10 +19,10 @@ class ActualidadTest(unittest.TestCase):
     def test_fecha_y_ventana(self):
         ahora = datetime(2026, 12, 19, 12, 0, tzinfo=AC.TZ)
         self.assertTrue(AC.reciente('2026-12-19T10:00:00+01:00', ahora))
-        for fecha in ('2026-12-19T09:59:59+01:00', '2026-12-19', '2026-12-19T11:00:00', '', '2026-12-19T12:01:00+01:00'):
+        for fecha in ('2026-12-18T11:59:59+01:00', '2026-12-19', '2026-12-19T11:00:00', '', '2026-12-19T12:01:00+01:00'):
             self.assertFalse(AC.reciente(fecha, ahora, horas=24), fecha)
         madrugada = ahora.replace(hour=0, minute=20)
-        self.assertFalse(AC.reciente('2026-12-18T23:59:00+01:00', madrugada))
+        self.assertTrue(AC.reciente('2026-12-18T23:59:00+01:00', madrugada))
 
     def test_fecha_original_prevalece(self):
         nuevo = '2026-12-19T11:10:00+01:00'
@@ -34,7 +34,7 @@ class ActualidadTest(unittest.TestCase):
     def test_lectura_rss_orden_y_rechazos(self):
         ahora = datetime.now(AC.TZ)
         reciente = (ahora - timedelta(minutes=5)).isoformat() if ahora.minute >= 5 else ahora.isoformat()
-        viejo = (ahora - timedelta(hours=4)).isoformat()
+        viejo = (ahora - timedelta(hours=25)).isoformat()
         futuro = (ahora + timedelta(hours=1)).isoformat()
         xml = f'<rss><channel><item><title>A</title><link>https://elpais.com/a</link><pubDate>{viejo}</pubDate></item><item><title>B</title><link>https://elpais.com/b</link><pubDate>{reciente}</pubDate></item><item><title>C</title><link>https://elpais.com/c</link><updated>{reciente}</updated></item><item><title>D</title><link>https://elpais.com/d</link><pubDate>{futuro}</pubDate></item><item><title>E</title><link>https://elpais.com/e</link><pubDate>{ahora.isoformat()}</pubDate></item></channel></rss>'
         # Reloj fijo: evita que la prueba dependa de medianoche.
@@ -53,7 +53,7 @@ class ActualidadTest(unittest.TestCase):
         b = {'url':'https://elmundo.es/b','publicada':ahora.isoformat(),'texto':'Reuters: mismo hecho','origen_agencia':'reuters'}
         self.assertEqual(redactor.grupos_actuales([a,b], ahora), 1)
         b['origen_agencia']=''; b['texto']='Información obtenida por otra vía'; self.assertEqual(redactor.grupos_actuales([a,b], ahora), 2)
-        b['publicada']=(ahora-timedelta(hours=3)).isoformat(); self.assertEqual(redactor.grupos_actuales([a,b], ahora), 1)
+        b['publicada']=(ahora-timedelta(hours=25)).isoformat(); self.assertEqual(redactor.grupos_actuales([a,b], ahora), 1)
 
     def test_equilibrio_diario_y_cupo(self):
         ahora = datetime.now(AC.TZ).isoformat()

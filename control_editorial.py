@@ -124,6 +124,39 @@ def _evidencia_literal(frase, texto):
     return 4 <= len(w.split()) <= 25 and w in normal(texto)
 
 
+def agencia_verificada(f, grupo):
+    """Una atribución del modelo sola no acredita una agencia."""
+    if grupo in AGENCIAS:
+        return grupo
+    agencia = _agencia(f, grupo)
+    if not agencia:
+        return None
+    texto = normal(str(f.get("texto", "")))
+    return agencia if any(re.search(r"\b" + re.escape(alias) + r"\b", texto) for alias, dom in ORIGEN.items() if dom == agencia) else None
+
+
+def corroboracion(fuentes, grupo_de, minimo=2, permite_agencia=False, cuerpo=""):
+    """Distingue orígenes independientes de la cobertura atribuida a una agencia."""
+    grupos = clusters(fuentes, grupo_de)
+    if len(grupos) >= minimo:
+        return "independiente", "", []
+    if not permite_agencia:
+        return "", "", []
+    for cluster in grupos:
+        fs = [fuentes[i] for i in cluster]
+        dominios = {grupo_de(f["url"]) for f in fs} - {None}
+        if len(dominios) < minimo:
+            continue
+        agencias = {agencia_verificada(f, grupo_de(f["url"])) for f in fs} - {None}
+        if len(agencias) != 1:
+            continue
+        agencia = next(iter(agencias))
+        if not any(re.search(r"\b" + re.escape(alias) + r"\b", normal(cuerpo)) for alias, dom in ORIGEN.items() if dom == agencia):
+            continue
+        return "agencia_atribuida", agencia, [canonica(f["url"]) for f in fs]
+    return "", "", []
+
+
 def evaluar_verificacion(d, fuentes, respuesta, grupo_de, fuertes, minimo=2):
     """Segundo lector: verifica estructura, extractos literales y grupos. No autoriza revisión humana."""
     if not isinstance(respuesta, dict) or not isinstance(respuesta.get("problemas"), list) or not isinstance(respuesta.get("fuentes"), list):
@@ -163,11 +196,12 @@ def evaluar_verificacion(d, fuentes, respuesta, grupo_de, fuertes, minimo=2):
     cita = normal(aporte.get("fragmento", "")) if isinstance(aporte, dict) else ""
     if not isinstance(aporte, dict) or aporte.get("tipo") not in {"comparacion", "cronologia", "contexto", "consecuencias", "datos", "explicacion"} or len(cita.split()) < 6 or cita not in normal(desarrollo):
         problemas.append("no hay aporte editorial concreto localizado fuera del resumen Claves")
-    if len(grupos) < minimo:
-        problemas.append(f"solo {len(grupos)} grupos de evidencia para el hecho, mínimo {minimo}")
-    primarias = [f["url"] for f in hechos if es_primaria(f["url"], fuertes)]
     sensible = riesgo(d.get("titulo", ""), str(d.get("entradilla", "")) + " " + texto)
+    modo, agencia, agencia_urls = corroboracion(hechos, grupo_de, minimo, bool(d.get("actualidad_estricta")) and not sensible, texto)
+    if not modo:
+        problemas.append(f"faltan dos medios independientes o dos versiones concordantes de agencia identificada y atribuida; grupos: {len(grupos)}")
+    primarias = [f["url"] for f in hechos if es_primaria(f["url"], fuertes)]
     if (sensible or necesita_primaria(d.get("titulo", ""), d.get("entradilla", ""), d.get("seccion", ""))) and not primarias:
         problemas.append("falta documento primario para el hecho oficial o sensible")
     return {"problemas": problemas, "usadas": usadas, "grupos": len(grupos), "primarias": primarias,
-            "aporte": aporte, "pruebas": pruebas, "revision_humana": sensible}
+            "aporte": aporte, "pruebas": pruebas, "revision_humana": sensible, "modo_corroboracion": modo, "agencia": agencia, "agencia_urls": agencia_urls}
