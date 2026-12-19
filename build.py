@@ -103,7 +103,7 @@ LICENSES_EN = {**LICENCIAS, "dominio-publico": "Public domain", "pexels": "Pexel
 LICENCIAS_VALIDAS = set(LICENCIAS)
 # Auditoría de licencias (16/12/2026, orden de Jose): solo se publica una imagen descargada de otra web si su
 # licencia está acreditada (una de LICENCIAS, con autor). Las fotos de los medios fuente (og:image) y las URL
-# pegadas sin autor ni licencia ya no se publican: se sustituyen por Commons o por la viñeta de NewTimes.
+# pegadas sin autor ni licencia ya no se publican: se sustituyen por Commons o, si ya existe, por una viñeta propia de NewTimes.
 LICENCIAS_ACREDITADAS = LICENCIAS_VALIDAS
 
 
@@ -809,9 +809,15 @@ def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> Non
 
 
 def asegurar_foto(a: Articulo, propia: dict | None, salida: Path, cache: Path, avisos: list) -> None:
-    """No generar viñetas automáticas: publicar sin foto si no hay recurso acreditado."""
+    """Recupera solo una ilustración existente si no hay una foto acreditada.
+
+    No genera una viñeta nueva, ni pide dibujos a la IA, ni alimenta la cola.
+    """
     if a.foto is None:
-        avisos.append(f"{a.ruta_fuente}: sin foto con licencia y correspondencia acreditadas; no se genera viñeta")
+        import vinetas
+        a.foto = vinetas.generar(a, salida, cache)
+        if a.foto is None:
+            avisos.append(f"{a.ruta_fuente}: sin foto acreditada ni viñeta previa recuperable; no se genera una nueva")
 
 
 def _blanco_y_negro(datos: bytes) -> bool:
