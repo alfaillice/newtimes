@@ -788,7 +788,17 @@ def completar_imagenes(a: Articulo, salida: Path, cache: Path, avisos: list, vis
 
 def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> None:
     """Prepara la foto principal y las adicionales, sin repetir la misma imagen."""
-    art.foto = _preparar_imagen(art, art.imagen, salida, cache, avisos) if art.imagen else None
+    art.foto = None
+    if art.imagen:
+        # La foto de origen tiene prioridad si el archivo y su licencia son verificables.
+        for archivo in (art.imagen.get("commons_fuente") or [])[:3]:
+            if not isinstance(archivo, str) or not archivo.startswith("File:"):
+                continue
+            art.foto = _preparar_imagen(art, {**art.imagen, "commons": archivo}, salida, cache, avisos)
+            if art.foto:
+                break
+        if art.foto is None:
+            art.foto = _preparar_imagen(art, art.imagen, salida, cache, avisos)
     vistas = {str(art.foto["original"])} if art.foto else set()
     art.fotos_extra = []
     for im in art.imagenes:
@@ -799,12 +809,9 @@ def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> Non
 
 
 def asegurar_foto(a: Articulo, propia: dict | None, salida: Path, cache: Path, avisos: list) -> None:
-    """Sin imagen correcta, acreditada y no repetida: viñeta exclusiva. No reutiliza la rechazada."""
+    """No generar viñetas automáticas: publicar sin foto si no hay recurso acreditado."""
     if a.foto is None:
-        import vinetas
-        a.foto = vinetas.generar(a, salida, cache)
-        if a.foto is None:
-            avisos.append(f"{a.ruta_fuente}: la noticia se queda sin imagen")
+        avisos.append(f"{a.ruta_fuente}: sin foto con licencia y correspondencia acreditadas; no se genera viñeta")
 
 
 def _blanco_y_negro(datos: bytes) -> bool:

@@ -1,4 +1,4 @@
-"""Puerta de calidad multimedia; las dudas eligen una viñeta, no otra imagen al azar."""
+"""Puerta de calidad multimedia; las dudas dejan la noticia sin foto, no otra imagen al azar."""
 from __future__ import annotations
 
 import hashlib
@@ -36,7 +36,7 @@ def correspondencia(art, solicitud, resuelta):
     """Valida metadatos de origen frente al motivo. No pretende ser reconocimiento visual.
 
     La descripción procede del archivo real, no del título de la noticia. En conflicto o incertidumbre,
-    se rechaza la foto y el constructor utiliza la viñeta editorial. Una verificación humana/visual
+    se rechaza la foto y se busca otra acreditada o se publica sin foto. Una verificación humana/visual
     de alto riesgo sigue siendo necesaria.
     """
     real = f"{resuelta.get('archivo_commons', '')} {descripcion_real(resuelta)}"

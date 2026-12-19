@@ -349,7 +349,7 @@ def generar(art, salida: Path, cache: Path) -> dict | None:
         return None
     ia = dibujo_ia(art.ruta_fuente)
     if ia is None:
-        pendiente(art)
+        return None  # nunca crear una viñeta de sustitución ni alimentar cola automática
     slug = art.seccion.get("slug", "")
     huella = json.dumps(ia.get("formas"), sort_keys=True) if ia else "pictograma"
     clave = hashlib.sha1(f"vineta|{VERSION}|{art.ruta_fuente}|{art.titulo}|{slug}|{huella}".encode()).hexdigest()[:16]

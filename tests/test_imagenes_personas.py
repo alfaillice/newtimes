@@ -110,19 +110,17 @@ class CandidatasTests(unittest.TestCase):
         self.assertIn("Titular de prueba", f["alt"])
         self.assertEqual((f["ancho"], f["alto"]), (1200, 800))
 
-    def test_vineta_de_newtimes_cuando_no_hay_foto(self):
+    def test_sin_foto_no_genera_vineta_ni_cola(self):
         from types import SimpleNamespace
         import vinetas
-        art = SimpleNamespace(titulo="Titular de prueba", fecha_iso="x", lugar="Madrid", edicion="es",
-                              ruta_fuente="content/es/prueba.md", entradilla="e",
-                              seccion={"slug": "economia", "nombre": "Economía", "color": "#7A5A12"})
-        with mock.patch.object(vinetas, "VINETAS_DIR", Path(tempfile.mkdtemp())):
-            f = vinetas.generar(art, Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp()))
-            pend = json.loads((vinetas.VINETAS_DIR / "pendientes.json").read_text())
-        self.assertTrue(f["ilustracion"])
-        self.assertEqual(f["autor"], "Viñeta de NewTimes.news")
-        self.assertEqual((f["ancho"], f["alto"]), (1200, 800))
-        self.assertEqual(list(pend.values())[0]["titulo"], "Titular de prueba")
+        art = SimpleNamespace(ruta_fuente="content/es/prueba.md", foto=None)
+        avisos = []
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(vinetas, "VINETAS_DIR", Path(tmp)):
+            build.asegurar_foto(art, None, Path(tmp), Path(tmp), avisos)
+            self.assertIsNone(vinetas.generar(art, Path(tmp), Path(tmp)))
+            self.assertFalse((Path(tmp) / "pendientes.json").exists())
+        self.assertIsNone(art.foto)
+        self.assertTrue(avisos)
 
     def test_dibujo_ia_valido_y_no_valido(self):
         import vinetas

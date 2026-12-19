@@ -4,6 +4,9 @@
 # Formato: sección -> lista de {medio, url}
 
 spain:
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_espana.xml"}
+  - {medio: elDiario.es, url: "https://www.eldiario.es/rss/politica/"}
+  - {medio: El Mundo, url: "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/world/spain/rss"}
   - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=66"}
 world:
@@ -42,5 +45,7 @@ culture:
   - {medio: The Guardian, url: "https://www.theguardian.com/culture/rss"}
   - {medio: NPR, url: "https://feeds.npr.org/1008/rss.xml"}   # Arts & Life; revisión SEO 9: culture tenía 8 piezas en 7 días
 sport:
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_deportes.xml"}
+  - {medio: Marca, url: "https://e00-marca.uecdn.es/rss/portada.xml"}
   - {medio: BBC Sport, url: "https://feeds.bbci.co.uk/sport/rss.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/football/rss"}

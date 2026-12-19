@@ -1,0 +1,27 @@
+name: Validación de actualidad editorial
+on:
+  pull_request:
+    paths:
+      - 'redaccion/**'
+      - 'config/**'
+      - 'build.py'
+      - 'vinetas.py'
+      - 'control_*.py'
+      - 'tests/**'
+      - '.claude/agents/**'
+      - '.github/workflows/actualidad-editorial.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow pyyaml jinja2 markdown
+      - run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - run: python build.py --check

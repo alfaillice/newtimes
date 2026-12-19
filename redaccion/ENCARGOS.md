@@ -4,7 +4,7 @@ El jefe de redacción (Claude) elige los temas y deja un archivo por noticia en 
 
 ## Titulares
 
-A las 8:50, 11:50, 14:50, 17:50 y 20:50 (Madrid), `newtimes-titulares.timer` guarda en `redaccion/encargos/titulares.yaml` los titulares recientes de los RSS, con sección, medio, título, enlace y resumen. No usa la API. Antes de guardarlos descarga cada página y **descarta las que el servidor no puede leer** (muro de pago, bloqueo): todo lo que figura en la lista es utilizable como fuente. Así el jefe elige sobre fuentes que el servidor puede leer.
+A las 8:50, 11:50, 14:50, 17:50 y 20:50 (Madrid), `newtimes-titulares.timer` guarda en `redaccion/encargos/titulares.yaml` los titulares recientes de los RSS, con sección, medio, título, enlace, resumen y hora de publicación original. No usa la API. Antes de guardarlos descarga cada página y **descarta las que el servidor no puede leer** (muro de pago, bloqueo): todo lo que figura en la lista es utilizable como fuente. Así el jefe elige sobre fuentes que el servidor puede leer.
 
 ## Horario diario (Madrid)
 
@@ -16,7 +16,7 @@ A las 8:50, 11:50, 14:50, 17:50 y 20:50 (Madrid), `newtimes-titulares.timer` gua
 | :20 de cada hora, 7-23 h, y 0, 3 y 6 h | Servidor | Redactor autónomo ES: elige entre RSS legibles y publica hasta 2 |
 | :35 de cada hora, 7-23 h, y 0, 3 y 6 h | Servidor | Redactor autónomo EN |
 
-El autónomo sale a las :20 para encontrar ya publicados los encargos del jefe y no repetir temas. Pide dos temas de más para compensar los que descarte la verificación, de modo que un turno no se pierde por un solo descarte.
+El autónomo sale a las :20 para encontrar ya publicados los encargos del jefe y no repetir temas. No pide temas de relleno. Si no hay noticias relevantes y corroboradas dentro de 120 minutos, el turno queda vacío.
 
 ## Formato
 
@@ -30,13 +30,14 @@ fuentes:
   - medio: Europa Press
     titulo: "Titular de la pieza"
     url: https://www.europapress.es/economia/...
+    publicada: "AAAA-MM-DDTHH:MM:SS+01:00"  # si consta en RSS; la página se contrasta
   - medio: INE
     titulo: Nota de prensa
     url: https://www.ine.es/...
 ```
 
 - Entre 1 y 4 fuentes, con su URL `https` exacta y dominio en `config/fuentes_admitidas.yaml`. Deben ser páginas abiertas: el agente solo sabe lo que hay en ellas.
-- **Siempre tres dominios distintos** de `config/fuentes_admitidas.yaml` que cuenten el mismo hecho (agencias, medios o el documento oficial; `cincodias.elpais.com` y `elpais.com` cuentan como uno). Desde el 15/12/2026 el servidor exige 3 medios para publicar: si faltan, los busca en los titulares y después en la web, y si no los reúne descarta el encargo. Da todas las piezas que encuentres en `titulares.yaml` o en la web; si el hecho solo lo cuentan uno o dos medios, elige otro tema.
+- **Al menos dos orígenes informativos independientes, ambos publicados hoy hace como máximo dos horas** de `config/fuentes_admitidas.yaml` que cuenten el mismo hecho (agencias, medios o el documento oficial; `cincodias.elpais.com` y `elpais.com` cuentan como uno). Se comprueba la primera publicación en cada fuente; si no se acredita la hora o el hecho es antiguo, se descarta. Los antecedentes no cuentan como actualidad. Da todas las piezas que encuentres en `titulares.yaml` o en la web; si el hecho solo lo cuenta un grupo independiente, elige otro tema.
 - Las noticias no nombran medios en el texto (las fuentes van al final): no pidas en `tema` que se atribuya algo a un medio.
 - `destacado: true` en una como mucho.
 - Pon `tema` y `titulo` siempre **entre comillas dobles** (y escapa con `\"` las comillas interiores): un «: » sin comillas rompe el YAML. Antes del commit, comprueba los archivos con `python3 -c "import yaml,sys; [yaml.safe_load(open(f)) for f in sys.argv[1:]]" redaccion/encargos/pendientes/*.yaml`.
