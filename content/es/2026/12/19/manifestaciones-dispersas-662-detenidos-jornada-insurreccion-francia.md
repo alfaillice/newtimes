@@ -77,7 +77,9 @@ imagenes:
   - Paris police vehicles
   alt: Fachada de un edificio del Ministerio del Interior francés en París
   pie: Imagen de archivo de la sede del Ministerio del Interior, en París.
-actualizado: '2026-12-19T23:43:37+01:00'
+actualizado: '2026-12-19T23:44:15+01:00'
+video:
+  id: UQfqVgHSSas
 ---
 
 La jornada de protestas convocada este sábado en Francia terminó con concentraciones dispersas en varias ciudades, un amplio despliegue policial y 662 detenidos. Según el Ministerio del Interior, citado por El País, participaron 73.000 personas y se desplegaron unos 70.000 agentes, cifras que El Mundo también recoge.
