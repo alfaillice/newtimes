@@ -12,11 +12,9 @@ etiquetas:
 - OTAN
 - Rusia
 imagen:
-  buscar:
-  - Romanian Air Force F-16
-  - F-16 fighter jet
   alt: Caza F-16 en vuelo
   pie: Imagen de archivo de un caza F-16.
+  url: https://static.dw.com/image/66580097_605.jpg
 fuentes:
 - medio: elDiario.es
   titulo: Rumanía derriba un dron que había violado su espacio aéreo sobre el mar Negro
@@ -62,6 +60,7 @@ imagenes:
   - Black Sea coast Romania
   alt: Costa del delta del Danubio
   pie: Imagen de archivo de la zona de Sulina, en el delta del Danubio.
+actualizado: '2026-12-19T23:03:34+01:00'
 ---
 
 Las Fuerzas Aéreas de Rumanía derribaron este sábado un dron que había violado su espacio aéreo sobre el mar Negro. Según comunicó el Ministerio de Defensa en un breve mensaje en redes sociales, la interceptación la realizaron cazas F-16, y el comunicado no aportó detalles sobre el origen del aparato, según informa elDiario.es a partir de la información de la agencia EFE.
