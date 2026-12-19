@@ -119,11 +119,40 @@ class RecuperacionEditorialTests(unittest.TestCase):
              mock.patch.object(redactor, "cobertura_hoy", return_value=0), \
              mock.patch.object(redactor, "_fuente_actual", return_value=self.a), \
              mock.patch.object(redactor, "buscar_en_web", return_value=[]) as buscar, \
+             mock.patch.object(redactor, "fuente_original", return_value=None), \
              mock.patch.object(redactor, "_escribir") as escribir, \
              mock.patch.object(redactor, "grupos_actuales", return_value=1):
             self.assertIsNone(redactor.redactar(tema, {}, ""))
-        buscar.assert_called_once()
+        self.assertEqual(buscar.call_count, 2)
+        self.assertTrue(buscar.call_args.kwargs["solo_primaria"])
         escribir.assert_not_called()
+
+    def test_primaria_reciente_se_busca_antes_de_descartar(self):
+        primaria = {**self.c, "url": "https://www.ine.es/noticia/ejemplo", "medio": "INE"}
+        tema = {"tema": "Informe", "seccion": "espana", "items": [self.a], "destacado": False}
+        with mock.patch.object(redactor, "fuentes_ya_publicadas", return_value=set()), \
+             mock.patch.object(redactor, "cobertura_hoy", return_value=0), \
+             mock.patch.object(redactor, "FUENTES_MINIMAS", 2), \
+             mock.patch.object(redactor, "FUENTES_PUBLICAR", 2), \
+             mock.patch.object(redactor, "_fuente_actual", return_value=self.a), \
+             mock.patch.object(redactor, "_fuente", return_value=primaria), \
+             mock.patch.object(redactor, "fuente_original", return_value=None), \
+             mock.patch.object(redactor, "buscar_en_web", side_effect=[[], [primaria]]), \
+             mock.patch.object(redactor, "html_pagina", return_value=f'<meta property="article:published_time" content="{self.ahora.isoformat()}">'), \
+             mock.patch.object(redactor, "videos_fuentes", return_value=[]), \
+             mock.patch.object(redactor, "_prompts", return_value=("s", "u")), \
+             mock.patch.object(redactor, "_escribir", return_value="borrador.md") as escribir:
+            self.assertEqual(redactor.redactar(tema, {}, ""), "borrador.md")
+        fuentes = escribir.call_args.args[2]
+        self.assertEqual(len(fuentes), 2)
+        self.assertTrue(fuentes[1]["publicada_verificada"])
+
+    def test_primaria_sin_fecha_no_cuenta_como_actual(self):
+        primaria = {**self.c, "url": "https://www.ine.es/noticia/ejemplo"}
+        with mock.patch.object(redactor, "html_pagina", return_value=""):
+            f = redactor.fechar_primaria(primaria)
+        self.assertNotIn("publicada", f)
+        self.assertEqual(redactor.grupos_actuales([f]), 0)
 
     def test_seleccion_maximo_un_provisional(self):
         items = [{**f, "id": i} for i, f in enumerate((self.a, self.b, self.c))]

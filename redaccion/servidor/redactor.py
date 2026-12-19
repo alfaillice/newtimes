@@ -1020,6 +1020,23 @@ def _fuente_actual(it):
     return f
 
 
+def fechar_primaria(f):
+    """Una primaria puede ser contexto antiguo; no inventar ni inferir la hora de publicación."""
+    f = dict(f)
+    f.pop("publicada_verificada", None)
+    try:
+        # Una URL obtenida por búsqueda o un enlace no prueba una fecha RSS.
+        publicada = AC.fecha_comprobada(None, html_pagina(f["url"]))
+    except (ValueError, OSError):
+        publicada = ""
+    if publicada:
+        f["publicada"] = publicada
+        f["publicada_verificada"] = True
+    else:
+        f.pop("publicada", None)
+    return f
+
+
 def grupos_actuales(fuentes, ahora=None):
     recientes = [f for f in fuentes if AC.reciente(f.get("publicada"), ahora) and f.get("rol_editorial", "hecho") == "hecho"]
     return len(CE.clusters(recientes, dominio))
@@ -1076,22 +1093,28 @@ def redactar(tema, agente, guia) -> str | None:
         resumen = " ".join(i.get("titulo", "") for i in tema["items"])
         completar_con_web(fuentes, tema["tema"], resumen, datetime.now(TZ).date().isoformat(),
                           objetivo, actualidad=True, excluidas=ya)
-    if grupos_actuales(fuentes) < 2:
-        descartar("menos de dos orígenes recientes independientes: " + tema["tema"])
-        return None
-    orig = fuente_original(fuentes)
+    # Primero se completa el origen documental, después se decide si hay corroboración.
+    # Un documento sin hora comprobada se conserva como contexto pero no cuenta como actualidad.
+    orig = fuente_original(fuentes) if fuentes else None
     if orig:
         log(f"  fuente original enlazada por {orig['original_de']}: {orig['url']}")
-        fuentes.append(orig)
-    if CE.necesita_primaria(tema["tema"], " ".join(i.get("titulo", "") for i in tema["items"]), tema["seccion"]) and not any(CE.es_primaria(f["url"], _admitidas()["fuertes"]) for f in fuentes):
+        fuentes.append(fechar_primaria(orig))
+    necesita = CE.necesita_primaria(tema["tema"], " ".join(i.get("titulo", "") for i in tema["items"]), tema["seccion"])
+    if fuentes and (necesita or grupos_actuales(fuentes) < 2) and not any(
+            CE.es_primaria(f["url"], _admitidas()["fuertes"]) and AC.reciente(f.get("publicada")) for f in fuentes):
         try:
             primarias = buscar_en_web(tema["tema"], "Documento, resolución, aviso o dato del organismo competente; no otros periódicos.", datetime.now(TZ).date().isoformat(), medios(fuentes), 3, solo_primaria=True)
             for it in primarias:
                 f = _fuente(it)
-                if f:
+                if f and CE.canonica(f["url"]) not in {CE.canonica(x["url"]) for x in fuentes}:
+                    f = fechar_primaria(f)
                     fuentes.append(f)
+                    log(f"  documento primario localizado: {f['url']}")
         except Reintentar as e:
             log(f"  búsqueda primaria no disponible: {e}")
+    if grupos_actuales(fuentes) < 2:
+        descartar("menos de dos orígenes recientes independientes: " + tema["tema"])
+        return None
     if sum(len(f["texto"]) for f in fuentes) < 800:
         descartar(f"sin texto suficiente en las fuentes: {tema['tema']}")
         return None
