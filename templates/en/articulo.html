@@ -12,6 +12,11 @@
 {% if a.og %}<meta property="og:image" content="{{ cfg.url }}{{ a.og }}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">{% endif %}
 <meta property="article:published_time" content="{{ a.fecha_iso }}">
 <meta property="article:modified_time" content="{{ (a.actualizado or a.fecha).isoformat() }}">
+<meta name="newtimes-revision" content="{{ a.revision }}">
+<meta name="newtimes-image" content="{{ a.foto.src if a.foto and not a.video_arriba else '' }}">
+<meta name="newtimes-image-origin" content="{{ a.imagen_origen_revision }}">
+<meta name="newtimes-extra-images" content="{{ a.fotos_extra|length }}">
+<meta name="newtimes-video" content="{{ a.video.id if a.video else '' }}">
 <meta property="article:section" content="{{ a.seccion.nombre }}">
 {% for e in a.etiquetas[:5] %}<meta property="article:tag" content="{{ e }}">
 {% endfor %}

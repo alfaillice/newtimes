@@ -23,6 +23,7 @@ from collections import Counter
 import shutil
 import sys
 import time
+import tempfile
 import unicodedata
 import urllib.request
 from io import BytesIO
@@ -286,6 +287,13 @@ class Articulo:
     ruta_fuente: str = ""
     url: str = ""          # ruta relativa al sitio, empieza y acaba en /
     og: str = ""           # ruta de la imagen para compartir
+    revision: str = ""      # huella de la fuente exacta que se renderizó
+    supervision: dict = field(default_factory=dict)
+
+    @property
+    def imagen_origen_revision(self) -> str:
+        origen = (self.foto or {}).get("archivo")
+        return hashlib.sha256(str(origen).encode()).hexdigest() if origen and not self.video_arriba else ""
 
     @property
     def minutos(self) -> int:
@@ -500,6 +508,7 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
                 autor=agente["nombre"] if agente else str(meta.get("autor") or "JM Triviño"),
                 propio=propio, autor_bio=str(meta.get("autor_bio") or "") if propio else "",
                  ruta_fuente=rel, url=url, control_editorial=meta.get("control_editorial") or {},
+                 revision=hashlib.sha256(ruta.read_bytes()).hexdigest(), supervision=meta["supervision"] if isinstance(meta.get("supervision"), dict) else {},
             ))
         except Exception as e:  # noqa: BLE001 — un artículo roto no debe tirar la web
             errores.append(f"{rel}: {e}")
@@ -1313,7 +1322,10 @@ class Constructor:
         hoy_local = self.ahora.date()
         fotos_vistas = set()
         huellas_vistas = []
-        for a in todos:
+        # Las correcciones supervisadas recientes tienen prioridad en el presupuesto
+        # multimedia. No se altera el orden de portada ni se permiten duplicados.
+        orden_medios = sorted(todos, key=lambda a: str(a.supervision.get("medios") or ""), reverse=True)
+        for a in orden_medios:
             # En portada y listas, la hora sola solo vale para lo de hoy; lo anterior lleva la fecha
             a.de_hoy = a.fecha.date() == hoy_local
             a.actualizada = bool(a.actualizado and a.actualizado > a.fecha + timedelta(minutes=10))
@@ -1321,7 +1333,7 @@ class Constructor:
             # Una misma foto no se repite: se queda en la noticia más reciente (la lista va de más a menos reciente)
             if a.foto:
                 if CM.repetida(a.foto, fotos_vistas, huellas_vistas):
-                    self.avisos.append(f"{a.ruta_fuente}: foto repetida en otra noticia más reciente; se busca otra")
+                    self.avisos.append(f"{a.ruta_fuente}: foto repetida en otra noticia prioritaria; se busca otra")
                     a.foto = None
                 else:
                     CM.registrar(a.foto, fotos_vistas, huellas_vistas)
@@ -1507,6 +1519,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="solo validar artículos")
     ap.add_argument("--out", default=str(RAIZ / "public"))
+    ap.add_argument("--check-media", metavar="RUTA", help="comprueba el render aislado de la imagen principal de una noticia")
     args = ap.parse_args()
 
     cfg = cargar_config()
@@ -1523,6 +1536,24 @@ def main() -> int:
     pendientes = [k for k, v in cfg["titular"].items() if "pendiente" in str(v)]
     if pendientes:
         print("aviso: faltan datos del titular en config/site.yaml:", ", ".join(pendientes))
+    if args.check_media:
+        art = next((a for v in ediciones.values() for a in v if a.ruta_fuente == args.check_media), None)
+        if art is None or not art.imagen:
+            print("ERROR: noticia o imagen principal no encontrada")
+            return 1
+        avisos_media = []
+        with tempfile.TemporaryDirectory(prefix="newtimes-media-") as tmp:
+            raiz = Path(tmp)
+            # Mismas comprobaciones del render, sin publicar ni crear viñetas/encargos.
+            foto = _preparar_imagen(art, art.imagen, raiz / "public", raiz / "cache", avisos_media)
+            if not foto:
+                print("ERROR:", "; ".join(avisos_media) or "imagen no renderizable")
+                return 1
+            if not (raiz / "public" / foto["src"].lstrip("/")).is_file():
+                print("ERROR: recurso de imagen no generado")
+                return 1
+            print("Imagen principal renderizada en aislamiento")
+            return 0
     if args.check:
         # Rigor: la hora de publicación no puede ser posterior al momento real
         futuras = [a for a in avisos if "fecha en el futuro" in a]
@@ -1543,10 +1574,12 @@ def main() -> int:
     shutil.rmtree(temporal, ignore_errors=True)
     temporal.mkdir(parents=True)
     global _LIMITE_RED, _RESTANTES_RED
-    _LIMITE_RED = time.monotonic() + 75
-    _RESTANTES_RED = 48
     c = Constructor(cfg, temporal)
     for codigo, arts in ediciones.items():
+        # No dejar que la primera edición agote toda la cuota de la segunda.
+        # Conservamos los topes agregados de red (75 s y 48 solicitudes).
+        _LIMITE_RED = time.monotonic() + 75 / max(1, len(ediciones))
+        _RESTANTES_RED = 48 // max(1, len(ediciones))
         c.edicion(codigo, arts)
     c.finalizar()
     for a in c.avisos:
