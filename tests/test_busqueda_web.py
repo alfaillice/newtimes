@@ -319,6 +319,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, \
              mock.patch.object(redactor, "RAIZ", Path(tmp)), \
              mock.patch.object(redactor, "fuente_unica_fiable", return_value=True), \
+             mock.patch.object(redactor, "grupos_actuales", return_value=1), \
              mock.patch.object(redactor, "claude", return_value=json.dumps(d)), \
              mock.patch.object(redactor, "verificar_editorial", return_value=control) as ver, \
              mock.patch.object(redactor, "_registrar_calidad"), \
