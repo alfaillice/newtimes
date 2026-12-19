@@ -110,10 +110,12 @@ def campos_medios(meta):
             f"<p>Actual: <strong>{e(actual)}</strong><br><small>Para cambiarla usa un solo origen.</small></p>"
             '<label for="subida">Subir un archivo (JPG, PNG o WebP, máximo 12 MB)</label>'
             '<input id="subida" type="file" name="subida" accept="image/jpeg,image/png,image/webp">'
-            + campo("Autor de la imagen (subida o URL)", "autor")
-            + desplegable("Licencia de la imagen (subida o URL)", "licencia", list(N.LICENCIAS.items()), "propia")
-            + campo("Dirección donde figura la licencia (si no es foto propia ni kit de prensa)", "fuente", "", "url")
-            + '<label class="casilla"><input type="checkbox" name="derechos" value="1"> Confirmo que tengo derecho a publicar el archivo que subo</label>'
+            + campo("Autor de la imagen (subida o URL)", "autor", im.get("autor", ""))
+            + desplegable("Licencia de la imagen (subida o URL)", "licencia", list(N.LICENCIAS.items()), im.get("licencia") or "propia")
+            + campo("Página HTTPS que acredita la licencia (excepto foto propia)", "fuente", im.get("fuente", ""), "url")
+            + campo("URL de la licencia (obligatoria para CC BY / CC BY-SA)", "licencia_url", im.get("licencia_url", ""), "url")
+            + area("Prueba de derechos o autoría", "prueba", (im.get("evidencia_licencia") or {}).get("prueba", ""), 2)
+            + '<label class="casilla"><input type="checkbox" name="derechos" value="1"> Confirmo los derechos de la imagen (archivo o URL)</label>'
             + desplegable("O elegir de la biblioteca", "biblioteca", biblioteca, str(im.get("archivo") or ""))
             + area("O buscar en Wikimedia Commons (una búsqueda por línea)", "buscar", buscar, 2)
             + campo("O archivo exacto de Commons (empieza por File:)", "commons", im.get("commons", ""))
@@ -129,7 +131,7 @@ def campos_medios(meta):
             + "</fieldset>")
 
 
-def formulario_articulo(u, csrf, meta, cuerpo, id_=""):
+def formulario_articulo(u, csrf, meta, cuerpo, id_="", revision=""):
     nuevo = not id_
     if nuevo:
         cat = u.get("categoria") or "espana"
@@ -148,7 +150,7 @@ def formulario_articulo(u, csrf, meta, cuerpo, id_=""):
         destacado = ('<label class="casilla"><input type="checkbox" name="destacado" value="1"'
                      + (" checked" if meta.get("destacado") else "") + "> Destacar en el carrusel de portada</label>")
     return (f'<form class="ed" method="post" enctype="multipart/form-data" action="/supervision/{"crear" if nuevo else "guardar"}">'
-            + oculto("csrf", csrf) + (oculto("id", id_) if id_ else "") + sec
+            + oculto("csrf", csrf) + (oculto("id", id_) + oculto("revision", revision) if id_ else "") + sec
             + campo("Titular (máximo 140 caracteres)", "titulo", meta.get("titulo", ""), extra='maxlength="140" required')
             + area("Entradilla (máximo 320 caracteres)", "entradilla", meta.get("entradilla", ""))
             + area("Cuerpo (párrafos separados por una línea en blanco; ## para ladillos)", "cuerpo", cuerpo, 22)
@@ -171,7 +173,7 @@ def pagina_listado(u, filas):
               '<label><input type="checkbox" id="solo"> Solo con avisos</label>'
               '<label><input type="checkbox" id="propios"> Solo artículos propios</label></div>'
               '<div class="tabla"><table><thead><tr><th>Fecha</th><th>Ed.</th><th>Sección</th><th>Titular</th><th>Firma</th>'
-              '<th>Palabras</th><th>Medios</th><th>Imágenes</th><th>Indexable</th><th>Avisos</th></tr></thead><tbody id="cuerpo">']
+              '<th>Palabras</th><th>Medios</th><th>Imágenes solicitadas</th><th>Indexable</th><th>Avisos</th></tr></thead><tbody id="cuerpo">']
     for f in filas:
         datos = e(f"{f['ed']} {f['seccion']} {f['titulo']} {f['firma']}".lower())
         titulo = e(f["titulo"])
@@ -196,7 +198,9 @@ def pagina_medios(u, csrf):
          '<form class="ed" method="post" enctype="multipart/form-data" action="/supervision/subir">', oculto("csrf", csrf),
          '<fieldset><legend>Subir imagen</legend><input type="file" name="subida" accept="image/jpeg,image/png,image/webp" required>',
          campo("Autor", "autor", extra="required"), desplegable("Licencia", "licencia", list(N.LICENCIAS.items()), "propia"),
-         campo("Dirección donde figura la licencia (si no es foto propia ni kit de prensa)", "fuente", "", "url"),
+         campo("Página HTTPS que acredita la licencia (excepto foto propia)", "fuente", "", "url"),
+         campo("URL de licencia (CC BY / CC BY-SA)", "licencia_url", "", "url"),
+         area("Prueba de derechos o autoría", "prueba", "", 2),
          campo("Texto alternativo", "alt"), campo("Pie de foto", "pie"),
          '<label class="casilla"><input type="checkbox" name="derechos" value="1" required> Confirmo que tengo derecho a publicarla. '
          'No se admiten fotos de medios ni de agencias.</label><p><button>Subir</button></p></fieldset></form><div class="rejilla">']
@@ -208,7 +212,10 @@ def pagina_medios(u, csrf):
                  f'<input name="autor" value="{e(m.get("autor"))}" aria-label="Autor" placeholder="Autor">'
                  + desplegable("", "licencia", list(N.LICENCIAS.items()), m.get("licencia"))
                  + f'<input name="fuente" value="{e(m.get("fuente"))}" placeholder="Fuente (https)">'
-                 f'<input name="alt" value="{e(m.get("alt"))}" placeholder="Texto alternativo">'
+                 + campo("URL licencia CC", "licencia_url", m.get("licencia_url", ""), "url")
+                 + area("Prueba de derechos o autoría", "prueba", (m.get("evidencia_licencia") or {}).get("prueba", ""), 2)
+                 + '<label class="casilla"><input type="checkbox" name="derechos" value="1" required> Confirmo los derechos</label>'
+                 + f'<input name="alt" value="{e(m.get("alt"))}" placeholder="Texto alternativo">' 
                  f'<input name="pie" value="{e(m.get("pie"))}" placeholder="Pie de foto"><button class="sec">Guardar ficha</button></form>')
         if U.puede(u, "editar"):
             c.append(f'<form method="post" action="/supervision/medio-borrar" onsubmit="return confirm(\'¿Borrar la imagen?\')">'
@@ -366,16 +373,18 @@ class Handler(BaseHTTPRequestHandler):
                     + formulario_articulo(u, csrf, {}, ""), "nuevo")
             elif p == "editar":
                 self._exigir(u, "editar")
-                meta, cuerpo = N.abrir(q.get("id", ""))
-                ver("Editar", "<h1>Editar noticia</h1>" + formulario_articulo(u, csrf, meta, cuerpo, q["id"])
+                meta, cuerpo, revision = N.abrir(q.get("id", ""))
+                estado = N.estado_publicacion(q["id"], meta, revision)
+                ver("Editar", "<h1>Editar noticia</h1><p>" + e(estado) + "</p>" + formulario_articulo(u, csrf, meta, cuerpo, q["id"], revision)
                     + f'<form method="post" action="/supervision/eliminar" onsubmit="return confirm(\'¿Retirar esta noticia de la web?\')">'
                       f'{oculto("csrf", csrf)}{oculto("id", q["id"])}<button class="peligro">Retirar noticia</button></form>')
             elif p == "fotos":
                 self._exigir(u, "medios")
-                meta, _ = N.abrir(q.get("id", ""))
-                ver("Medios del artículo", f"<h1>Medios del artículo</h1><p><strong>{e(meta.get('titulo'))}</strong></p>"
+                meta, _, revision = N.abrir(q.get("id", ""))
+                estado = N.estado_publicacion(q["id"], meta, revision)
+                ver("Medios del artículo", f"<h1>Medios del artículo</h1><p><strong>{e(meta.get('titulo'))}</strong></p><p>{e(estado)}</p>"
                     f'<form class="ed" method="post" enctype="multipart/form-data" action="/supervision/fotos">'
-                    f'{oculto("csrf", csrf)}{oculto("id", q["id"])}{campos_medios(meta)}<p><button>Guardar y publicar</button></p></form>')
+                    f'{oculto("csrf", csrf)}{oculto("id", q["id"])}{oculto("revision", revision)}{campos_medios(meta)}<p><button>Guardar y publicar</button></p></form>')
             elif p == "medios":
                 self._exigir(u, "medios")
                 N.listar()

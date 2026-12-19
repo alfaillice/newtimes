@@ -1,6 +1,7 @@
 """Operaciones del panel sobre el repositorio: noticias, medios y fichas de los agentes.
 Cada cambio se valida con build.py --check y se publica con commit y push a main."""
 import fcntl
+import hashlib
 import io
 import json
 import os
@@ -8,6 +9,7 @@ import re
 import subprocess
 import threading
 import unicodedata
+import urllib.request
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -19,8 +21,26 @@ import yaml
 
 import usuarios
 
+# El panel y el render utilizan la misma puerta de calidad.
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from control_medios import evidencia_licencia
+from control_editorial import url_publica
+
 CLON = Path(os.environ.get("NEWTIMES_PANEL_CLON", str(usuarios.DATOS / "clon")))
+MARCA_LOCAL = Path("/srv/newtimes/.editorial-local")
 REMOTO = os.environ.get("NEWTIMES_PANEL_REMOTO", "git@github.com:alfaillice/newtimes.git")
+MARCA_PUBLICACION = Path(os.environ.get("NEWTIMES_PUBLICACION_MARCA", "/srv/newtimes/.publicacion-pendiente"))
+
+
+def remoto():
+    # Una migración activa nunca cae silenciosamente al remoto externo.
+    if MARCA_LOCAL.exists():
+        local = MARCA_LOCAL.read_text(encoding="utf-8").strip()
+        if local != "/srv/newtimes/editorial.git" or not Path(local).is_dir():
+            raise Error("repositorio editorial local no disponible")
+        return local
+    return REMOTO
 LOCK = usuarios.DATOS / ".lock"
 WEB = "https://newtimes.news"
 TZ = ZoneInfo("Europe/Madrid")
@@ -56,12 +76,19 @@ def git(*args, timeout=180):
 def preparar():
     if not (CLON / ".git").exists():
         CLON.parent.mkdir(parents=True, exist_ok=True)
-        r = subprocess.run(["git", "clone", "-q", REMOTO, str(CLON)], env=ENV, capture_output=True, text=True, timeout=300)
+        r = subprocess.run(["git", "clone", "-q", remoto(), str(CLON)], env=ENV, capture_output=True, text=True, timeout=300)
         if r.returncode != 0:
             raise Error("no se pudo clonar el repositorio: " + r.stderr[-300:])
+    if MARCA_LOCAL.exists() and (git("remote", "get-url", "origin").strip() != remoto() or
+                                git("remote", "get-url", "--push", "origin").strip() != remoto()):
+        raise Error("el clon de supervisión aún no apunta al repositorio editorial local")
+    if git("status", "--porcelain").strip():
+        raise Error("hay cambios locales pendientes; no se descartan ni se sobrescriben")
     git("fetch", "-q", "origin", "main")
-    git("reset", "-q", "--hard", "origin/main")
-    git("clean", "-q", "-fd", "--", "content", "static", "config")
+    # Una publicación local no enviada debe resolverse, nunca eliminarse.
+    if git("rev-list", "origin/main..HEAD").strip():
+        raise Error("hay una revisión local pendiente de publicación; requiere revisión")
+    git("merge", "-q", "--ff-only", "origin/main")
 
 
 def con_cerrojo(fn):
@@ -84,25 +111,61 @@ def validar():
         raise Error("la validación del sitio no pasa: " + (r.stdout + r.stderr).strip()[-600:])
 
 
-def publicar(mensaje, rutas):
-    """Valida, hace commit solo de esas rutas y sube. Si algo falla, el clon vuelve a su estado anterior."""
-    antes = git("rev-parse", "HEAD").strip()
+def solicitar_publicacion():
     try:
-        git("add", "-A", "--", *[str(r.relative_to(CLON)) for r in rutas])
+        MARCA_PUBLICACION.touch()
+        return "Guardado. Reconstrucción solicitada; todavía no confirmada en la web."
+    except OSError:
+        return "Guardado. No se pudo avisar al actualizador; publicación pendiente de su ciclo periódico."
+
+
+def publicar(mensaje, rutas, comprobar_imagen=None):
+    """Valida y registra la revisión; jamás borra un commit pendiente ni promete un render."""
+    antes = git("rev-parse", "HEAD").strip()
+    relativas = [str(r.relative_to(CLON)) for r in rutas]
+    try:
+        git("add", "-A", "--", *relativas)
         if not git("status", "--porcelain", "--untracked-files=no").strip():
             raise Error("no hay ningún cambio que guardar")
         validar()
+        if comprobar_imagen:
+            r = subprocess.run(["python3", "build.py", "--check-media", comprobar_imagen],
+                               cwd=str(CLON), env=ENV, capture_output=True, text=True, timeout=120)
+            if r.returncode:
+                raise Error("la imagen no se puede publicar: " + (r.stdout + r.stderr).strip()[-600:])
         git("commit", "-q", "-m", mensaje)
-        try:
-            git("push", "-q", "origin", "HEAD:main")
-        except Error:
-            git("pull", "-q", "--rebase", "origin", "main")
-            git("push", "-q", "origin", "HEAD:main")
     except Exception:
-        subprocess.run(["git", "-C", str(CLON), "rebase", "--abort"], env=ENV, capture_output=True)
-        git("reset", "-q", "--hard", antes)
-        git("clean", "-q", "-fd", "--", "content", "static", "config")
+        # Antes de crear el commit, deshacer solamente las rutas de la operación.
+        if git("rev-parse", "HEAD").strip() == antes:
+            for rel in relativas:
+                if git("ls-tree", antes, "--", rel).strip():
+                    git("restore", "--source", antes, "--staged", "--worktree", "--", rel)
+                else:
+                    git("rm", "-q", "--cached", "--ignore-unmatch", "--", rel)
+                    (CLON / rel).unlink(missing_ok=True)
         raise
+    try:
+        git("push", "-q", "origin", "HEAD:main")
+    except Error:
+        # Reintento únicamente si los cambios remotos no tocan nuestras rutas.
+        # Si coinciden, se conserva íntegro el commit para revisión humana.
+        try:
+            git("fetch", "-q", "origin", "main")
+            if not git("rev-list", "origin/main..HEAD").strip():
+                return solicitar_publicacion()  # el primer push sí llegó
+            base = git("merge-base", "HEAD", "origin/main").strip()
+            remoto_cambios = set(git("diff", "--name-only", base, "origin/main").splitlines())
+            propios = set(git("diff", "--name-only", base, "HEAD").splitlines())
+            if remoto_cambios & propios:
+                raise Error("edición concurrente del mismo archivo")
+            git("rebase", "origin/main")
+            validar()
+            git("push", "-q", "origin", "HEAD:main")
+        except Exception as exc:
+            subprocess.run(["git", "-C", str(CLON), "rebase", "--abort"], env=ENV, capture_output=True)
+            raise Error("revisión guardada localmente, pero no publicada: sincronización pendiente; "
+                        "no se han descartado los cambios") from exc
+    return solicitar_publicacion()
 
 
 # ---------------------------------------------------------------- lectura
@@ -134,6 +197,9 @@ def avisos(meta, cuerpo, palabras, medios_distintos, imagenes, en_noindex):
         lista.append("sin imagen")
     elif imagenes < 2:
         lista.append("una sola imagen")
+    im = meta.get("imagen") or {}
+    if isinstance(im, dict) and (im.get("url") or im.get("archivo")) and not (im.get("commons") or im.get("buscar")) and not evidencia_licencia(im):
+        lista.append("imagen sin derechos acreditados; no basta con guardar la URL")
     nombrados = sorted({m.group(1) for m in MEDIOS.finditer(cuerpo)})
     if nombrados and not propio:
         lista.append("nombra medios: " + ", ".join(nombrados))
@@ -218,7 +284,57 @@ def listar():
 @con_cerrojo
 def abrir(id_):
     preparar()
-    return leer(id_)
+    meta, cuerpo = leer(id_)
+    revision = hashlib.sha256(ruta_de(id_).read_bytes()).hexdigest()
+    return meta, cuerpo, revision
+
+
+class _RevisionPublica(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.meta = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "meta":
+            a = dict(attrs)
+            if a.get("name", "").startswith("newtimes-"):
+                self.meta[a["name"]] = a.get("content", "")
+
+
+def estado_publicacion(id_, meta, revision):
+    ed, *resto = id_.split("/")
+    url = BASE[ed] + "/" + "/".join(resto)[:-3] + "/"
+    try:
+        pet = urllib.request.Request(url + "?revision=" + revision,
+                                     headers={"Cache-Control": "no-cache", "User-Agent": "NewTimes-Supervision"})
+        with urllib.request.urlopen(pet, timeout=5) as r:
+            if urlparse(r.geturl()).hostname != "newtimes.news" or r.status != 200:
+                return "No se pudo confirmar la publicación."
+            parser = _RevisionPublica()
+            parser.feed(r.read(2 * 1024 * 1024).decode("utf-8", "replace"))
+        if parser.meta.get("newtimes-revision") != revision:
+            return "Pendiente: la página pública no muestra esta revisión."
+        imagen = meta.get("imagen") or {}
+        origen = imagen.get("url") or imagen.get("archivo") or imagen.get("commons")
+        src = parser.meta.get("newtimes-image", "")
+        if origen and parser.meta.get("newtimes-image-origin") != hashlib.sha256(str(origen).encode()).hexdigest():
+            return "Texto publicado, pero la imagen seleccionada no está visible (revisa acreditación, duplicados y render)."
+        if imagen and not src:
+            return "Texto publicado, pero no se ha renderizado la imagen solicitada."
+        if src:
+            if not re.fullmatch(r"/img/n/[a-f0-9]{16}-1200\.jpg", src):
+                return "Revisión visible; la imagen requiere comprobación."
+            with urllib.request.urlopen(WEB + src + "?revision=" + revision, timeout=5) as r:
+                if urlparse(r.geturl()).hostname != "newtimes.news" or r.status != 200 or not r.headers.get("Content-Type", "").startswith("image/"):
+                    return "Texto publicado, pero el recurso de imagen no responde correctamente."
+        extras = len(meta.get("imagenes") or [])
+        if extras and parser.meta.get("newtimes-extra-images") != str(extras):
+            return "Revisión visible, pero faltan imágenes adicionales."
+        if meta.get("video") and parser.meta.get("newtimes-video") != str((meta["video"].get("id") if isinstance(meta["video"], dict) else meta["video"])):
+            return "Revisión visible, pero el vídeo solicitado no está visible."
+        return "Revisión publicada y comprobada en la web." if src else "Revisión publicada; sin imagen principal."
+    except (OSError, ValueError):
+        return "Publicación sin confirmar: no se pudo comprobar la página pública."
 
 
 # ---------------------------------------------------------------- texto
@@ -302,27 +418,33 @@ def ficha_de(archivo):
     return p, p.with_suffix(".json")
 
 
-def _datos_medio(f):
+def _datos_medio(f, quien):
     lic = f.get("licencia", "").strip()
     autor, fuente = f.get("autor", "").strip(), f.get("fuente", "").strip()
     if lic not in LICENCIAS:
         raise Error("elige una licencia")
     if not autor:
         raise Error("indica el autor de la imagen")
-    if lic not in ("propia", "kit-de-prensa") and not fuente.startswith("https://"):
-        raise Error("con esa licencia hay que indicar la dirección (https) donde figura")
-    return {"autor": autor, "licencia": lic, "fuente": fuente,
-            "alt": f.get("alt", "").strip(), "pie": f.get("pie", "").strip()}
+    if not f.get("derechos") or not f.get("prueba", "").strip():
+        raise Error("confirma los derechos e indica la prueba de licencia o de autoría")
+    datos = {"autor": autor, "licencia": lic, "fuente": fuente,
+             "licencia_url": f.get("licencia_url", "").strip(),
+             "alt": f.get("alt", "").strip(), "pie": f.get("pie", "").strip(),
+             "evidencia_licencia": {"revisado_por": quien, "fecha": datetime.now(TZ).isoformat(timespec="seconds"),
+                                    "prueba": f["prueba"].strip()}}
+    if not evidencia_licencia(datos):
+        raise Error("la acreditación no es válida: revisa autor, página de origen HTTPS y URL de licencia CC si corresponde")
+    return datos
 
 
-def _preparar_subida(datos, nombre, f):
+def _preparar_subida(datos, nombre, f, quien):
     """Reescala y vuelve a codificar la imagen (sin metadatos EXIF) y escribe su ficha."""
     from PIL import Image, ImageOps
     if len(datos) > MAX_SUBIDA:
         raise Error("la imagen pasa de 12 MB")
     if not f.get("derechos"):
         raise Error("confirma que tienes derecho a publicar la imagen")
-    info = _datos_medio(f)
+    info = _datos_medio(f, quien)
     try:
         im = Image.open(io.BytesIO(datos))
         if im.format not in ("JPEG", "PNG", "WEBP"):
@@ -357,7 +479,7 @@ def _preparar_subida(datos, nombre, f):
 @con_cerrojo
 def subir(datos, nombre, f, quien):
     preparar()
-    archivo, rutas = _preparar_subida(datos, nombre, f)
+    archivo, rutas = _preparar_subida(datos, nombre, f, quien)
     publicar(f"Supervisión: subir imagen {archivo} ({quien})", rutas)
     return "Imagen subida. Ya se puede elegir en los artículos."
 
@@ -367,7 +489,7 @@ def editar_medio(archivo, f, quien):
     preparar()
     _, ficha = ficha_de(archivo)
     d = json.loads(ficha.read_text(encoding="utf-8"))
-    d.update(_datos_medio(f))
+    d.update(_datos_medio(f, quien))
     ficha.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     publicar(f"Supervisión: editar ficha de {archivo} ({quien})", [ficha])
     return "Ficha guardada. Los artículos que ya usan la imagen conservan el crédito con el que se guardaron."
@@ -412,9 +534,11 @@ def _desde_biblioteca(archivo):
     _, ficha = ficha_de(archivo)
     d = json.loads(ficha.read_text(encoding="utf-8"))
     im = {"archivo": archivo, "autor": d["autor"], "licencia": d["licencia"], "historica": True}
-    for k in ("fuente", "alt", "pie"):
+    for k in ("fuente", "licencia_url", "evidencia_licencia", "alt", "pie"):
         if d.get(k):
             im[k] = d[k]
+    if not evidencia_licencia(im):
+        raise Error("la ficha de biblioteca no tiene derechos acreditados; revisa primero su ficha en Medios")
     return im
 
 
@@ -446,7 +570,7 @@ def extras_desde(texto, anteriores):
     return res
 
 
-def aplicar_medios(meta, f, archivos):
+def aplicar_medios(meta, f, archivos, quien):
     """Aplica a meta los campos de imagen y vídeo del formulario. Devuelve los archivos nuevos subidos."""
     nuevas = []
     imagen = dict(meta.get("imagen") or {})
@@ -470,24 +594,20 @@ def aplicar_medios(meta, f, archivos):
     if len(activos) > 1:
         raise Error("usa un solo origen para la imagen principal (archivo, biblioteca, URL, Commons o búsqueda)")
     origen = activos[0] if activos else ""
+    if not origen and url and f.get("derechos"):
+        origen = "url"  # permite subsanar la acreditación de una URL ya guardada
     if origen:
-        for k in ("url", "commons", "buscar", "archivo", "autor", "licencia", "licencia_url", "fuente", "historica"):
+        for k in ("url", "commons", "buscar", "archivo", "autor", "licencia", "licencia_url", "fuente", "historica", "commons_fuente", "evidencia_licencia", "archivo_commons", "descripcion_commons", "minimo"):
             imagen.pop(k, None)
     if origen == "subida":
-        datos_form = {**f, "alt": f.get("alt", ""), "pie": f.get("pie", "")}
-        archivo, nuevas = _preparar_subida(subida[1], subida[0], datos_form)
-        imagen.update(_desde_biblioteca(archivo))
+        _datos_medio(f, quien)  # comprueba los datos sin escribir archivos todavía
     elif origen == "biblioteca":
         imagen.update({k: v for k, v in _desde_biblioteca(biblioteca).items() if k not in ("alt", "pie")})
     elif origen == "url":
-        if not url.startswith("https://"):
-            raise Error("la URL de la imagen tiene que empezar por https://")
-        # Una URL de otra web solo vale con autor y licencia acreditados (auditoría de licencias, 16/12/2026):
-        # una foto de un medio sin permiso no se publica.
-        datos = _datos_medio(f)
-        imagen.update({"url": url, "autor": datos["autor"], "licencia": datos["licencia"]})
-        if datos["fuente"]:
-            imagen["fuente"] = datos["fuente"]
+        if not url_publica(url):
+            raise Error("la URL de la imagen debe ser una dirección HTTPS pública")
+        datos = _datos_medio(f, quien)
+        imagen.update({"url": url, **datos})
     elif origen == "commons":
         imagen["commons"] = commons
     elif origen == "buscar":
@@ -519,6 +639,9 @@ def aplicar_medios(meta, f, archivos):
         previo = dict(actual) if isinstance(actual, dict) and m.group(1) == id_actual else {}
         previo.update({"id": m.group(1), "autor": autor, "titulo": titulo})
         meta["video"] = {k: v for k, v in previo.items() if v}
+    if origen == "subida":
+        archivo, nuevas = _preparar_subida(subida[1], subida[0], f, quien)
+        meta["imagen"] = _desde_biblioteca(archivo)
     return nuevas
 
 
@@ -555,7 +678,7 @@ def crear(u, f, archivos):
     if etiquetas:
         meta["etiquetas"] = etiquetas[:8]
     meta["fuentes"] = fuentes_desde(f.get("fuentes", ""))
-    nuevas = aplicar_medios(meta, f, archivos)
+    nuevas = aplicar_medios(meta, f, archivos, u["usuario"])
     carpeta = CLON / "content" / edicion / f"{ahora:%Y/%m/%d}"
     base, n = slug_de(titulo), 1
     slug = base
@@ -564,16 +687,18 @@ def crear(u, f, archivos):
         slug = f"{base}-{n}"
     ruta = carpeta / f"{slug}.md"
     escribir(ruta, meta, cuerpo)
-    publicar(f"Supervisión: publicar «{titulo}» ({u['usuario']})", [ruta, *nuevas])
-    prefijo = "" if edicion == "es" else "/" + edicion
-    return f"Artículo publicado. En unos 5 minutos estará en {WEB}{prefijo}/{ahora:%Y/%m/%d}/{slug}/"
+    return publicar(f"Supervisión: publicar «{titulo}» ({u['usuario']})", [ruta, *nuevas],
+                    ruta.relative_to(CLON).as_posix() if meta.get("imagen") else None)
 
 
 @con_cerrojo
 def editar(id_, u, f, archivos):
     preparar()
     ruta = ruta_de(id_)
+    if f.get("revision") != hashlib.sha256(ruta.read_bytes()).hexdigest():
+        raise Error("la noticia ha cambiado desde que la abriste; recarga antes de guardar")
     meta, cuerpo_previo = leer(id_)
+    imagen_previa = dict(meta.get("imagen") or {})
     titulo, entradilla = _texto_basico(f)
     meta["titulo"], meta["entradilla"] = titulo, entradilla
     cuerpo = f.get("cuerpo", "").replace("\r", "").strip()
@@ -588,25 +713,33 @@ def editar(id_, u, f, archivos):
         destino_ed, _, seccion = f.get("destino", "").partition(":")
         if destino_ed == edicion and seccion in [s for s, _ in secciones().get(edicion, [])]:
             meta["seccion"] = seccion
-    nuevas = aplicar_medios(meta, f, archivos)
+    nuevas = aplicar_medios(meta, f, archivos, u["usuario"])
     meta["actualizado"] = datetime.now(TZ).replace(microsecond=0).isoformat()
+    meta["supervision"] = {**(meta.get("supervision") or {}), "texto": meta["actualizado"], "por": u["usuario"]}
+    if meta.get("imagen") != imagen_previa:
+        meta["supervision"]["medios"] = meta["actualizado"]
     escribir(ruta, meta, cuerpo)
-    publicar(f"Supervisión: editar «{titulo}» ({u['usuario']})", [ruta, *nuevas])
-    return "Cambios guardados. Se publicarán en la web en unos 5 minutos."
+    return publicar(f"Supervisión: editar «{titulo}» ({u['usuario']})", [ruta, *nuevas],
+                    ruta.relative_to(CLON).as_posix() if meta.get("imagen") and meta["imagen"] != imagen_previa else None)
 
 
 @con_cerrojo
 def editar_solo_medios(id_, u, f, archivos):
     preparar()
     ruta = ruta_de(id_)
+    if f.get("revision") != hashlib.sha256(ruta.read_bytes()).hexdigest():
+        raise Error("la noticia ha cambiado desde que la abriste; recarga antes de guardar")
     meta, cuerpo = leer(id_)
     antes = json.dumps(meta, sort_keys=True, default=str)
-    nuevas = aplicar_medios(meta, f, archivos)
+    imagen_previa = dict(meta.get("imagen") or {})
+    nuevas = aplicar_medios(meta, f, archivos, u["usuario"])
     if json.dumps(meta, sort_keys=True, default=str) == antes:
         raise Error("no hay ningún cambio que guardar")
+    meta["actualizado"] = datetime.now(TZ).replace(microsecond=0).isoformat()
+    meta["supervision"] = {**(meta.get("supervision") or {}), "medios": meta["actualizado"], "por": u["usuario"]}
     escribir(ruta, meta, cuerpo)
-    publicar(f"Supervisión: medios de «{meta.get('titulo')}» ({u['usuario']})", [ruta, *nuevas])
-    return "Imágenes y vídeo guardados. Se publicarán en la web en unos 5 minutos."
+    return publicar(f"Supervisión: medios de «{meta.get('titulo')}» ({u['usuario']})", [ruta, *nuevas],
+                    ruta.relative_to(CLON).as_posix() if meta.get("imagen") and meta["imagen"] != imagen_previa else None)
 
 
 @con_cerrojo

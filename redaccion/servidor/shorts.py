@@ -756,6 +756,11 @@ def main() -> int:
         if redactor.git("push", "-q", "origin", "HEAD:main", ok=True).returncode:
             redactor.git("pull", "-q", "--rebase", "origin", "main")
             redactor.git("push", "-q", "origin", "HEAD:main")
+        if RAIZ == Path("/srv/newtimes/redactor"):
+            try:
+                (RAIZ.parent / ".publicacion-pendiente").touch()
+            except OSError:
+                print("Shorts guardados; aviso al actualizador pendiente")
     return 0
 
 

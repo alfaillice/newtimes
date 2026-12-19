@@ -620,6 +620,12 @@ def slugify(texto: str) -> str:
 
 
 def git(*args, ok=False):
+    marca = Path("/srv/newtimes/.editorial-local")
+    if RAIZ == Path("/srv/newtimes/redactor") and marca.exists() and args and args[0] in ("push", "pull", "fetch"):
+        origen = subprocess.run(["git", "-C", str(RAIZ), "remote", "get-url", "origin"],
+                                check=True, capture_output=True, text=True).stdout.strip()
+        if marca.read_text().strip() != "/srv/newtimes/editorial.git" or origen != "/srv/newtimes/editorial.git":
+            raise RuntimeError("origen editorial local no disponible; no sincronizar con GitHub")
     r = subprocess.run(["git", "-C", str(RAIZ), *args], capture_output=True, text=True)
     if r.returncode and not ok:
         raise RuntimeError(f"git {' '.join(args)}: {r.stderr.strip()}")
@@ -1710,7 +1716,7 @@ def no_indexables(edicion: str) -> list[tuple[Path, dict, str]]:
             meta = yaml.safe_load(cab) or {}
         except ValueError:
             continue
-        if meta.get("propio") or f"{edicion}/{ruta.stem}" in fuera or not meta.get("fuentes"):
+        if meta.get("propio") or (meta.get("supervision") or {}).get("texto") or f"{edicion}/{ruta.stem}" in fuera or not meta.get("fuentes"):
             continue
         if _palabras_md(cuerpo) >= 300 and len(medios(meta["fuentes"])) >= FUENTES_MINIMAS:
             continue
@@ -1876,6 +1882,10 @@ def ampliar(agentes: dict, guia: str, maximo: int, prueba: bool) -> None:
 def _reescribir(original, meta_nueva, cuerpo, ahora) -> str | None:
     ruta, meta = original
     previo = ruta.read_text(encoding="utf-8")
+    actual = yaml.safe_load(previo.split("---", 2)[1]) or {}
+    if (actual.get("supervision") or {}).get("texto"):
+        log(f"  se conserva la corrección supervisada: {ruta.name}")
+        return None
     nueva = {**meta, "fuentes": meta_nueva["fuentes"],
              "etiquetas": meta.get("etiquetas") or meta_nueva.get("etiquetas") or [],
              "control_editorial": meta_nueva.get("control_editorial"),
@@ -2074,7 +2084,13 @@ def _publicar(hechas: list[tuple], extra: list[str], etiqueta: str) -> None:
     git("add", "-A", *extra, *[r for _, r in hechas])
     git("commit", "-q", "-m", msg)
     if git("push", "-q", "origin", "HEAD:main", ok=True).returncode:
-        git("pull", "-q", "--rebase", "origin", "main")
+        git("fetch", "-q", "origin", "main")
+        base = git("merge-base", "HEAD", "origin/main").stdout.strip()
+        remoto = set(git("diff", "--name-only", base, "origin/main").stdout.splitlines())
+        propios = set(git("diff", "--name-only", base, "HEAD").stdout.splitlines())
+        if remoto & propios:
+            raise RuntimeError("edición concurrente; se conserva el commit local sin sobrescribir la supervisión")
+        git("rebase", "origin/main")
         git("push", "-q", "origin", "HEAD:main")
     # Solo en el VPS: despertar el despliegue después de un push exitoso.
     if RAIZ == Path("/srv/newtimes/redactor"):
@@ -2606,4 +2622,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

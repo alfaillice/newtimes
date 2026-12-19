@@ -1,0 +1,43 @@
+name: Publicación editorial local (aislada)
+on:
+  push:
+    branches: [migracion-publicacion-local-vps-2026-12-19]
+  pull_request:
+    paths:
+      - 'panel/**'
+      - 'deploy/**'
+      - 'build.py'
+      - 'templates/**'
+      - 'redaccion/servidor/**'
+      - 'tests/test_publicacion_local.py'
+      - '.github/workflows/publicacion-local.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install Markdown Jinja2 PyYAML Pillow
+      - run: python3 -m unittest discover -s tests -p test_publicacion_local.py -v
+      - run: python3 -m unittest discover -s tests -p test_control_v2.py -v
+      - run: python3 -m compileall -q panel deploy/preparar_editorial_local.py build.py redaccion/servidor
+      - run: bash -n deploy/actualizar.sh deploy/newtimes-run-redactor.sh
+      - run: python3 build.py --check
+      - name: Regresión editorial histórica
+        run: |
+          for test in test_autonomia.py test_ampliar.py test_busqueda_web.py test_curiosidades_canal.py test_imagenes_personas.py test_portada.py test_redactor_fuentes.py test_shorts_fotos.py; do
+            python3 -m unittest discover -s tests -p "$test" -v || exit 1
+          done
+      - name: Render aislado ES y EN
+        timeout-minutes: 9
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/newtimes-render-test" HEAD
+          python3 tests/render_autonomia_ci.py "$RUNNER_TEMP/newtimes-render-test"
