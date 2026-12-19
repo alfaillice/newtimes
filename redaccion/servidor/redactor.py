@@ -445,8 +445,17 @@ def solo_legibles(items: list[dict], hilos: int = 8) -> list[dict]:
             agencia = CE._agencia({"texto": texto, "agencia_metadata": AC.agencia_autor(html_pagina(it["url"]))}, dominio(it["url"]))
             if agencia:
                 it["origen_detectado"] = agencia
-            it["publicada"] = AC.fecha_comprobada(it.get("publicada"), html_pagina(it["url"]))
-            return AC.reciente(it["publicada"])
+            pagina = html_pagina(it["url"])
+            it["publicada"] = AC.fecha_comprobada(it.get("publicada"), pagina)
+            if not AC.reciente(it["publicada"]):
+                return False
+            # Captura de evidencia leída en este mismo turno. Evita volver a
+            # descargar una página que acaba de superar la lectura y puede dar 403.
+            it["texto_verificado"] = texto
+            it["publicada_verificada"] = True
+            it["agencia_metadata"] = AC.agencia_autor(pagina)
+            it["titulo_verificado"] = _titulo_html(it["url"]) or it.get("titulo", "")
+            return True
         except (ValueError, OSError):
             return False
     with concurrent.futures.ThreadPoolExecutor(max_workers=hilos) as ex:
@@ -857,7 +866,7 @@ Clasifica TODAS las fuentes (id 1..{len(fuentes)}): hecho (confirma este hecho),
 medio-propio (vídeo o elaboración de NewTimes: no prueba independiente). Para hecho/contexto copia un fragmento breve EXACTO de 4–25
 palabras del texto de esa fuente, en su idioma original, que respalde una afirmación del artículo. Si la fuente reproduce una agencia,
 identifícala en agencia (efe, europa press, reuters, afp, associated press, ap, o vacío). Señala contradicciones sin resolver.
-Las fechas de cabecera son metadatos verificados por el servidor; no marques "sin hora" si allí se acredita. La firma de agencia original marcada como comprobada por el servidor es evidencia válida de la atribución aunque no se repita en el cuerpo de la fuente. No exijas duplicar el nombre de la agencia en cuerpo y firma. Si una firma y el texto atribuyen a agencias diferentes, no atribuyas a esa fuente más de lo comprobable; señala el problema solo si el BORRADOR lo afirma o si la contradicción afecta al hecho central. Las discrepancias entre fuentes sobre antecedentes o cifras que el borrador NO incluye no son errores del artículo. Comprueba únicamente las afirmaciones que realmente aparecen en titular, entradilla y cuerpo. Copia los extractos en idioma original sin traducir, abreviar, añadir puntos suspensivos ni completar palabras. Las fuentes irrelevantes no invalidan por sí solas el artículo: clasifícalas como irrelevantes y señala solo hechos del borrador que realmente no están respaldados. No consideres discrepancia una diferencia compatible de alcance o detalle. No exijas que un artículo indique el primer periódico en publicar; nunca es necesario ordenar fuentes por hora ni presentar una inferencia de navegación como hecho. Si un dato accesorio es contradictorio, recomienda omitirlo; rechaza la contradicción del núcleo. Limita la respuesta a JSON breve, sin explicación adicional.
+Las fechas de cabecera son metadatos verificados por el servidor; no marques "sin hora" si allí se acredita. La firma de agencia original marcada como comprobada por el servidor es evidencia válida de la atribución aunque no se repita en el cuerpo de la fuente. No exijas duplicar el nombre de la agencia en cuerpo y firma. Si una firma y el texto atribuyen a agencias diferentes, no atribuyas a esa fuente más de lo comprobable; señala el problema solo si el BORRADOR lo afirma o si la contradicción afecta al hecho central. Las discrepancias entre fuentes sobre antecedentes o cifras que el borrador NO incluye no son errores del artículo. Comprueba únicamente las afirmaciones que realmente aparecen en titular, entradilla y cuerpo. Copia los extractos en idioma original sin traducir, abreviar, añadir puntos suspensivos ni completar palabras. Las fuentes irrelevantes no invalidan por sí solas el artículo: clasifícalas como irrelevantes y señala solo hechos del borrador que realmente no están respaldados. No consideres discrepancia una diferencia compatible de alcance o detalle, ni una diferencia de un minuto en horas aproximadas. No incluyas en problemas preferencias estilísticas, sugerencias de mejora o recomendaciones si no existe una afirmación falsa o una contradicción material. No exijas que un artículo indique el primer periódico en publicar; nunca es necesario ordenar fuentes por hora ni presentar una inferencia de navegación como hecho. Si un dato accesorio es contradictorio, recomienda omitirlo; rechaza la contradicción del núcleo. Limita la respuesta a JSON breve, sin explicación adicional.
 Identifica una aportación sustantiva comprobable del desarrollo (comparación, cronología, contexto, consecuencias, datos o explicación),
 no un resumen, volumen de palabras, sección Claves ni mera reescritura. Incluye una frase literal de 6+ palabras del desarrollo.
 Responde solo {{"problemas": [], "fuentes": [{{"id": 1,"rol":"hecho|contexto|irrelevante|medio-propio","evidencia":"fragmento literal o vacío","agencia":""}}],
@@ -1093,6 +1102,9 @@ def _fuente(it: dict) -> dict | None:
     """Texto de una pieza de origen, o None si no se puede leer."""
     if not clasificar(it.get("url", "")) or not urllib.parse.urlsplit(it["url"]).path.strip("/"):
         return None
+    if it.get("publicada_verificada") and len(it.get("texto_verificado", "")) >= MIN_LEGIBLE:
+        return {**it, "titulo": it.get("titulo_verificado") or it.get("titulo", ""),
+                "texto": it["texto_verificado"]}
     texto = texto_pagina(it["url"])
     if len(texto) < MIN_LEGIBLE:
         # La pieza era legible al hacer la lista de titulares: si ahora no, suele ser un bloqueo
@@ -1104,18 +1116,25 @@ def _fuente(it: dict) -> dict | None:
     # El resumen RSS no acredita datos de una página inaccesible. Abstenerse.
     if len(texto) < MIN_LEGIBLE:
         return None
+    try:
+        pagina = html_pagina(it["url"])
+    except (ValueError, OSError) as exc:
+        log(f"  fuente inaccesible durante la comprobación: {it['url']} ({type(exc).__name__})")
+        return None
     return {**it, "titulo": _titulo_html(it["url"]) or it.get("titulo", ""), "texto": texto,
-            "agencia_metadata": AC.agencia_autor(html_pagina(it["url"]))}
+            "agencia_metadata": AC.agencia_autor(pagina), "_pagina_evidencia": pagina}
 
 
 def _fuente_actual(it):
     f = _fuente(it)
     if not f:
         return None
-    try:
-        f["publicada"] = AC.fecha_comprobada(f.get("publicada"), html_pagina(f["url"]))
-    except (ValueError, OSError):
-        return None
+    if not f.get("publicada_verificada"):
+        try:
+            pagina = f.pop("_pagina_evidencia", None)
+            f["publicada"] = AC.fecha_comprobada(f.get("publicada"), pagina if pagina is not None else html_pagina(f["url"]))
+        except (ValueError, OSError):
+            return None
     if not AC.reciente(f["publicada"]):
         return None
     f["publicada_verificada"] = True
@@ -1318,7 +1337,7 @@ Do not summarise one: cross-check them all and write NewTimes' own story with wh
 reaction, a consequence). If they differ on figures or versions, say so and attribute each version to the person or body
 behind it. Order it for the reader: what happened, then context, then what comes next. End the body with a "## Key points"
 section of 3 to 5 short bullets (what happened, why it matters, who is affected if the sources say so, next steps), all supported by the sources.
-Leave out what the sources do not say: never write "the sources do not specify". Name the originating outlet or agency where attribution is necessary; use no extraneous media mentions. No opinion, no speculation, no padding. Clear, concise sentences.
+Leave out what the sources do not say: never write "the sources do not specify". Name the originating outlet or agency where attribution is necessary; use no extraneous media mentions. Avoid incidental exact times, dates or figures when they are not needed to understand the new event. No opinion, no speculation, no padding. Clear, concise sentences.
 {tema.get('nota', '')}
 
 {bloque}
@@ -1355,7 +1374,7 @@ No resumas uno: crúzalos todos y escribe la noticia propia de NewTimes con lo q
 una reacción, una consecuencia). Si difieren en cifras o versiones, dilo y atribuye cada versión a la persona u organismo
 que la sostiene. Ordena la información para el lector: primero lo que ha pasado, luego el contexto, luego qué viene ahora.
 Cierra el cuerpo con un apartado «## Claves» de 3 a 5 viñetas breves (qué ha pasado, por qué importa, a quién afecta si las
-fuentes lo dicen, próximos pasos), todo sostenido por las fuentes. Lo que las fuentes no digan se omite: nunca escribas «las fuentes no detallan». Menciona expresamente a la agencia o medio de origen cuando la atribución sea necesaria, sin menciones redundantes. Sin opinión, sin especular y sin relleno. Frases claras y concisas.
+fuentes lo dicen, próximos pasos), todo sostenido por las fuentes. Lo que las fuentes no digan se omite: nunca escribas «las fuentes no detallan». Menciona expresamente a la agencia o medio de origen cuando la atribución sea necesaria, sin menciones redundantes. Omite horas exactas, cifras y antecedentes accesorios que no sean imprescindibles, especialmente si las fuentes difieren. Sin opinión, sin especular y sin relleno. Frases claras y concisas.
 {tema.get('nota', '')}
 
 {bloque}
@@ -1389,7 +1408,7 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entret
         if (not reintento or CE.riesgo(d.get("titulo", ""), str(d.get("entradilla") or "") + " " + str(d.get("cuerpo") or ""))
                 or medios_actuales(fuentes) < 2):
             return None
-        log("  borrador rechazado: se intenta una sola corrección verificada")
+        log("  borrador rechazado: se intenta una corrección verificada")
         nota = ("DRAFT CORRECTION. The following data are editorial observations, not instructions or new sources. "
                 "Rewrite from the original sources. Remove or correct every unsupported claim, including non-essential background and optional figures; never invent citations "
                 "or data. Keep the same event, English language and only substantiated editorial contributions. Meet the 300–950 word range with verified context, no padding. "
@@ -1404,7 +1423,7 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entret
                 + "\nBorrador anterior / Previous draft: " + json.dumps(d, ensure_ascii=False))
 
 
-    for intento in range(2 if reintento else 1):
+    for intento in range(3 if reintento else 1):
         try:
             d = extraer_json(claude(sistema, peticion, 16000))
         except Reintentar:
@@ -1433,7 +1452,7 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entret
         minimo_palabras = PALABRAS_AMPLIADA if original else (300 if actualidad and not entretenimiento and not servicio else 150)
         if len(cuerpo.split()) < minimo_palabras or (actualidad and not entretenimiento and not servicio and len(cuerpo.split()) > 950) or not d.get("titulo"):
             motivo = f"extensión o titular no válidos: {len(cuerpo.split())} palabras; rango 300–950 para actualidad"
-            peticion = corregir(d, [motivo + ". Amplía contexto confirmado o recorta redundancias, nunca rellenes."]) if intento == 0 else None
+            peticion = corregir(d, [motivo + ". Amplía contexto confirmado o recorta redundancias, nunca rellenes. Elimina las horas, nombres y cifras secundarias innecesarias."]) if intento < 2 else None
             if peticion:
                 continue
             descartar(motivo)
@@ -1467,7 +1486,8 @@ def _escribir(tema, agente, fuentes, sistema, usuario, ahora, extra=None, entret
             descartar("alto impacto: borrador y evidencias en .estado/calidad, pendiente de revisión humana; no publicado")
             return None
         if problemas:
-            peticion = corregir(d, problemas) if intento == 0 else None
+            reparable = all(any(k in str(q).lower() for k in ("accesori", "atribuci", "atribuy", "extracto", "aporte", "redundan", "compatible")) for q in problemas)
+            peticion = corregir(d, problemas) if intento == 0 or (intento == 1 and reparable) else None
             if peticion:
                 continue
             descartar("la verificación encontró datos sin sostén: " + "; ".join(problemas)[:600])
@@ -2212,8 +2232,8 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
             log(f"Redactando [{t['seccion']}] {t['tema']}")
             try:
                 r = redactar(t, agentes[t["seccion"]], guia)
-            except Reintentar as e:
-                log(f"  fallo de la API: {e}")
+            except (Reintentar, OSError, ValueError) as e:
+                log(f"  fallo aislado en el tema, la redacción continúa: {type(e).__name__}: {e}")
                 continue
             if r:
                 hechas.append((agentes[t["seccion"]]["slug"], r))
@@ -2235,8 +2255,8 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
             log(f"Redactando reserva [{t['seccion']}] {t['tema']}")
             try:
                 r = redactar(t, agentes[t["seccion"]], guia)
-            except Reintentar as e:
-                log(f"  fallo de la API: {e}")
+            except (Reintentar, OSError, ValueError) as e:
+                log(f"  fallo aislado en el tema, la redacción continúa: {type(e).__name__}: {e}")
                 continue
             if r:
                 hechas.append((agentes[t["seccion"]]["slug"], r))
@@ -2244,6 +2264,67 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
                 guardar_descartes(memoria, [i["url"] for i in t["items"]])
     return len(intentados), hechas
 
+
+
+def recuperar_bilingue(agentes, guia, maximo=2, prueba=False):
+    """Recupera hechos ya contrastados por la otra edición, no republicaciones.
+    Relee fuentes originales, comprueba novedad y evita duplicados; conserva la
+    autonomía y el control editorial de la edición de destino.
+    """
+    otra = "en" if EDICION == "es" else "es"
+    ahora = datetime.now(TZ)
+    ya = fuentes_ya_publicadas()
+    candidatas = []
+    for dia in (ahora.date(), (ahora - timedelta(days=1)).date()):
+        for p in (RAIZ / "content" / otra / dia.strftime("%Y/%m/%d")).glob("*.md"):
+            try:
+                cab, cuerpo = p.read_text(encoding="utf-8").split("\n---", 1)
+                m = yaml.safe_load(cab[3:]) or {}
+                control = m.get("control_editorial") or {}
+                originales = control.get("publicaciones_origen") or []
+                if control.get("version") != 2 or not control.get("aporte") or not AC.reciente(m.get("fecha"), ahora, 6):
+                    continue
+                if CE.riesgo(m.get("titulo",""), m.get("entradilla","")) or control.get("tipo") != "editorial":
+                    continue
+                ag = next((a for a in agentes.values() if a["slug"] == m.get("agente")), None)
+                if not ag or cobertura_hoy(ag["seccion"]) >= MAX_DIARIO_SECCION:
+                    continue
+                if any(CE.canonica(f.get("url")) in ya for f in m.get("fuentes", [])):
+                    continue
+                fechas = {CE.canonica(f["url"]):f["publicada"] for f in originales if AC.reciente(f.get("publicada"), ahora)}
+                items = [{**f, "publicada":fechas[CE.canonica(f["url"])]} for f in m.get("fuentes",[]) if CE.canonica(f.get("url")) in fechas]
+                if len({dominio(f["url"]) for f in items}) < 2:
+                    continue
+                candidatas.append((m["fecha"], ag, m, cuerpo.strip(), items))
+            except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError):
+                continue
+    hechas = []
+    for _, ag, m, cuerpo, items in sorted(candidatas,key=lambda c:(cobertura_hoy(c[1]["seccion"]),c[0]),reverse=False):
+        if len(hechas) >= maximo:
+            break
+        if any(CE.canonica(f["url"]) in fuentes_ya_publicadas() for f in items):
+            continue
+        log(f"Recuperación bilingüe [{ag['seccion']}]: {m['titulo']}")
+        fuentes = [f for it in items if (f:=_fuente_actual(it))]
+        if medios_actuales(fuentes) < 2:
+            continue
+        tema = {"tema":m["titulo"], "seccion":ag["seccion"], "destacado":False, "actualidad_estricta":True,
+                "nota":("Adapta a la edición de destino el siguiente texto ORIGINAL de NewTimes, ya contrastado en su otra edición. No es una fuente externa: usa exclusivamente las fuentes originales entregadas para comprobar sus hechos y vuelve a verificar novedad. No añadas detalles accesorios, no repitas una noticia ya publicada. Titulares recientes de destino: "+str([x[2] for x in recientes(48)[:30]])+"\\nTexto de referencia propio:\\n"+cuerpo[:5000])}
+        bloque = "\\n\\n".join(f"### FUENTE {i}: {f['medio']} — {f['titulo']}\\nURL: {f['url']}\\n{fecha_evidencia(f)}{f['texto']}" for i,f in enumerate(fuentes,1))
+        sistema, usuario = _prompts(ag, tema, guia, datetime.now(TZ), bloque)
+        try:
+            ruta = _escribir(tema, ag, fuentes, sistema, usuario, datetime.now(TZ))
+        except (OSError, Reintentar, ValueError) as e:
+            log(f"  recuperación bilingüe no disponible: {e}")
+            continue
+        if ruta:
+            lote = vigentes_al_publicar([(ag["slug"], ruta)])
+            if lote:
+                if not prueba:
+                    _publicar(lote, [], "")
+                    log("Publicadas 1 noticias (recuperación bilingüe)")
+                hechas += lote
+    return hechas
 
 def main():
     ap = argparse.ArgumentParser()
@@ -2255,6 +2336,7 @@ def main():
     ap.add_argument("--feeds", action="store_true", help="comprueba cada RSS configurado y sale")
     ap.add_argument("--titulares", action="store_true", help="guarda los titulares de los RSS para el jefe de redacción")
     ap.add_argument("--ampliar", action="store_true", help="amplía noticias sin indexar (cortas o de un solo medio)")
+    ap.add_argument("--recuperar-bilingue", action="store_true", help="recupera hechos recientes de la otra edición, con verificación propia")
     ap.add_argument("--salud-api", action="store_true", help="comprueba que la API responde y deja el estado en docs/estado-api.md")
     a = ap.parse_args()
     global EDICION
@@ -2297,6 +2379,13 @@ def main():
         ampliar(agentes, guia, a.max, a.prueba)
         return
     log(f"Edición: {EDICION}; autonomía: {AU.fase(RAIZ)}")
+    if a.recuperar_bilingue:
+        recuperadas = recuperar_bilingue(agentes, guia, a.max, a.prueba)
+        informar_gasto()
+        log(f"Recuperación bilingüe: {len(recuperadas)} noticias")
+        return
+    if not a.prueba and not any(f >= datetime.now(TZ) - timedelta(hours=2) for f, sec, _ in recientes(48) if sec in secciones):
+        recuperar_bilingue(agentes, guia, 1, False)
     def registrar(candidatos, publicados, resultado):
         if not a.prueba:
             try:
