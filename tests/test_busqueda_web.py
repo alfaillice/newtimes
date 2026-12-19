@@ -174,7 +174,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
             self.assertIsNone(redactor._fuente_actual(vieja))
 
     def test_revision_correctiva_vuelve_a_verificar_y_solo_publica_si_supera(self):
-        d = {"titulo": "Informe reciente", "entradilla": "Resumen", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 40}
+        d = {"titulo": "Informe reciente", "entradilla": "Resumen", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 65}
         segundo = {**d, "titulo": "Informe revisado"}
         tema = {"tema":"Informe","seccion":"espana","destacado":False,"actualidad_estricta":True}
         fuentes = [self.a, self.b]
@@ -200,7 +200,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
         check.assert_called_once()
 
     def test_revision_no_publica_si_verificador_rechaza_ambas_versiones(self):
-        d = {"titulo": "Informe reciente", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 40}
+        d = {"titulo": "Informe reciente", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 65}
         tema = {"tema":"Informe","seccion":"espana","destacado":False,"actualidad_estricta":True}
         fallo = {"problemas":["sin sustento"],"usadas":[self.a,self.b],"grupos":2,
                  "primarias":[],"revision_humana":False,"aporte":{}}
@@ -216,7 +216,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
         check.assert_not_called()
 
     def test_revision_humana_no_se_sortea(self):
-        d = {"titulo": "Alerta alimentaria", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 40}
+        d = {"titulo": "Alerta alimentaria", "cuerpo": "Desarrollo contrastado con hechos sustentados. " * 65}
         tema = {"tema":"Informe","seccion":"espana","destacado":False,"actualidad_estricta":True}
         fallo = {"problemas":["sin sustento"],"usadas":[self.a,self.b],"grupos":2,
                  "primarias":[],"revision_humana":True,"aporte":{}}
