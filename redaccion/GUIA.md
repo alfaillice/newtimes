@@ -1,5 +1,15 @@
 # Guía editorial de NewTimes.news (edición España)
 
+## Política prioritaria de actualidad y fotografía (19/12/2026)
+
+- Solo noticias que describan un hecho nuevo, publicadas originalmente hoy en Madrid y hace como máximo 120 minutos; exige una hora con zona horaria comprobable. No sirven la hora de consulta, una noticia republicada ni el campo de última modificación. Si ayer ocurrió el hecho, solo cabe una novedad material de hoy explícitamente verificada.
+- Selección por sección: revisa las últimas piezas de los RSS del catálogo, agrupa el mismo hecho y exige que al menos dos medios independientes lo cubran dentro de la ventana. Prioriza impacto público, urgencia y coincidencia de medios independientes; una agencia reproducida no equivale a dos verificaciones. No se cubren cuotas, no se eligen temas al azar ni se repiten asuntos sin novedad. Si no hay nada relevante, no propongas noticias. Los antecedentes y documentos originales antiguos pueden explicar, nunca acreditar actualidad. Curiosidades y loterías permanecen separadas de la actualidad.
+- Foto: primera opción, imagen de la propia fuente con derechos de reutilización comercial acreditados y correspondencia real; segunda, búsqueda pública (Wikimedia Commons o Google Imágenes con filtro Derechos de uso y verificación de licencia en la página original). La visibilidad en Internet no acredita derechos. Si no hay imagen pertinente y autorizada, publica sin foto. No hay generación automática de viñetas ni en artículos ni en shorts; solo hasta dos intentos manuales diarios para ilustraciones editoriales expresamente encargadas, nunca para rellenar imágenes. Dos fotos solo si ambas cumplen los requisitos.
+- Los redactores realizan el filtrado y entregan únicamente temas verificables; el jefe supervisa excepciones, prioridades y controles, sin recabar diariamente decenas de temas descartables. Los casos de alto impacto conservan revisión humana obligatoria.
+- Equilibrio diario: objetivo de una noticia relevante por cada agente/sección y edición, máximo dos noticias de actualidad por sección y edición al día. A igualdad de relevancia, los agentes sin publicación tienen preferencia. No se inventan noticias ni se relaja el límite de dos horas para cumplir un objetivo. Curiosidades: un Short verificado de NewTimes Files como origen temático prioritario y hasta una curiosidad original diaria, ambas con dos fuentes independientes y edición ES/EN; la propia producción del canal no cuenta como corroboración. Lucía: hasta una pieza diaria histórica/de servicio, contrastada con fuentes oficiales, sin incitar al juego; fuera de la actualidad.
+
+
+
 Esta guía la siguen los agentes que redactan las noticias. Si algo no está aquí, manda el sentido común periodístico: exactitud, atribución y servicio al lector.
 
 ## 1. Qué publicamos
@@ -9,7 +19,7 @@ Actualidad de interés general para lectores en España: política nacional, int
 En cada turno (el del jefe de redacción, cinco al día, y el del redactor automático, cada hora) se publican **entre 1 y 4 noticias**, solo si hay hechos nuevos que lo justifiquen. Mejor una noticia sólida que cuatro flojas. Si en ese turno no hay nada nuevo y relevante, no se publica nada.
 
 ### Criterios para elegir
-1. Hechos nuevos de las últimas horas, confirmados por al menos una fuente de la lista. Para buscar actualidad, parte de las noticias de cabecera (portadas y RSS de las fuentes admitidas), las más relevantes. **A partir de las 6:00 (hora de Madrid) solo valen noticias fechadas el mismo día**: nada de ayer ni de días anteriores, aunque sigan en portada o aparezcan en un resumen.
+1. Hechos nuevos de hoy, publicados por primera vez hace como máximo dos horas y corroborados por dos orígenes informativos independientes, con hora comprobable.
 2. Impacto en mucha gente o relevancia pública clara.
 3. Que no lo hayamos publicado ya. Comprueba siempre `python3 redaccion/recientes.py` antes de elegir. Si un asunto ya publicado tiene novedades importantes, escribe una pieza nueva con el desarrollo (no edites la anterior salvo para corregir errores).
 4. Variedad: no más de 2 piezas de la misma sección por turno.
@@ -44,7 +54,7 @@ Solo estas fuentes sirven de base. Las agencias y fuentes oficiales tienen prior
 Reglas:
 - Un dato importante (cifras, muertos, acusaciones, decisiones) debe estar en una agencia, una fuente oficial o **dos medios** de la lista. Si solo lo publica un medio, no se publica.
 - **Los medios no se nombran en el texto.** Nada de «según El País», «informa El Mundo» ni «publica ABC». Las fuentes van solo en el bloque «Fuentes de esta noticia», al final, como detalle de la noticia.
-- **Contrasta el mismo hecho en varios medios:** busca entre 3 y 5 fuentes distintas (mínimo 3 para publicar), siempre con su URL exacta.
+- **Contrasta el mismo hecho en varios medios:** busca entre 2 y 5 fuentes distintas (mínimo 2 independientes y recientes para publicar), siempre con su URL exacta.
 - **Fuente original.** Si la noticia se basa en un documento oficial o científico (nota del INE, BOE, informe del Banco de España, estudio en una revista), enlázalo también en `fuentes` cuando sea una página abierta, además de la agencia que lo cuenta. El redactor del servidor lo añade solo si la fuente lo enlaza en su texto.
 - Si las fuentes discrepan, se cuenta la discrepancia atribuyendo cada versión a la persona u organismo que la sostiene, nunca a un medio, o no se da la cifra.
 - Todo dato del texto debe estar en alguna de las fuentes listadas en `fuentes`. Lo que no se puede enlazar, no se publica.
@@ -103,7 +113,7 @@ Secciones válidas: `espana`, `internacional`, `economia`, `sociedad`, `ciencia-
 
 ## 5. Imágenes
 
-Cada noticia lleva una imagen. **Nunca** se usan fotos de los medios de comunicación ni de agencias (EFE, Europa Press, Reuters, Getty…): tienen derechos de autor. El generador rechaza cualquier imagen que no venga de un banco con licencia libre.
+Cada noticia lleva foto solo si es pertinente y cuenta con licencia comercial acreditada. Las fotos de fuentes se priorizan si cumplen estas condiciones; de lo contrario, se busca un recurso libre o se publica sin foto.
 
 **Forma preferida: Wikimedia Commons.** No hace falta descargar nada ni averiguar la licencia: el servidor consulta Commons, comprueba que la licencia es libre (CC0, CC BY, CC BY-SA o dominio público) y pone el autor y la licencia reales.
 
@@ -199,5 +209,5 @@ Si detectas un error en una noticia ya publicada, corrígelo en su archivo, aña
 
 - Dos grupos de evidencia independientes como mínimo: una reproducción de una agencia no es una corroboración independiente. No utilizar un resumen RSS, titular o vídeo propio como prueba factual suficiente. Cada fuente debe contribuir al texto y tener un extracto localizado. Para una decisión o dato oficial, documento primario. No inventar fuentes ni entrevistas confidenciales. Guardar la trazabilidad; citar explícitamente organismos oficiales y atribuir citas, primicias y afirmaciones exclusivas de terceros.
 - La segunda lectura es obligatoria también en Curiosidades y traducciones. Los asuntos de alto impacto se retienen en borrador hasta supervisión humana; no se presume realizada. Las piezas promocionales o de servicio se identifican como tales.
-- Ofrecer explicación, contexto, comparativa, cronología o consecuencias verificables; no añadir relleno para alcanzar longitud. El editor multimedia controla licencias y coherencia de cada imagen/vídeo. Si faltan pruebas, sustituir por una viñeta editorial específica; si se genera mediante IA, declararlo. No descargar miniaturas ni fotografías de fuentes. No forzar segunda foto sin derechos.
+- Ofrecer explicación, contexto, comparativa, cronología o consecuencias verificables; no añadir relleno para alcanzar longitud. El editor multimedia controla licencias y coherencia de cada imagen/vídeo. Si faltan pruebas, publicar sin foto; no descargar miniaturas ni fotografías de fuentes sin derechos acreditados. No forzar segunda foto sin derechos.
 - Revisar periódicamente las incidencias de calidad y sugerir correcciones verificables, sin autoalterar las políticas ni publicar cambios sin aprobación.

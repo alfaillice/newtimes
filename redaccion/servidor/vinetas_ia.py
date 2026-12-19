@@ -20,6 +20,8 @@ import json
 import os
 import sys
 from pathlib import Path
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
@@ -61,44 +63,34 @@ def pedir(titulo: str, entradilla: str, seccion: str, edicion: str) -> dict | No
 
 def main() -> int:
     p = argparse.ArgumentParser()
-    p.add_argument("--max", type=int, default=30)
-    p.add_argument("--prueba", help="titular de prueba: dibuja en /tmp/vineta-prueba.jpg y no guarda nada")
+    p.add_argument("--max", type=int, default=2, help="compatibilidad con el temporizador antiguo; sin efecto")
+    p.add_argument("--prueba", help="petición manual explícita, máximo dos intentos por día (ES y EN juntos)")
     args = p.parse_args()
+    if not args.prueba:
+        print("Viñetas automáticas desactivadas por política editorial. No se llama a la API.")
+        return 0
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("Falta ANTHROPIC_API_KEY")
         return 1
-    if args.prueba:
-        d = pedir(args.prueba, "", "España", "es")
-        if d:
-            vinetas.dibujar(args.prueba, "España", "espana", "#c8102e", "", d["formas"]).save("/tmp/vineta-prueba.jpg")
-            print("Hecho: /tmp/vineta-prueba.jpg ·", d["descripcion"])
-        return 0 if d else 1
+    # Reserva antes de llamar a la API (incluye fallos): máximo 2 llamadas por día, bajo bloqueo común.
     with vinetas.bloqueo_cola():
-        pendientes = vinetas.leer_cola()
-    # Las más recientes primero (las que se ven en portada)
-    orden = sorted(pendientes.items(), key=lambda kv: kv[1].get("fecha", ""), reverse=True)
-    hechos = fallos = 0
-    for clave, n in orden:
-        if hechos >= args.max:
-            break
-        destino = vinetas.VINETAS_DIR / f"{clave}.json"
-        if destino.exists():
-            pendientes.pop(clave, None)
-            continue
-        print(f"Viñeta: {n.get('titulo')}")
-        d = pedir(n.get("titulo", ""), n.get("entradilla", ""), n.get("seccion", ""), n.get("edicion", "es"))
-        if d is None:
-            fallos += 1
-            if fallos >= 3:
-                break
-            continue
-        vinetas._json_atomico(destino, {**d, "ruta": n.get("ruta")})
-        pendientes.pop(clave, None)
-        hechos += 1
-    # La lectura y la limpieza se hacen bajo el mismo bloqueo del constructor.
-    quedan = vinetas.limpiar_cola()
-    print(f"{hechos} dibujos nuevos; quedan {quedan} en la cola")
-    return 0
+        ruta = vinetas.VINETAS_DIR / "cupo-manual.json"
+        hoy = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
+        try:
+            estado = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+            n = int(estado.get("intentos", 0)) if estado.get("dia") == hoy else 0
+        except (ValueError, OSError, TypeError):
+            print("Cupo ilegible: no se genera ninguna viñeta.")
+            return 1
+        if n >= 2:
+            print("Cupo manual diario de 2 viñetas agotado.")
+            return 0
+        vinetas._json_atomico(ruta, {"dia": hoy, "intentos": n + 1})
+    d = pedir(args.prueba, "", "España", "es")
+    if d:
+        vinetas.dibujar(args.prueba, "España", "espana", "#c8102e", "", d["formas"]).save("/tmp/vineta-prueba.jpg")
+        print("Hecho: /tmp/vineta-prueba.jpg —", d["descripcion"])
+    return 0 if d else 1
 
 
 if __name__ == "__main__":

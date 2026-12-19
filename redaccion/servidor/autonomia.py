@@ -151,7 +151,7 @@ def auditar_diario(root: Path, ahora: datetime, modo: str, publicar, log, public
         if bloqueos.get('short_sin_manifiesto_verificable'):
             prioridades.append('Retener los shorts sin evidencia; regenerar únicamente con recursos con derechos demostrados.')
         if medios.get('alertas', {}).get('credito_no_acredita_derechos'):
-            prioridades.append('Revisar créditos y sustituir recursos no acreditados por viñetas identificadas.')
+            prioridades.append('Revisar créditos, buscar fotografía reutilizable y ocultar recursos no acreditados; sin viñetas automáticas.')
         if revision.get('sin_verificacion_v2'):
             prioridades.append('Revalidar el archivo por lotes; no retirar ni reescribir en masa sin supervisión.')
         prioridades.extend(['Revisar la diversidad de fuentes y priorizar documentos oficiales.',

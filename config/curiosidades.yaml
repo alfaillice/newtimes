@@ -1,9 +1,10 @@
-# Canal de YouTube de NewTimes Files: cada vídeo (sin Shorts) genera una curiosidad, en español e inglés.
-# La revisión es diaria (curiosidades.timer): primero publica los vídeos que ya tiene, después los nuevos.
-# El vídeo se inserta en el artículo y el texto cuenta la historia con fuentes oficiales o de archivo que la confirmen.
+# NewTimes Files: el Short verificado es la fuente principal del tema, no una prueba independiente.
 canal:
   nombre: NewTimes Files
   canal: https://www.youtube.com/@newtimesfiles
   canal_id: UCFYi7Dzoqr-ETrc_tR3JcHg
-  dias: 0            # 0 = sin límite de antigüedad
-  maximo: 10         # vídeos por ejecución (la primera publica los que ya están)
+  dias: 0    # curiosidades perennes, sin límite temporal
+  maximo: 1  # máximo de Shorts convertidos en artículo por día de Madrid
+  intentos: 3  # no investigar un volumen indefinido de vídeos en cada ronda
+propias_diarias: 1  # una curiosidad original, contrastada, aparte del Short
+loterias_diarias: 1  # una pieza de servicio/histórica de Lucía, sin promoción del juego

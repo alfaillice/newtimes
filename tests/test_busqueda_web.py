@@ -42,19 +42,20 @@ class BusquedaWebTests(unittest.TestCase):
         self.assertEqual(m.call_count, 1)
         self.assertEqual(redactor._contar_busquedas("nuevas"), 0)
 
-    def test_redactar_exige_tres_medios(self):
+    def test_redactar_no_completa_un_solo_medio_reciente(self):
         tema = {"tema": "x", "seccion": "espana", "items": [
             {"url": "https://www.elmundo.es/a", "titulo": "a", "resumen": "", "medio": "El Mundo"},
             {"url": "https://www.abc.es/b", "titulo": "b", "resumen": "", "medio": "ABC"}]}
-        leer = lambda it: {**it, "texto": "x" * 900}  # noqa: E731
-        with mock.patch.object(redactor, "_fuente", side_effect=leer), \
-             mock.patch.object(redactor, "buscar_en_web", return_value=[]), \
-             mock.patch.object(redactor, "fuente_original", return_value=None), \
+        with mock.patch.object(redactor, "_fuente_actual", side_effect=[None, None]), \
+             mock.patch.object(redactor, "fuentes_ya_publicadas", return_value=set()), \
+             mock.patch.object(redactor, "cobertura_hoy", return_value=0), \
+             mock.patch.object(redactor, "buscar_en_web") as buscar, \
              mock.patch.object(redactor, "descartar") as desc, \
              mock.patch.object(redactor, "_escribir") as esc:
             self.assertIsNone(redactor.redactar(tema, {"nombre": "A", "estilo": "x"}, ""))
         esc.assert_not_called()
-        self.assertIn("menos de 3 medios", desc.call_args[0][0])
+        buscar.assert_not_called()
+        self.assertIn("menos de dos orígenes recientes", desc.call_args[0][0])
 
 
 if __name__ == "__main__":

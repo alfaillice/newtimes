@@ -634,11 +634,6 @@ def fotos_libres(a) -> list[dict]:
                 f["archivo"] = cand["archivo_commons"]
                 vistos.add(cand["archivo_commons"])
                 anadir(f)
-    if not libres:
-        import vinetas
-        ilustracion = vinetas.generar(a, salida, cache)
-        if ilustracion:
-            libres.append(ilustracion)
     shutil.rmtree(salida, ignore_errors=True)
     # Primero la 1.ª foto de cada fuente, después la 2.ª: si no caben todas, ninguna fuente se queda
     # fuera. Las libres van intercaladas (una cada dos de fuentes) y rellenan hasta MAX_FOTOS.
