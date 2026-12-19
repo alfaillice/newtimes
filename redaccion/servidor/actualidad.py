@@ -103,9 +103,20 @@ def metadatos(pagina):
 
 def fecha_comprobada(rss, pagina):
     """Si RSS y página discrepan, manda la publicación original más antigua."""
-    fechas = [fecha_publicacion(x) for x in [rss, *metadatos(pagina).fechas]]
+    originales = metadatos(pagina).fechas
+    fechas = [fecha_publicacion(x) for x in [rss, *originales]]
     fechas = [x for x in fechas if x is not None]
-    return min(fechas).isoformat() if fechas else ""
+    if not fechas:
+        return ""
+    # Una fecha original explícita sin hora no sirve para probar actualidad,
+    # pero sí impide que un RSS más reciente rejuvenezca una noticia anterior.
+    antigua = min(fechas)
+    for valor in originales:
+        if isinstance(valor, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", valor.strip()):
+            dia = fecha_minima_novedad(valor.strip())
+            if dia and dia.date() < antigua.date():
+                antigua = dia
+    return antigua.isoformat()
 
 
 def commons_de_fuente(pagina):

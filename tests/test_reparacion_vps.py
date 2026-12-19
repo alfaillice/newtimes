@@ -70,3 +70,10 @@ class Reparacion(unittest.TestCase):
         for codigo in ("es","en"):
             self.assertNotIn("meta__fuentes",(root/f"templates/{codigo}/_macros.html").read_text())
             self.assertIn("for f in a.fuentes",(root/f"templates/{codigo}/articulo.html").read_text())
+
+    def test_fecha_original_sin_hora_no_se_rejuvenece_con_rss(self):
+        rss="2026-12-19T17:00:00+01:00"
+        html='<meta property="article:published_time" content="2026-12-16">'
+        self.assertEqual(a.fecha_comprobada(rss,html),"2026-12-16T00:00:00+01:00")
+        self.assertEqual(a.fecha_comprobada(None,html),"")
+        self.assertEqual(a.fecha_comprobada(rss,'<meta property="article:published_time" content="2026-12-19">'),rss)
