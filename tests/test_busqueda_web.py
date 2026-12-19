@@ -260,7 +260,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
             self.assertEqual(len(redactor.elegir_temas(items, [], ["espana"], 3)), 1)
         claude.assert_called_once()
 
-    def test_dos_dominios_aparentes_intentan_tercera_fuente_sin_subir_minimo(self):
+    def test_dos_grupos_no_agotan_presupuesto_en_tercera_fuente(self):
         a, b = [{**f, "publicada_verificada":True} for f in (self.a,self.b)]
         tema = {"tema":"Informe","seccion":"espana","items":[a,b],"destacado":False}
         with mock.patch.object(redactor, "fuentes_ya_publicadas", return_value=set()), \
@@ -275,7 +275,7 @@ class RecuperacionEditorialTests(unittest.TestCase):
              mock.patch.object(redactor, "_escribir", return_value="borrador.md") as escribir, \
              mock.patch.object(redactor, "grupos_actuales", return_value=2):
             self.assertEqual(redactor.redactar(tema, {}, ""), "borrador.md")
-        buscar.assert_called_once()
+        buscar.assert_not_called()
         self.assertEqual(len(escribir.call_args.args[2]), 2)
         self.assertIn(a["publicada"], prompts.call_args.args[-1])
         self.assertIn("Verified original publication", prompts.call_args.args[-1])

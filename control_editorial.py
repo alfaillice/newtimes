@@ -84,6 +84,8 @@ def _shingles(texto):
 def _agencia(f, group):
     if group in AGENCIAS:
         return group
+    if f.get("agencia_metadata") in AGENCIAS:
+        return f["agencia_metadata"]
     # Solo señales de firma/atribución editorial, no una mención casual en el cuerpo.
     texto = str(f.get("texto", ""))[:700]
     m = re.search(r"(?im)(?:^|\n)\s*(?:(?:por|by|agencia|agencies)\s+)?(EFE|Europa Press|Reuters|AFP|Associated Press|AP)\s*(?:[.·,:—–-]|$)", texto)
@@ -128,6 +130,8 @@ def agencia_verificada(f, grupo):
     """Una atribución del modelo sola no acredita una agencia."""
     if grupo in AGENCIAS:
         return grupo
+    if f.get("agencia_metadata") in AGENCIAS:
+        return f["agencia_metadata"]
     agencia = _agencia(f, grupo)
     if not agencia:
         return None

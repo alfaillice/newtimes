@@ -34,6 +34,7 @@ class Metadatos(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.fechas = []
+        self.autores = []
         self.imagenes = []
         self.ld = False
         self.fragmentos = []
@@ -44,6 +45,8 @@ class Metadatos(HTMLParser):
             k = (a.get("property") or a.get("name") or a.get("itemprop") or "").lower()
             if k in {"article:published_time", "datepublished", "pubdate", "publish-date", "parsely-pub-date", "date_published"}:
                 self.fechas.append(a.get("content"))
+            if k in {"author", "article:author", "parsely-author", "byline", "dc.creator"}:
+                self.autores.append(a.get("content") or "")
             if k in {"og:image", "og:image:url", "og:image:secure_url", "twitter:image"}:
                 self.imagenes.append(a.get("content") or "")
         elif tag == "script" and (a.get("type") or "").lower() == "application/ld+json":
@@ -71,6 +74,12 @@ class Metadatos(HTMLParser):
                     tipos = [tipos]
                 if any(t in {"NewsArticle", "Article", "ReportageNewsArticle", "AnalysisNewsArticle", "BlogPosting", "LiveBlogPosting"} for t in tipos):
                     self.fechas.append(n.get("datePublished"))
+                    autores = n.get("author") or []
+                    for autor in autores if isinstance(autores, list) else [autores]:
+                        if isinstance(autor, dict):
+                            self.autores.append(autor.get("name", ""))
+                        elif isinstance(autor, str):
+                            self.autores.append(autor)
                 recorrer(n.get("@graph"))
         recorrer(datos)
 
@@ -109,3 +118,13 @@ def commons_de_fuente(pagina):
         if re.search(r"\.(?:jpg|jpeg|png|webp)$", nombre, re.I) and not any(x in nombre for x in ("/", "\\", "\n")):
             return "File:" + nombre.replace("_", " ")
     return None
+
+def agencia_autor(pagina):
+    """Solo acepta nombres inequívocos de agencias en metadatos de autor del artículo."""
+    alias = {"efe":"efe.com", "agencia efe":"efe.com", "europa press":"europapress.es",
+             "agencia europa press":"europapress.es", "reuters":"reuters.com",
+             "afp":"afp.com", "agence france presse":"afp.com", "associated press":"apnews.com",
+             "the associated press":"apnews.com", "ap":"apnews.com"}
+    firmas = {alias.get(re.sub(r"[^a-z ]", " ", str(a).lower()).strip()) for a in metadatos(pagina).autores}
+    firmas.discard(None)
+    return next(iter(firmas)) if len(firmas) == 1 else ""

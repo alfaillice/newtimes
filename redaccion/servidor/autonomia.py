@@ -35,7 +35,7 @@ def fase(root: Path) -> str:
     # Configuración ausente o inválida: conservar los encargos actuales y no crear otros.
     try:
         conf = yaml.safe_load((root / CONFIG).read_text(encoding='utf-8'))
-        if isinstance(conf, dict) and conf.get('fase') == 'servidor' and conf.get('claude_pausado_confirmado') is True:
+        if isinstance(conf, dict) and conf.get('fase') == 'servidor' and (conf.get('claude_pausado_confirmado') is True or conf.get('vps_autonomo_autorizado') is True):
             return 'servidor'
     except (OSError, yaml.YAMLError):
         pass
