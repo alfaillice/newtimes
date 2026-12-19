@@ -13,7 +13,10 @@ etiquetas:
 imagen:
   alt: Plaza de la República, en París
   pie: Imagen de archivo de la Plaza de la República, en París.
-  url: https://imagenes.elpais.com/resizer/v2/T5DPIRV5BRECVKQBZDYSMN4LKM.jpg?auth=7158ca2cf2fc26bd8313dc87989d79f1da4db317fd01edf45fce1171e0349ed5&width=414
+  archivo: subidas/2026/12/192343-at6q5rbgx5dt3hp7kvproyii44.jpg
+  autor: JM TRIVINO
+  licencia: propia
+  historica: true
 fuentes:
 - medio: El País
   titulo: Manifestaciones dispersas y más de 600 detenidos en la jornada “de insurrección” en Francia | Internacional | EL PAÍS
@@ -74,7 +77,7 @@ imagenes:
   - Paris police vehicles
   alt: Fachada de un edificio del Ministerio del Interior francés en París
   pie: Imagen de archivo de la sede del Ministerio del Interior, en París.
-actualizado: '2026-12-19T23:02:16+01:00'
+actualizado: '2026-12-19T23:43:37+01:00'
 ---
 
 La jornada de protestas convocada este sábado en Francia terminó con concentraciones dispersas en varias ciudades, un amplio despliegue policial y 662 detenidos. Según el Ministerio del Interior, citado por El País, participaron 73.000 personas y se desplegaron unos 70.000 agentes, cifras que El Mundo también recoge.
