@@ -2125,7 +2125,7 @@ def parejas_reserva(items, secciones, excluidas, maximo=2):
             continue
         usados.update(CE.canonica(i["url"]) for i in (a,b))
         res.append({"tema": a["titulo"], "seccion":sec, "items":[a,b], "destacado":False,
-                    "nota":"Reserva de actualidad: verifica primero que ambos titulares describen el mismo hecho, no solo nombres o temas afines. Solo si coinciden y las fuentes sostienen el artículo, redacta con aportación verificable."})
+                    "nota":"Reserva de actualidad: verifica primero que ambos titulares describen el mismo hecho, no solo nombres o temas afines. Solo si coinciden, describen una novedad de interés público (no opinión, publicidad, curiosidad trivial, rumor ni relleno) y las fuentes sostienen el artículo, redacta con aportación verificable."})
         if len(res) >= maximo:
             break
     return res
@@ -2142,7 +2142,22 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
         if not pendientes:
             break
         try:
-            temas = elegir_temas(pendientes, recientes(48), secciones, maximo - len(hechas), excluidos=tuple(intentados))
+            publicadas = recientes(48)
+            # En una situación de sequía editorial, empezar por noticias ordinarias
+            # con señales claras de cobertura, no por titulares aislados ni casos sensibles.
+            # El jefe sigue valorando relevancia y puede rechazar todos.
+            cutoff = datetime.now(TZ) - timedelta(hours=3)
+            sin_publicacion = not any(f >= cutoff and sec in secciones for f, sec, _ in publicadas)
+            elegibles = pendientes
+            if ronda == 0 and sin_publicacion:
+                parejas = parejas_reserva(pendientes, secciones, urls, maximo=10)
+                if parejas:
+                    compatibles = {CE.canonica(i["url"]) for t in parejas for i in t["items"]}
+                    elegibles = [i for i in pendientes if CE.canonica(i["url"]) in compatibles]
+                    log(f"Recuperación prioritaria: {len(parejas)} parejas recientes de interés a evaluar por el jefe")
+            temas = elegir_temas(elegibles, publicadas, secciones, maximo - len(hechas), excluidos=tuple(intentados))
+            if not temas and elegibles is not pendientes:
+                temas = elegir_temas(pendientes, publicadas, secciones, maximo - len(hechas), excluidos=tuple(intentados))
         except (Reintentar, ValueError) as e:
             if not intentados:
                 raise
