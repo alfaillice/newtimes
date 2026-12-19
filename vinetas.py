@@ -1,17 +1,10 @@
-"""Viñetas de NewTimes.news: ilustración propia, en estilo cómic, para las noticias sin foto con licencia acreditada.
+"""Viñetas de NewTimes.news: recuperación de ilustraciones propias ya existentes.
 
-Desde la auditoría de licencias del 16/12/2026 (orden de Jose) la web no publica fotos de los medios
-fuente ni fotos pegadas sin autor ni licencia. Cuando una noticia no tiene foto libre (Commons, propia,
-material de prensa...), build.py la ilustra con una viñeta: marco de cómic con la marca NewTimes, líneas
-cinéticas y trama de puntos en el color de la sección, una cartela con la sección y el lugar y el titular
-rotulado abajo.
-
-El dibujo central sale de dos sitios:
-  - el dibujo hecho con IA para esa noticia (redaccion/servidor/vinetas_ia.py: Claude devuelve formas
-    simples en JSON, sin caras de personas reales), guardado en VINETAS_DIR/<clave>.json;
-  - si todavía no lo hay (o la IA no está disponible), el pictograma fijo de la sección (DIBUJOS).
-
-Todo se dibuja aquí con Pillow, sin imágenes de terceros: la viñeta es obra de NewTimes.news.
+Desde el 19/12/2026 se desactiva la creación automática. Cuando no hay fotografía
+con licencia, el constructor puede mostrar el dibujo de IA ya guardado localmente
+o el pictograma de sección que ya exista en la caché de esa noticia. No genera
+dibujos nuevos, no solicita servicios externos ni añade entradas a la cola.
+Recuperar tamaños de un dibujo o JPEG existente es una operación local.
 """
 from __future__ import annotations
 
@@ -342,37 +335,70 @@ def dibujar(titulo: str, seccion_nombre: str, seccion_slug: str, color: str, lug
 
 
 def generar(art, salida: Path, cache: Path) -> dict | None:
-    """Viñeta de la noticia, en /img/n/<clave>-1200.jpg y -640.jpg. Devuelve el bloque de foto para build.py."""
+    """Restaura una viñeta previa, sin crear otra ni alimentar la cola automática.
+
+    Un dibujo JSON validado puede volver a renderizarse si faltan tamaños. Los
+    pictogramas solo se recuperan cuando ya existe un JPEG de esta misma noticia.
+    """
     try:
         from PIL import Image
     except ImportError:
         return None
     ia = dibujo_ia(art.ruta_fuente)
-    if ia is None:
-        return None  # nunca crear una viñeta de sustitución ni alimentar cola automática
     slug = art.seccion.get("slug", "")
-    huella = json.dumps(ia.get("formas"), sort_keys=True) if ia else "pictograma"
+    huella = json.dumps(ia["formas"], sort_keys=True) if ia else "pictograma"
     clave = hashlib.sha1(f"vineta|{VERSION}|{art.ruta_fuente}|{art.titulo}|{slug}|{huella}".encode()).hexdigest()[:16]
-    cache.mkdir(parents=True, exist_ok=True)
     original = cache / f"{clave}.orig"
-    destino = salida / "img" / "n"
-    destino.mkdir(parents=True, exist_ok=True)
-    im = None
-    tamanos = {}
-    for ancho in (1200, 640):
-        en_cache = cache / f"{clave}-{ancho}.jpg"
-        if not en_cache.exists():
-            if im is None:
+    rutas = {ancho: cache / f"{clave}-{ancho}.jpg" for ancho in (1200, 640)}
+    dimensiones = {ancho: (ancho, round(ancho * H / W)) for ancho in rutas}
+
+    def jpeg_valido(ruta, tam):
+        try:
+            with Image.open(ruta) as im:
+                if im.format != "JPEG" or im.size != tam:
+                    return False
+                im.load()  # también descarta JPEG truncado más allá de la cabecera
+            return True
+        except (OSError, ValueError, Image.DecompressionBombError):
+            return False
+
+    original_valido = jpeg_valido(original, (W, H))
+    buenos = {ancho for ancho, ruta in rutas.items() if jpeg_valido(ruta, dimensiones[ancho])}
+    # La ausencia de imágenes previas NO autoriza dibujar un pictograma nuevo.
+    if ia is None and not original_valido and not buenos:
+        return None
+    try:
+        cache.mkdir(parents=True, exist_ok=True)
+        destino = salida / "img" / "n"
+        destino.mkdir(parents=True, exist_ok=True)
+        if 1200 not in buenos and (original_valido or ia is not None):
+            if original_valido:
+                with Image.open(original) as guardado:
+                    im = guardado.convert("RGB")
+            else:
+                # Reconstruye únicamente las formas válidas que ya estaban guardadas.
                 im = dibujar(art.titulo, art.seccion.get("nombre", ""), slug, art.seccion.get("color", "#1e3c6e"),
-                             str(getattr(art, "lugar", "") or ""), ia.get("formas") if ia else None)
+                             str(getattr(art, "lugar", "") or ""), ia["formas"])
                 im.save(original, "JPEG", quality=88)
-            copia = im if ancho == 1200 else im.resize((640, round(640 * H / W)), Image.LANCZOS)
-            copia.save(en_cache, "JPEG", quality=84, optimize=True, progressive=True)
-        (destino / en_cache.name).write_bytes(en_cache.read_bytes())
-        with Image.open(en_cache) as hecho:
-            tamanos[ancho] = hecho.size
-    if not original.exists():
-        original = cache / f"{clave}-1200.jpg"
+                original_valido = True
+            im.save(rutas[1200], "JPEG", quality=84, optimize=True, progressive=True)
+            buenos.add(1200)
+        if 640 not in buenos and 1200 in buenos:
+            with Image.open(rutas[1200]) as guardado:
+                copia = guardado.convert("RGB").resize(dimensiones[640], Image.LANCZOS)
+                copia.save(rutas[640], "JPEG", quality=84, optimize=True, progressive=True)
+            buenos.add(640)
+        # Si solo sobrevive la versión pequeña, es preferible mostrarla a
+        # inventar una ilustración nueva o agrandarla artificialmente.
+        principal = 1200 if 1200 in buenos else 640
+        pequena = 640 if 640 in buenos else principal
+        for ancho in buenos:
+            ruta = rutas[ancho]
+            (destino / ruta.name).write_bytes(ruta.read_bytes())
+        if not original_valido:
+            original = rutas[principal]
+    except (OSError, ValueError, Image.DecompressionBombError):
+        return None
     en = art.edicion == "en"
     que = (ia or {}).get("descripcion") or ""
     if en:
@@ -382,8 +408,8 @@ def generar(art, salida: Path, cache: Path) -> dict | None:
         alt = f"Viñeta de NewTimes.news de la sección {art.seccion.get('nombre', '')}" + (f": {que}" if que else f": {art.titulo}")
         licencia = "ilustración hecha con IA" if ia else "ilustración propia"
     return {
-        "src": f"/img/n/{clave}-1200.jpg", "src_peq": f"/img/n/{clave}-640.jpg",
-        "ancho": tamanos[1200][0], "alto": tamanos[1200][1], "alt": alt,
+        "src": f"/img/n/{clave}-{principal}.jpg", "src_peq": f"/img/n/{clave}-{pequena}.jpg",
+        "ancho": dimensiones[principal][0], "alto": dimensiones[principal][1], "alt": alt,
         "pie": (("AI-assisted editorial illustration; not a photograph of the event." if ia else "Editorial illustration; not a photograph of the event.") if en else ("Ilustración editorial generada con IA; no es una fotografía del acontecimiento." if ia else "Ilustración editorial propia; no es una fotografía del acontecimiento.")),
         "autor": "Viñeta de NewTimes.news" if not en else "NewTimes.news cartoon", "licencia": licencia,
         "licencia_url": "", "fuente": "", "ilustracion": True,
