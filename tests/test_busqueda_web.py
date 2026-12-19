@@ -48,6 +48,7 @@ class BusquedaWebTests(unittest.TestCase):
             {"url": "https://www.abc.es/b", "titulo": "b", "resumen": "", "medio": "ABC"}]}
         with mock.patch.object(redactor, "_fuente_actual", side_effect=[None, None]), \
              mock.patch.object(redactor, "fuentes_ya_publicadas", return_value=set()), \
+             mock.patch.object(redactor, "cobertura_hoy", return_value=0), \
              mock.patch.object(redactor, "buscar_en_web") as buscar, \
              mock.patch.object(redactor, "descartar") as desc, \
              mock.patch.object(redactor, "_escribir") as esc:

@@ -55,6 +55,16 @@ class ActualidadTest(unittest.TestCase):
         b['origen_agencia']=''; b['texto']='Información obtenida por otra vía'; self.assertEqual(redactor.grupos_actuales([a,b], ahora), 2)
         b['publicada']=(ahora-timedelta(hours=3)).isoformat(); self.assertEqual(redactor.grupos_actuales([a,b], ahora), 1)
 
+    def test_equilibrio_diario_y_cupo(self):
+        ahora = datetime.now(AC.TZ).isoformat()
+        items = [{"id": i, "url": u, "publicada": ahora} for i, u in enumerate(["https://elpais.com/a", "https://elmundo.es/b", "https://rtve.es/c", "https://abc.es/d"])]
+        datos = '{"temas":[{"seccion":"economia","ids":[0,1],"tema":"A"},{"seccion":"cultura","ids":[2,3],"tema":"B"}]}'
+        with mock.patch.object(redactor, "claude", return_value=datos):
+            temas = redactor._elegir(items, "", "", {"economia":1,"cultura":0}, ["economia","cultura"], 2, "", "")
+            self.assertEqual([t["seccion"] for t in temas], ["cultura","economia"])
+            temas = redactor._elegir(items, "", "", {"economia":2,"cultura":0}, ["economia","cultura"], 2, "", "")
+            self.assertEqual([t["seccion"] for t in temas], ["cultura"])
+
     def test_foto_fuente_y_fallback(self):
         self.assertEqual(AC.commons_de_fuente('<meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Foo_bar.jpg/800px-Foo_bar.jpg">'), 'File:Foo bar.jpg')
         self.assertIsNone(AC.commons_de_fuente('<meta property="og:image" content="https://example.org/foto.jpg">'))

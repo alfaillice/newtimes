@@ -16,7 +16,7 @@ A las 8:50, 11:50, 14:50, 17:50 y 20:50 (Madrid), `newtimes-titulares.timer` gua
 | :20 de cada hora, 7-23 h, y 0, 3 y 6 h | Servidor | Redactor autónomo ES: elige entre RSS legibles y publica hasta 2 |
 | :35 de cada hora, 7-23 h, y 0, 3 y 6 h | Servidor | Redactor autónomo EN |
 
-El autónomo sale a las :20 para encontrar ya publicados los encargos del jefe y no repetir temas. No pide temas de relleno. Si no hay noticias relevantes y corroboradas dentro de 120 minutos, el turno queda vacío.
+El autónomo sale a las :20 para encontrar ya publicados los encargos del jefe y no repetir temas. No pide temas de relleno. Objetivo de una noticia relevante por sección y edición al día, máximo dos; a igualdad de relevancia prioriza los agentes sin publicación. Si no hay noticias relevantes y corroboradas dentro de 120 minutos, el turno queda vacío.
 
 ## Formato
 
