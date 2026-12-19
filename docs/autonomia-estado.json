@@ -1,33 +1,35 @@
 {
   "version": 1,
-  "generado": "2026-12-19T00:00:02.514977+01:00",
-  "fase": "observacion",
+  "generado": "2026-12-20T00:00:04.017594+01:00",
+  "fase": "servidor",
   "semanal": "2026-W51",
   "ciclos": {
     "ventana_horas": 48,
     "primero": "2026-12-18T20:37:11.799709+01:00",
-    "ultimo": "2026-12-18T23:37:27.681996+01:00",
+    "ultimo": "2026-12-19T23:55:50.023988+01:00",
     "por_edicion": {
       "es": {
-        "ciclos": 3,
-        "publicados": 0,
+        "ciclos": 36,
+        "publicados": 18,
         "resultados": {
-          "sin_publicacion": 3
+          "sin_publicacion": 24,
+          "publicado": 12
         }
       },
       "en": {
-        "ciclos": 4,
-        "publicados": 0,
+        "ciclos": 35,
+        "publicados": 19,
         "resultados": {
-          "sin_publicacion": 4
+          "sin_publicacion": 22,
+          "publicado": 13
         }
       }
     }
   },
   "auditoria": {
     "completada": true,
-    "articulos": 1577,
-    "recursos_renderizados": 1587,
-    "paginas_renderizadas": 1576
+    "articulos": 1615,
+    "recursos_renderizados": 1620,
+    "paginas_renderizadas": 1599
   }
 }
