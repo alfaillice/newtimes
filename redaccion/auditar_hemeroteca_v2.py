@@ -59,6 +59,8 @@ def auditar(raiz):
                 r.append("fuente_repetida")
             if len(dominios) < 2:
                 r.append("menos_de_dos_dominios")
+            if isinstance(control, dict) and control.get("tipo") == "avance":
+                r.append("avance_fuente_unica_pendiente_contraste")
             if any(CE.alerta_titulos(row["titulo"], f.get("titulo", "")) for f in fuentes):
                 r.append("posible_fuente_irrelevante")
             if CE.riesgo(row["titulo"], str(m.get("entradilla", "")) + " " + cuerpo):
