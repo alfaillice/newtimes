@@ -13,7 +13,10 @@ etiquetas:
 imagen:
   alt: Tren de alta velocidad AVE en una vía
   pie: Imagen de archivo de un tren de alta velocidad AVE.
-  url: https://cadenaser.com/resizer/v2/GFMQHL32XVL5XPAYVNR5PKHI5A.jpg?auth=786d3982959314b4ed76e68d2352a4e09e54a9b1a02ebc888b4b031debb65409&quality=70&width=1200&height=900&smart=true
+  archivo: subidas/2026/12/192308-gfmqhl32xvl5xpayvnr5pkhi5a-1.jpg
+  autor: JM TRIVINO
+  licencia: propia
+  historica: true
 fuentes:
 - medio: OKDiario
   titulo: Interrumpida la circulación del AVE Madrid - Andalucía por un problema en la catenaria dos días después de su reapertura
@@ -67,7 +70,7 @@ imagenes:
   - railway catenary wires
   alt: Catenaria de una línea ferroviaria electrificada
   pie: Imagen de archivo de una catenaria ferroviaria.
-actualizado: '2026-12-19T23:07:25+01:00'
+actualizado: '2026-12-19T23:08:10+01:00'
 ---
 
 Adif ha interrumpido la circulación ferroviaria en ambas vías entre La Sagra, Mora y Orgaz, en Toledo, por una incidencia en la electrificación provocada por los fuertes vientos de la zona. Así lo han comunicado Adif y Renfe en sus redes sociales, según informa La Razón. La suspensión afecta a los trenes de larga y media distancia de alta velocidad que unen Madrid con Puertollano y Andalucía, según OKDiario.
