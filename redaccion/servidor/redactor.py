@@ -2094,6 +2094,43 @@ def informar_gasto() -> None:
     log(f"Tokens: {GASTO['entrada']} entrada, {GASTO['salida']} salida, {busquedas} búsquedas web (≈ {coste:.4f} $)")
 
 
+def parejas_reserva(items, secciones, excluidas, maximo=2):
+    """Última reserva acotada: dos titulares legibles y concordantes en apariencia.
+    Es una selección para investigar, no un permiso de publicación.
+    """
+    disponibles = []
+    for it in items:
+        titulo = it.get("titulo", "")
+        if not titulo or CE.canonica(it["url"]) in excluidas or not AC.reciente(it.get("publicada")) or CE.riesgo(titulo):
+            continue
+        dom = dominio(it["url"])
+        if dom:
+            disponibles.append((it, palabras_clave(titulo), dom))
+    candidatos = []
+    for pos, (uno, a, dom) in enumerate(disponibles):
+        for dos, b, otro in disponibles[pos+1:]:
+            comunes = len(a & b)
+            if dom == otro or comunes < 3 or comunes / max(1, min(len(a), len(b))) < 0.5:
+                continue
+            sec = next((x.get("seccion") for x in (uno, dos) if x.get("seccion") in secciones), None)
+            if not sec:
+                continue
+            candidatos.append((comunes / max(1, min(len(a), len(b))), sec, uno, dos))
+    usados = set()
+    res = []
+    for _, sec, a, b in sorted(candidatos, key=lambda x: -x[0]):
+        if any(CE.canonica(i["url"]) in usados for i in (a, b)):
+            continue
+        if cobertura_hoy(sec) >= MAX_DIARIO_SECCION:
+            continue
+        usados.update(CE.canonica(i["url"]) for i in (a,b))
+        res.append({"tema": a["titulo"], "seccion":sec, "items":[a,b], "destacado":False,
+                    "nota":"Reserva de actualidad: verifica primero que ambos titulares describen el mismo hecho, no solo nombres o temas afines. Solo si coinciden y las fuentes sostienen el artículo, redacta con aportación verificable."})
+        if len(res) >= maximo:
+            break
+    return res
+
+
 def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=False, pool=None):
     """El cupo limita publicaciones, no intentos; hasta tres rondas, sin rebajar controles."""
     hechas, intentados, urls = [], [], set()
@@ -2132,6 +2169,27 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
                 guardar_descartes(memoria, [i["url"] for i in t["items"]])
         if len(hechas) < maximo and ronda < 2:
             log(f"  {len(hechas)}/{maximo} verificadas; se buscan alternativas recientes, sin rebajar el control")
+    # Si las rondas normales no publicaron nada, investiga hasta dos parejas nuevas
+    # de medios distintos, sin insistir en los mismos asuntos ni rebajar el verificador.
+    if not hechas and maximo > 0:
+        reserva = parejas_reserva(items, secciones, urls, maximo=min(2, maximo))
+        if reserva:
+            log(f"Reserva de recuperación: {len(reserva)} parejas de titulares legibles; sin autorización de publicación")
+        for t in reserva:
+            if len(hechas) >= maximo:
+                break
+            intentados.append(t["tema"])
+            t["pool"] = pool
+            log(f"Redactando reserva [{t['seccion']}] {t['tema']}")
+            try:
+                r = redactar(t, agentes[t["seccion"]], guia)
+            except Reintentar as e:
+                log(f"  fallo de la API: {e}")
+                continue
+            if r:
+                hechas.append((agentes[t["seccion"]]["slug"], r))
+            elif not prueba:
+                guardar_descartes(memoria, [i["url"] for i in t["items"]])
     return len(intentados), hechas
 
 
