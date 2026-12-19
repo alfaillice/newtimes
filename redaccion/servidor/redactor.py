@@ -1597,7 +1597,7 @@ def no_indexables(edicion: str) -> list[tuple[Path, dict, str]]:
             continue
         if meta.get("propio") or f"{edicion}/{ruta.stem}" in fuera or not meta.get("fuentes"):
             continue
-        if _palabras_md(cuerpo) >= 300 and len(medios(meta["fuentes"])) >= FUENTES_MINIMAS:
+        if (meta.get("control_editorial") or {}).get("tipo") != "avance" and _palabras_md(cuerpo) >= 300 and len(medios(meta["fuentes"])) >= FUENTES_MINIMAS:
             continue
         lista.append((ruta, meta, cuerpo))
     return lista
