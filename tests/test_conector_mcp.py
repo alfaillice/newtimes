@@ -98,5 +98,28 @@ class ConectorMCP(unittest.TestCase):
             D.leer_noticia(self.fuente, "/2026/12/20/no-existe/")
 
 
+class SeparadoDelMCPAdministrativo(unittest.TestCase):
+    """El conector público no debe pisar el MCP administrativo del VPS (newtimes-mcp.service, puerto 8802)."""
+
+    DEPLOY = RAIZ / "deploy"
+
+    def test_nombres_propios(self):
+        self.assertTrue((self.DEPLOY / "newtimes-mcp-publico.service").exists())
+        self.assertFalse((self.DEPLOY / "newtimes-mcp.service").exists())
+        script = (self.DEPLOY / "instalar-mcp-publico.sh").read_text(encoding="utf-8")
+        unidad = (self.DEPLOY / "newtimes-mcp-publico.service").read_text(encoding="utf-8")
+        # Solo se menciona newtimes-mcp.service para consultar su estado, nunca para instalarlo o reiniciarlo
+        for orden in ("enable", "restart", "stop", "start", "disable"):
+            self.assertNotRegex(script, rf"systemctl {orden}[^\n]*newtimes-mcp\.service")
+        self.assertNotRegex(script, r"install [^\n]*/newtimes-mcp\.service")
+        for ajeno in ("/opt/newtimes-mcp", "/etc/newtimes-mcp", "/var/lib/newtimes-mcp", "8802",
+                      "sites-enabled/newtimes-mcp.conf", "snippets/newtimes-mcp.conf"):
+            self.assertNotIn(ajeno, unidad)
+            self.assertNotIn(ajeno, script.split("set -euo pipefail", 1)[1])
+        self.assertIn("NEWTIMES_MCP_PUBLICO_PUERTO=3003", unidad)
+        self.assertIn("mcp-publico-venv", unidad)
+        self.assertIn("127.0.0.1:3003", (self.DEPLOY / "nginx-mcp-publico.conf").read_text(encoding="utf-8"))
+
+
 if __name__ == "__main__":
     unittest.main()

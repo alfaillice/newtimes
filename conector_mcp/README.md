@@ -1,8 +1,21 @@
-# Conector MCP de NewTimes.news para ChatGPT
+# Conector MCP público de NewTimes.news para ChatGPT
 
 Servidor MCP (Model Context Protocol) que deja a ChatGPT, o a cualquier cliente MCP, consultar la
 información pública del periódico: buscar noticias, leerlas enteras con sus fuentes y ver la última hora
 de cada edición. Es **solo lectura**: no publica, no edita y no toca la redacción ni el panel.
+
+**No sustituye al MCP administrativo.** El VPS ya tiene `newtimes-mcp.service` (acceso editorial
+restringido, con su propio dominio y puerto). Este conector es otro servicio,
+`newtimes-mcp-publico.service`, con su propio puerto (3003), su propio entorno de Python y su propio
+fragmento de nginx. Los dos funcionan a la vez y por separado; instalar, reiniciar o parar uno no afecta al otro.
+
+| | MCP administrativo (ya existente) | MCP público (este) |
+|---|---|---|
+| Servicio | `newtimes-mcp.service` | `newtimes-mcp-publico.service` |
+| Puerto local | el suyo | 3003 |
+| URL | la suya, en otro dominio | `https://newtimes.news/mcp` |
+| nginx | su propio sitio | `snippets/newtimes-mcp-publico.conf` (incluido en el sitio newtimes) |
+| Acceso | restringido | solo lectura de lo ya publicado, sin autenticación |
 
 ## Herramientas que expone
 
@@ -33,13 +46,14 @@ ChatGPT necesita una URL pública con HTTPS. El script de instalación deja el s
 `127.0.0.1:3003` y lo publica en **`https://newtimes.news/mcp`** a través de nginx:
 
 ```bash
-sudo bash /srv/newtimes/repo/deploy/instalar-mcp.sh
+sudo bash /srv/newtimes/repo/deploy/instalar-mcp-publico.sh
 ```
 
-Hace tres cosas: crea un entorno de Python aparte (`/srv/newtimes/mcp-venv`) con el paquete `mcp`,
-instala y arranca el servicio `newtimes-mcp`, y añade `location = /mcp` a nginx. Si `nginx -t` falla,
-deja nginx como estaba. Se puede repetir sin problema; tras actualizar el código, basta con
-`sudo systemctl restart newtimes-mcp`.
+Crea un entorno de Python aparte (`/srv/newtimes/mcp-publico-venv`) con el paquete `mcp`,
+instala y arranca el servicio `newtimes-mcp-publico`, y añade `location = /mcp` al sitio newtimes.news.
+Si el puerto 3003 está ocupado, no instala nada; si `nginx -t` falla, deja nginx como estaba. Al final
+comprueba que el público responde y que el estado de `newtimes-mcp.service` no ha cambiado. Se puede repetir sin problema; tras actualizar el código, basta con
+`sudo systemctl restart newtimes-mcp-publico`.
 
 Comprobación:
 
@@ -49,7 +63,7 @@ curl -s -X POST https://newtimes.news/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
-Registros: `journalctl -u newtimes-mcp -f`.
+Registros: `journalctl -u newtimes-mcp-publico -f`.
 
 ## Añadirlo en ChatGPT
 
@@ -71,30 +85,31 @@ Los nombres exactos de los menús de ChatGPT cambian a menudo; la guía oficial 
 ## Probarlo en local
 
 ```bash
-python3 -m venv /tmp/mcp-venv && /tmp/mcp-venv/bin/pip install -r conector_mcp/requirements.txt
+python3 -m venv /tmp/mcp-publico-venv && /tmp/mcp-publico-venv/bin/pip install -r conector_mcp/requirements.txt
 # contra la web pública:
-/tmp/mcp-venv/bin/python conector_mcp/servidor.py --puerto 8000
+/tmp/mcp-publico-venv/bin/python conector_mcp/servidor.py --puerto 8000
 # o contra una web construida en local (python3 build.py --out /tmp/pub):
-NEWTIMES_MCP_ORIGEN=/tmp/pub /tmp/mcp-venv/bin/python conector_mcp/servidor.py --puerto 8000
+NEWTIMES_MCP_PUBLICO_ORIGEN=/tmp/pub /tmp/mcp-publico-venv/bin/python conector_mcp/servidor.py --puerto 8000
 ```
 
 Para un cliente MCP local por stdio (Claude Desktop, Cursor…): `python conector_mcp/servidor.py --stdio`.
 Para probarlo desde ChatGPT sin el VPS, se puede exponer el puerto con un túnel (p. ej. `ngrok http 8000`)
-y usar `https://<túnel>/mcp`, añadiendo el nombre del túnel a `NEWTIMES_MCP_HOSTS`.
+y usar `https://<túnel>/mcp`, añadiendo el nombre del túnel a `NEWTIMES_MCP_PUBLICO_HOSTS`.
 
 Pruebas: `python3 -m unittest discover -s tests -p test_conector_mcp.py -v` (no necesitan red ni `mcp`).
+Incluyen una comprobación de que los archivos de instalación no usan el nombre, el puerto ni las rutas del MCP administrativo.
 
 ## Variables de entorno
 
 | Variable | Por defecto | Uso |
 |---|---|---|
-| `NEWTIMES_MCP_ORIGEN` | `https://newtimes.news` | Carpeta de la web construida o URL de la que leer |
-| `NEWTIMES_MCP_HOSTS` | `newtimes.news` | Nombres de host admitidos en la cabecera `Host` (protección contra DNS rebinding) |
-| `NEWTIMES_MCP_PUERTO` | `3003` | Puerto local |
+| `NEWTIMES_MCP_PUBLICO_ORIGEN` | `https://newtimes.news` | Carpeta de la web construida o URL de la que leer |
+| `NEWTIMES_MCP_PUBLICO_HOSTS` | `newtimes.news` | Nombres de host admitidos en la cabecera `Host` (protección contra DNS rebinding) |
+| `NEWTIMES_MCP_PUBLICO_PUERTO` | `3003` | Puerto local |
 
 ## Archivos
 
 - `conector_mcp/datos.py`: lectura de índices y noticias (solo biblioteca estándar)
 - `conector_mcp/servidor.py`: servidor MCP (paquete `mcp` 2.x, transporte HTTP «streamable» sin estado)
-- `deploy/newtimes-mcp.service`, `deploy/nginx-mcp.conf`, `deploy/instalar-mcp.sh`: instalación en el VPS
+- `deploy/newtimes-mcp-publico.service`, `deploy/nginx-mcp-publico.conf`, `deploy/instalar-mcp-publico.sh`: instalación en el VPS
 - `tests/test_conector_mcp.py`: pruebas

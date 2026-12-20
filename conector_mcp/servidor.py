@@ -11,11 +11,11 @@ Uso:
   python3 conector_mcp/servidor.py                       # HTTP en 127.0.0.1:3003/mcp
   python3 conector_mcp/servidor.py --puerto 8000
   python3 conector_mcp/servidor.py --stdio               # para clientes locales
-  NEWTIMES_MCP_ORIGEN=/srv/newtimes/public python3 ...   # lee la web del disco (VPS)
+  NEWTIMES_MCP_PUBLICO_ORIGEN=/srv/newtimes/public python3 ...   # lee la web del disco (VPS)
 
 Variables de entorno:
-  NEWTIMES_MCP_ORIGEN   carpeta de la web construida o URL (por defecto https://newtimes.news)
-  NEWTIMES_MCP_HOSTS    nombres de host admitidos, separados por comas (por defecto newtimes.news)
+  NEWTIMES_MCP_PUBLICO_ORIGEN   carpeta de la web construida o URL (por defecto https://newtimes.news)
+  NEWTIMES_MCP_PUBLICO_HOSTS    nombres de host admitidos, separados por comas (por defecto newtimes.news)
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ from mcp.types import ToolAnnotations  # noqa: E402
 
 from conector_mcp import datos as D  # noqa: E402
 
-FUENTE = D.Fuente(os.environ.get("NEWTIMES_MCP_ORIGEN") or None)
+FUENTE = D.Fuente(os.environ.get("NEWTIMES_MCP_PUBLICO_ORIGEN") or None)
 SOLO_LECTURA = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False)
 
 servidor = MCPServer(
@@ -98,13 +98,13 @@ def secciones(edicion: Edicion = "es") -> dict:
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--stdio", action="store_true", help="usar stdio en vez de HTTP")
-    ap.add_argument("--host", default=os.environ.get("NEWTIMES_MCP_HOST", "127.0.0.1"))
-    ap.add_argument("--puerto", type=int, default=int(os.environ.get("NEWTIMES_MCP_PUERTO", "3003")))
+    ap.add_argument("--host", default=os.environ.get("NEWTIMES_MCP_PUBLICO_HOST", "127.0.0.1"))
+    ap.add_argument("--puerto", type=int, default=int(os.environ.get("NEWTIMES_MCP_PUBLICO_PUERTO", "3003")))
     args = ap.parse_args()
     if args.stdio:
         servidor.run("stdio")
         return
-    hosts = [h.strip() for h in os.environ.get("NEWTIMES_MCP_HOSTS", "newtimes.news").split(",") if h.strip()]
+    hosts = [h.strip() for h in os.environ.get("NEWTIMES_MCP_PUBLICO_HOSTS", "newtimes.news").split(",") if h.strip()]
     permitidos = hosts + ["127.0.0.1", "localhost", f"127.0.0.1:{args.puerto}", f"localhost:{args.puerto}"]
     seguridad = TransportSecuritySettings(enable_dns_rebinding_protection=True, allowed_hosts=permitidos,
                                           allowed_origins=[f"https://{h}" for h in hosts] + ["https://chatgpt.com"])
