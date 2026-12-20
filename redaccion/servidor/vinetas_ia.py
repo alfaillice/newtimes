@@ -50,7 +50,7 @@ def pedir(titulo: str, entradilla: str, seccion: str, edicion: str) -> dict | No
     usuario = (f"Edición: {edicion}\nSección: {seccion}\nTitular: {titulo}\nEntradilla: {entradilla}\n\n"
                "Dibuja la escena de esta noticia.")
     try:
-        datos = redactor.extraer_json(redactor.claude(SISTEMA, usuario, max_tokens=12000))
+        datos = redactor.extraer_json(redactor.claude(SISTEMA, usuario, max_tokens=6000, fase="vinetas"))
     except Exception as e:  # noqa: BLE001
         print(f"  IA no disponible ({e})")
         return None
@@ -69,8 +69,9 @@ def main() -> int:
     if not args.prueba:
         print("Viñetas automáticas desactivadas por política editorial. No se llama a la API.")
         return 0
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("Falta ANTHROPIC_API_KEY")
+    import redactor
+    if not redactor.IA.disponible():
+        print("Falta configuración de IA gratuita/local")
         return 1
     # Reserva antes de llamar a la API (incluye fallos): máximo 2 llamadas por día, bajo bloqueo común.
     with vinetas.bloqueo_cola():

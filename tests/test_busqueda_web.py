@@ -10,14 +10,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "redaccion" / "serv
 import redactor  # noqa: E402
 
 
-def respuesta(urls_vistas, urls_elegidas, busquedas=2):
-    return {"content": [
-        {"type": "server_tool_use", "name": "web_search"},
-        {"type": "web_search_tool_result", "content": [{"type": "web_search_result", "url": u, "title": "T"} for u in urls_vistas]},
-        {"type": "text", "text": json.dumps({"urls": urls_elegidas})},
-    ], "usage": {"input_tokens": 10, "output_tokens": 5, "server_tool_use": {"web_search_requests": busquedas}}}
-
-
 class BusquedaWebTests(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
@@ -27,21 +19,31 @@ class BusquedaWebTests(unittest.TestCase):
     def tearDown(self):
         self.p.stop()
 
-    def test_solo_urls_vistas_admitidas_y_de_medios_nuevos(self):
-        vistas = ["https://www.elmundo.es/a.html", "https://www.europapress.es/b.html",
-                  "https://www.youtube.com/watch?v=x", "https://www.abc.es/c.html"]
-        elegidas = vistas + ["https://www.larazon.es/inventada.html"]
-        with mock.patch.object(redactor, "_llamar_con_busqueda", return_value=respuesta(vistas, elegidas)):
-            r = redactor.buscar_en_web("t", "r", "2026-12-01", {"europapress.es"}, maximo=5)
-        self.assertEqual([x["url"] for x in r], ["https://www.elmundo.es/a.html", "https://www.abc.es/c.html"])
-
-    def test_tope_diario(self):
-        with mock.patch.dict(redactor.BUSQUEDAS_DIA, {"ampliar": 3}), \
-             mock.patch.object(redactor, "_llamar_con_busqueda", return_value=respuesta([], [], 2)) as m:
-            redactor.buscar_en_web("t", "r", "d", set(), uso="ampliar")
-            redactor.buscar_en_web("t", "r", "d", set(), uso="ampliar")
-        self.assertEqual(m.call_count, 1)
+    def test_catalogo_compartido_solo_urls_observadas_y_medios_distintos(self):
+        ahora = datetime.now(redactor.TZ).isoformat()
+        titulo = "Museo inaugura exposición permanente de pintura flamenca"
+        filas = {
+            "https://www.elmundo.es/a.html": {"titulo": titulo, "publicada": ahora},
+            "https://www.europapress.es/b.html": {"titulo": titulo, "publicada": ahora},
+            "https://www.youtube.com/watch?v=x": {"titulo": titulo, "publicada": ahora},
+            "https://www.abc.es/c.html": {"titulo": titulo, "publicada": ahora},
+        }
+        (self.tmp / "titulares-es.json").write_text(json.dumps(filas))
+        (self.tmp / "titulares-en.json").write_text(json.dumps({
+            "https://www.rtve.es/d.html": {"titulo": titulo, "publicada": ahora}}))
+        with mock.patch.object(redactor.IA, "generar", side_effect=AssertionError("no llamar a IA")):
+            r = redactor.buscar_en_web(titulo, "", ahora, {"europapress.es"}, maximo=5)
+        self.assertEqual({x["url"] for x in r},
+                         {"https://www.elmundo.es/a.html", "https://www.abc.es/c.html", "https://www.rtve.es/d.html"})
         self.assertEqual(redactor._contar_busquedas("nuevas"), 0)
+
+    def test_archivo_antiguo_no_es_actualidad(self):
+        antigua = (datetime.now(redactor.TZ) - timedelta(days=2)).isoformat()
+        titulo = "Museo inaugura exposición permanente de pintura flamenca"
+        (self.tmp / "titulares-es.json").write_text(json.dumps({
+            "https://www.abc.es/c.html": {"titulo": titulo, "publicada": antigua}}))
+        self.assertEqual(redactor.buscar_en_web(titulo, "", antigua, set()), [])
+        self.assertEqual(len(redactor.buscar_en_web(titulo, "", antigua, set(), uso="ampliar")), 1)
 
     def test_redactar_no_completa_un_solo_medio_reciente(self):
         tema = {"tema": "x", "seccion": "espana", "items": [
