@@ -31,28 +31,33 @@ ARTICULO = """<!doctype html><html><head>
 </ul><p class="fuentes__nota">Nota</p></aside></article></body></html>"""
 
 
+def crear_web_muestra(web: Path) -> None:
+    """Web construida mínima: índices de las dos ediciones, feed del directo y una noticia."""
+    es = [{"t": "El Elche ficha a Coudet", "e": "El argentino releva a Anselmi.", "s": "Deportes",
+           "u": "/2026/12/20/elche-ficha-coudet/", "f": "20/12/2026", "g": ["Elche CF", "LaLiga"]},
+          {"t": "La Lotería de Navidad reparte el Gordo", "e": "El 79432 cae en Madrid.", "s": "Loterías",
+           "u": "/2026/12/22/loteria-navidad-gordo/", "f": "22/12/2026", "g": ["Lotería de Navidad"]},
+          {"t": "OpenAI presenta un modelo", "e": "Nuevo sistema de IA.", "s": "Tecnolog-IA",
+           "u": "/2026/12/19/openai-modelo/", "f": "19/12/2026", "g": []}]
+    en = [{"t": "Coudet named Elche coach", "e": "The Argentine replaces Contreras.", "s": "Sport",
+           "u": "/en/2026/12/19/coudet-named-elche-coach/", "f": "19/12/2026", "g": ["Elche"]}]
+    for ruta, datos in (("buscar/indice.json", es), ("en/search/indice.json", en)):
+        (web / ruta).parent.mkdir(parents=True, exist_ok=True)
+        (web / ruta).write_text(json.dumps(datos), encoding="utf-8")
+    (web / "directo").mkdir()
+    (web / "directo/feed.json").write_text(json.dumps({"noticias": [dict(es[0], h="2026-12-20T00:37:00+01:00",
+                                                                            a="Pedro González")]}))
+    art = web / "2026/12/20/elche-ficha-coudet/index.html"
+    art.parent.mkdir(parents=True)
+    art.write_text(ARTICULO, encoding="utf-8")
+
+
 class ConectorMCP(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         web = Path(cls.tmp.name)
-        es = [{"t": "El Elche ficha a Coudet", "e": "El argentino releva a Anselmi.", "s": "Deportes",
-               "u": "/2026/12/20/elche-ficha-coudet/", "f": "20/12/2026", "g": ["Elche CF", "LaLiga"]},
-              {"t": "La Lotería de Navidad reparte el Gordo", "e": "El 79432 cae en Madrid.", "s": "Loterías",
-               "u": "/2026/12/22/loteria-navidad-gordo/", "f": "22/12/2026", "g": ["Lotería de Navidad"]},
-              {"t": "OpenAI presenta un modelo", "e": "Nuevo sistema de IA.", "s": "Tecnolog-IA",
-               "u": "/2026/12/19/openai-modelo/", "f": "19/12/2026", "g": []}]
-        en = [{"t": "Coudet named Elche coach", "e": "The Argentine replaces Contreras.", "s": "Sport",
-               "u": "/en/2026/12/19/coudet-named-elche-coach/", "f": "19/12/2026", "g": ["Elche"]}]
-        for ruta, datos in (("buscar/indice.json", es), ("en/search/indice.json", en)):
-            (web / ruta).parent.mkdir(parents=True, exist_ok=True)
-            (web / ruta).write_text(json.dumps(datos), encoding="utf-8")
-        (web / "directo").mkdir()
-        (web / "directo/feed.json").write_text(json.dumps({"noticias": [dict(es[0], h="2026-12-20T00:37:00+01:00",
-                                                                                a="Pedro González")]}))
-        art = web / "2026/12/20/elche-ficha-coudet/index.html"
-        art.parent.mkdir(parents=True)
-        art.write_text(ARTICULO, encoding="utf-8")
+        crear_web_muestra(web)
         cls.fuente = D.Fuente(str(web))
 
     @classmethod

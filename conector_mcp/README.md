@@ -51,8 +51,16 @@ sudo bash /srv/newtimes/repo/deploy/instalar-mcp-publico.sh
 
 Crea un entorno de Python aparte (`/srv/newtimes/mcp-publico-venv`) con el paquete `mcp`,
 instala y arranca el servicio `newtimes-mcp-publico`, y añade `location = /mcp` al sitio newtimes.news.
-Si el puerto 3003 está ocupado, no instala nada; si `nginx -t` falla, deja nginx como estaba. Al final
-comprueba que el público responde y que el estado de `newtimes-mcp.service` no ha cambiado. Se puede repetir sin problema; tras actualizar el código, basta con
+Después hace tres comprobaciones:
+
+1. el servidor responde por HTTP en `127.0.0.1:3003` (pide `tools/list`);
+2. responde a través de nginx en `https://newtimes.news/mcp`;
+3. el estado de `newtimes-mcp.service` (MCP administrativo) no ha cambiado.
+
+**Si falla cualquiera de ellas, o cualquier paso anterior** (puerto 3003 ocupado, `nginx -t` falla…),
+el script termina con error y deshace lo hecho en esa ejecución: para y desactiva el servicio, retira la
+unidad, quita el fragmento y el cambio de nginx y recarga nginx. Si ya había una versión instalada, la
+deja como estaba. Solo queda el entorno de Python, que no se ejecuta solo. Se puede repetir sin problema; tras actualizar el código, basta con
 `sudo systemctl restart newtimes-mcp-publico`.
 
 Comprobación:
@@ -96,8 +104,21 @@ Para un cliente MCP local por stdio (Claude Desktop, Cursor…): `python conecto
 Para probarlo desde ChatGPT sin el VPS, se puede exponer el puerto con un túnel (p. ej. `ngrok http 8000`)
 y usar `https://<túnel>/mcp`, añadiendo el nombre del túnel a `NEWTIMES_MCP_PUBLICO_HOSTS`.
 
-Pruebas: `python3 -m unittest discover -s tests -p test_conector_mcp.py -v` (no necesitan red ni `mcp`).
-Incluyen una comprobación de que los archivos de instalación no usan el nombre, el puerto ni las rutas del MCP administrativo.
+Pruebas (no necesitan red, root ni el VPS):
+
+```bash
+# entorno aislado, con las mismas dependencias que instala el VPS
+python3 -m venv /tmp/mcp-publico-venv && /tmp/mcp-publico-venv/bin/pip install -r conector_mcp/requirements.txt
+/tmp/mcp-publico-venv/bin/python -m unittest discover -s tests -p "test_*mcp*.py" -v
+```
+
+- `test_conector_mcp.py`: búsqueda, lectura y separación del MCP administrativo.
+- `test_conector_mcp_http.py`: arranca el servidor de verdad en un puerto libre y le habla por HTTP,
+  a mano (JSON-RPC) y con el cliente MCP oficial. Se omite si falta `mcp`.
+- `test_instalar_mcp_publico.py`: ejecuta el instalador con systemctl, nginx y curl simulados y comprueba
+  que, si falla una comprobación, sale con error y no deja nada activo.
+
+GitHub las ejecuta en cada PR que toque el conector (`.github/workflows/conector-mcp.yml`).
 
 ## Variables de entorno
 
@@ -112,4 +133,4 @@ Incluyen una comprobación de que los archivos de instalación no usan el nombre
 - `conector_mcp/datos.py`: lectura de índices y noticias (solo biblioteca estándar)
 - `conector_mcp/servidor.py`: servidor MCP (paquete `mcp` 2.x, transporte HTTP «streamable» sin estado)
 - `deploy/newtimes-mcp-publico.service`, `deploy/nginx-mcp-publico.conf`, `deploy/instalar-mcp-publico.sh`: instalación en el VPS
-- `tests/test_conector_mcp.py`: pruebas
+- `tests/test_conector_mcp.py`, `tests/test_conector_mcp_http.py`, `tests/test_instalar_mcp_publico.py`: pruebas
