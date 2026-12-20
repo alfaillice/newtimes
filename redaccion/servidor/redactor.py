@@ -1,32 +1,21 @@
 #!/usr/bin/env python3
 """Redactor automático de NewTimes.news que corre en el propio servidor.
 
-Sustituye a la tarea programada de Claude (que gasta el plan Pro) por llamadas
-directas y baratas a la API de Anthropic (por defecto, Claude Haiku):
+Lee RSS y portadas, contrasta fuentes originales y redacta mediante OpenRouter
+gratuito o el servidor Ollama configurado. No usa búsquedas web de pago.
+Los controles de veracidad, fechas, corroboración, novedad y revisión se conservan.
 
-  1. Lee los RSS de config/fuentes_rss.yaml (gratis, sin IA).
-  2. Pide al modelo que elija 2-3 temas nuevos que no estén en las últimas 48 h.
-  3. Descarga el texto de las piezas de origen y pide al agente de cada sección
-     (config/agentes.yaml) que escriba la noticia siguiendo redaccion/GUIA.md.
-  4. Comprueba las fuentes (config/fuentes_admitidas.yaml), contrasta cifras y
-     datos con ellas, valida con build.py --check, hace commit y push a GitHub.
-     El servidor la publica en el siguiente ciclo de actualizar.sh (5 min).
-
-Con --encargos no elige temas: escribe los que el jefe de redacción deja en
-redaccion/encargos/pendientes/ (ver redaccion/ENCARGOS.md). Si no hay encargos
-no llama a la API.
-
-Variables de entorno (en /etc/newtimes/redactor.env):
-  ANTHROPIC_API_KEY   clave de la API (obligatoria)
-  NEWTIMES_MODELO     modelo (por defecto claude-haiku-5-5)
-  NEWTIMES_MAX        noticias máximas por ejecución (por defecto 3)
-  NEWTIMES_MAX_ENCARGOS  encargos máximos por ejecución (por defecto 6)
-  NEWTIMES_FUENTES_PUBLICAR  medios distintos para publicar una noticia nueva (por defecto 2)
-  NEWTIMES_BUSQUEDAS_DIA     tope diario de búsquedas web para noticias nuevas (por defecto 100, ≈ 1 $)
-  NEWTIMES_BUSQUEDAS_AMPLIAR tope diario de búsquedas web para --ampliar (por defecto 100, ≈ 1 $)
+Variables en /etc/newtimes/redactor.env (ver docs/motor-economico.md):
+  OPENROUTER_API_KEY  clave de inferencia (solo rutas gratuitas)
+  NEWTIMES_OPENROUTER_MODELO  openrouter/free o modelo :free
+  NEWTIMES_OPENROUTER_LIMITE_DIARIO  50 por defecto (hasta 1000 con cuenta apta)
+  NEWTIMES_OLLAMA_URL  opcional, loopback del VPS/túnel privado
+  NEWTIMES_IA_PROVEEDOR  openrouter (por defecto) u ollama
+  NEWTIMES_MAX  máximo de noticias por ejecución
+  NEWTIMES_FUENTES_PUBLICAR  medios distintos para publicar
 
 Uso:  python3 redaccion/servidor/redactor.py [--prueba] [--max N] [--edicion es|en] [--encargos] [--titulares] [--salud-api]
-      --salud-api  llamada mínima a la API; si falla, lo deja en docs/estado-api.md (alerta en GitHub)
+      --salud-api  sonda económica; estado local en .estado/estado-api.md
       --prueba   escribe los archivos pero no hace commit ni push
       --edicion  es (por defecto; RSS de config/fuentes_rss.yaml, guía GUIA.md) o
                  en (RSS de config/fuentes_rss_en.yaml, guía GUIDE.md, escribe en content/en/)
@@ -62,9 +51,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import autonomia as AU
 import actualidad as AC
 import portadas as PO
+import motor_ia as IA
+import evidencia_cache as EC
 TZ = ZoneInfo("Europe/Madrid")
 UA = {"User-Agent": "NewTimesBot/1.0 (+https://newtimes.news/como-trabajamos/)"}
-API = "https://api.anthropic.com/v1/messages"
 GASTO = {"entrada": 0, "salida": 0}
 EDICION = "es"   # la cambia main() con --edicion
 FEEDS = {"es": "config/fuentes_rss.yaml", "en": "config/fuentes_rss_en.yaml"}
@@ -83,10 +73,8 @@ FUENTES_OBJETIVO = int(os.environ.get("NEWTIMES_FUENTES_OBJETIVO", 4))
 # no cumplía el plan). Si los titulares no dan el 3.er medio, se busca en la web (buscar_en_web); si tampoco,
 # el tema se descarta. FUENTES_MINIMAS (2) sigue siendo el mínimo para indexar y para dar por buena una ampliación.
 FUENTES_PUBLICAR = max(2, int(os.environ.get("NEWTIMES_FUENTES_PUBLICAR", 2)))
-# Topes diarios de búsquedas web (herramienta web_search de la API, ≈ 0,01 $ cada una), sumando ES y EN:
-# uno para las noticias nuevas y otro para --ampliar, para que la ampliación de madrugada no gaste el del día.
-BUSQUEDAS_DIA = {"nuevas": int(os.environ.get("NEWTIMES_BUSQUEDAS_DIA", 100)),
-                 "ampliar": int(os.environ.get("NEWTIMES_BUSQUEDAS_AMPLIAR", 100))}
+# El catálogo de RSS y portadas sustituye la herramienta de búsqueda de pago.
+POOL_ACTUAL = []
 # Nombres de medios que una noticia no puede citar en el cuerpo (la fuente va solo al final, en «fuentes»).
 # Se comprueba en código: si el texto nombra alguno, el tema se descarta y no se publica.
 MEDIOS_NOMBRADOS = re.compile(
@@ -116,7 +104,7 @@ def quitar_parrafos_medios(texto: str) -> str:
 MAX_CANDIDATAS = 8   # piezas de otros medios que se prueban para completar un tema
 OBJETIVO_DIARIO_SECCION = 1
 MAX_DIARIO_SECCION = max(2, int(os.environ.get("NEWTIMES_MAX_DIARIO_SECCION", 6)))
-MAX_TITULARES_MODELO = max(40, int(os.environ.get("NEWTIMES_MAX_TITULARES_MODELO", 120)))
+MAX_TITULARES_MODELO = max(40, int(os.environ.get("NEWTIMES_MAX_TITULARES_MODELO", 60)))
 VENTANA_FUENTES_H = AC.MAX_HORAS   # horas de titulares en los que buscar la segunda fuente de un hecho
 MOTIVO = ""   # por qué se descartó la última noticia
 # Memoria de temas descartados por el redactor autónomo: sus enlaces no se vuelven a ofrecer al elegir temas
@@ -135,16 +123,6 @@ class ErrorAPI(Reintentar):
     permanente = True
 
 
-def _detalle_http(e: urllib.error.HTTPError) -> str:
-    """Mensaje de error de la API (p. ej. «credit balance is too low»), no solo «Bad Request»."""
-    try:
-        cuerpo = e.read().decode("utf-8", "replace")
-        err = json.loads(cuerpo).get("error", {})
-        return f"HTTP {e.code} {err.get('type', '')}: {err.get('message', '')}".strip()
-    except Exception:  # noqa: BLE001
-        return f"HTTP {e.code}: {e.reason}"
-
-
 def log(*a):
     print(datetime.now(TZ).strftime("%H:%M:%S"), *a, flush=True)
 
@@ -157,64 +135,32 @@ def descargar(url: str, limite: int = 2_000_000) -> bytes:
         return r.read(limite)
 
 
-def registrar_uso(uso, fase="redaccion"):
-    entrada = int(uso.get("input_tokens", 0))
-    salida = int(uso.get("output_tokens", 0))
-    busquedas = int((uso.get("server_tool_use") or {}).get("web_search_requests", 0))
-    modelo = os.environ.get("NEWTIMES_MODELO", "claude-haiku-5-5")
-    amplificado = modelo == "claude-haiku-5-5" and entrada > 100000
-    precio_e = float(os.environ.get("NEWTIMES_PRECIO_ENTRADA", 0.10)) * (5 if amplificado else 1)
-    precio_s = float(os.environ.get("NEWTIMES_PRECIO_SALIDA", 0.50)) * (5 if amplificado else 1)
-    precio_b = float(os.environ.get("NEWTIMES_PRECIO_BUSQUEDA", 0.01))
-    coste = (entrada * precio_e + salida * precio_s) / 1e6 + busquedas * precio_b
-    GASTO["entrada"] += entrada
-    GASTO["salida"] += salida
-    GASTO["busquedas"] = GASTO.get("busquedas", 0) + busquedas
-    GASTO["coste_mediciones"] = GASTO.get("coste_mediciones", 0.0) + coste
-    GASTO["entrada_medida"] = GASTO.get("entrada_medida", 0) + entrada
-    GASTO["salida_medida"] = GASTO.get("salida_medida", 0) + salida
-    GASTO["busquedas_medidas"] = GASTO.get("busquedas_medidas", 0) + busquedas
-    # Solo métricas; jamás claves, prompts ni texto de fuentes.
+def claude(sistema: str, usuario: str, max_tokens: int = 8000, fase="redaccion") -> str:
+    """Nombre histórico compatible: OpenRouter gratuito/Ollama, nunca Anthropic."""
+    try:
+        r = IA.generar(sistema, usuario, max_tokens, ESTADO, EDICION if fase == "redaccion" else fase)
+    except IA.ErrorMotor as e:
+        log(f"ERROR motor IA: {e}")
+        raise (ErrorAPI if e.permanente else Reintentar)(str(e)) from e
+    GASTO["entrada"] += r.entrada
+    GASTO["salida"] += r.salida
+    GASTO["entrada_medida"] = GASTO.get("entrada_medida", 0) + r.entrada
+    GASTO["salida_medida"] = GASTO.get("salida_medida", 0) + r.salida
+    GASTO["coste_mediciones"] = GASTO.get("coste_mediciones", 0.0) + (r.coste or 0)
+    if not r.coste_confirmado:
+        GASTO["costes_sin_confirmar"] = GASTO.get("costes_sin_confirmar", 0) + 1
     try:
         ahora = datetime.now(TZ)
         ruta = ESTADO / "costes" / (ahora.date().isoformat() + ".jsonl")
         ruta.parent.mkdir(parents=True, exist_ok=True)
         with ruta.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"fecha": ahora.isoformat(), "edicion": EDICION, "fase": fase,
-                "modelo": modelo, "entrada": entrada, "salida": salida, "busquedas": busquedas,
-                "tramo_largo": amplificado, "usd_estimados": round(coste, 8)}) + "\n")
-    except OSError as e:
-        log(f"  no se pudo registrar coste: {e}")
-
-
-def claude(sistema: str, usuario: str, max_tokens: int = 8000) -> str:
-    # Haiku 5.5 razona por defecto y ese razonamiento consume max_tokens: hay que dejar margen.
-    cuerpo = json.dumps({
-        "model": os.environ.get("NEWTIMES_MODELO", "claude-haiku-5-5"),
-        "max_tokens": max_tokens,
-        "system": sistema,
-        "messages": [{"role": "user", "content": usuario}],
-    }).encode()
-    pet = urllib.request.Request(API, data=cuerpo, headers={
-        "x-api-key": os.environ["ANTHROPIC_API_KEY"],
-        "anthropic-version": "2023-06-01",
-        "content-type": "application/json",
-    })
-    try:
-        with urllib.request.urlopen(pet, timeout=180) as r:
-            resp = json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        detalle = _detalle_http(e)
-        log(f"ERROR de la API: {detalle}")
-        if 400 <= e.code < 500 and e.code not in (408, 409, 429):
-            raise ErrorAPI(f"API: {detalle}") from e
-        raise Reintentar(f"API: {detalle}") from e
-    except OSError as e:
-        raise Reintentar(f"API: {e}") from e
-    registrar_uso(resp.get("usage", {}))
-    if resp.get("stop_reason") == "max_tokens":
-        raise ValueError(f"respuesta cortada al llegar a max_tokens ({max_tokens})")
-    return "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
+                "proveedor": r.proveedor, "modelo": r.modelo, "entrada": r.entrada,
+                "salida": r.salida, "busquedas": 0, "usd_estimados": r.coste,
+                "coste_confirmado": r.coste_confirmado}) + "\n")
+    except OSError:
+        log("No se pudo registrar coste de IA")
+    return r.texto
 
 
 def extraer_json(texto: str):
@@ -514,6 +460,13 @@ def solo_legibles(items: list[dict], hilos: int = 8) -> list[dict]:
     """
     def ok(it):
         try:
+            if not clasificar(it["url"]):
+                return False
+            guardada = EC.leer(ESTADO, CE.canonica(it["url"]))
+            if guardada and AC.reciente(guardada.get("publicada")) and len(guardada.get("texto_verificado", "")) >= MIN_LEGIBLE:
+                it.update(guardada)
+                it["publicada_verificada"] = True
+                return True
             texto = texto_pagina(it["url"])
             if len(texto) < MIN_LEGIBLE:
                 return False
@@ -531,6 +484,7 @@ def solo_legibles(items: list[dict], hilos: int = 8) -> list[dict]:
             it["publicada_verificada"] = True
             it["agencia_metadata"] = AC.agencia_autor(pagina)
             it["titulo_verificado"] = _titulo_html(it["url"]) or it.get("titulo", "")
+            EC.guardar(ESTADO, CE.canonica(it["url"]), it)
             return True
         except (ValueError, OSError):
             return False
@@ -726,102 +680,73 @@ def candidatas_mismo_hecho(tema: dict, pool: list[dict]) -> list[dict]:
     return [it for _, it in sorted(puntuadas, key=lambda x: -x[0])]
 
 
-def _contar_busquedas(uso: str, n: int = 0) -> int:
-    """Búsquedas web hechas hoy para `uso` (nuevas o ampliar), todas las ediciones. Con n > 0, las suma."""
-    ruta = ESTADO / "busquedas-web.json"
-    hoy = datetime.now(TZ).date().isoformat()
-    try:
-        datos = json.loads(ruta.read_text())
-    except Exception:  # noqa: BLE001
-        datos = {}
-    if datos.get("dia") != hoy:
-        datos = {"dia": hoy}
-    if n:
-        datos[uso] = datos.get(uso, 0) + n
-        if uso == "nuevas":
-            clave = f"nuevas_{EDICION}"
-            datos[clave] = datos.get(clave, 0) + n
-        ruta.parent.mkdir(parents=True, exist_ok=True)
-        ruta.write_text(json.dumps(datos))
-    return datos.get(uso, 0)
+def _contar_busquedas(uso: str) -> int:
+    """No se realizan búsquedas facturables en el motor nuevo."""
+    return 0
 
 
-def _llamar_con_busqueda(usuario: str, max_usos: int) -> dict:
-    cuerpo = json.dumps({
-        "model": os.environ.get("NEWTIMES_MODELO", "claude-haiku-5-5"),
-        "max_tokens": 4000,
-        "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": max_usos}],
-        "messages": [{"role": "user", "content": usuario}],
-    }).encode()
-    pet = urllib.request.Request(API, data=cuerpo, headers={
-        "x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01",
-        "content-type": "application/json"})
-    try:
-        with urllib.request.urlopen(pet, timeout=180) as r:
-            resp = json.loads(r.read())
-    except urllib.error.HTTPError as e:
-        raise Reintentar(f"API (búsqueda web): {_detalle_http(e)}") from e
-    except OSError as e:
-        raise Reintentar(f"API (búsqueda web): {e}") from e
-    registrar_uso(resp.get("usage", {}), "busqueda")
-    return resp
+def archivo_compartido():
+    """Catálogo real obtenido por ambas ediciones. No genera ni adivina enlaces."""
+    filas = {}
+    for ed in ("es", "en"):
+        ruta = ESTADO / f"titulares-{ed}.json"
+        try:
+            datos = json.loads(ruta.read_text(encoding="utf-8"))
+            if not isinstance(datos, dict):
+                continue
+        except (OSError, ValueError):
+            continue
+        for url, it in datos.items():
+            if isinstance(it, dict) and it.get("titulo") and clasificar(url):
+                filas[CE.canonica(url)] = {**it, "url": url}
+    for it in POOL_ACTUAL:
+        url = it.get("url", "")
+        if it.get("titulo") and clasificar(url):
+            filas[CE.canonica(url)] = it
+    return list(filas.values())
 
 
 def buscar_en_web(titulo: str, resumen: str, fecha: str, ya: set, maximo: int = 3, uso: str = "nuevas", solo_primaria: bool = False) -> list[dict]:
-    """Otras piezas del mismo hecho en medios admitidos distintos de `ya`, buscadas en la web.
-
-    Se usa cuando los titulares de los RSS no dan medios suficientes (sobre todo noticias antiguas y Curiosidades
-    cuya única fuente es un vídeo). Solo se aceptan URL que devolvió de verdad la búsqueda (no inventadas por el
-    modelo) y de dominios de config/fuentes_admitidas.yaml. Luego se leen y pasan la verificación de siempre."""
-    max_usos = 2
-    if _contar_busquedas(uso) + max_usos > BUSQUEDAS_DIA[uso]:
-        log(f"  búsqueda web omitida: tope diario de {BUSQUEDAS_DIA[uso]} búsquedas ({uso}) alcanzado")
+    """Nombre de compatibilidad: buscar solo URLs observadas en RSS/portadas de ES y EN.
+    Coincidencia lexical es propuesta, nunca prueba; el lector y el control editorial
+    siguen verificando contenido, fecha original, origen independiente y novedad.
+    """
+    ahora = datetime.now(TZ)
+    base = CE.tokens(titulo + " " + resumen)
+    principal = CE.tokens(titulo)
+    if maximo <= 0 or len(principal) < 2:
         return []
-    if uso == "nuevas":
-        ahora = datetime.now(TZ)
-        datos = AU.leer_json(ESTADO / "busquedas-web.json", {})
-        consumidas = datos.get(f"nuevas_{EDICION}", 0) if isinstance(datos, dict) and datos.get("dia") == ahora.date().isoformat() else 0
-        if not AU.cupo_edicion(BUSQUEDAS_DIA[uso], consumidas, max_usos, ahora.hour):
-            log(f"  búsqueda web omitida: reserva del presupuesto compartido para la otra edición ({EDICION})")
-            return []
-    evitar = ", ".join(sorted(d for d in ya if d)) or "(ninguno)"
-    usuario = (f"Busca en la web otras noticias de medios de comunicación que cuenten EXACTAMENTE este mismo hecho "
-               f"(publicado hacia el {fecha}):\n«{titulo}»\n{resumen}\n\n"
-               f"Busca en el idioma del titular y, si hace falta, en inglés o español. No valen vídeos, redes sociales, "
-               f"agregadores ni piezas de estos medios, que ya tenemos: {evitar}. No valen piezas de otro hecho parecido.\n"
-               f'Responde solo con JSON: {{"urls": ["url de cada pieza que trate este mismo hecho, de medios distintos"]}}')
-    if uso == "nuevas" and not solo_primaria:
-        usuario += " Para actualidad, prioriza publicaciones originales en las últimas 24 horas, priorizando las dos últimas, no noticias antiguas actualizadas."
-    if solo_primaria:
-        usuario += " Busca exclusivamente un documento oficial, resolución, aviso, informe o estudio original sobre el hecho; no medios secundarios."
-    resp = _llamar_con_busqueda(usuario, max_usos)
-    hechas = (resp.get("usage", {}).get("server_tool_use") or {}).get("web_search_requests", 0)
-    _contar_busquedas(uso, hechas or 1)
-    vistas = {}
-    for b in resp.get("content", []):
-        if b.get("type") == "web_search_tool_result" and isinstance(b.get("content"), list):
-            for r in b["content"]:
-                if r.get("url"):
-                    vistas[r["url"]] = r.get("title") or ""
-    texto = "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
-    try:
-        elegidas = [str(u) for u in (extraer_json(texto).get("urls") or [])]
-    except Exception:  # noqa: BLE001
-        elegidas = []
+    candidatas = []
+    for it in archivo_compartido():
+        url = it["url"]
+        d = dominio(url)
+        if not d or d in ya or (solo_primaria and not CE.es_primaria(url, _admitidas()["fuertes"])):
+            continue
+        if uso == "nuevas" and not AC.reciente(it.get("publicada"), ahora):
+            continue
+        if uso == "ampliar":
+            try:
+                objetivo = datetime.fromisoformat(str(fecha)).date()
+                dia = datetime.fromisoformat(str(it.get("publicada") or it.get("dia"))).date()
+                if abs((dia - objetivo).days) > 3:
+                    continue
+            except (TypeError, ValueError):
+                continue
+        palabras = CE.tokens(it["titulo"])
+        cruzan = len(palabras & principal)
+        if cruzan < 2 or cruzan / max(1, min(len(palabras), len(principal))) < .35:
+            continue
+        puntuacion = cruzan + len(CE.tokens(it["titulo"] + " " + str(it.get("resumen") or "")) & base) / max(1, len(base))
+        candidatas.append((puntuacion, it, d))
     halladas, doms = [], set(ya)
-    for u in elegidas:
-        if u not in vistas:   # solo URL que salieron en la búsqueda
-            continue
-        d = dominio(u)
-        if not d or d in doms:
-            continue
-        if solo_primaria and not CE.es_primaria(u, _admitidas()["fuertes"]):
+    for _, it, d in sorted(candidatas, key=lambda x: -x[0]):
+        if d in doms:
             continue
         doms.add(d)
-        halladas.append({"url": u, "medio": d, "titulo": limpiar(vistas[u]), "resumen": ""})
+        halladas.append(it)
         if len(halladas) >= maximo:
             break
-    log(f"  búsqueda web: {len(halladas)} medios nuevos ({hechas} búsquedas)")
+    log(f"  catálogo RSS/portadas compartido: {len(halladas)} fuentes candidatas; sin búsqueda facturable")
     return halladas
 
 
@@ -1061,7 +986,19 @@ def elegir_temas(items, publicadas, secciones, maximo, excluidos=()) -> list[dic
     secciones = [sec for sec in secciones if cobertura[sec] < MAX_DIARIO_SECCION]
     if not secciones:
         return []
-    items = [i for i in items if AC.reciente(i.get("publicada"))]
+    publicados = {CE.normal(t) for _, _, t in publicadas}
+    vistos = set()
+    filtrados = []
+    for i in items:
+        if not AC.reciente(i.get("publicada")):
+            continue
+        titulo = CE.normal(i["titulo"])
+        clave = (dominio(i["url"]), titulo)
+        if not titulo or titulo in publicados or clave in vistos:
+            continue
+        vistos.add(clave)
+        filtrados.append(i)
+    items = filtrados
     if not items:
         return []
     # Señal de cobertura, no prueba de coincidencia: el verificador confirma el hecho.
@@ -1227,6 +1164,11 @@ def _fuente(it: dict) -> dict | None:
 
 
 def _fuente_actual(it):
+    if not clasificar(it.get("url", "")):
+        return None
+    guardada = EC.leer(ESTADO, CE.canonica(it["url"]))
+    if guardada and AC.reciente(guardada.get("publicada")) and len(guardada.get("texto_verificado", "")) >= MIN_LEGIBLE:
+        it = {**it, **guardada, "publicada_verificada": True}
     f = _fuente(it)
     if not f:
         return None
@@ -1239,6 +1181,7 @@ def _fuente_actual(it):
     if not AC.reciente(f["publicada"]):
         return None
     f["publicada_verificada"] = True
+    EC.guardar(ESTADO, CE.canonica(f["url"]), {**f, "texto_verificado": f["texto"], "titulo_verificado": f["titulo"]})
     return f
 
 
@@ -1736,7 +1679,7 @@ def archivar_titulares(items: list[dict]) -> None:
     hoy = datetime.now(TZ).date().isoformat()
     for it in items:
         if it.get("url") and it["url"] not in datos:
-            datos[it["url"]] = {k: it.get(k, "") for k in ("medio", "titulo", "resumen", "publicada")} | {"dia": hoy}
+            datos[it["url"]] = {k: it.get(k, "") for k in ("medio", "titulo", "resumen", "publicada", "seccion")} | {"dia": hoy}
     limite = (datetime.now(TZ).date() - timedelta(days=ARCHIVO_DIAS)).isoformat()
     datos = {u: v for u, v in datos.items() if v.get("dia", hoy) >= limite}
     ruta.parent.mkdir(parents=True, exist_ok=True)
@@ -2177,7 +2120,7 @@ def procesar_encargos(secciones, agentes, guia, prueba: bool) -> None:
         antes = len(hechas)
         hechas = vigentes_al_publicar(hechas)
         cambios += antes - len(hechas)
-        _publicar(hechas, ["redaccion/encargos", *(["docs/estado-api.md"] if ESTADO_API.exists() else [])], f"Encargos: {cambios} sin publicar")
+        _publicar(hechas, ["redaccion/encargos"], f"Encargos: {cambios} sin publicar")
         log(f"Publicadas {len(hechas)} noticias; {cambios} encargos sin publicar")
 
 
@@ -2194,15 +2137,11 @@ def publicar_titulares(horas: int) -> None:
     _publicar([], [str(ruta.relative_to(RAIZ))], f"Titulares {ahora:%Y-%m-%d %H:%M}")
 
 
-ESTADO_API = RAIZ / "docs/estado-api.md"
+ESTADO_API = ESTADO / "estado-api.md"
 
 
 def _estado_api(ok: bool, detalle: str) -> bool:
-    """Deja en docs/estado-api.md si la API responde. Devuelve True si el estado ha cambiado.
-
-    Solo se reescribe cuando cambia el estado o el error, para no hacer un commit cada hora.
-    El workflow «Alerta API» de GitHub lee este archivo y abre (o cierra) una incidencia.
-    """
+    """Estado de IA exclusivamente local; no genera commits editoriales en GitHub."""
     estado = "ok" if ok else "caida"
     anterior = {}
     if ESTADO_API.exists():
@@ -2214,20 +2153,10 @@ def _estado_api(ok: bool, detalle: str) -> bool:
     if anterior.get("estado") == estado and anterior.get("desde"):
         ahora = str(anterior["desde"])   # sigue caída con otro error: se conserva desde cuándo
     datos = {"estado": estado, "desde": ahora, "detalle": detalle,
-             "modelo": os.environ.get("NEWTIMES_MODELO", "claude-haiku-5-5")}
-    if ok:
-        texto = "La API de Anthropic responde con normalidad al redactor del servidor."
-    else:
-        texto = ("**La API de Anthropic rechaza las peticiones del redactor del servidor: no se publican noticias.**\n\n"
-                 f"Error: `{detalle}`\n\n"
-                 "Qué revisar, según el error:\n"
-                 "- `credit balance is too low` o `usage limits`: recargar saldo o subir el límite de gasto en "
-                 "console.anthropic.com (Billing / Limits). Conviene activar la recarga automática.\n"
-                 "- `authentication_error` (401) o `permission_error` (403): la clave de /etc/newtimes/redactor.env "
-                 "está revocada o es de otro espacio de trabajo.\n"
-                 "- `not_found_error` (404) sobre el modelo: el modelo de NEWTIMES_MODELO no existe o se ha retirado.\n"
-                 "- `rate_limit_error` (429) u `overloaded_error` (529): suele pasar solo; si dura horas, revisar el nivel de uso.\n\n"
-                 "Registro: `sudo journalctl -u newtimes-salud-api -n 20` y `sudo journalctl -u newtimes-encargos -n 30`.")
+             "modelo": os.environ.get("NEWTIMES_OPENROUTER_MODELO", "openrouter/free")}
+    texto = ("Motor IA gratuito disponible" if ok else
+             f"Motor IA no disponible: {detalle}. Verificar cuota, clave y conectividad en el VPS. "
+             "No activar cobros automáticamente.")
     ESTADO_API.parent.mkdir(parents=True, exist_ok=True)
     ESTADO_API.write_text("---\n" + yaml.safe_dump(datos, allow_unicode=True, sort_keys=False, width=1000) +
                           "---\n\n# Estado de la API (redactor del servidor)\n\n" + texto + "\n", encoding="utf-8")
@@ -2235,39 +2164,32 @@ def _estado_api(ok: bool, detalle: str) -> bool:
 
 
 def salud_api(prueba: bool) -> None:
-    """Llamada mínima a la API (unos céntimos al mes) para detectar a tiempo saldo agotado, clave o modelo."""
+    """Sonda acotada: una cada seis horas, cuota auxiliar compartida; nunca commits."""
+    marca = ESTADO / "salud-ia-sonda.json"
     try:
-        claude("Responde solo «ok».", "ok", max_tokens=64)
+        ultima = datetime.fromisoformat(json.loads(marca.read_text())["fecha"])
+        if datetime.now(TZ) - ultima < timedelta(hours=6):
+            log("Sonda reciente; consultar resultados reales de redacción y última salud IA")
+            return
+    except (OSError, ValueError, TypeError, KeyError):
+        pass
+    if not prueba:
+        marca.parent.mkdir(parents=True, exist_ok=True)
+        marca.write_text(json.dumps({"fecha": datetime.now(TZ).isoformat()}))
+    try:
+        claude("Responde solo «ok».", "ok", max_tokens=64, fase="salud")
         ok, detalle = True, ""
-    except ValueError:
-        ok, detalle = True, ""   # respuesta cortada por max_tokens: la API ha aceptado la petición
-    except ErrorAPI as e:
+    except (ValueError, Reintentar) as e:
         ok, detalle = False, str(e)
-    except Reintentar as e:
-        # Fallo pasajero (red, 429, 5xx): una segunda prueba antes de dar la alarma
-        time.sleep(60)
-        try:
-            claude("Responde solo «ok».", "ok", max_tokens=64)
-            ok, detalle = True, ""
-        except ValueError:
-            ok, detalle = True, ""
-        except Reintentar as e2:
-            ok, detalle = False, f"{e2} (reintentado tras {e})"
-    log(f"API: {'responde' if ok else 'CAÍDA: ' + detalle}")
-    if _estado_api(ok, detalle) and not prueba:
-        git("add", str(ESTADO_API.relative_to(RAIZ)))
-        git("commit", "-q", "-m", f"Estado API: {'restablecida' if ok else 'CAÍDA'} [servidor]")
-        if git("push", "-q", "origin", "HEAD:main", ok=True).returncode:
-            git("pull", "-q", "--rebase", "origin", "main")
-            git("push", "-q", "origin", "HEAD:main")
+    log(f"API: {'responde' if ok else 'NO DISPONIBLE: ' + detalle}")
+    if not prueba:
+        _estado_api(ok, detalle)
 
 
 def informar_gasto() -> None:
-    coste = (GASTO["entrada"] - GASTO.get("entrada_medida", 0)) / 1e6 * float(os.environ.get("NEWTIMES_PRECIO_ENTRADA", 0.10)) + \
-        (GASTO["salida"] - GASTO.get("salida_medida", 0)) / 1e6 * float(os.environ.get("NEWTIMES_PRECIO_SALIDA", 0.50))
-    busquedas = GASTO.get("busquedas", 0)
-    coste += (busquedas - GASTO.get("busquedas_medidas", 0)) * float(os.environ.get("NEWTIMES_PRECIO_BUSQUEDA", 0.01)) + GASTO.get("coste_mediciones", 0.0)
-    log(f"Tokens: {GASTO['entrada']} entrada, {GASTO['salida']} salida, {busquedas} búsquedas web (≈ {coste:.4f} $)")
+    log(f"Tokens: {GASTO['entrada']} entrada, {GASTO['salida']} salida, 0 búsquedas de pago "
+        f"(coste de API medido {GASTO.get('coste_mediciones', 0.0):.4f} $, "
+        f"{GASTO.get('costes_sin_confirmar', 0)} respuestas sin coste confirmado)")
 
 
 def parejas_reserva(items, secciones, excluidas, maximo=2):
@@ -2388,7 +2310,10 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
             log(f"Redactando [{t['seccion']}] {t['tema']}")
             try:
                 r = redactar(t, agentes[t["seccion"]], guia)
-            except (Reintentar, OSError, ValueError) as e:
+            except Reintentar as e:
+                log(f"  motor IA no disponible, se termina el turno sin gastar más cuota: {e}")
+                return len(intentados), hechas
+            except (OSError, ValueError) as e:
                 log(f"  fallo aislado en el tema, la redacción continúa: {type(e).__name__}: {e}")
                 continue
             if r:
@@ -2418,7 +2343,10 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
             log(f"Redactando reserva [{t['seccion']}] {t['tema']}")
             try:
                 r = redactar(t, agentes[t["seccion"]], guia)
-            except (Reintentar, OSError, ValueError) as e:
+            except Reintentar as e:
+                log(f"  motor IA no disponible, se termina el turno sin gastar más cuota: {e}")
+                return len(intentados), hechas
+            except (OSError, ValueError) as e:
                 log(f"  fallo aislado en el tema, la redacción continúa: {type(e).__name__}: {e}")
                 continue
             if r:
@@ -2438,8 +2366,8 @@ def redactar_turno(items, secciones, agentes, guia, maximo, memoria, prueba=Fals
 
 def recuperar_bilingue(agentes, guia, maximo=2, prueba=False):
     """Recupera hechos ya contrastados por la otra edición, no republicaciones.
-    Relee fuentes originales, comprueba novedad y evita duplicados; conserva la
-    autonomía y el control editorial de la edición de destino.
+    Reutiliza evidencia reciente compartida, comprueba novedad y conserva
+    el control independiente de la redacción en idioma de destino.
     """
     otra = "en" if EDICION == "es" else "es"
     ahora = datetime.now(TZ)
@@ -2469,7 +2397,10 @@ def recuperar_bilingue(agentes, guia, maximo=2, prueba=False):
             except (OSError, ValueError, KeyError, TypeError, yaml.YAMLError):
                 continue
     hechas = []
-    for _, ag, m, cuerpo, items in sorted(candidatas,key=lambda c:(cobertura_hoy(c[1]["seccion"]),c[0]),reverse=False):
+    # Acotar también investigaciones fallidas de recuperación.
+    orden = sorted(candidatas, key=lambda c: (cobertura_hoy(c[1]["seccion"]),
+                                             -AC.fecha_publicacion(c[0]).timestamp()))
+    for _, ag, m, cuerpo, items in orden[:max(0, maximo * 2)]:
         if len(hechas) >= maximo:
             break
         if any(CE.canonica(f["url"]) in fuentes_ya_publicadas() for f in items):
@@ -2484,7 +2415,10 @@ def recuperar_bilingue(agentes, guia, maximo=2, prueba=False):
         sistema, usuario = _prompts(ag, tema, guia, datetime.now(TZ), bloque)
         try:
             ruta = _escribir(tema, ag, fuentes, sistema, usuario, datetime.now(TZ))
-        except (OSError, Reintentar, ValueError) as e:
+        except Reintentar as e:
+            log(f"  recuperación bilingüe interrumpida por el motor IA: {e}")
+            break
+        except (OSError, ValueError) as e:
             log(f"  recuperación bilingüe no disponible: {e}")
             continue
         if ruta:
@@ -2509,13 +2443,13 @@ def main():
     ap.add_argument("--recuperar-bilingue", action="store_true", help="recupera hechos recientes de la otra edición, con verificación propia")
     ap.add_argument("--salud-api", action="store_true", help="comprueba que la API responde y deja el estado en docs/estado-api.md")
     a = ap.parse_args()
-    global EDICION
+    global EDICION, POOL_ACTUAL
     EDICION = a.edicion
     if a.feeds:
         comprobar_feeds()
         return
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        sys.exit("Falta ANTHROPIC_API_KEY")
+    if not IA.disponible() and not (a.titulares or a.salud_api):
+        sys.exit("Falta configuración OPENROUTER_API_KEY u Ollama")
 
     if not a.prueba:
         git("pull", "-q", "--rebase", "origin", "main")
@@ -2554,8 +2488,10 @@ def main():
         informar_gasto()
         log(f"Recuperación bilingüe: {len(recuperadas)} noticias")
         return
-    if not a.prueba and not any(f >= datetime.now(TZ) - timedelta(hours=2) for f, sec, _ in recientes(48) if sec in secciones):
-        recuperar_bilingue(agentes, guia, 1, False)
+    # Aprovecha un hecho ya investigado por la otra edición, dentro del mismo
+    # cupo del turno; si no es válido, nada obliga a publicarlo.
+    recuperadas = recuperar_bilingue(agentes, guia, min(1, a.max), False) if not a.prueba and a.max > 0 else []
+    restantes = max(0, a.max - len(recuperadas))
     def registrar(candidatos, publicados, resultado):
         if not a.prueba:
             try:
@@ -2567,6 +2503,7 @@ def main():
     items = leer_feeds(min(a.horas, VENTANA_FUENTES_H))
     log(f"{len(items)} titulares en los RSS")
     items = integrar_portadas(items)
+    POOL_ACTUAL = items
     if not a.prueba:
         archivar_titulares([i for i in items if clasificar(i["url"])])
     usadas = fuentes_ya_publicadas()
@@ -2584,14 +2521,16 @@ def main():
     for n, i in enumerate(items):
         i["id"] = n
     log(f"{len(items)} piezas legibles")
-    if not items:
-        registrar(0, 0, "sin_fuentes_legibles")
+    if not items or not restantes:
+        informar_gasto()
+        registrar(0, len(recuperadas), "publicado" if recuperadas else "sin_fuentes_legibles")
         return
     try:
-        hechos, hechas = redactar_turno(items, secciones, agentes, guia, a.max, memoria, a.prueba, pool=pool, publicar_ahora=not a.prueba)
+        hechos, nuevas = redactar_turno(items, secciones, agentes, guia, restantes, memoria, a.prueba, pool=pool, publicar_ahora=not a.prueba)
+        hechas = recuperadas + nuevas
     except (Reintentar, ValueError) as e:
         log(f"Fallo de la API al elegir temas: {e}")
-        registrar(0, 0, "fallo_seleccion")
+        registrar(0, len(recuperadas), "publicado" if recuperadas else "fallo_seleccion")
         return
 
     informar_gasto()

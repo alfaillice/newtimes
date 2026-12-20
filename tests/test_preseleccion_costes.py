@@ -20,11 +20,15 @@ class Prioridad(unittest.TestCase):
         self.assertEqual(len(items), 176)
 
     def test_contabilidad(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(R, "ESTADO", Path(tmp)), mock.patch.object(R, "GASTO", {"entrada": 0, "salida": 0}), mock.patch.dict("os.environ", {"NEWTIMES_MODELO": "claude-haiku-5-5", "NEWTIMES_PRECIO_ENTRADA": "0.10", "NEWTIMES_PRECIO_SALIDA": "0.50", "NEWTIMES_PRECIO_BUSQUEDA": "0.01"}):
-            R.registrar_uso({"input_tokens": 200000, "output_tokens": 10000, "server_tool_use": {"web_search_requests": 2}})
-            R.registrar_uso({"input_tokens": 20000, "output_tokens": 1000})
-            self.assertAlmostEqual(R.GASTO["coste_mediciones"], 0.1475)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(R, "ESTADO", Path(tmp)), mock.patch.object(R, "GASTO", {"entrada": 0, "salida": 0}):
+            resultado = R.IA.Resultado("texto", "openrouter", "modelo:free", 2000, 1000, 0., True)
+            sin_dato = R.IA.Resultado("texto", "openrouter", "modelo:free", 3, 5, None, False)
+            with mock.patch.object(R.IA, "generar", side_effect=[resultado, sin_dato]):
+                R.claude("s", "u")
+                R.claude("s", "u")
             registros = [json.loads(x) for x in next((Path(tmp)/"costes").glob("*.jsonl")).read_text().splitlines()]
-            self.assertEqual(len(registros), 2)
-            self.assertTrue(registros[0]["tramo_largo"])
-            self.assertFalse(registros[1]["tramo_largo"])
+            self.assertEqual(R.GASTO["entrada"], 2003)
+            self.assertEqual(registros[0]["usd_estimados"], 0)
+            self.assertTrue(registros[0]["coste_confirmado"])
+            self.assertIsNone(registros[1]["usd_estimados"])
+            self.assertFalse(registros[1]["coste_confirmado"])

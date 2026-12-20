@@ -80,7 +80,7 @@ class ActualidadTest(unittest.TestCase):
             pedir.assert_not_called()
 
     def test_maximo_dos_intentos_manuales(self):
-        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(vinetas_ia.vinetas,'VINETAS_DIR',Path(tmp)), mock.patch.object(sys,'argv',['vinetas_ia.py','--prueba','Editorial']), mock.patch.dict('os.environ',{'ANTHROPIC_API_KEY':'test'}), mock.patch.object(vinetas_ia,'pedir',return_value=None) as pedir:
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(vinetas_ia.vinetas,'VINETAS_DIR',Path(tmp)), mock.patch.object(sys,'argv',['vinetas_ia.py','--prueba','Editorial']), mock.patch.dict('os.environ',{'OPENROUTER_API_KEY':'test'}), mock.patch.object(vinetas_ia,'pedir',return_value=None) as pedir:
             for _ in range(3):
                 vinetas_ia.main()
             self.assertEqual(pedir.call_count, 2)

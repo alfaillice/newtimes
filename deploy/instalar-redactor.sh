@@ -8,6 +8,7 @@ DIR="/srv/newtimes/redactor"
 REPO_SSH="git@github.com:alfaillice/newtimes.git"
 ENV="/etc/newtimes/redactor.env"
 [ "$(id -u)" -eq 0 ] || { echo "Ejecútalo con sudo"; exit 1; }
+[ ! -e /srv/newtimes/.editorial-local ] || { echo "Diario local activo: no ejecutar el instalador histórico de GitHub"; exit 1; }
 
 # Carpeta personal real del usuario: puede no existir si el usuario es anterior al instalador
 CASA="$(getent passwd "$USUARIO" | cut -d: -f6)"
@@ -22,8 +23,14 @@ CLAVE="$CASA/.ssh/id_redactor"
 echo "==> 1/4 Clave de API"
 mkdir -p /etc/newtimes
 if [ ! -f "$ENV" ]; then
-  read -rsp "Pega tu ANTHROPIC_API_KEY (de console.anthropic.com) y pulsa Intro: " K; echo
-  printf 'ANTHROPIC_API_KEY=%s\nNEWTIMES_MODELO=claude-haiku-5-5\nNEWTIMES_MAX=2\n' "$K" > "$ENV"
+  umask 077
+  read -rsp "Clave OpenRouter de NewTimes (no se muestra): " K; echo
+  [ -n "$K" ] || { echo "No se ha configurado una clave"; exit 1; }
+  printf 'OPENROUTER_API_KEY=%s\nNEWTIMES_OPENROUTER_MODELO=openrouter/free\nNEWTIMES_OPENROUTER_LIMITE_DIARIO=50\nNEWTIMES_MAX=2\n' "$K" > "$ENV"
+  unset K
+elif ! grep -qE '^(OPENROUTER_API_KEY|NEWTIMES_OLLAMA_URL)=.' "$ENV"; then
+  echo "El entorno existente no configura IA gratuita/local. Revisar con sudoedit; no se modifica ni se arrancan servicios."
+  exit 1
 fi
 chown root:"$USUARIO" "$ENV"; chmod 640 "$ENV"
 
@@ -59,7 +66,5 @@ touch /srv/newtimes/.redactor.lock; chown "$USUARIO":"$USUARIO" /srv/newtimes/.r
 systemctl daemon-reload
 systemctl enable -q --now newtimes-redactor.timer newtimes-redactor-en.timer newtimes-ampliar.timer newtimes-encargos.timer newtimes-titulares.timer newtimes-salud.timer newtimes-salud-api.timer
 echo
-echo "Listo (español a las :20 de cada hora; inglés a las :35; encargos cada 5 min; titulares 5 veces al día; informe de salud SEO a las 23:30; chequeo de la API a las :02). Prueba sin publicar:"
-echo "  sudo -u $USUARIO env \$(cat $ENV | xargs) python3 $DIR/redaccion/servidor/redactor.py --prueba"
-echo "  sudo -u $USUARIO env \$(cat $ENV | xargs) python3 $DIR/redaccion/servidor/redactor.py --prueba --edicion en"
-echo "Ver el registro:  journalctl -u newtimes-redactor -n 50   |   journalctl -u newtimes-redactor-en -n 50   |   journalctl -u newtimes-encargos -n 50"
+echo "Temporizadores instalados. Las pruebas deben ejecutarse en una copia aislada; --prueba escribe archivos."
+echo "Ver los registros con journalctl -u newtimes-redactor -u newtimes-redactor-en -u newtimes-encargos."

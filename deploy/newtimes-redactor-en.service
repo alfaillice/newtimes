@@ -1,5 +1,5 @@
 [Unit]
-Description=NewTimes.news: redactor automático, edición en inglés (RSS + API de Claude)
+Description=NewTimes.news: redactor automático, edición en inglés (RSS + motor IA gratuito/local)
 After=network-online.target
 Wants=network-online.target
 

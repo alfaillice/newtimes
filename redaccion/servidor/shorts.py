@@ -103,9 +103,9 @@ def guion_extractivo(a) -> list[str]:
 
 
 def guion_ia(a) -> list[str] | None:
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        return None
     import redactor
+    if not redactor.IA.disponible():
+        return None
     cuerpo = build.texto_plano(a.cuerpo_html)
     sistema = ("Eres el editor de vídeo de NewTimes.news. Escribes la locución de un vídeo informativo "
                "de 40 a 50 segundos que resume una noticia ya publicada. Reglas: usa solo hechos que estén "
@@ -116,7 +116,7 @@ def guion_ia(a) -> list[str] | None:
     usuario = (f"Titular: {a.titulo}\nEntradilla: {a.entradilla}\n\nTexto:\n{cuerpo[:6000]}\n\n"
                'Devuelve solo JSON: {"frases": ["...", "..."]}')
     try:
-        d = redactor.extraer_json(redactor.claude(sistema, usuario, max_tokens=12000))
+        d = redactor.extraer_json(redactor.claude(sistema, usuario, max_tokens=3000, fase="shorts"))
         frases = [str(f).strip() for f in d.get("frases", []) if str(f).strip()]
     except Exception as e:  # noqa: BLE001
         log(f"  guion IA no disponible ({e}); se usa el extractivo")
@@ -730,8 +730,9 @@ def main() -> int:
             log(f"  sin fotos (ni de las fuentes ni libres), no hay vídeo: {a.ruta_fuente}")
             continue
         log(f"Short: {a.titulo} ({len(fotos)} fotos)")
-        frases = guion_ia(a) or guion_extractivo(a)
-        origen = "ia" if frases and os.environ.get("ANTHROPIC_API_KEY") else "extractivo"
+        frases_ia = guion_ia(a)
+        frases = frases_ia or guion_extractivo(a)
+        origen = "ia" if frases_ia else "extractivo"
         nombre = f"{a.fecha:%Y%m%d}-{a.slug}"[:85] + "-v2"
         destino = Path(tempfile.gettempdir()) / "shorts-prueba" if args.prueba else VIDEOS / args.edicion
         datos = hacer_video(a, fotos, frases, destino, nombre)
