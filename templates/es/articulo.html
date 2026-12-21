@@ -138,7 +138,7 @@
   </aside>
 
   {% if a.etiquetas %}
-  <nav class="etiquetas" aria-label="Temas de esta noticia">{% for e in a.etiquetas %}<a href="{{ pre }}/tema/{{ e|slug }}/">{{ e }}</a>{% endfor %}</nav>
+  <nav class="etiquetas" aria-label="Temas de esta noticia">{% for e in a.etiquetas %}{% if (e|slug) in temas %}<a href="{{ pre }}/tema/{{ e|slug }}/">{{ e }}</a>{% else %}<span>{{ e }}</span>{% endif %}{% endfor %}</nav>
   {% endif %}
 
   <div class="compartir" data-compartir data-titulo="{{ a.titulo }}" data-url="{{ cfg.url }}{{ a.url }}">

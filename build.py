@@ -81,6 +81,14 @@ PALABRAS_MINIMAS_INDEXAR = 300
 # fuente no se indexa ni lleva anuncios, aunque sea larga. Son las noticias antiguas que aún no
 # tenían segunda fuente.
 FUENTES_MINIMAS_INDEXAR = 2
+# Aportación propia (auditoría de contenido del 16/12/2026). Pasar los dos mínimos no basta: una noticia de
+# agente se indexa solo si además aporta algo que no está en un solo medio: el apartado «Claves», al menos
+# FUENTES_APORTACION medios distintos, PALABRAS_APORTACION palabras o una fuente oficial o científica (no una agencia). Las que no lo
+# cumplen quedan con noindex, salen de portada, secciones y temas, y redactor.py --ampliar las rehace.
+FUENTES_APORTACION = 3
+PALABRAS_APORTACION = 450   # extensión que pide la guía: con ella hay contexto además del hecho
+CLAVES_RE = re.compile(r"<h2[^>]*>\s*(?:Claves|Key points)\s*</h2>", re.I)
+AGENCIAS = frozenset({"efe.com", "europapress.es", "reuters.com", "afp.com", "apnews.com"})
 # Webs que reproducen teletipos de agencias. No están en la lista de redaccion/GUIA.md:
 # hay que enlazar la nota original (efe.com, europapress.es, fuente oficial...). Solo avisa.
 REPRODUCCIONES = ("infobae.com", "yahoo.com", "msn.com", "unitel.bo", "diariosigloxxi.com")
@@ -329,7 +337,31 @@ def es_indexable(a) -> bool:
         return False
     if a.propio:  # artículo escrito por una persona (panel de supervisión): las fuentes son opcionales
         return a.palabras >= PALABRAS_MINIMAS_INDEXAR
-    return a.palabras >= PALABRAS_MINIMAS_INDEXAR and fuentes_distintas(a.fuentes) >= FUENTES_MINIMAS_INDEXAR
+    return (a.palabras >= PALABRAS_MINIMAS_INDEXAR and fuentes_distintas(a.fuentes) >= FUENTES_MINIMAS_INDEXAR
+            and aporta_valor(a))
+
+
+def aporta_valor(a) -> bool:
+    """Lo que la noticia añade a un resumen de otro medio: Claves, 3 o más medios, 450 palabras o una fuente oficial."""
+    if (CLAVES_RE.search(a.cuerpo_html) or fuentes_distintas(a.fuentes) >= FUENTES_APORTACION
+            or a.palabras >= PALABRAS_APORTACION):
+        return True
+    return tiene_fuente_oficial(a.fuentes)
+
+
+@lru_cache(maxsize=1)
+def _dominios_oficiales() -> tuple:
+    datos = yaml.safe_load((RAIZ / "config/fuentes_admitidas.yaml").read_text(encoding="utf-8")) or {}
+    return tuple(d for d in (datos.get("fuertes") or []) if d not in AGENCIAS)
+
+
+def tiene_fuente_oficial(fuentes: list) -> bool:
+    oficiales = _dominios_oficiales()
+    for f in fuentes:
+        host = (urlparse(str(f.get("url", ""))).hostname or "").removeprefix("www.")
+        if any(host == d or host.endswith("." + d) for d in oficiales):
+            return True
+    return False
 
 
 @lru_cache(maxsize=1)
@@ -399,6 +431,9 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
         rel = ruta.relative_to(RAIZ).as_posix()
         try:
             meta, cuerpo = leer_markdown(ruta)
+            if meta.get("retirada"):
+                # Retirada por redactor.py --ampliar tras varios intentos sin fuentes suficientes: no se publica (404)
+                continue
             propio = meta.get("propio") is True
             faltan = [c for c in CAMPOS_OBLIGATORIOS if not meta.get(c) and not (propio and c == "fuentes")]
             if propio and (not meta.get("autor") or meta.get("agente")):
@@ -1334,6 +1369,12 @@ class Constructor:
             if a.short:
                 self.publicar_short(a)
 
+        # Portada, secciones, temas, relacionadas, RSS, directo y páginas de agente muestran solo noticias
+        # indexables (más las de hoy, que aún pueden ampliarse). Las demás siguen en su URL, la hemeroteca y
+        # el buscador. Auditoría de contenido del 16/12/2026: el revisor de AdSense ve lo que se enlaza.
+        completos_todos, completos = todos, articulos
+        todos = [a for a in todos if es_indexable(a) or a.de_hoy]
+        articulos = [a for a in articulos if es_indexable(a) or a.de_hoy]
         ultimo = articulos[0].fecha if articulos else self.ahora
         por_seccion = {s["slug"]: [a for a in todos if a.seccion["slug"] == s["slug"]] for s in ed["secciones"]}
 
@@ -1391,7 +1432,7 @@ class Constructor:
         seccion_nacional = next((s for s in ed["secciones"] if mapa.get(s["slug"]) == "espana"), None)
         veces_etiqueta = Counter(e.lower() for a in articulos for e in set(a.etiquetas))
         veces_todas = Counter(e.lower() for a in todos for e in set(a.etiquetas))
-        for a in todos:
+        for a in completos_todos:
             pool = todos if a.seccion.get("independiente") else articulos
             relacionados = relacionados_de(a, pool, por_seccion[a.seccion["slug"]],
                                            veces_todas if a.seccion.get("independiente") else veces_etiqueta)
@@ -1420,7 +1461,7 @@ class Constructor:
 
         # Hemeroteca
         dias: dict = {}
-        for a in articulos:
+        for a in completos:
             dias.setdefault(a.fecha.date(), []).append(a)
         meses: dict = {}
         for d in sorted(dias, reverse=True):
@@ -1436,7 +1477,7 @@ class Constructor:
 
         # Búsqueda (índice de los últimos 3000 artículos)
         indice = [{"t": a.titulo, "e": a.entradilla, "s": a.seccion["nombre"], "u": a.url,
-                   "f": a.fecha.strftime("%d/%m/%Y"), "g": a.etiquetas} for a in todos[:3000]]
+                   "f": a.fecha.strftime("%d/%m/%Y"), "g": a.etiquetas} for a in completos_todos[:3000]]
         (self.salida / pre.lstrip("/") / r["buscar"]).mkdir(parents=True, exist_ok=True)
         (self.salida / pre.lstrip("/") / r["buscar"] / "indice.json").write_text(
             json.dumps(indice, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
