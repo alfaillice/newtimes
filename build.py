@@ -832,29 +832,33 @@ def completar_imagenes(a: Articulo, salida: Path, cache: Path, avisos: list, vis
         a.foto = a.fotos_extra.pop(0)
 
 
-def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> None:
+def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list, registro: CM.RegistroFotos | None = None) -> None:
     """Prepara la foto principal y las adicionales, sin repetir la misma imagen."""
     art.foto = None
+    def preparar(im):
+        if registro is None:
+            return _preparar_imagen(art, im, salida, cache, avisos)
+        return _preparar_imagen(art, im, salida, cache, avisos, registro=registro)
     if art.imagen:
         # La foto de origen tiene prioridad si el archivo y su licencia son verificables.
         for archivo in (art.imagen.get("commons_fuente") or [])[:3]:
             if not isinstance(archivo, str) or not archivo.startswith("File:"):
                 continue
-            art.foto = _preparar_imagen(art, {**art.imagen, "commons": archivo}, salida, cache, avisos)
+            art.foto = preparar({**art.imagen, "commons": archivo})
             if art.foto:
                 break
         if art.foto is None:
-            art.foto = _preparar_imagen(art, art.imagen, salida, cache, avisos)
+            art.foto = preparar(art.imagen)
     vistas = {str(art.foto["original"])} if art.foto else set()
     art.fotos_extra = []
     for im in art.imagenes:
-        f = _preparar_imagen(art, im, salida, cache, avisos)
+        f = preparar(im)
         if f and str(f["original"]) not in vistas:
             vistas.add(str(f["original"]))
             art.fotos_extra.append(f)
 
 
-def asegurar_foto(a: Articulo, propia: dict | None, salida: Path, cache: Path, avisos: list) -> None:
+def asegurar_foto(a: Articulo, propia: dict | None, salida: Path, cache: Path, avisos: list, registro: CM.RegistroFotos | None = None) -> None:
     """Recupera solo una ilustración existente si no hay una foto acreditada.
 
     No genera una viñeta nueva, ni pide dibujos a la IA, ni alimenta la cola.
@@ -862,6 +866,9 @@ def asegurar_foto(a: Articulo, propia: dict | None, salida: Path, cache: Path, a
     if a.foto is None:
         import vinetas
         a.foto = vinetas.generar(a, salida, cache)
+        if a.foto is not None and registro is not None and not registro.admitir(a.foto):
+            avisos.append(f"{a.ruta_fuente}: ilustración repetida o no verificable; excluida")
+            a.foto = None
         if a.foto is None:
             avisos.append(f"{a.ruta_fuente}: sin foto acreditada ni viñeta previa recuperable; no se genera una nueva")
 
@@ -883,12 +890,22 @@ def _es_imagen(datos: bytes) -> bool:
         return False
 
 
-def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos: list) -> dict | None:
+def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos: list, registro: CM.RegistroFotos | None = None) -> dict | None:
     """Descarga (una sola vez) y optimiza una imagen. Se sirve siempre desde la web propia."""
     try:
         from PIL import Image, ImageOps
     except ImportError:
         return None
+    if CM.recurso_generico(img):
+        avisos.append(f"{art.ruta_fuente}: recurso genérico ajeno al hecho; excluido")
+        return None
+
+    def admitir(foto, mensajes):
+        if foto is None or registro is None or registro.admitir(foto):
+            return foto
+        mensajes.append(f"{art.ruta_fuente}: foto repetida o no verificable; se busca otra")
+        return None
+
     if img.get("commons") or img.get("buscar"):
         # Si la foto elegida no sirve (blanco y negro, pequeña, no descarga...), se prueba la
         # siguiente candidata de Commons en vez de quedarse sin foto.
@@ -903,14 +920,15 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
                 avisos.append(f"{art.ruta_fuente}: no se encontró la imagen en Commons ({e})")
                 return None
             propios: list = []
-            foto = _descargar_y_optimizar(art, resuelta, salida, cache, propios)
+            foto = admitir(_descargar_y_optimizar(art, resuelta, salida, cache, propios), propios)
             if foto or not resuelta.get("archivo_commons") or img.get("commons"):
                 avisos.extend(propios)
                 return foto
+            avisos.extend(propios)
             descartadas.add(resuelta["archivo_commons"])
         avisos.append(f"{art.ruta_fuente}: ninguna candidata de Commons sirvió ({', '.join(sorted(descartadas))})")
         return None
-    return _descargar_y_optimizar(art, {k: v for k, v in img.items() if not k.startswith("_")}, salida, cache, avisos)
+    return admitir(_descargar_y_optimizar(art, {k: v for k, v in img.items() if not k.startswith("_")}, salida, cache, avisos), avisos)
 
 
 def imagen_acreditada(img: dict) -> bool:
@@ -929,6 +947,10 @@ def _descargar_y_optimizar(art: Articulo, img: dict, salida: Path, cache: Path, 
             raise ValueError(f"/img/n/{clave} está vetada en config/imagenes_personas.yaml")
         if not imagen_acreditada(img):
             raise ValueError("imagen sin licencia acreditada (falta evidencia de origen, autor o licencia); se sustituye")
+        if CM.recurso_generico(img):
+            raise ValueError("recurso genérico ajeno al hecho")
+        if not img.get("_commons_api") and not CM.correspondencia_documentada(art, img):
+            raise ValueError("foto directa sin correspondencia documentada con la noticia")
         if img.get("_commons_api"):
             encaja, motivo = CM.correspondencia(art, img.get("_solicitud") or img, img)
             if not encaja:
@@ -1208,8 +1230,8 @@ class Constructor:
         self.paginas_sitemap: list[tuple[str, str, str]] = []
         self.temas: dict = {}
         self.avisos: list[str] = []
-        self.fotos_vistas: set = set()
-        self.huellas_vistas: list[int] = []
+        self.registro_fotos = CM.RegistroFotos()
+        self.medios_preparados = set()
 
     def publicar_short(self, a: Articulo) -> None:
         """Copia el vídeo corto de la noticia a /v/. Si el archivo no está en el servidor, no se muestra."""
@@ -1291,6 +1313,25 @@ class Constructor:
             cfg = {**cfg, "publicidad": {**cfg["publicidad"], "activa": False}}
         return self.env.get_template(plantilla).render(cfg=cfg, ahora=self.ahora, v=self.version, **ctx)
 
+    def preparar_medios(self, articulos):
+        """Un orden cronológico global para ES/EN, incluidas todas las fotos extras."""
+        cache = RAIZ / ".cache" / "img"
+        cache_og = RAIZ / ".cache" / "og"
+        for a in sorted(articulos, key=lambda x: (x.fecha, x.ruta_fuente), reverse=True):
+            if a.ruta_fuente in self.medios_preparados:
+                continue
+            preparar_foto(a, self.salida, cache, self.avisos, registro=self.registro_fotos)
+            if a.foto is None and a.fotos_extra:
+                a.foto = a.fotos_extra.pop(0)
+            if a.video and not CM.video_apto(a, a.video):
+                self.avisos.append(f"{a.ruta_fuente}: vídeo sin correspondencia suficiente; oculto hasta revisión")
+                a.video = None
+            asegurar_foto(a, None, self.salida, cache, self.avisos, registro=self.registro_fotos)
+            a.og = generar_og(a, self.salida, cache_og)
+            if a.short:
+                self.publicar_short(a)
+            self.medios_preparados.add(a.ruta_fuente)
+
     def edicion(self, codigo: str, articulos: list[Articulo]):
         ed = self.cfg["ediciones"][codigo]
         # Curiosidades: sección independiente, no es noticia. Solo se ven en su sección, su artículo,
@@ -1309,30 +1350,11 @@ class Constructor:
             import especiales
             base_ctx["loteria"] = especiales.estado_loteria(especiales.cargar_loteria(), self.ahora)
             base_ctx["loterias_cfg"] = especiales.cargar_loterias()
-        cache_og = RAIZ / ".cache" / "og"
+        self.preparar_medios(todos)
         hoy_local = self.ahora.date()
-        fotos_vistas = set()
-        huellas_vistas = []
         for a in todos:
-            # En portada y listas, la hora sola solo vale para lo de hoy; lo anterior lleva la fecha
             a.de_hoy = a.fecha.date() == hoy_local
             a.actualizada = bool(a.actualizado and a.actualizado > a.fecha + timedelta(minutes=10))
-            preparar_foto(a, self.salida, RAIZ / ".cache" / "img", self.avisos)
-            # Una misma foto no se repite: se queda en la noticia más reciente (la lista va de más a menos reciente)
-            if a.foto:
-                if CM.repetida(a.foto, fotos_vistas, huellas_vistas):
-                    self.avisos.append(f"{a.ruta_fuente}: foto repetida en otra noticia más reciente; se busca otra")
-                    a.foto = None
-                else:
-                    CM.registrar(a.foto, fotos_vistas, huellas_vistas)
-            if a.video and not CM.video_apto(a, a.video):
-                self.avisos.append(f"{a.ruta_fuente}: vídeo sin correspondencia suficiente; oculto hasta revisión")
-                a.video = None
-            completar_imagenes(a, self.salida, RAIZ / ".cache" / "img", self.avisos, fotos_vistas, huellas_vistas)
-            asegurar_foto(a, None, self.salida, RAIZ / ".cache" / "img", self.avisos)
-            a.og = generar_og(a, self.salida, cache_og)
-            if a.short:
-                self.publicar_short(a)
 
         ultimo = articulos[0].fecha if articulos else self.ahora
         por_seccion = {s["slug"]: [a for a in todos if a.seccion["slug"] == s["slug"]] for s in ed["secciones"]}
@@ -1546,6 +1568,7 @@ def main() -> int:
     _LIMITE_RED = time.monotonic() + 75
     _RESTANTES_RED = 48
     c = Constructor(cfg, temporal)
+    c.preparar_medios([a for arts in ediciones.values() for a in arts])
     for codigo, arts in ediciones.items():
         c.edicion(codigo, arts)
     c.finalizar()

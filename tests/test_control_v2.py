@@ -40,6 +40,96 @@ class ControlMedios(unittest.TestCase):
         self.assertFalse(vinetas.validar([{"t":"rect", "p":[0,0,float("nan"),10],"c":"#000000"}]*3))
 
 
+class GuardiaFotografica(unittest.TestCase):
+    def foto(self, ruta, inversa=False):
+        from PIL import Image
+        im = Image.new("RGB", (90, 80))
+        im.putdata([(x * 2 if not inversa else 255 - x * 2, 20, 90)
+                    for y in range(80) for x in range(90)])
+        im.save(ruta)
+        return {"archivo": ruta.name, "original": ruta}
+
+    def test_recurso_provisional_y_motivo_ajeno(self):
+        art = SimpleNamespace(titulo="Rescate marítimo en Lugo", entradilla="Búsqueda en costa de Lugo", etiquetas=[])
+        img = {"alt": "Gran Vía de Madrid", "pie": "Fotografía de recurso provisional; no corresponde al hecho narrado."}
+        self.assertTrue(CM.recurso_generico(img))
+        self.assertFalse(CM.correspondencia_documentada(art, img))
+        self.assertFalse(CM.correspondencia_documentada(art, {"alt": "Edificio Berlaymont en Bruselas"}))
+        self.assertTrue(CM.correspondencia_documentada(art, {"alt": "Rescate marítimo en costa de Lugo"}))
+        unrelated = {"buscar": ["Berlaymont building Brussels"], "alt": "Berlaymont Brussels"}
+        commons = {"archivo_commons": "File:Berlaymont building Brussels.jpg", "descripcion_commons": "Berlaymont building Brussels"}
+        self.assertFalse(CM.correspondencia(art, unrelated, commons)[0])
+
+    def test_registro_incluye_alias_copia_y_variantes(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            f = self.foto(root / "1.png")
+            distinta = self.foto(root / "2.png", inversa=True)
+            reg = CM.RegistroFotos()
+            self.assertTrue(reg.admitir(f))
+            copia = root / "copia.png"
+            copia.write_bytes(f["original"].read_bytes())
+            self.assertFalse(reg.admitir({"archivo": "otro", "original": copia}))
+            variante = root / "variante.jpg"
+            with Image.open(f["original"]) as im:
+                im.resize((45, 40)).save(variante)
+            self.assertFalse(reg.admitir({"archivo": "variante", "original": variante}))
+            self.assertTrue(reg.admitir(distinta))
+            self.assertFalse(reg.admitir({"archivo": "sin-original"}))
+
+    def test_duplicado_reintenta_siguiente_candidata(self):
+        from unittest.mock import patch
+        import build
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            f = self.foto(root / "1.png")
+            otra = self.foto(root / "2.png", inversa=True)
+            reg = CM.RegistroFotos()
+            self.assertTrue(reg.admitir(f))
+            art = SimpleNamespace(ruta_fuente="en/x.md", edicion="en")
+            with patch.object(build, "resolver_commons", side_effect=[
+                    {"archivo_commons": "File:1.png"}, {"archivo_commons": "File:2.png"}]) as resolver, \
+                 patch.object(build, "_descargar_y_optimizar", side_effect=[f, otra]):
+                avisos = []
+                salida = build._preparar_imagen(art, {"buscar": ["Lugo rescue"]}, root, root, avisos, registro=reg)
+            self.assertEqual(salida, otra)
+            self.assertIn("File:1.png", resolver.call_args_list[1].args[3])
+            self.assertTrue(any("repetida" in a for a in avisos))
+
+    def test_auditoria_publica_excluye_lateral_y_detecta_recurso(self):
+        from redaccion.auditoria_fotos import revisar
+        base = "https://newtimes.news"
+        html = '<figure class="articulo__foto"><img src="/img/n/abc-1200.jpg"><figcaption>Fotografía de recurso provisional</figcaption></figure>'
+        lateral = '<aside><img src="/img/n/abc-640.jpg"></aside>'
+        resultado = revisar([(base+"/a", html), (base+"/en/b", html.replace("1200", "640")), (base+"/c", lateral)])
+        self.assertEqual(len(resultado["repetidas"]), 1)
+        self.assertEqual(resultado["genericas"], [base+"/a", base+"/en/b"])
+        self.assertEqual(resultado["sin_foto"], [base+"/c"])
+
+    def test_constructor_comparte_control_entre_ediciones(self):
+        from unittest.mock import patch
+        from datetime import datetime, timedelta, timezone
+        import build
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            foto = self.foto(root / "1.png")
+            ahora = datetime.now(timezone.utc)
+            es = SimpleNamespace(ruta_fuente="es/x.md", fecha=ahora-timedelta(minutes=1), foto=None, fotos_extra=[], video=None, short=None)
+            en = SimpleNamespace(ruta_fuente="en/y.md", fecha=ahora, foto=None, fotos_extra=[], video=None, short=None)
+            c = build.Constructor.__new__(build.Constructor)
+            c.salida, c.avisos, c.registro_fotos, c.medios_preparados = root, [], CM.RegistroFotos(), set()
+            def preparar(a, salida, cache, avisos, registro):
+                a.foto = foto if registro.admitir(foto) else None
+            with patch.object(build, "preparar_foto", side_effect=preparar), \
+                 patch.object(build, "asegurar_foto"), patch.object(build, "generar_og", return_value=""):
+                c.preparar_medios([es, en])
+                c.preparar_medios([es, en])
+            self.assertIsNone(es.foto)
+            self.assertEqual(en.foto, foto)
+            self.assertEqual(c.medios_preparados, {"es/x.md", "en/y.md"})
+
+
 class ControlFuentes(unittest.TestCase):
     def test_sindicado_y_url(self):
         texto = "Reuters — " + " ".join("palabra"+str(i) for i in range(60))

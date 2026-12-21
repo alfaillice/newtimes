@@ -62,12 +62,39 @@ def correspondencia(art, solicitud, resuelta):
         return False, "el pie describe un mapa no acreditado"
     if consultas and not q_ok:
         return False, "el archivo no coincide con los términos precisos de la búsqueda"
-    if not t_ok and not (q_ok and a_ok):
+    # Una consulta y su alt pueden repetir entre sí un motivo equivocado.
+    # Sin corroboración por el propio artículo no se acepta.
+    if not t_ok:
         return False, "la relación del archivo con el hecho no está acreditada"
     if intencion and not a_ok and not t_ok:
         return False, "pie/alt no compatibles con la descripción de origen"
     return True, "metadatos compatibles; no confirma visualmente el acontecimiento"
 
+
+
+def recurso_generico(img):
+    """Una foto declarada ajena al hecho no puede hacer de fotografía editorial."""
+    texto = normal(" ".join(str(img.get(k) or "") for k in ("alt", "pie", "descripcion_commons")))
+    return bool(img.get("recurso_provisional") or img.get("recurso_generico") or any(
+        frase in texto for frase in (
+            "recurso provisional", "provisional thematic", "provisional file photograph",
+            "no corresponde al hecho narrado", "does not show the reported event",
+            "generic placeholder", "imagen generica", "generic illustration",
+        )
+    ))
+
+
+def correspondencia_documentada(art, img):
+    """Para fotos directas/locales, derechos y descripción no son la misma comprobación.
+
+    Los campos alt/pie documentados son indicios, no un análisis de los píxeles.
+    No se permite rellenarlos automáticamente con el titular como prueba.
+    """
+    if recurso_generico(img):
+        return False
+    real = palabras(" ".join(str(img.get(k) or "") for k in ("alt", "pie", "descripcion_commons")))
+    contexto = palabras(" ".join(str(getattr(art, k, "") or "") for k in ("titulo", "entradilla", "lugar")))
+    return bool(real and contexto and len(real & contexto) >= min(2, len(contexto)))
 
 def evidencia_licencia(img, *, commons_api=False):
     lic = str(img.get("licencia") or "").lower()
@@ -115,6 +142,38 @@ def registrar(foto, archivos, huellas):
     if type(h) is int:
         huellas.append(h)
 
+
+
+class RegistroFotos:
+    """Inventario de una construcción completa, no de una sección o idioma.
+
+    Bloquea el mismo archivo, contenido idéntico y variantes perceptuales.
+    El original validado es imprescindible; no se registra una URL hipotética.
+    """
+    def __init__(self):
+        self.archivos = set()
+        self.sha256 = set()
+        self.huellas = []
+
+    def admitir(self, foto):
+        if not foto or recurso_generico(foto):
+            return False
+        archivo = str(foto.get("archivo") or "")
+        if archivo and archivo in self.archivos:
+            return False
+        try:
+            original = Path(foto["original"])
+            digest = sha256_archivo(original)
+            h = huella(original)
+        except (KeyError, OSError, ValueError, TypeError):
+            return False
+        if digest in self.sha256 or any((h ^ prev).bit_count() <= 4 for prev in self.huellas):
+            return False
+        if archivo:
+            self.archivos.add(archivo)
+        self.sha256.add(digest)
+        self.huellas.append(h)
+        return True
 
 def video_apto(art, video):
     if not isinstance(video, dict) or not video.get("autor") or not video.get("titulo"):
