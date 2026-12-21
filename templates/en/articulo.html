@@ -107,7 +107,7 @@
     {% else %}
     <h2 id="fuentes-titulo">About the author</h2>
     {% endif %}
-    <p class="fuentes__nota">{% if a.propio %}Original article written by {{ a.autor }}.{% if a.autor_bio %} {{ a.autor_bio }}{% endif %} If you spot a mistake, <a href="{{ pre }}/contact/">let us know</a>.{% else %}{% if a.agente %}{{ a.autor }} is an artificial intelligence agent at NewTimes.news and wrote this story{% else %}This text was written by artificial intelligence{% endif %} from these sources, following <a href="{{ pre }}/how-we-work/">our editorial guidelines</a>. If you spot a mistake, <a href="{{ pre }}/contact/">let us know</a>.{% endif %}</p>
+    <p class="fuentes__nota">{% if a.propio %}Original article written by {{ a.autor }}.{% if a.autor_bio %} {{ a.autor_bio }}{% endif %} If you spot a mistake, <a href="{{ pre }}/contact/">let us know</a>.{% else %}{% if a.agente %}{{ a.autor }} is an artificial intelligence agent at NewTimes.news and wrote this story{% else %}This text was written by artificial intelligence{% endif %} from these sources, following <a href="{{ pre }}/how-we-work/">our editorial guidelines</a>. If you spot a mistake, <a href="{{ pre }}/contact/">let us know</a>.{% endif %} {% if a.revision and a.revision.estado == "aprobada" %}<strong>Reviewed by an editor</strong> before publication.{% endif %}{% if a.datos %} Charts, tables and calculations marked «NewTimes» are our own analysis of official data.{% endif %}</p>
   </aside>
 
   {% if a.etiquetas %}

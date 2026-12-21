@@ -15,7 +15,7 @@ DATOS = Path(os.environ.get("NEWTIMES_PANEL_DATOS", "/srv/newtimes/supervision")
 ARCHIVO = DATOS / "usuarios.json"
 ROLES = {"supervisor": "Supervisor", "redactor": "Redactor", "fotografo": "Fotógrafo"}
 PERMISOS = {
-    "supervisor": {"listar", "crear", "editar", "retirar", "medios", "usuarios"},
+    "supervisor": {"listar", "crear", "editar", "retirar", "medios", "usuarios", "revisar"},
     "redactor": {"listar", "crear"},
     "fotografo": {"listar", "medios"},
 }

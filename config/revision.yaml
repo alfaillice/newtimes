@@ -1,0 +1,59 @@
+# Revisión editorial humana (desde el 17/12/2026). La lee revision_editorial.py, que usan build.py,
+# el redactor del servidor y el panel de supervisión (pestaña «Revisión»).
+#
+# Dos niveles:
+#   retener  -> la noticia NO se publica hasta que un supervisor la aprueba en el panel.
+#               Si nadie la aprueba en `caduca_horas`, deja de estar en la cola (sigue sin publicarse).
+#   revisar  -> la noticia se publica al momento y entra en la cola del panel para revisarla después.
+#               Si el supervisor la rechaza, se retira de la web.
+#
+# Una noticia entra en la cola si su titular, entradilla o cuerpo casan con alguna regla.
+# Solo se aplica a noticias con fecha igual o posterior a `desde` (las antiguas no se tocan).
+# Curiosidades (entretenimiento) y artículos propios firmados por una persona quedan fuera.
+
+activa: true
+desde: 2026-12-22
+caduca_horas: 24
+excluir_secciones: [curiosidades]
+
+reglas:
+  # --- Retener: el daño de un error es grave y difícil de reparar
+  - id: menores
+    nivel: retener
+    motivo: "Menores implicados en un suceso, delito o investigación"
+    patron: "\\b(menor(es)? de edad|niñ[oa]s? de \\d+ años|bebé|adolescente de \\d+ años)\\b.{0,120}\\b(muert|muere|mueren|murió|fallec|agred|abus|desaparec|detenid|herid|víctima|acoso|violad)|\\b(muert|muere|mueren|murió|fallec|agred|abus|desaparec|herid|víctima|acoso|violad)\\w*.{0,120}\\b(menor(es)? de edad|niñ[oa]s? de \\d+ años|bebé)\\b"
+  - id: suicidio
+    nivel: retener
+    motivo: "Suicidio o autolesiones (exige las pautas de la OMS para medios)"
+    patron: "\\b(suicid\\w*|se quitó la vida|autolesi\\w+)\\b"
+  - id: violencia-sexual
+    nivel: retener
+    motivo: "Violencia sexual: protección de la víctima y presunción de inocencia"
+    patron: "\\b(violaci[oó]n(es)?(?! (de|del|de la|de los|de las)( su| sus)? (alto el fuego|tregua|ley|leyes|derecho|derechos|acuerdo|norma|espacio|secreto|intimidad|datos|sanciones|soberan|resoluci|carta|constituci|convenio|tratado|principio|frontera|integridad|neutralidad))|(fue|ha sido|habría sido|han sido) violad[oa]s?|agresi[oó]n sexual|abusos? sexual(es)?|agresor sexual)\\b"
+  - id: salud-tratamientos
+    nivel: retener
+    motivo: "Tratamientos, curas o medicamentos: riesgo para la salud del lector"
+    secciones: [ciencia-salud, sociedad]
+    patron: "\\b(cura (el|la|del|contra)|curar el|tratamiento contra|nuevo fármaco|nuevo medicamento|vacuna contra|dosis de|remedio contra|deja de tomar)\\b"
+
+  # --- Revisar después de publicar: noticias delicadas pero habituales
+  - id: acusaciones
+    nivel: revisar
+    motivo: "Acusaciones penales contra personas identificadas (presunción de inocencia, riesgo de difamación)"
+    patron: "\\b(detenid[oa]s?|imputad[oa]s?|investigad[oa]s? por|acusad[oa]s? de|procesad[oa]s?|querella contra|denuncia contra|encarcelad[oa]s?|prisión provisional)\\b"
+  - id: victimas-mortales
+    nivel: revisar
+    motivo: "Sucesos o catástrofes con víctimas mortales (cifras cambiantes, identificación de víctimas)"
+    patron: "\\b(muert[oa]s?|fallecid[oa]s?|víctimas mortales|cadáver|asesinad[oa]s?|homicidio|asesinato)\\b"
+  - id: violencia-genero
+    nivel: revisar
+    motivo: "Violencia de género o doméstica (pautas de tratamiento informativo)"
+    patron: "\\b(violencia (de género|machista|vicaria|doméstica)|maltrat\\w+|feminicidio)\\b"
+  - id: terrorismo
+    nivel: revisar
+    motivo: "Terrorismo o atentados"
+    patron: "\\b(atentado|terroris\\w+|yihadis\\w+)\\b"
+  - id: elecciones
+    nivel: revisar
+    motivo: "Encuestas y resultados electorales (Ley Electoral y neutralidad)"
+    patron: "\\b(encuesta electoral|sondeo|intención de voto|escrutinio|resultados electorales)\\b"

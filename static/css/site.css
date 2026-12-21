@@ -740,3 +740,44 @@ html { scroll-padding-top: 4rem; }
    En móvil (una columna) queda justo después de la primera noticia. */
 .widget-partidos { min-width: 0; }
 @media (min-width: 60.01rem) { .rejilla-seccion > .widget-partidos { grid-row: span 2; } }
+
+/* ---- Datos NewTimes: gráficos, tablas, cronologías y cálculos (datos_newtimes.py) ---- */
+.dn { margin: 2rem 0; padding: 1rem 1.1rem .9rem; border: 1px solid var(--linea); border-top: 3px solid var(--azul); border-radius: 4px; background: var(--superficie); font-family: var(--sans); font-size: .95rem; line-height: 1.45; }
+.dn__marca { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--rojo); }
+.dn__titulo { display: block; font-family: var(--serif); font-size: 1.2rem; font-weight: 700; margin: .15rem 0 .6rem; color: var(--texto); }
+.dn__pie { margin-top: .7rem; font-size: .8rem; color: var(--suave); }
+.dn__pie a { color: inherit; }
+.dn__svg { display: block; width: 100%; height: auto; }
+.dn__rejilla { stroke: var(--linea); stroke-width: 1; }
+.dn__eje { fill: var(--suave); font-size: 12px; font-family: var(--sans); }
+.dn__valor { font-size: 13px; font-weight: 700; font-family: var(--sans); }
+.dn__l1, .dn__l2, .dn__l3, .dn__l4 { stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.dn__l1 { stroke: var(--azul); } .dn__p1, .dn__s1 { fill: var(--azul); } .dn__t1 { fill: var(--azul); }
+.dn__l2 { stroke: #D21F2B; } .dn__p2, .dn__s2 { fill: #D21F2B; } .dn__t2 { fill: #B01822; }
+.dn__l3 { stroke: #7A5A12; } .dn__p3, .dn__s3 { fill: #7A5A12; } .dn__t3 { fill: #7A5A12; }
+.dn__l4 { stroke: #2E7D5B; } .dn__p4, .dn__s4 { fill: #2E7D5B; } .dn__t4 { fill: #2E7D5B; }
+.dn__leyenda { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; list-style: none; padding: 0; margin: 0 0 .4rem; font-size: .85rem; }
+.dn__clave { display: inline-block; width: .9rem; height: .3rem; margin-right: .35rem; vertical-align: middle; border-radius: 2px; background: currentColor; }
+.dn__clave.dn__s1 { background: var(--azul); } .dn__clave.dn__s2 { background: #D21F2B; } .dn__clave.dn__s3 { background: #7A5A12; } .dn__clave.dn__s4 { background: #2E7D5B; }
+.dn__datos { margin-top: .5rem; font-size: .85rem; } .dn__datos summary { cursor: pointer; color: var(--suave); }
+.dn__tabla { overflow-x: auto; }
+.dn table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.dn th, .dn td { padding: .4rem .55rem; border-bottom: 1px solid var(--linea); text-align: left; }
+.dn thead th { font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; color: var(--suave); }
+.dn tbody th { font-weight: 600; }
+.dn td, .dn thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.dn .dn__linea li + li, .dn__leyenda li + li { margin-top: 0; }
+.dn__linea { list-style: none; margin: 0; padding: 0 0 0 1.1rem; border-left: 2px solid var(--linea); }
+.dn__linea li { position: relative; padding: 0 0 .8rem .3rem; }
+.dn__linea li::before { content: ""; position: absolute; left: calc(-1.45rem - 1px); top: .35rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--azul); }
+.dn__cuando { display: block; font-weight: 700; font-size: .85rem; color: var(--azul); }
+.dn__resultado { display: block; font-family: var(--serif); font-size: 2.4rem; font-weight: 700; line-height: 1.1; color: var(--azul); }
+.dn__como { display: block; margin-top: .3rem; color: var(--suave); font-variant-numeric: tabular-nums; }
+.dn__explicacion { display: block; margin-top: .5rem; }
+@media (prefers-color-scheme: dark) {
+  .dn { border-top-color: var(--c-ff6b7c); }
+  .dn__l1 { stroke: #8FB4FF; } .dn__p1, .dn__s1, .dn__t1, .dn__clave.dn__s1 { fill: #8FB4FF; background: #8FB4FF; }
+  .dn__l2 { stroke: var(--c-ff6b7c); } .dn__p2, .dn__s2, .dn__t2, .dn__clave.dn__s2 { fill: var(--c-ff6b7c); background: var(--c-ff6b7c); }
+  .dn__resultado, .dn__cuando { color: #8FB4FF; } .dn__linea li::before { background: #8FB4FF; }
+}
+@media (max-width: 40rem) { .dn__eje { font-size: 19px; } .dn__valor { font-size: 21px; } .dn__l1, .dn__l2, .dn__l3, .dn__l4 { stroke-width: 4; } }

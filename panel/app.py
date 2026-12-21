@@ -54,7 +54,7 @@ def aviso(texto, tipo):
 def pagina(titulo, cuerpo, u=None, csrf="", activa=""):
     menu = ""
     if u:
-        enlaces = [("", "Noticias", "listar"), ("nuevo", "Nuevo artículo", "crear"),
+        enlaces = [("", "Noticias", "listar"), ("revision", "Revisión", "revisar"), ("nuevo", "Nuevo artículo", "crear"),
                    ("medios", "Medios", "medios"), ("usuarios", "Usuarios", "usuarios")]
         menu = "<nav><strong>NewTimes · Panel</strong>" + "".join(
             f'<a href="/supervision/{r}"' + (' aria-current="page"' if r == activa else "") + f">{t}</a>"
@@ -188,6 +188,31 @@ def pagina_listado(u, filas):
                   "r.style.display=(!t||d.texto.includes(t))&&(!ed||d.ed===ed)&&(!$('solo').checked||d.aviso==='1')"
                   "&&(!$('propios').checked||d.propio==='1')?'':'none';});}"
                   "['buscar','ed','solo','propios'].forEach(i=>$(i).addEventListener('input',filtrar));</script>")
+    return "".join(cuerpo)
+
+
+def pagina_revision(csrf, filas):
+    """Cola de la revisión editorial humana (config/revision.yaml)."""
+    retenidas = [f for f in filas if f["nivel"] == "retener" and not f["caducada"]]
+    cuerpo = ["<h1>Revisión editorial</h1>",
+              f"<p><strong>{len(retenidas)}</strong> retenidas sin publicar · <strong>{len(filas) - len(retenidas)}</strong> publicadas "
+              "pendientes de revisar. Las retenidas no salen a la web hasta que las apruebes; las demás ya están publicadas "
+              "y, si las rechazas, se retiran. Las reglas están en <code>config/revision.yaml</code>.</p>"]
+    if not filas:
+        cuerpo.append("<p>No hay nada pendiente.</p>")
+    for f in filas:
+        estado = ("Retenida (caducada, no se publicará)" if f["caducada"] else "Retenida, sin publicar") if f["nivel"] == "retener" \
+            else "Publicada, revisar"
+        ver = (f'<a href="{e(f["url"])}" target="_blank" rel="noopener">ver en la web</a> · ' if f["nivel"] != "retener" else "")
+        cuerpo.append(
+            f'<fieldset><legend>{e(estado)} · {e(f["fecha"])} · {e(f["ed"].upper())} · {e(f["seccion"])}</legend>'
+            f'<p><strong>{e(f["titulo"])}</strong><br><small>{e(f["entradilla"])}</small></p>'
+            f'<p><small>Motivo: {e("; ".join(f["motivos"]))} · Firma: {e(f["firma"])}</small></p>'
+            f'<p>{ver}<a href="/supervision/editar?id={quote(f["id"])}">abrir y corregir el texto</a></p>'
+            f'<form method="post" action="/supervision/revisar" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+            f'{oculto("csrf", csrf)}{oculto("id", f["id"])}<input name="nota" placeholder="Nota (opcional)" size="40">'
+            '<button name="decision" value="aprobada">Aprobar</button>'
+            '<button class="peligro" name="decision" value="rechazada">Rechazar</button></form></fieldset>')
     return "".join(cuerpo)
 
 
@@ -359,6 +384,9 @@ class Handler(BaseHTTPRequestHandler):
             if p in ("", "entrar"):
                 self._exigir(u, "listar")
                 ver("Noticias", pagina_listado(u, N.listar()))
+            elif p == "revision":
+                self._exigir(u, "revisar")
+                ver("Revisión", pagina_revision(csrf, N.cola_revision()), "revision")
             elif p == "nuevo":
                 self._exigir(u, "crear")
                 N.listar()
@@ -474,6 +502,10 @@ class Handler(BaseHTTPRequestHandler):
                 self._exigir(u, "medios")
                 volver = "/supervision/fotos?id=" + quote(id_)
                 return self._redirigir(volver, ok=N.editar_solo_medios(id_, u, f, archivos))
+            if p == "revisar":
+                self._exigir(u, "revisar")
+                volver = "/supervision/revision"
+                return self._redirigir(volver, ok=N.decidir_revision(id_, f.get("decision", ""), u, f.get("nota", "")))
             if p == "eliminar":
                 self._exigir(u, "retirar")
                 return self._redirigir(volver, ok=N.retirar(id_, u))

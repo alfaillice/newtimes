@@ -203,6 +203,58 @@ La firma es obligatoria en los metadatos: `agente: <slug>`. El generador rechaza
 
 Si detectas un error en una noticia ya publicada, corrígelo en su archivo, añade `actualizado:` con la hora y, al final del texto, una línea: `*Corrección: en una versión anterior se decía X; lo correcto es Y.*`
 
+## 9. Datos NewTimes: gráficos, tablas, cronologías y cálculos
+
+Desde el 16/12/2026 las noticias con cifras oficiales llevan **elaboración propia**: un gráfico, una tabla comparativa, una cronología o un cálculo hechos por NewTimes. Es la aportación que no tiene una noticia copiada de otro medio.
+
+- **Solo con datos de organismos oficiales** (`config/organismos_oficiales.yaml`). Prioridad: **BOE, INE, AEMET, NASA, Eurostat y Banco de España**; también BCE, Comisión Europea, ministerios, Seguridad Social, CNMV, OMS, FMI, OCDE, ESA y otros organismos públicos. Nunca cifras de un medio: `build.py --check` rechaza un bloque cuya fuente no sea oficial.
+- Los organismos oficiales sí se citan por su nombre en el texto («según el INE»). Los medios, no (apartado 2).
+- **Los cálculos los hace la web, no el agente.** Se indican los valores de la fuente y la operación (media, variación, diferencia, proporción o aplicar un porcentaje). Si el texto da la cifra, se pone en `esperado` y el generador comprueba que cuadra.
+- En el redactor del servidor, cada cifra de un bloque tiene que aparecer literalmente en el texto de la fuente oficial; si no, el bloque se descarta (la noticia sigue).
+- Cada bloque va donde el cuerpo tenga una línea `[[datos:N]]` (N desde 1). Sin marca, se coloca antes de «Claves».
+- La fuente de cada bloque se añade sola al apartado «Fuentes de esta noticia».
+
+```yaml
+datos:
+  - tipo: grafico            # lineas o barras; de 2 a 40 categorías y hasta 4 series
+    forma: lineas
+    titulo: La inflación general y la subyacente en el último año
+    unidad: ' %'
+    categorias: [sep-26, oct-26, nov-26]
+    series:
+      - {nombre: IPC general, valores: [4.9, 4.9, 4.0]}
+    fuente: {organismo: INE, url: "https://www.ine.es/dyngs/Prensa/IPC1126.htm", fecha: 2026-12-15}
+  - tipo: tabla              # hasta 30 filas; 'diferencia' añade una columna calculada
+    titulo: España frente a la zona euro
+    columnas: [Mes, España, Zona euro]
+    filas: [[nov-26, 4.1, 3.7]]
+    diferencia: {columnas: [2, 3], titulo: Diferencia (puntos)}
+    fuente: {...}
+  - tipo: cronologia         # de 2 a 15 entradas
+    titulo: Un año de inflación
+    entradas: [{fecha: Septiembre de 2026, texto: Toca techo en el 4,9 %.}]
+    fuente: {...}
+  - tipo: calculo            # media | variacion | diferencia | proporcion | aplicar_porcentaje
+    titulo: La cifra que decide la subida de las pensiones
+    operacion: media
+    valores: [2.9, 2.3, 2.3, 3.4, 3.2, 3.2, 3.2, 3.6, 4.3, 4.9, 4.9, 4.0]
+    unidad: ' %'
+    esperado: 3.5
+    explicacion: Media de las tasas anuales de diciembre a noviembre, la referencia para las pensiones.
+    fuente: {...}
+```
+
+Los valores van con punto decimal en el YAML (4.9); la web los muestra en español (4,9 %). Ejemplo completo: `content/es/2026/12/15/inflacion-baja-4-noviembre-carburantes-subyacente-mantiene-2.md`.
+
+## 10. Revisión editorial humana (noticias sensibles)
+
+Las reglas están en `config/revision.yaml` y las aplica la web a cualquier noticia nueva, la escriba quien la escriba.
+
+- **Retener** (no se publica hasta que la aprueba un supervisor en el panel, pestaña «Revisión»): menores implicados en sucesos, suicidio y autolesiones, violencia sexual, y tratamientos, curas o medicamentos en Ciencia y salud o Sociedad. Si nadie la aprueba en 24 horas, caduca y no se publica.
+- **Revisar después** (se publica al momento y queda en la cola; si se rechaza, se retira): acusaciones penales contra personas identificadas, sucesos con víctimas mortales, violencia de género, terrorismo y encuestas o resultados electorales.
+- Curiosidades y artículos propios firmados por una persona quedan fuera.
+- El estado queda en el front matter (`revision: {nivel, estado, motivos, revisor, revisado}`). No lo escribas a mano salvo para corregir una decisión.
+- Cuando el supervisor aprueba una noticia retenida, sale con la hora de la aprobación y la página indica «Revisada por la redacción».
 
 
 ## Control editorial V2 (prevalece sobre las reglas anteriores)
