@@ -1,0 +1,90 @@
+# Organismos oficiales: las únicas fuentes que NewTimes.news cita por su nombre (decisión de Jose, 16/12/2026).
+#
+# Política de fuentes:
+#  - Las fuentes de prensa (agencias, periódicos, televisiones) son CONFIDENCIALES, como en cualquier periódico:
+#    sirven para contrastar cada hecho en 3 medios como mínimo, pero no se nombran en el texto ni se listan en la
+#    noticia publicada. Se guardan en `fuentes` del archivo para trazabilidad interna.
+#  - Los organismos oficiales de esta lista SÍ se citan: en el texto («según el INE») y en el bloque
+#    «Fuentes oficiales» al pie de la noticia, con enlace al documento.
+#
+# Lo usan redaccion/servidor/redactor.py (búsqueda y prioridad de fuentes) y build.py (qué fuentes se muestran).
+# Un subdominio cuenta como su dominio (www.ine.es -> ine.es). `prefijo` restringe a una ruta concreta
+# (Eurostat vive dentro de ec.europa.eu).
+
+# Organismos prioritarios. El redactor busca su documento original cuando el tema toca sus `temas`
+# (palabras clave del titular o del texto de las fuentes) y lo pone el primero entre las fuentes: si un medio
+# discrepa de una cifra oficial, manda la cifra oficial.
+prioritarios:
+  - nombre: BOE
+    nombre_en: Spain's Official State Gazette (BOE)
+    dominio: boe.es
+    temas: [boe, real decreto, decreto ley, decreto-ley, ley orgánica, orden ministerial, convocatoria, oposiciones,
+            entra en vigor, publica hoy, boletín oficial, reglamento, ayudas, subvención, salario mínimo, smi]
+  - nombre: INE
+    nombre_en: Spain's National Statistics Institute (INE)
+    dominio: ine.es
+    temas: [ine, ipc, inflación, epa, paro, desempleo, ocupados, pib, población, natalidad, defunciones,
+            hipotecas, compraventa de viviendas, precio de la vivienda, turistas, pernoctaciones, salarios,
+            índice de precios, encuesta de población activa, estadística]
+  - nombre: AEMET
+    nombre_en: Spain's State Meteorological Agency (AEMET)
+    dominio: aemet.es
+    temas: [aemet, borrasca, dana, temporal, aviso amarillo, aviso naranja, aviso rojo, ola de calor, ola de frío,
+            nevadas, nieve, lluvias, tormentas, temperaturas, sequía, viento, previsión del tiempo, meteorología,
+            terremoto, sismo]
+  - nombre: NASA
+    nombre_en: NASA
+    dominio: nasa.gov
+    temas: [nasa, artemis, astronauta, estación espacial, iss, telescopio, james webb, hubble, marte, luna, asteroide,
+            cometa, eclipse, exoplaneta, sonda, cohete, lanzamiento espacial, space, astronaut, mars, moon]
+  - nombre: Eurostat
+    nombre_en: Eurostat
+    dominio: europa.eu
+    prefijo: ec.europa.eu/eurostat
+    temas: [eurostat, eurozona, zona euro, unión europea, ue, estados miembros, euro area, eurozone]
+  - nombre: Banco de España
+    nombre_en: Bank of Spain
+    dominio: bde.es
+    temas: [banco de españa, euríbor, euribor, tipos de interés, hipoteca, deuda pública, crédito, morosidad,
+            sistema financiero, banca, previsiones económicas, escrivá, bank of spain]
+
+# Otros organismos oficiales que también se citan (mismo trato al pie de la noticia, sin búsqueda activa).
+# Nombre en español y en inglés para el bloque «Fuentes oficiales».
+otros:
+  gob.es: [Gobierno de España, Spanish Government]
+  lamoncloa.gob.es: [La Moncloa, La Moncloa]
+  congreso.es: [Congreso de los Diputados, Congress of Deputies]
+  senado.es: [Senado, Spanish Senate]
+  poderjudicial.es: [Poder Judicial, Spanish judiciary (CGPJ)]
+  cnmv.es: [CNMV, CNMV]
+  dgt.es: [DGT, DGT]
+  loteriasyapuestas.es: [Loterías y Apuestas del Estado, Spanish State Lotteries]
+  gencat.cat: [Generalitat de Catalunya, Government of Catalonia]
+  juntadeandalucia.es: [Junta de Andalucía, Regional Government of Andalusia]
+  comunidad.madrid: [Comunidad de Madrid, Madrid Regional Government]
+  gva.es: [Generalitat Valenciana, Valencian Regional Government]
+  euskadi.eus: [Gobierno Vasco, Basque Government]
+  xunta.gal: [Xunta de Galicia, Regional Government of Galicia]
+  gobiernodecanarias.org: [Gobierno de Canarias, Government of the Canary Islands]
+  jcyl.es: [Junta de Castilla y León, Regional Government of Castile and León]
+  aragon.es: [Gobierno de Aragón, Government of Aragon]
+  navarra.es: [Gobierno de Navarra, Government of Navarre]
+  carm.es: [Región de Murcia, Regional Government of Murcia]
+  caib.es: [Govern de les Illes Balears, Government of the Balearic Islands]
+  jccm.es: [Junta de Castilla-La Mancha, Regional Government of Castile-La Mancha]
+  juntaex.es: [Junta de Extremadura, Regional Government of Extremadura]
+  asturias.es: [Principado de Asturias, Government of Asturias]
+  cantabria.es: [Gobierno de Cantabria, Government of Cantabria]
+  larioja.org: [Gobierno de La Rioja, Government of La Rioja]
+  europa.eu: [Unión Europea, European Union]
+  ecb.europa.eu: [Banco Central Europeo, European Central Bank]
+  un.org: [ONU, United Nations]
+  who.int: [OMS, World Health Organization]
+  unhcr.org: [ACNUR, UNHCR]
+  nato.int: [OTAN, NATO]
+  imf.org: [FMI, IMF]
+  oecd.org: [OCDE, OECD]
+  worldbank.org: [Banco Mundial, World Bank]
+  esa.int: [Agencia Espacial Europea, European Space Agency]
+  csic.es: [CSIC, Spanish National Research Council (CSIC)]
+  unesco.org: [UNESCO, UNESCO]

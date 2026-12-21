@@ -14,7 +14,6 @@
     </div>
   </div>
   <p class="subtitulo-pagina">{{ ag.bio }}</p>
-  {% if ag.fuentes %}<p class="agente-fuentes"><strong>Fuentes de referencia:</strong> {{ ag.fuentes|join(', ') }}.</p>{% endif %}
 
   <h2 class="titulo-bloque">Últimas noticias</h2>
   {% if lista %}{{ lista_simple(lista, pre) }}{% else %}<p class="vacio__texto">Todavía no ha publicado noticias.</p>{% endif %}

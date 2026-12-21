@@ -39,6 +39,9 @@ import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 import control_medios as CM
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "redaccion" / "servidor"))
+import oficiales  # noqa: E402  organismos oficiales: las únicas fuentes que se muestran al lector
+
 RAIZ = Path(__file__).resolve().parent
 # Límite de trabajo de red por construcción: el temporizador impone 600 segundos.
 # Los módulos que importan build (shorts/tests) conservan sus propios límites.
@@ -286,6 +289,12 @@ class Articulo:
     ruta_fuente: str = ""
     url: str = ""          # ruta relativa al sitio, empieza y acaba en /
     og: str = ""           # ruta de la imagen para compartir
+
+    @property
+    def fuentes_publicas(self) -> list:
+        """Fuentes que ve el lector: solo organismos oficiales (config/fuentes_oficiales.yaml).
+        Las de prensa son confidenciales: se guardan en el archivo, pero no se publican."""
+        return oficiales.publicas(self.fuentes, self.edicion)
 
     @property
     def minutos(self) -> int:

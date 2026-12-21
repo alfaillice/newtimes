@@ -29,7 +29,10 @@ class PoliticaEditorial(unittest.TestCase):
         grupo=lambda u:u.split("/")[2]
         self.assertEqual(len(c.clusters(fuentes,grupo)),1)
         self.assertEqual(c.corroboracion(fuentes,grupo,permite_agencia=True,cuerpo="Según Reuters, el museo abre una sala.")[0],"agencia_atribuida")
-        self.assertEqual(c.corroboracion(fuentes,grupo,permite_agencia=True,cuerpo="El museo abre una sala.")[0],"")
+        # Prensa confidencial (16/12): la agencia verificada vale sin nombrarla en el cuerpo.
+        self.assertEqual(c.corroboracion(fuentes,grupo,permite_agencia=True,cuerpo="El museo abre una sala.")[0],"agencia_atribuida")
+        with mock.patch.object(c,"PRENSA_CONFIDENCIAL",False):
+            self.assertEqual(c.corroboracion(fuentes,grupo,permite_agencia=True,cuerpo="El museo abre una sala.")[0],"")
         self.assertEqual(c.corroboracion(fuentes,grupo,permite_agencia=False,cuerpo="Según Reuters.")[0],"")
 
     def test_agencia_inventada_no_basta(self):

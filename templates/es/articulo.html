@@ -32,7 +32,7 @@
   "image": (a.fotos|map(attribute="src")|map("prepend_url", cfg.url)|list) + ([cfg.url ~ a.og] if a.og else []),
   "author": {"@type": "Person" if a.propio else "Organization", "name": a.autor, "url": (cfg.url ~ pre ~ "/" ~ ed.rutas.equipo ~ "/" ~ a.agente.slug ~ "/") if a.agente else cfg.url ~ "/como-trabajamos/"},
   "publisher": {"@type": "Organization", "name": "NewTimes.news", "logo": {"@type": "ImageObject", "url": cfg.url ~ "/img/logo.png"}},
-  "isBasedOn": a.fuentes|map(attribute="url")|list,
+  "isBasedOn": a.fuentes_publicas|map(attribute="url")|list,
   "keywords": a.etiquetas|join(", "),
   "wordCount": a.palabras,
   "isAccessibleForFree": true
@@ -121,10 +121,10 @@
   </div>
 
   <aside class="fuentes" aria-labelledby="fuentes-titulo">
-    {% if a.fuentes %}
-    <h2 id="fuentes-titulo">Fuentes de esta noticia</h2>
+    {% if a.fuentes_publicas %}
+    <h2 id="fuentes-titulo">Fuentes oficiales</h2>
     <ul role="list">
-      {% for f in a.fuentes %}
+      {% for f in a.fuentes_publicas %}
       <li>
         <span class="fuentes__medio">{{ f.medio }}</span>
         <a href="{{ f.url }}" rel="noopener nofollow" target="_blank">{{ f.titulo or f.url }}</a>
@@ -134,7 +134,7 @@
     {% else %}
     <h2 id="fuentes-titulo">Sobre el autor</h2>
     {% endif %}
-    <p class="fuentes__nota">{% if a.propio %}Artículo propio escrito por {{ a.autor }}.{% if a.autor_bio %} {{ a.autor_bio }}{% endif %} Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% else %}{% if a.agente %}{{ a.autor }} es un agente de inteligencia artificial de NewTimes.news. Ha redactado esta noticia{% else %}Texto redactado por inteligencia artificial{% endif %} a partir de estas fuentes, siguiendo <a href="{{ pre }}/como-trabajamos/">nuestra guía editorial</a>. Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% endif %}</p>
+    <p class="fuentes__nota">{% if a.propio %}Artículo propio escrito por {{ a.autor }}.{% if a.autor_bio %} {{ a.autor_bio }}{% endif %} Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% else %}{% if a.agente %}{{ a.autor }} es un agente de inteligencia artificial de NewTimes.news. Ha redactado esta noticia{% else %}Texto redactado por inteligencia artificial{% endif %} contrastando el hecho en varias fuentes, siguiendo <a href="{{ pre }}/como-trabajamos/">nuestra guía editorial</a>. Si detectas un error, <a href="{{ pre }}/contacto/">escríbenos</a>.{% endif %}</p>
   </aside>
 
   {% if a.etiquetas %}

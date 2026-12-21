@@ -1,4 +1,4 @@
-"""Las guías no pueden prohibir la atribución que exige el verificador."""
+"""Guías, prompts y verificador siguen la misma política de fuentes (prensa confidencial)."""
 import sys
 import unittest
 import json
@@ -15,8 +15,9 @@ class AtribucionEditorialTests(unittest.TestCase):
         tema = {"seccion": "espana", "tema": "Hecho"}
         ahora = datetime.now(r.TZ)
         for archivo, prompt, prohibicion, atribucion in [
-            ("GUIA.md", r._prompts_es, "Los medios no se nombran", "Atribución transparente"),
-            ("GUIDE.md", r._prompts_en, "Sources appear only", "Transparent attribution"),
+            # Política del 16/12 (confirmada el 21/12): prensa confidencial, organismos oficiales citados.
+            ("GUIA.md", r._prompts_es, "Atribución transparente", "Fuentes de prensa confidenciales"),
+            ("GUIDE.md", r._prompts_en, "Transparent attribution", "Press sources are confidential"),
         ]:
             guia = (r.RAIZ / "redaccion" / archivo).read_text()
             sistema, usuario = prompt(agente, tema, guia, ahora, "")

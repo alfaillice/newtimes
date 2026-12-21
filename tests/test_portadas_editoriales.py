@@ -24,7 +24,14 @@ class Portadas(unittest.TestCase):
         self.assertFalse(c["problemas"])
         self.assertTrue(R.evidencia_vigente([self.f],c))
     def test_sin_atribucion_o_sensible_no(self):
-        for d in [{**self.d,"cuerpo":self.d["cuerpo"].replace("OKDiario","el periódico")},{**self.d,"titulo":"Un juez investiga presunto fraude"}]:
+        # Prensa confidencial (16/12): la portada ordinaria vale sin nombrar el medio en el cuerpo...
+        sin_nombre={**self.d,"cuerpo":self.d["cuerpo"].replace("OKDiario","el periódico")}
+        self.assertEqual(CE.evaluar_verificacion(sin_nombre,[self.f],self.resp,R.dominio,[],2)["modo_corroboracion"],"portada_atribuida")
+        # ...con la atribución expresa de la V2 (PRENSA_CONFIDENCIAL=False) seguiría haciendo falta nombrarlo.
+        with mock.patch.object(CE,"PRENSA_CONFIDENCIAL",False):
+            self.assertTrue(CE.evaluar_verificacion(sin_nombre,[self.f],self.resp,R.dominio,[],2)["problemas"])
+        # Un asunto sensible nunca entra por esta vía.
+        for d in [{**self.d,"titulo":"Un juez investiga presunto fraude"}]:
             self.assertTrue(CE.evaluar_verificacion(d,[self.f],self.resp,R.dominio,[],2)["problemas"])
         sin={**self.f,"portada":None}
         self.assertTrue(CE.evaluar_verificacion(self.d,[sin],self.resp,R.dominio,[],2)["problemas"])

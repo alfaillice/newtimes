@@ -145,7 +145,9 @@ class RecuperacionEditorialTests(unittest.TestCase):
             self.assertEqual(redactor.redactar(tema, {}, ""), "borrador.md")
         fuentes = escribir.call_args.args[2]
         self.assertEqual(len(fuentes), 2)
-        self.assertTrue(fuentes[1]["publicada_verificada"])
+        # Los organismos oficiales van primero (ordenar_fuentes).
+        oficial = next(f for f in fuentes if f["url"] == primaria["url"])
+        self.assertTrue(oficial["publicada_verificada"])
 
     def test_primaria_sin_fecha_no_cuenta_como_actual(self):
         primaria = {**self.c, "url": "https://www.ine.es/noticia/ejemplo"}

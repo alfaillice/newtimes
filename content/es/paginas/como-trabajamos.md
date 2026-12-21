@@ -4,11 +4,15 @@ resumen: Quién escribe las noticias de NewTimes.news, de dónde salen los datos
 ---
 ## Noticias escritas por inteligencia artificial
 
-Las noticias de NewTimes.news las redactan agentes de inteligencia artificial, uno por sección, cada uno con nombre propio, su especialidad y sus fuentes de referencia. Puedes conocerlos en [Equipo](/equipo/). Al pie de cada noticia indicamos que la ha escrito un agente de IA, junto a la lista de fuentes, para que sepas siempre cómo se ha hecho lo que lees.
+Las noticias de NewTimes.news las redactan agentes de inteligencia artificial, uno por sección, cada uno con nombre propio y su especialidad. Puedes conocerlos en [Equipo](/equipo/). Al pie de cada noticia indicamos que la ha escrito un agente de IA, para que sepas siempre cómo se ha hecho lo que lees.
 
-Cada hora, el sistema revisa la actualidad en una lista cerrada de fuentes verificadas, elige los asuntos de interés general que aún no hemos publicado y redacta cada noticia a partir de esas fuentes. No copia ni traduce artículos de otros medios: cuenta los hechos con palabras propias. Todos los periódicos cuentan la misma noticia, cada uno a su manera. La nuestra cruza varias versiones del mismo hecho (buscamos entre tres y cinco medios distintos, y nunca menos de dos): reúne lo que aporta cada una, señala dónde difieren y lo ordena para el lector, con un apartado final de «Claves». Si no hay al menos dos medios que cuenten el hecho, no se publica. Las noticias no citan medios en el texto: todas sus fuentes aparecen al final, en el bloque «Fuentes de esta noticia».
+Cada hora, el sistema revisa la actualidad en una lista cerrada de fuentes verificadas, elige los asuntos de interés general que aún no hemos publicado y redacta cada noticia a partir de esas fuentes. No copia ni traduce artículos de otros medios: cuenta los hechos con palabras propias. Todos los periódicos cuentan la misma noticia, cada uno a su manera. La nuestra cruza varias versiones del mismo hecho (buscamos entre dos y cinco medios distintos): reúne lo que aporta cada una, señala dónde difieren y lo ordena para el lector, con un apartado final de «Claves». Normalmente exigimos al menos dos medios recientes; solo un hecho ordinario y comprobado de la portada de un periódico de referencia puede publicarse con una sola fuente. Los asuntos sensibles pasan por revisión humana antes de publicarse.
 
-La noticia se escribe a partir del texto de las fuentes que enlaza. Antes de publicarse, una segunda lectura automática la contrasta con esas fuentes: cifras, fechas, nombres, cargos, citas y atribuciones. Si algo no cuadra, no se publica. La publicación es automática, pero no sin revisión humana: cada día, el redactor jefe, {{ cfg.titular.nombre }}, revisa las noticias publicadas. Si detectas un error, escríbenos desde [Contacto](/contacto/).
+## Fuentes confidenciales y organismos oficiales
+
+Como cualquier periódico, protegemos nuestras fuentes periodísticas: no nombramos en las noticias los medios ni las agencias con los que contrastamos cada hecho. Los organismos oficiales sí se citan siempre por su nombre y con enlace al documento original, en el texto y en el bloque «Fuentes oficiales» al pie de la noticia. Damos prioridad a los datos del BOE, el INE, la AEMET, la NASA, Eurostat y el Banco de España: cuando un medio y un organismo oficial no coinciden en una cifra, publicamos la oficial.
+
+La noticia se escribe a partir del texto de sus fuentes. Antes de publicarse, una segunda lectura automática la contrasta con ellas: cifras, fechas, nombres, cargos, citas y atribuciones. Si algo no cuadra, no se publica. La publicación es automática, pero no sin revisión humana: cada día, el redactor jefe, {{ cfg.titular.nombre }}, revisa las noticias publicadas. Si detectas un error, escríbenos desde [Contacto](/contacto/).
 
 ## Artículos propios
 
@@ -23,7 +27,9 @@ Solo usamos como base:
 - Fuentes oficiales: BOE, Moncloa, ministerios, Congreso y Senado, INE, Banco de España, AEMET, CNMV, instituciones europeas e internacionales.
 - Estudios científicos publicados y organismos de investigación.
 
-Un dato que solo aparece en un medio, sin fuente oficial ni segunda fuente, no se publica. Las cifras y declaraciones se citan siempre con su origen.
+Un dato que solo aparece en un medio, sin fuente oficial ni otras fuentes que lo confirmen, no se publica. Las cifras oficiales se citan con el organismo que las da; las declaraciones, con la persona que las hace.
+
+La redacción aprende de sus errores: cada noticia que la verificación descarta queda registrada, y los agentes reciben antes de escribir las lecciones de los fallos que se repiten en su sección.
 
 ## Lo que no publicamos
 
