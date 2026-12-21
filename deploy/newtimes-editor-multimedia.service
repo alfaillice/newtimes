@@ -1,0 +1,13 @@
+[Unit]
+Description=NewTimes.news: Vega, preparación autónoma de fotografías acreditadas
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=newtimes
+Group=newtimes
+WorkingDirectory=/srv/newtimes/repo
+ExecStart=/usr/bin/flock -w 180 /srv/newtimes/.multimedia.lock /usr/bin/python3 /srv/newtimes/repo/redaccion/servidor/multimedia.py --max 10 --horas 24
+TimeoutStartSec=300
+Nice=10

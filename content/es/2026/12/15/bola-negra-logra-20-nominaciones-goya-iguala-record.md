@@ -35,15 +35,6 @@ imagenes:
   - Madrid Academia de Cine building
   alt: Fachada de un edificio de la Academia de las Artes y las Ciencias Cinematográficas de España
   pie: Imagen de archivo de un edificio de la Academia de Cine.
-short:
-  archivo: 20261215-bola-negra-logra-20-nominaciones-goya-iguala-record
-  duracion: 48.0
-  guion: La película «La bola negra», de Javier Calvo y Javier Ambrossi, logra 20 nominaciones a los Goya. Con ellas iguala el récord histórico de candidaturas, que hasta ahora tenía en exclusiva «El buen patrón». Tiene candidatura en todas las categorías a las que se presentó, salvo actriz de reparto para Glenn Close. Detrás se sitúa «El ser querido», de Rodrigo Sorogoyen, con 14 nominaciones, seguida de «Amarga Navidad», con nueve. La película parte de una obra inacabada de Federico García Lorca. Las historias se ambientan en 1932, 1937 y 2017. Abordan la memoria, la identidad y la homosexualidad en España. La gala se celebrará el 6 de febrero en Pamplona y la presentará Carmen Machi.
-  creditos:
-  - 'Foto: El Mundo (imagen de la fuente)'
-  - 'Foto: El Español (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-15T13:41+01:00
 ---
 
 La película «La bola negra», de Javier Calvo y Javier Ambrossi, ha logrado 20 nominaciones en la 41.ª edición de los Premios Goya. Con ellas iguala el récord histórico de candidaturas, que hasta ahora tenía en exclusiva «El buen patrón», de Fernando León de Aranoa. Los actores Irene Escolar y Ricardo Gómez anunciaron las nominaciones desde la sede de la Academia de Cine.

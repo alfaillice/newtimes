@@ -1,0 +1,4 @@
+# Dirección autoriza operación autónoma del VPS; retener encargos externos no autorizados sin borrarlos.
+fase: servidor
+vps_autonomo_autorizado: true
+claude_pausado_confirmado: false

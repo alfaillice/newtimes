@@ -37,18 +37,6 @@ imagenes:
   - Mount Hermon
   alt: Vista del monte Hermón, en los Altos del Golán
   pie: Imagen de archivo del monte Hermón, en los Altos del Golán.
-short:
-  archivo: 20261216-ataque-israeli-contra-base-onu-siria-mata-dos
-  duracion: 45.2
-  guion: Un proyectil de artillería israelí impactó en una instalación de la ONU en el sur de Siria. Según la cifra más repetida, el impacto causó la muerte de dos cascos azules nepalíes. El Ejército israelí lo atribuye a un error y ha anunciado una investigación. El Ejército habló de un impacto «por accidente» y ofreció asistencia a la ONU. Las cifras de víctimas no coinciden entre las fuentes. Guterres habló de 12 heridos, y el Ministerio de Exteriores sirio habló de al menos diez. Una versión, que cita prensa israelí, eleva el balance a tres muertos y 15 heridos. La UNDOF publicó en X que una posición fue golpeada durante un incidente, sin mencionar a Israel.
-  creditos:
-  - 'Foto: Europa Press (imagen de la fuente)'
-  - 'Foto: La Vanguardia (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
-  - 'Foto: La Vanguardia (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-16T18:41+01:00
 ---
 
 Un proyectil de artillería disparado por el Ejército de Israel impactó en una instalación de la Fuerza de Naciones Unidas de Observación de la Separación (UNDOF) en el sur de Siria y causó la muerte de dos cascos azules de nacionalidad nepalí. El Ejército israelí lo atribuye a un error y ha anunciado una investigación.

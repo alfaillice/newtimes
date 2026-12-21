@@ -16,12 +16,6 @@ etiquetas:
 - filtración GTA VI
 - GTA 6 Windows
 fuentes: []
-imagen:
-  alt: Imagen ilustrativa
-  archivo: subidas/2026/12/050042-coucher-soleil-neon-miami-ambiance-gta-pc-1.jpg
-  autor: JM TRIVINO
-  licencia: propia
-  historica: true
 imagenes:
 - buscar:
   - Gaming PC tower with graphics card

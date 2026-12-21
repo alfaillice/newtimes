@@ -199,7 +199,7 @@ def ultimo_sorteo(dias: dict, ahora: datetime) -> date | None:
     """Igual que ultimoSorteo() de static/js/loterias.js: último día con sorteo cuya hora ya pasó."""
     for i in range(9):
         f = ahora.date() - timedelta(days=i)
-        hora = dias.get(str((f.isoweekday()) % 7))
+        hora = dias.get(f.isoformat(), dias.get(str((f.isoweekday()) % 7)))
         if not hora:
             continue
         hh, mm = map(int, hora.split(":"))
@@ -226,7 +226,7 @@ def _config() -> list[dict]:
 
 
 def _dias() -> dict:
-    return {j["id"]: {str(k): v for k, v in (j.get("dias") or {}).items()} for j in _config()}
+    return {j["id"]: {**{str(k): v for k, v in (j.get("dias") or {}).items()}, **(j.get("excepciones") or {})} for j in _config()}
 
 
 def main() -> int:

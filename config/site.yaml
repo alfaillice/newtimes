@@ -8,7 +8,11 @@ zona_horaria: Europe/Madrid
 
 # Perfiles oficiales de la marca (redes sociales, Wikipedia...). Se añaden a los
 # datos estructurados para que Google asocie la marca. Rellenar al crearlos.
-perfiles: []
+# Los de YouTube, TikTok y X salen además como iconos en el pie de página.
+perfiles:
+  - https://www.youtube.com/@newtimesfiles
+  - https://www.tiktok.com/@newtimesfiles
+  - https://x.com/NewtimesFiles
 
 # IndexNow: avisa al instante a Bing, Yandex, Naver y Seznam de cada página
 # nueva o cambiada. La clave se publica en /<clave>.txt para demostrar la propiedad.

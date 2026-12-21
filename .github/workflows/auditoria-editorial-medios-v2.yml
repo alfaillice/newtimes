@@ -1,0 +1,46 @@
+name: Auditoría editorial y multimedia V2 (sin despliegue)
+on:
+  push:
+    branches: [auditoria-editorial-medios-2026-12-18]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow pyyaml jinja2 markdown
+      - name: Hemeroteca completa (solo lectura)
+        run: python redaccion/auditar_hemeroteca_v2.py --out resultados-auditoria
+      - name: Desglose por agente
+        run: cat resultados-auditoria/resumen.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hemeroteca-editorial-medios
+          path: resultados-auditoria/
+      - name: Validación del constructor
+        run: python build.py --check
+      - name: Pruebas de regresión
+        run: python -m unittest discover -s tests -p test_control_v2.py -v
+      - name: Regresión de la autonomía
+        run: python -m unittest discover -s tests -p test_autonomia.py -v
+      - name: Suite editorial histórica
+        timeout-minutes: 3
+        run: |
+          for test in test_ampliar.py test_busqueda_web.py test_curiosidades_canal.py test_imagenes_personas.py test_portada.py test_redactor_fuentes.py test_shorts_fotos.py; do
+            python -m unittest discover -s tests -p "$test" -v || exit 1
+          done
+      - name: Render aislado ES y EN (12 noticias representativas)
+        timeout-minutes: 9
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/newtimes-render-test" HEAD
+          python tests/render_autonomia_ci.py "$RUNNER_TEMP/newtimes-render-test"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-autonomia-auditoria
+          path: ${{ runner.temp }}/newtimes-render-test/audit-test/

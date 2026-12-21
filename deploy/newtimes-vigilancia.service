@@ -1,0 +1,10 @@
+[Unit]
+Description=NewTimes.news: Dirección operativa, vigilancia de publicación y recuperación
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+StateDirectory=newtimes-vigilancia
+ExecStart=/usr/bin/python3 /usr/local/sbin/newtimes-vigilancia.py
+TimeoutStartSec=90

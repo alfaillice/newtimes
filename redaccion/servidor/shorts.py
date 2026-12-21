@@ -6,11 +6,10 @@ Para cada noticia elegida:
      texto publicado. Se comprueba que cada cifra del guion está en la noticia; si no, o si la
      API falla, se usa un resumen extractivo (entradilla y primeras frases).
   2. Voz: Piper (local, gratis) con la voz es_ES «davefx», de licencia CC0.
-  3. Imagen: 1 o 2 fotos de CADA fuente de la noticia (las que la propia fuente publica con su
-     pieza: og:image, twitter:image, JSON-LD), que son las del hecho real; así lo pidió Jose el
-     13/12/2026 para asegurar que las imágenes son fiables. Se completan con las fotos libres
-     que encajan con el titular (Commons, Pexels, Unsplash, material de prensa, propias). Nunca
-     ilustraciones generadas. Cada foto lleva en pantalla su procedencia. Sin fotos no hay vídeo.
+  3. Imagen: solo fotos con licencia acreditada que encajan con el titular (Commons, Pexels, Unsplash,
+     material de prensa, propias). Desde la auditoría de licencias del 16/12/2026 (orden de Jose) ya
+     no se usan las fotos de los medios fuente (og:image), que eran fotos sin licencia para NewTimes.
+     Nunca ilustraciones generadas. Cada foto lleva en pantalla su autor y licencia. Sin fotos no hay vídeo.
   4. Montaje con ffmpeg: horizontal 1920x1080 (16:9), movimiento lento sobre la foto, marca,
      rótulo en el tercio inferior, créditos de cada foto y cierre con las fuentes.
   5. Publicación: el MP4, el póster y los subtítulos (.vtt) van a /srv/newtimes/videos/<ed>/
@@ -43,6 +42,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(RAIZ))
 sys.path.insert(0, str(RAIZ / "redaccion" / "servidor"))
 import build  # noqa: E402
+import control_medios as CM  # noqa: E402
 
 TZ = ZoneInfo("Europe/Madrid")
 VIDEOS = Path(os.environ.get("NEWTIMES_VIDEOS", "/srv/newtimes/videos"))
@@ -53,13 +53,16 @@ AZUL, ROJO, BLANCO = (20, 40, 75), (210, 31, 43), (255, 255, 255)
 # Licencias que se pueden usar en un vídeo (etiquetas tal como las devuelve build._preparar_imagen)
 LIBRES = {build.LICENCIAS[k] for k in ("cc0", "cc-by", "cc-by-sa", "dominio-publico", "pexels",
                                        "unsplash", "uso-oficial", "kit-de-prensa", "propia")}
+LIBRES |= {build.LICENSES_EN[k] for k in CM.LIBRES}
 FUENTE_NEGRITA = ["/usr/share/fonts/opentype/inter/Inter-Bold.otf",
                   "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
 FUENTE_NORMAL = ["/usr/share/fonts/opentype/inter/Inter-Medium.otf",
                  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]
-VOZ_CREDITO = "Voz sintética Piper (davefx, CC0)"
+VOZ_CREDITO = "Voz sintética Piper (davefx; dataset CC0)"
+VOZ_FICHA = "https://huggingface.co/rhasspy/piper-voices/blob/main/es/es_ES/davefx/medium/MODEL_CARD"
 FUENTE_LIC = "imagen de la fuente"     # etiqueta de las fotos tomadas de la pieza de cada fuente
 POR_FUENTE = 2                        # fotos como máximo de cada fuente
+USAR_FOTOS_DE_FUENTES = False         # desactivado por la auditoría de licencias del 16/12/2026
 MAX_FOTOS = 8                         # fotos como máximo en un vídeo
 
 
@@ -233,6 +236,8 @@ def capa(destino: Path, a, texto: str, credito: str, color, tipo: str = "frase")
 def credito_de(f: dict) -> str:
     autor = re.sub(r"\s+", " ", str(f.get("autor") or "")).strip()
     lic = f.get("licencia") or ""
+    if f.get("ilustracion"):
+        return f"Ilustración editorial: {autor}, {lic}"
     if f.get("procedencia") == "fuente":
         return f"Foto: {autor} (imagen de la fuente)"
     return f"Foto: {autor}, {lic}" if autor else (f"Foto: {lic}" if lic else "")
@@ -460,7 +465,7 @@ def buscar_commons(consulta: str, n: int = 12) -> list[dict]:
             build._limpiar_html((meta.get("ImageDescription") or {}).get("value", "")),
             " ".join(c.get("title", "") for c in pag.get("categories") or []),
         ])
-        salida.append({"url": info.get("thumburl") or info.get("url"), "autor": autor[:100] + " / Wikimedia Commons",
+        salida.append({"commons": pag.get("title", ""), "url": info.get("thumburl") or info.get("url"), "autor": autor[:100] + " / Wikimedia Commons",
                        "licencia": lic, "archivo_commons": pag.get("title", ""), "minimo": 800, "texto": texto})
         if len(salida) >= n:
             break
@@ -594,7 +599,8 @@ def fotos_libres(a) -> list[dict]:
     cache = RAIZ / ".cache" / "img"
     avisos: list = []
     huellas: list[int] = []
-    de_fuentes = fotos_de_fuentes(a, salida, cache, avisos, huellas)
+    # Auditoría de licencias (16/12/2026): las fotos de las fuentes no tienen licencia para NewTimes.
+    de_fuentes = []  # nunca descargar imágenes de los artículos de terceros
     deporte = deporte_de(a.titulo, a.entradilla, *[str(e) for e in a.etiquetas]) \
         if a.seccion.get("slug") == "deportes" else None
     palabras = palabras_titular(a.titulo)
@@ -622,6 +628,7 @@ def fotos_libres(a) -> list[dict]:
             texto = cand.pop("texto", "")
             if cand["archivo_commons"] in vistos or not encaja(texto, palabras, deporte):
                 continue
+            cand["buscar"] = [consulta]
             f = build._preparar_imagen(a, cand, salida, cache, avisos)
             if f and f.get("licencia") in LIBRES:
                 f["archivo"] = cand["archivo_commons"]
@@ -662,6 +669,29 @@ def elegir(todos: list, horas: int, maximo: int) -> list:
     return cand[: maximo * 3]   # de sobra, por si alguna no tiene fotos libres
 
 
+def con_fotos_de_fuente(a) -> bool:
+    return any(FUENTE_LIC in str(c) or "source image" in str(c) for c in (a.short or {}).get("creditos") or [])
+
+
+def quitar_short(ruta: Path) -> None:
+    texto = ruta.read_text(encoding="utf-8")
+    cab, resto = texto.split("\n---", 1)
+    cab = re.sub(r"\nshort:\n(?:[ -].*\n?)*", "\n", cab + "\n").rstrip("\n")
+    ruta.write_text(f"{cab}\n---{resto}", encoding="utf-8")
+
+
+def auditar(args) -> int:
+    """Inventario de reparación, sin modificar archivos, empujar commits ni eliminar vídeos."""
+    pendientes = 0
+    for edicion in ("es", "en"):
+        for a in articulos(edicion):
+            if a.short and not CM.short_acreditado(a.short):
+                log(f"PENDIENTE: {a.ruta_fuente} — short sin manifiesto verificable")
+                pendientes += 1
+    log(f"Auditoría de vídeos: {pendientes} pendientes; no se ha borrado ni publicado nada")
+    return 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--prueba", action="store_true")
@@ -669,7 +699,16 @@ def main() -> int:
     p.add_argument("--horas", type=int, default=4)
     p.add_argument("--edicion", default="es")
     p.add_argument("--ruta", help="una noticia concreta (content/es/AAAA/MM/DD/slug.md)")
+    p.add_argument("--auditar", action="store_true",
+                   help="inventario de vídeos sin manifiesto de licencias (solo lectura)")
     args = p.parse_args()
+    if args.auditar:
+        return auditar(args)
+    if Path(VOZ).name != "es_ES-davefx-medium.onnx" or not Path(VOZ).is_file():
+        log("Sin modelo de voz inventariado: no se genera vídeo hasta acreditar el modelo configurado")
+        return 1
+    audio = {"modelo": Path(VOZ).name, "licencia": "Dataset CC0; repositorio de modelos MIT",
+             "fuente": VOZ_FICHA, "sha256_modelo": CM.sha256_archivo(VOZ)}
     if not args.prueba:
         import redactor
         redactor.git("pull", "-q", "--rebase", "origin", "main")
@@ -682,6 +721,10 @@ def main() -> int:
     for a in cand:
         if len(hechos) >= args.max:
             break
+        control = getattr(a, "control_editorial", {}) or {}
+        if not a.propio and (control.get("version") != 2 or control.get("tipo") != "editorial" or not build.es_indexable(a)):
+            log(f"  short aplazado: falta revisión editorial V2: {a.ruta_fuente}")
+            continue
         fotos = fotos_libres(a)
         if not fotos:
             log(f"  sin fotos (ni de las fuentes ni libres), no hay vídeo: {a.ruta_fuente}")
@@ -689,7 +732,7 @@ def main() -> int:
         log(f"Short: {a.titulo} ({len(fotos)} fotos)")
         frases = guion_ia(a) or guion_extractivo(a)
         origen = "ia" if frases and os.environ.get("ANTHROPIC_API_KEY") else "extractivo"
-        nombre = f"{a.fecha:%Y%m%d}-{a.slug}"[:90]
+        nombre = f"{a.fecha:%Y%m%d}-{a.slug}"[:85] + "-v2"
         destino = Path(tempfile.gettempdir()) / "shorts-prueba" if args.prueba else VIDEOS / args.edicion
         datos = hacer_video(a, fotos, frases, destino, nombre)
         log(f"  hecho: {destino / nombre}.mp4 ({datos['duracion']} s, {datos['tamano'] // 1024} KB)")
@@ -697,6 +740,8 @@ def main() -> int:
             marcar(RAIZ / a.ruta_fuente, {"archivo": nombre, "duracion": datos["duracion"],
                                          "guion": " ".join(frases),
                                          "creditos": [credito_de(f) for f in fotos] + [VOZ_CREDITO],
+                                          "medios": CM.manifiesto(fotos),
+                                          "audio": audio, "sha256_video": CM.sha256_archivo(destino / (nombre + ".mp4")),
                                          "generado": datetime.now(TZ).isoformat(timespec="minutes")})
             hechos.append(a.ruta_fuente)
     if hechos and not args.prueba:
@@ -716,3 +761,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

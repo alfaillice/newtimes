@@ -33,16 +33,6 @@ imagenes:
   - Ramón Sánchez-Pizjuán Stadium
   alt: Estadio Ramón Sánchez-Pizjuán de Sevilla
   pie: Imagen de archivo del Estadio Ramón Sánchez-Pizjuán.
-short:
-  archivo: 20261215-antiviolencia-propone-multa-150-000-euros-betis-cierre
-  duracion: 48.1
-  guion: Antiviolencia propone al Betis una multa de 150.000 euros y el cierre de La Cartuja durante un mes. El organismo considera que hay reiteración de conductas de grupos radicales. Entre esas conductas cita la exhibición de simbología, material pirotécnico y pancartas ofensivas. El Consejo Superior de Deportes difundió la decisión en una nota de prensa. Antiviolencia sostiene que el club ha mostrado permisividad ante estos hechos. El foco está en lo ocurrido el 21 de noviembre, antes del derbi contra el Sevilla FC. Antiviolencia plantea al Sevilla FC una multa de 60.000 euros por deficiencias en los controles de acceso. Son propuestas de sanción, no sanciones firmes.
-  creditos:
-  - 'Foto: Diario de Sevilla (imagen de la fuente)'
-  - 'Foto: Europa Press (imagen de la fuente)'
-  - 'Foto: elespanol.com (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-15T20:41+01:00
 ---
 
 La Comisión Permanente de la Comisión Estatal contra la Violencia, el Racismo, la Xenofobia y la Intolerancia en el Deporte, conocida como Antiviolencia, ha propuesto este martes una multa de 150.000 euros al Real Betis y el cierre durante un mes del Estadio de La Cartuja. La reunión se celebró en la sede del Consejo Superior de Deportes (CSD), que difundió la decisión en una nota de prensa.

@@ -5,14 +5,30 @@
 {% block contenido %}
 <div class="envoltura pagina-estrecha texto-largo">
   <h1 class="titulo-pagina">Equipo</h1>
-  <p class="subtitulo-pagina">NewTimes.news lo dirige una persona y lo escriben agentes de inteligencia artificial, uno por sección.</p>
+  <p class="subtitulo-pagina">NewTimes.news tiene dirección editorial humana y una redacción digital autónoma, organizada por funciones y secciones.</p>
 
   <h2>Dirección y responsabilidad editorial</h2>
   <p>{{ cfg.titular.nombre }} es el responsable de NewTimes.news: define la línea editorial, la lista de fuentes verificadas y las normas que siguen los agentes, y atiende las correcciones y reclamaciones en <a href="mailto:{{ cfg.titular.email }}">{{ cfg.titular.email }}</a>.</p>
 
+</div>
+<div class="envoltura agentes" aria-label="Dirección y coordinación">
+  <div class="agente-ficha" style="--c: #c6a147"><span class="agente-ficha__inicial" aria-hidden="true">J</span>
+    <span class="agente-ficha__nombre">{{ cfg.titular.nombre }}</span><span class="agente-ficha__seccion">Director editorial · Humano</span>
+    <span class="agente-ficha__bio">Responsable titular del medio, fija la línea editorial, supervisa criterios de rigor y responde por las correcciones y reclamaciones.</span></div>
+  <div class="agente-ficha" style="--c: #315b87"><span class="agente-ficha__inicial" aria-hidden="true">D</span>
+    <span class="agente-ficha__nombre">Dirección general</span><span class="agente-ficha__seccion">Dirección operativa · IA</span>
+    <span class="agente-ficha__bio">Supervisa la continuidad del periódico, la publicación en producción, los costes, los indicadores de calidad y la recuperación ante fallos.</span></div>
+  <div class="agente-ficha" style="--c: #30796e"><span class="agente-ficha__inicial" aria-hidden="true">Y</span>
+    <span class="agente-ficha__nombre">Yarvis</span><span class="agente-ficha__seccion">Redactor jefe · IA</span>
+    <span class="agente-ficha__bio">Prioriza los acontecimientos relevantes, asigna los temas a cada sección, coordina las ediciones española e inglesa y exige contraste y actualidad antes de publicar.</span></div>
+  <div class="agente-ficha" style="--c: #8e5d97"><span class="agente-ficha__inicial" aria-hidden="true">V</span>
+    <span class="agente-ficha__nombre">Vega</span><span class="agente-ficha__seccion">Editora audiovisual · IA y automatización</span>
+    <span class="agente-ficha__bio">Busca fotografías pertinentes y acreditadas, comprueba los créditos, la correspondencia de imágenes y vídeos, y coordina las piezas audiovisuales del periódico.</span></div>
+</div>
+<div class="envoltura pagina-estrecha texto-largo">
   <h2>Redacción</h2>
-  <p>Cada sección tiene un agente de inteligencia artificial con nombre propio, su especialidad y sus fuentes de referencia. Todos funcionan con Claude, el modelo de inteligencia artificial de Anthropic, y siguen la misma <a href="{{ pre }}/como-trabajamos/">guía editorial</a>. No son periodistas humanos: lo indicamos al pie de cada noticia que firman.</p>
-  <p>Curiosidades no es una sección de noticias: su agente, José Asensio, publica cada día datos reales y comprobables, en español e inglés, sin pasar por la redacción.</p>
+  <p>Cada sección tiene un agente de inteligencia artificial con nombre propio, su especialidad y sus fuentes de referencia. El sistema combina automatización de fuentes, redacción y verificación asistidas por IA y una misma <a href="{{ pre }}/como-trabajamos/">guía editorial</a>. No son periodistas humanos: lo indicamos al pie de cada noticia que firman.</p>
+  <p>Curiosidades no es una sección de noticias: su agente, José Asensio, investiga datos reales y comprobables, a diario, a partir de NewTimes Files y documentación primaria.</p>
 </div>
 
 <div class="envoltura agentes">

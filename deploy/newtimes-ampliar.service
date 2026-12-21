@@ -9,8 +9,8 @@ User=newtimes
 Group=newtimes
 EnvironmentFile=/etc/newtimes/redactor.env
 WorkingDirectory=/srv/newtimes/redactor
-# 30 noticias ES y 10 EN al día: las ~550 sin indexar quedan revisadas en unas 3 semanas.
-ExecStart=/usr/bin/flock -w 1800 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/redactor.py --edicion es --ampliar --max 30
-ExecStart=/usr/bin/flock -w 1800 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/redactor.py --edicion en --ampliar --max 10
+# Lotes limitados para que la hemeroteca no monopolice el bloqueo de la actualidad.
+ExecStart=/usr/bin/flock -w 1800 /srv/newtimes/.redactor.lock /usr/local/sbin/newtimes-run-redactor --edicion es --ampliar --max 2
+ExecStart=/usr/bin/flock -w 1800 /srv/newtimes/.redactor.lock /usr/local/sbin/newtimes-run-redactor --edicion en --ampliar --max 1
 TimeoutStartSec=7200
 Nice=10

@@ -39,17 +39,12 @@ imagenes:
   pie: Imagen de archivo de la sede de Ferrari en Maranello.
 short:
   archivo: 20261214-frederic-vasseur-dimite-como-jefe-ferrari-plena-tension
-  duracion: 47.1
+  duracion: 47.7
   guion: Ferrari acepta la dimisión de Frédéric Vasseur como director del equipo, con efecto inmediato. Vasseur, de 58 años, explicó que se marcha por motivos personales. Deja el cargo tras cuatro temporadas, en medio de la tensión entre Lewis Hamilton y Charles Leclerc. Benedetto Vigna, consejero delegado, asumirá de forma interina las funciones del francés. En cuatro años, Ferrari ha logrado 8 victorias en Grandes Premios, sin títulos de Constructores ni de Pilotos. La temporada terminó con Ferrari como cuarta escudería más rápida. En Las Vegas, Leclerc empujó a Hamilton a un trompo, y Vasseur dijo que esto no puede continuar. La empresa indica que el nuevo director se elegirá antes del inicio del Mundial de 2027.
   creditos:
-  - 'Foto: Europa Press (imagen de la fuente)'
-  - 'Foto: BBC Sport (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
-  - 'Foto: laSexta (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
-  - 'Foto: laSexta (imagen de la fuente)'
+  - 'Foto: Original: Race Service for Ferrari Spa / Derivative work: Danyele / Wikimedia Commons, CC BY-SA'
   - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-14T11:41+01:00
+  generado: 2026-12-16T23:02+01:00
 ---
 
 Ferrari ha aceptado la dimisión de Frédéric Vasseur como director del equipo y director general de la Scuderia Ferrari HP, con efecto inmediato. La escudería italiana lo comunicó este lunes en un comunicado. El francés, de 58 años, deja el cargo tras cuatro temporadas al frente del equipo y en medio de la tensión entre Lewis Hamilton y Charles Leclerc.

@@ -1,0 +1,29 @@
+name: Conector MCP público
+on:
+  pull_request:
+    paths:
+      - 'conector_mcp/**'
+      - 'deploy/*mcp-publico*'
+      - 'tests/test_conector_mcp*.py'
+      - 'tests/test_instalar_mcp_publico.py'
+      - '.github/workflows/conector-mcp.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Entorno aislado con las dependencias del conector
+        run: |
+          python -m venv /tmp/mcp-publico-venv
+          /tmp/mcp-publico-venv/bin/pip install -q -r conector_mcp/requirements.txt
+      - name: Pruebas del conector, HTTP real e instalador con fallos simulados
+        run: |
+          /tmp/mcp-publico-venv/bin/python -c "import mcp" || exit 1
+          /tmp/mcp-publico-venv/bin/python -m unittest discover -s tests -p "test_*mcp*.py" -v

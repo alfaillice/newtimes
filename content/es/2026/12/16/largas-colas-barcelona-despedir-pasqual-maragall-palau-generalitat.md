@@ -38,17 +38,13 @@ imagenes:
   pie: Imagen de archivo del Palau de la Generalitat, en la plaza de Sant Jaume.
 short:
   archivo: 20261216-largas-colas-barcelona-despedir-pasqual-maragall-palau-generalitat
-  duracion: 52.3
+  duracion: 52.2
   guion: Largas colas en Barcelona para despedir a Pasqual Maragall en el Palau de la Generalitat. Desde primera hora de este miércoles, la cola se extiende por varias calles del barrio gótico. La capilla ardiente, en el Saló de Sant Jordi, permanecerá abierta hasta las 21.00 horas. Fue alcalde de Barcelona entre 1982 y 1997, una etapa marcada por los Juegos Olímpicos de 1992. Fue presidente de la Generalitat entre 2003 y 2006, cuando convocó elecciones anticipadas. El alcalde, Jaume Collboni, depositó la vara de mando sobre el féretro. El presidente del Gobierno en funciones, Pedro Sánchez, acudirá a la capilla antes de viajar a Bruselas. El homenaje público se prolongará durante tres días de actos.
   creditos:
-  - 'Foto: laSexta (imagen de la fuente)'
-  - 'Foto: El Mundo (imagen de la fuente)'
   - 'Foto: Josep Renalias / Wikimedia Commons, CC BY-SA'
-  - 'Foto: La Vanguardia (imagen de la fuente)'
-  - 'Foto: laSexta (imagen de la fuente)'
   - 'Foto: AndriySadivskyy / Wikimedia Commons, CC BY-SA'
   - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-16T12:41+01:00
+  generado: 2026-12-16T22:57+01:00
 ---
 
 Desde primera hora de este miércoles, una larga cola de ciudadanos se extiende por varias calles del barrio gótico de Barcelona para despedir a Pasqual Maragall. La fila parte de la plaza de Sant Jaume, sube por la calle Sant Honorat, rodea la calle Sant Sever y llega hasta la calle de la Palla. Dentro del Palau de la Generalitat, la capilla ardiente se ha instalado en el Saló de Sant Jordi y permanecerá abierta hasta las 21.00 horas.

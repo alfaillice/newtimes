@@ -68,8 +68,8 @@
 {% endif %}
 {% else %}
 <section class="vacio envoltura">
-  <h1>La redacción está preparando la primera edición</h1>
-  <p>Las primeras noticias aparecerán aquí en cuanto se publiquen. La portada se actualiza cada hora.</p>
+  <h2>No hay noticias nuevas en las últimas 24 horas</h2>
+  <p>La redacción sigue trabajando. Consulta las noticias anteriores en la <a href="/hemeroteca/">hemeroteca</a>.</p>
 </section>
 {% endif %}
 
@@ -130,6 +130,7 @@
     <span class="bloque__velo" aria-hidden="true"></span>
     <h2 id="bloque-{{ s.slug }}" class="bloque__titulo bloque__banner-titulo">{{ s.nombre }}</h2>
   </a>
+  {% set cb = creditos.get(banner) if banner else none %}{% if cb %}<p class="bloque__credito">Foto: <a href="{{ cb.url }}" rel="nofollow noopener" target="_blank">{{ cb.autor }}</a>, {{ cb.licencia }}</p>{% endif %}
   <div class="rejilla-tienda">
     {% for a in lista %}
     {{ tarjeta(a, pre, con_cubierta=true, con_entradilla=false, seccion=false, grande=false) }}
@@ -139,4 +140,11 @@
 </section>
 {% if loop.index % 3 == 0 and not loop.last %}<div class="envoltura">{{ anuncio(cfg, 'portada') }}</div>{% endif %}
 {% endfor %}
+{% if archivo_portada %}
+<section class="bloque bloque--tienda envoltura" aria-labelledby="archivo-portada">
+  <div class="bloque__cabecera bloque__cabecera--sencilla"><h2 id="archivo-portada" class="titulo-bloque">Hemeroteca</h2><a class="bloque__mas" href="/hemeroteca/">Consultar archivo</a></div>
+  <p class="meta">Noticias anteriores a las últimas 24 horas</p>
+  <div class="rejilla-tienda">{% for a in archivo_portada %}{{ tarjeta(a, pre, con_cubierta=true, con_entradilla=false, seccion=true) }}{% endfor %}</div>
+</section>
+{% endif %}
 {% endblock %}

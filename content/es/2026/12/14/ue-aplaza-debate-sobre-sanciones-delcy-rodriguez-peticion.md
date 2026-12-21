@@ -32,15 +32,6 @@ imagenes:
   - Council of the European Union building Brussels
   alt: Fachada del edificio Justus Lipsius, sede del Consejo de la Unión Europea en Bruselas
   pie: Imagen de archivo del edificio Justus Lipsius, sede del Consejo de la Unión Europea en Bruselas.
-short:
-  archivo: 20261214-ue-aplaza-debate-sobre-sanciones-delcy-rodriguez-peticion
-  duracion: 45.5
-  guion: La UE aplaza el debate sobre las sanciones a Delcy Rodríguez a petición de España. El Consejo de Asuntos Exteriores no votará este lunes el levantamiento de esas sanciones. Kallas considera que las sanciones deberían levantarse y espera un acuerdo «muy pronto». El PP reclama que la decisión la tome el próximo Gobierno. Las sanciones a 68 cargos chavistas decaen el 10 de enero si no hay nuevo acuerdo. El PP sostiene que no deben levantarse mientras haya presos políticos. Según las fuentes, podría haber una reunión extraordinaria o una decisión de embajadores en los próximos días. Algunas delegaciones europeas han mostrado malestar por el cambio de postura de Madrid.
-  creditos:
-  - 'Foto: Europa Press (imagen de la fuente)'
-  - 'Foto: El Mundo (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-14T12:41+01:00
 ---
 
 El Consejo de Asuntos Exteriores de la Unión Europea no votará este lunes el levantamiento de las sanciones a Delcy Rodríguez, presidenta encargada de Venezuela. El aplazamiento se produce a petición del Gobierno en funciones de España, según confirmó la alta representante de la UE para Política Exterior, Kaja Kallas, a su llegada a la reunión de los ministros de Exteriores de los Veintisiete.

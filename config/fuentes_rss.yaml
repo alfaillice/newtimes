@@ -7,6 +7,7 @@
 # Las fuentes en inglés se escriben en español con palabras propias (la verificación contrasta las cifras).
 
 espana:
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_espana.xml"}
   - {medio: El Español, url: "https://www.elespanol.com/rss/"}
   - {medio: ABC, url: "https://www.abc.es/rss/feeds/abc_EspanaEspana.xml"}
   - {medio: elDiario.es, url: "https://www.eldiario.es/rss/politica/"}
@@ -14,10 +15,14 @@ espana:
   - {medio: El País, url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/espana/portada"}
   - {medio: El Confidencial, url: "https://rss.elconfidencial.com/espana/"}
 internacional:
+  - {medio: Euronews, url: "https://www.euronews.com/rss"}
+  - {medio: BBC, url: "https://feeds.bbci.co.uk/news/world/rss.xml"}
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_mundo.xml"}
   - {medio: France 24, url: "https://www.france24.com/es/rss"}
   - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=69"}
   - {medio: El País, url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/internacional/portada"}
 economia:
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_economia.xml"}
   - {medio: El País, url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/business/rss.xml"}
   - {medio: Expansión, url: "https://e00-expansion.uecdn.es/rss/economia.xml"}
@@ -29,6 +34,7 @@ sociedad:
   - {medio: El País, url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/sociedad/portada"}
   - {medio: elDiario.es, url: "https://www.eldiario.es/rss/sociedad/"}
 ciencia-salud:
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_ciencia-tecnologia.xml"}
   - {medio: Muy Interesante, url: "https://www.muyinteresante.com/feed/"}
   - {medio: El País, url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/ciencia/portada"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"}
@@ -44,6 +50,7 @@ tecnologia:
   - {medio: Xataka, url: "https://www.xataka.com/index.xml"}
   - {medio: HardZone, url: "https://hardzone.es/feed/"}
 cultura:
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_cultura.xml"}
   - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=71"}
   - {medio: El País, url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/cultura/portada"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"}
@@ -53,6 +60,7 @@ cultura:
   - {medio: La Vanguardia, url: "https://www.lavanguardia.com/rss/cultura.xml"}
   - {medio: El Confidencial, url: "https://rss.elconfidencial.com/cultura/"}
 deportes:
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_deportes.xml"}
   - {medio: Mundo Deportivo, url: "https://www.mundodeportivo.com/rss/home.xml"}
   - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=67"}
   - {medio: El País, url: "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/deportes/portada"}

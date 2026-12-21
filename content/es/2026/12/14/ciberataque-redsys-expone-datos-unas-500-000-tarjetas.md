@@ -29,15 +29,6 @@ imagenes:
   - Bank of Spain Madrid
   alt: Fachada del Banco de España en Madrid
   pie: Imagen de archivo de la sede del Banco de España en Madrid.
-short:
-  archivo: 20261214-ciberataque-redsys-expone-datos-unas-500-000-tarjetas
-  duracion: 50.6
-  guion: Un ciberataque a Redsys ha comprometido datos de unas 500.000 tarjetas de bancos españoles. Según Redsys, la cifra equivale en torno al 0,34 % del parque doméstico de su plataforma. El ataque afectó solo a compras por internet con introducción manual de los datos. Según la información disponible, no se vieron afectados los pagos en comercios físicos ni con Bizum. Los datos incluyen el número completo, la caducidad, el código de seguridad y el nombre del titular. Por ahora, Redsys asegura que no se han detectado operaciones fraudulentas. Redsys dice que activó sus protocolos de seguridad y lo comunicó a organismos oficiales. Redsys y las entidades recomiendan activar las notificaciones y contactar con el banco ante cargos no reconocidos.
-  creditos:
-  - 'Foto: El Español (imagen de la fuente)'
-  - 'Foto: El Mundo (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-14T21:41+01:00
 ---
 
 La plataforma de pagos Redsys ha sufrido un ciberataque que ha comprometido los datos de unas 500.000 tarjetas de crédito emitidas por bancos españoles. Según Redsys, la cifra equivale en torno al 0,34 % del parque doméstico de instrumentos de pago que operan en su plataforma. Por ahora, la compañía asegura que no se han detectado operaciones fraudulentas vinculadas al incidente.

@@ -1,0 +1,10 @@
+[Unit]
+Description=Vega: revisión audiovisual de actualidad cada quince minutos
+
+[Timer]
+OnCalendar=*-*-* *:07,22,37,52:00 Europe/Madrid
+Persistent=true
+Unit=newtimes-editor-multimedia.service
+
+[Install]
+WantedBy=timers.target
