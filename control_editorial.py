@@ -139,8 +139,14 @@ def agencia_verificada(f, grupo):
     return agencia if any(re.search(r"\b" + re.escape(alias) + r"\b", texto) for alias, dom in ORIGEN.items() if dom == agencia) else None
 
 
+# Política de fuentes (Jose, 16/12/2026, confirmada el 21/12): la prensa es confidencial. Las agencias y
+# los medios no se nombran en el cuerpo, así que la cobertura de agencia o de portada se acepta sin exigir
+# su nombre en el texto. Sigue sin contar como independencia. Con False vuelve la atribución expresa de la V2.
+PRENSA_CONFIDENCIAL = True
+
+
 def corroboracion(fuentes, grupo_de, minimo=2, permite_agencia=False, cuerpo=""):
-    """Distingue orígenes independientes de la cobertura atribuida a una agencia."""
+    """Distingue orígenes independientes de la cobertura (verificada) de una misma agencia."""
     grupos = clusters(fuentes, grupo_de)
     if len(grupos) >= minimo:
         return "independiente", "", []
@@ -155,7 +161,7 @@ def corroboracion(fuentes, grupo_de, minimo=2, permite_agencia=False, cuerpo="")
         if len(agencias) != 1:
             continue
         agencia = next(iter(agencias))
-        if not any(re.search(r"\b" + re.escape(alias) + r"\b", normal(cuerpo)) for alias, dom in ORIGEN.items() if dom == agencia):
+        if not PRENSA_CONFIDENCIAL and not any(re.search(r"\b" + re.escape(alias) + r"\b", normal(cuerpo)) for alias, dom in ORIGEN.items() if dom == agencia):
             continue
         return "agencia_atribuida", agencia, [canonica(f["url"]) for f in fs]
     return "", "", []
@@ -220,7 +226,7 @@ def evaluar_verificacion(d, fuentes, respuesta, grupo_de, fuertes, minimo=2):
     if not modo and d.get("actualidad_estricta") and portada_ordinaria(d.get("titulo",""), str(d.get("entradilla",""))+" "+texto, d.get("seccion","")):
         for f in hechos:
             nombre = normal(f.get("medio", ""))
-            if portada_valida(f, grupo_de) and portada_ordinaria(f.get("titulo",""), "", d.get("seccion","")) and nombre and nombre in normal(texto):
+            if portada_valida(f, grupo_de) and portada_ordinaria(f.get("titulo",""), "", d.get("seccion","")) and nombre and (PRENSA_CONFIDENCIAL or nombre in normal(texto)):
                 # Si hay otras fuentes de hecho, deben estar igualmente verificadas; nunca
                 # confundir las dos versiones no independientes con independencia.
                 portada = f
