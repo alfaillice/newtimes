@@ -17,7 +17,7 @@
     var a = ahora || ahoraMadrid();
     var base = Date.UTC(a.y, a.m - 1, a.d);
     for (var i = 0; i < 9; i++) {
-      var f = new Date(base - i * 86400000), dow = f.getUTCDay(), hora = dias[dow] || dias[String(dow)];
+      var f = new Date(base - i * 86400000), dow = f.getUTCDay(), iso = f.toISOString().slice(0, 10), hora = Object.prototype.hasOwnProperty.call(dias, iso) ? dias[iso] : (dias[dow] || dias[String(dow)]);
       if (!hora) continue;
       var hm = hora.split(":"), limite = (+hm[0]) * 60 + (+hm[1]);
       if (i > 0 || a.min >= limite) return f;
@@ -29,7 +29,7 @@
     var a = ahora || ahoraMadrid();
     var base = Date.UTC(a.y, a.m - 1, a.d);
     for (var i = 0; i < 9; i++) {
-      var f = new Date(base + i * 86400000), dow = f.getUTCDay(), hora = dias[dow] || dias[String(dow)];
+      var f = new Date(base + i * 86400000), dow = f.getUTCDay(), iso = f.toISOString().slice(0, 10), hora = Object.prototype.hasOwnProperty.call(dias, iso) ? dias[iso] : (dias[dow] || dias[String(dow)]);
       if (!hora) continue;
       var hm = hora.split(":"), limite = (+hm[0]) * 60 + (+hm[1]);
       if (i > 0 || a.min < limite) return { fecha: f, hora: hora };
@@ -52,9 +52,15 @@
     try { juegos = JSON.parse(rejilla.getAttribute("data-selae")); } catch (e) {}
     juegos.forEach(function (j) {
       var u = rejilla.querySelector("[data-ultimo-" + j.id + "]"), p = rejilla.querySelector("[data-proximo-" + j.id + "]");
-      var dias = j.dias || {}, f = ultimoSorteo(dias), n = proximoSorteo(dias);
+      var dias = Object.assign({}, j.dias || {}, j.excepciones || {}), f = ultimoSorteo(dias), n = proximoSorteo(dias);
       if (u && f) u.textContent = legible(f);
       if (p && n) p.textContent = legible(n.fecha) + ", " + n.hora + " h";
+      var aviso = rejilla.querySelector("[data-aviso-calendario-" + j.id + "]");
+      if (aviso && j.aviso_calendario) {
+        var a = ahoraMadrid(), hoy = new Date(Date.UTC(a.y,a.m-1,a.d)).toISOString().slice(0,10);
+        aviso.hidden = hoy < j.aviso_calendario.desde || hoy > j.aviso_calendario.hasta;
+      }
+
     });
     fetch("/loterias/selae.json?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" })
       .then(function (r) { return r.json(); })

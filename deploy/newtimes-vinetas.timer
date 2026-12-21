@@ -1,0 +1,9 @@
+[Unit]
+Description=NewTimes.news: dibujos de viñetas, cada hora a y 25 (hasta 30 por pasada)
+
+[Timer]
+OnCalendar=*-*-* *:25:00 Europe/Madrid
+Persistent=false
+
+[Install]
+WantedBy=timers.target

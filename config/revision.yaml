@@ -12,7 +12,7 @@
 # Curiosidades (entretenimiento) y artículos propios firmados por una persona quedan fuera.
 
 activa: true
-desde: 2026-12-17
+desde: 2026-12-22
 caduca_horas: 24
 excluir_secciones: [curiosidades]
 
@@ -29,7 +29,7 @@ reglas:
   - id: violencia-sexual
     nivel: retener
     motivo: "Violencia sexual: protección de la víctima y presunción de inocencia"
-    patron: "\\b(violaci[oó]n(es)?(?! (de|del|de la|de los) (alto el fuego|tregua|ley|derechos|acuerdo|norma|espacio|secreto|intimidad|datos|sanciones|soberan))|violad[oa]|agresi[oó]n sexual|abusos? sexual(es)?|agresor sexual)\\b"
+    patron: "\\b(violaci[oó]n(es)?(?! (de|del|de la|de los|de las)( su| sus)? (alto el fuego|tregua|ley|leyes|derecho|derechos|acuerdo|norma|espacio|secreto|intimidad|datos|sanciones|soberan|resoluci|carta|constituci|convenio|tratado|principio|frontera|integridad|neutralidad))|(fue|ha sido|habría sido|han sido) violad[oa]s?|agresi[oó]n sexual|abusos? sexual(es)?|agresor sexual)\\b"
   - id: salud-tratamientos
     nivel: retener
     motivo: "Tratamientos, curas o medicamentos: riesgo para la salud del lector"

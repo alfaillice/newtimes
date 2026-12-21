@@ -37,18 +37,6 @@ imagenes:
   - Kylian Mbappe
   alt: Kylian Mbappé con la camiseta del Real Madrid
   pie: Imagen de archivo de Kylian Mbappé.
-short:
-  archivo: 20261214-real-madrid-golea-5-0-osasuna-bernabeu-queda
-  duracion: 42.3
-  guion: El Real Madrid goleó 5-0 al CA Osasuna en el Santiago Bernabéu. Fue en la jornada 16 de LaLiga, el pasado domingo. Marcaron Kylian Mbappé, Bernardo Silva, Arda Güler, Vinícius y Carlos Espí. Con el triunfo, el equipo de José Mourinho reduce a ocho puntos la distancia con el FC Barcelona. El Madrid se adelantó de penalti tras un empujón de Jorge Herrando a Mbappé. Mbappé transformó el penalti y el partido se quedó 1-0 antes del descanso. En la segunda parte, Bernardo Silva marcó el 2-0 a los cinco minutos de la reanudación. Vinícius marcó el 4-0 con un disparo a la escuadra desde fuera del área.
-  creditos:
-  - 'Foto: Mundo Deportivo (imagen de la fuente)'
-  - 'Foto: Europa Press (imagen de la fuente)'
-  - 'Foto: El Mundo (imagen de la fuente)'
-  - 'Foto: laSexta (imagen de la fuente)'
-  - 'Foto: laSexta (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-14T08:41+01:00
 ---
 
 El Real Madrid goleó 5-0 al CA Osasuna el pasado domingo en el Santiago Bernabéu, en la jornada 16 de LaLiga. Marcaron Kylian Mbappé, Bernardo Silva, Arda Güler, Vinícius y Carlos Espí. Con el triunfo, el equipo de José Mourinho reduce a ocho puntos la distancia con el FC Barcelona, líder de la competición.

@@ -74,3 +74,7 @@ def test_quiniela_y_quinigol():
                                 "final": True, "estado": "Fin.", "signo": "X"}
     g = _leer("quinigol", "QGOL")
     assert len(g["partidos"]) == 6 and g["partidos"][1]["signo"] == "0-M"
+
+def test_excepcion_loteria_navidad():
+    dias = {"4":"21:30","6":"14:30","2026-12-19":None}
+    assert str(selae.ultimo_sorteo(dias,datetime(2026,12,19,19,0,tzinfo=selae.TZ))) == "2026-12-17"

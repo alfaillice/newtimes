@@ -81,7 +81,7 @@ class Dibujo(unittest.TestCase):
 
 class Revision(unittest.TestCase):
     def meta(self, titulo, seccion="sociedad", dias=0, **k):
-        fecha = datetime(2026, 12, 18, 10, 0, tzinfo=TZ) + timedelta(days=dias)
+        fecha = datetime(2026, 12, 23, 10, 0, tzinfo=TZ) + timedelta(days=dias)
         return {"titulo": titulo, "entradilla": "", "seccion": seccion, "fecha": fecha.isoformat(), **k}
 
     def test_retener_suicidio(self):

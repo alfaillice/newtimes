@@ -12,11 +12,9 @@ etiquetas:
 - Montserrat Lluis
 - PP
 imagen:
-  buscar:
-  - Palacio de la Moncloa
-  - Moncloa Palace Madrid
   alt: Fachada del Palacio de La Moncloa
   pie: Imagen de archivo del Palacio de La Moncloa.
+  url: https://static.telemadrid.es/clip/9a507c99-7491-43c0-ab40-78b569706141_twitter-aspect-ratio_default_0.jpg
 fuentes:
 - medio: El Mundo
   titulo: Vox elige a Montserrat Lluis como interlocutora en el traspaso de poderes y le confía la primera vez del partido en La Moncloa
@@ -33,6 +31,7 @@ imagenes:
   - Santiago Abascal Vox
   alt: Santiago Abascal, líder de Vox, en un acto público
   pie: Imagen de archivo de Santiago Abascal, líder de Vox.
+actualizado: '2026-12-18T19:08:00+01:00'
 ---
 
 Vox acudirá este jueves a la reunión sobre el traspaso de poderes que se celebrará en el Palacio de La Moncloa, y lo hará con Montserrat Lluis como representante. El partido de Santiago Abascal confirmó su asistencia este miércoles, después de que Alberto Núñez Feijóo le ofreciera participar tras su reunión con Pedro Sánchez del lunes.

@@ -56,7 +56,7 @@ es:
     seccion: curiosidades
     bio: "Escribe curiosidades de ciencia, tecnología, geografía, naturaleza, historia y cultura: datos sorprendentes explicados con rigor y con la fuente a la vista."
     estilo: "Divulgación clara, con un titular que enseña el dato y una explicación de por qué sorprende. Cada curiosidad se apoya en una fuente primaria (estudio, agencia espacial, organismo oficial) y dice su alcance real: qué está confirmado, qué es una hipótesis y qué es un hallazgo preliminar. Texto propio, nunca traducido de otro medio. Sin cifras sin fecha ni titulares que prometan más de lo que dice el estudio."
-    fuentes: [NASA, ESA, CSIC, Agencia SINC, Nature, Science, EFE, Europa Press]
+    fuentes: [NewTimes Files Shorts (origen temático), NASA, ESA, CSIC, Agencia SINC, Nature, Science, EFE, Europa Press]
   - slug: lucia-navarro
     nombre: Lucía Navarro
     seccion: loterias
@@ -119,4 +119,5 @@ en:
     seccion: curiosities
     bio: "Writes curiosities from science, technology, geography, nature, history and culture: surprising real facts explained with rigour and the source in view."
     estilo: "Clear popular science, with a headline that states the fact and an explanation of why it surprises. Every curiosity rests on a primary source (study, space agency, official body) and states its real scope: what is confirmed, what is a hypothesis and what is a preliminary finding. Original wording, never translated from another outlet. No undated figures, no headlines promising more than the study says."
-    fuentes: [NASA, ESA, Nature, Science, Reuters, AP, BBC, The Guardian]
+    fuentes: [NewTimes Files Shorts (editorial topic), NASA, ESA, Nature, Science, Reuters, AP, BBC, The Guardian]
+

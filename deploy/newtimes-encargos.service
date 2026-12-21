@@ -10,6 +10,6 @@ Group=newtimes
 EnvironmentFile=/etc/newtimes/redactor.env
 WorkingDirectory=/srv/newtimes/redactor
 # Si otro redactor está trabajando, sale sin error y lo intenta en el siguiente ciclo
-ExecStart=/usr/bin/flock -n -E 0 /srv/newtimes/.redactor.lock /usr/bin/python3 /srv/newtimes/redactor/redaccion/servidor/redactor.py --encargos
+ExecStart=/usr/bin/flock -n -E 0 /srv/newtimes/.redactor.lock /usr/local/sbin/newtimes-run-redactor --encargos
 TimeoutStartSec=1200
 Nice=10

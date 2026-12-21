@@ -18,10 +18,10 @@ def art(horas, seccion="espana", destacado=False, nombre=None, actualizada=None)
 
 
 class PortadaTests(unittest.TestCase):
-    def test_nunca_noticias_de_hace_mas_de_36_horas(self):
+    def test_nunca_noticias_de_hace_mas_de_24_horas(self):
         arts = [art(1), art(2), art(3), art(60, destacado=True), art(50, destacado=True)]
         elegidas = build.elegir_portada(arts, AHORA)
-        self.assertTrue(all(a.fecha >= AHORA - timedelta(hours=36) for a in elegidas))
+        self.assertTrue(all(a.fecha >= AHORA - timedelta(hours=24) for a in elegidas))
 
     def test_destacada_antigua_no_desplaza_a_la_fresca(self):
         vieja = art(20, "internacional", destacado=True)
@@ -40,14 +40,14 @@ class PortadaTests(unittest.TestCase):
         self.assertLessEqual(len(elegidas), 5)
         self.assertLessEqual(sum(a.seccion["slug"] == "espana" for a in elegidas), 2)
 
-    def test_amplia_a_36_horas_solo_si_hay_pocas(self):
+    def test_no_amplia_la_ventana_aunque_haya_pocas(self):
         elegidas = build.elegir_portada([art(1), art(30, "economia"), art(33, "sociedad")], AHORA)
-        self.assertEqual(len(elegidas), 3)
+        self.assertEqual(len(elegidas), 1)
         elegidas = build.elegir_portada([art(1), art(2, "economia"), art(3, "sociedad"), art(30, "cultura")], AHORA)
         self.assertEqual(len(elegidas), 3)
 
-    def test_sin_noticias_recientes_no_deja_la_portada_vacia(self):
-        self.assertEqual(len(build.elegir_portada([art(100, "espana"), art(101, "economia"), art(102, "cultura"), art(103, "sociedad")], AHORA)), 3)
+    def test_sin_noticias_recientes_no_rellena_con_archivo(self):
+        self.assertEqual(len(build.elegir_portada([art(100, "espana"), art(101, "economia"), art(102, "cultura"), art(103, "sociedad")], AHORA)), 0)
 
     def test_apertura_de_menos_de_12_horas_si_existe(self):
         vieja = art(15, "internacional", destacado=True)
@@ -56,10 +56,10 @@ class PortadaTests(unittest.TestCase):
         self.assertIs(elegidas[0], fresca)
         self.assertIn(vieja, elegidas)
 
-    def test_noticia_actualizada_vuelve_a_subir(self):
+    def test_actualizacion_de_archivo_no_rejuvenece_noticia(self):
         actualizada = art(30, "espana", actualizada=1)
         elegidas = build.elegir_portada([art(3, "economia"), art(4, "sociedad"), art(5, "cultura"), actualizada], AHORA)
-        self.assertIs(elegidas[0], actualizada)
+        self.assertNotIn(actualizada, elegidas)
 
     def test_actualizacion_futura_no_cuenta_como_mas_reciente(self):
         futura = art(6, "espana", actualizada=-5)

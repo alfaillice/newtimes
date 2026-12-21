@@ -4,6 +4,9 @@
 # Formato: sección -> lista de {medio, url}
 
 spain:
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_espana.xml"}
+  - {medio: elDiario.es, url: "https://www.eldiario.es/rss/politica/"}
+  - {medio: El Mundo, url: "https://e00-elmundo.uecdn.es/elmundo/rss/portada.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/world/spain/rss"}
   - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=66"}
 world:
@@ -19,8 +22,8 @@ world:
   - {medio: Le Monde (English), url: "https://www.lemonde.fr/en/rss/une.xml"}
   - {medio: DW, url: "https://rss.dw.com/rdf/rss-en-world"}
   - {medio: Sky News, url: "https://feeds.skynews.com/feeds/rss/uk.xml"}
-  - {medio: OKDiario, url: "https://okdiario.com/feed/"}   # fuente en español: la noticia internacional se escribe en inglés
 business:
+  - {medio: Expansión, url: "https://e00-expansion.uecdn.es/rss/economia.xml"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/business/rss.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/business/rss"}
 society:
@@ -28,19 +31,39 @@ society:
   - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=73"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/education/rss.xml"}   # revisión SEO 9: society tenía 4 piezas en 7 días
 science-health:
+  - {medio: Muy Interesante, url: "https://www.muyinteresante.com/feed/"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/health/rss.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/science/rss"}
 technology:
+  - {medio: Xataka, url: "https://www.xataka.com/index.xml"}
+  - {medio: Genbeta, url: "https://www.genbeta.com/index.xml"}
+  - {medio: Hipertextual, url: "https://hipertextual.com/feed"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/technology/rss.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/technology/rss"}
   - {medio: TechCrunch, url: "https://techcrunch.com/feed/"}
   - {medio: The Verge, url: "https://www.theverge.com/rss/index.xml"}
   - {medio: Tom's Hardware, url: "https://www.tomshardware.com/feeds/all"}
 culture:
+  - {medio: La Vanguardia, url: "https://www.lavanguardia.com/rss/cultura.xml"}
   - {medio: BBC, url: "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/culture/rss"}
   - {medio: NPR, url: "https://feeds.npr.org/1008/rss.xml"}   # Arts & Life; revisión SEO 9: culture tenía 8 piezas en 7 días
 sport:
+  - {medio: Mundo Deportivo, url: "https://www.mundodeportivo.com/rss/home.xml"}
+  - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=67"}
+  - {medio: RTVE, url: "https://www.rtve.es/rss/temas_deportes.xml"}
+  - {medio: Marca, url: "https://e00-marca.uecdn.es/rss/portada.xml"}
   - {medio: BBC Sport, url: "https://feeds.bbci.co.uk/sport/rss.xml"}
   - {medio: The Guardian, url: "https://www.theguardian.com/football/rss"}
+# Fuentes generales en español con buena legibilidad observada en la edición ES.
+# El editor asigna la sección por el hecho y escribe en inglés británico, no por el idioma del medio.
+general:
+  - {medio: ABC, url: "https://www.abc.es/rss/feeds/abc_ultima.xml"}
+  - {medio: COPE, url: "https://www.cope.es/api/es/news/rss.xml"}
+  - {medio: El Debate, url: "https://www.eldebate.com/rss/home.xml"}
+  - {medio: La Vanguardia, url: "https://www.lavanguardia.com/rss/home.xml"}
+  - {medio: laSexta, url: "https://www.lasexta.com/rss/351410.xml"}
+  - {medio: Europa Press, url: "https://www.europapress.es/rss/rss.aspx?ch=94"}
+  - {medio: El Confidencial, url: "https://rss.elconfidencial.com/espana/"}
+  - {medio: OKDiario, url: "https://okdiario.com/feed/"}

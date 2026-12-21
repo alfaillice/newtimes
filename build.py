@@ -22,6 +22,7 @@ import re
 from collections import Counter
 import shutil
 import sys
+import time
 import unicodedata
 import urllib.request
 from io import BytesIO
@@ -36,11 +37,28 @@ from zoneinfo import ZoneInfo
 import markdown
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+import control_medios as CM
 
 import datos_newtimes
 import revision_editorial
 
 RAIZ = Path(__file__).resolve().parent
+# Límite de trabajo de red por construcción: el temporizador impone 600 segundos.
+# Los módulos que importan build (shorts/tests) conservan sus propios límites.
+_LIMITE_RED = None
+_RESTANTES_RED = None
+
+
+def timeout_imagen(maximo=20):
+    global _RESTANTES_RED
+    if _LIMITE_RED is None:
+        return maximo
+    resto = _LIMITE_RED - time.monotonic()
+    if resto <= 1 or _RESTANTES_RED <= 0:
+        raise TimeoutError("presupuesto de red de imágenes agotado: ilustración provisional")
+    _RESTANTES_RED -= 1
+    return min(maximo, resto)
+
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
          "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
@@ -86,6 +104,10 @@ LICENSES_EN = {**LICENCIAS, "dominio-publico": "Public domain", "pexels": "Pexel
                "unsplash": "Unsplash licence", "uso-oficial": "Free use with attribution",
                "kit-de-prensa": "Press material", "video-oficial": "Still from the official video"}
 LICENCIAS_VALIDAS = set(LICENCIAS)
+# Auditoría de licencias (16/12/2026, orden de Jose): solo se publica una imagen descargada de otra web si su
+# licencia está acreditada (una de LICENCIAS, con autor). Las fotos de los medios fuente (og:image) y las URL
+# pegadas sin autor ni licencia ya no se publican: se sustituyen por Commons o, si ya existe, por una viñeta propia de NewTimes.
+LICENCIAS_ACREDITADAS = LICENCIAS_VALIDAS
 
 
 def normalizar_video(v) -> dict | None:
@@ -112,6 +134,8 @@ def normalizar_short(s) -> dict | None:
         raise ValueError("'short' necesita 'archivo' con el formato AAAAMMDD-slug (lo escribe redaccion/servidor/shorts.py)")
     return {"archivo": str(s["archivo"]), "duracion": float(s.get("duracion") or 0),
             "guion": str(s.get("guion") or ""), "creditos": [str(c) for c in s.get("creditos") or []],
+            "medios": s.get("medios") or [],
+             "audio": s.get("audio") or {}, "sha256_video": str(s.get("sha256_video") or ""),
             "generado": str(s.get("generado") or "")}
 
 
@@ -248,6 +272,7 @@ class Articulo:
     short: dict | None = None    # vídeo corto propio (redaccion/servidor/shorts.py): {archivo, duracion, guion, creditos}
     imagenes: list = field(default_factory=list)      # imágenes adicionales (mismo formato que 'imagen')
     fotos_extra: list = field(default_factory=list)   # imágenes adicionales ya optimizadas
+    control_editorial: dict = field(default_factory=dict)
 
     @property
     def video_arriba(self) -> bool:
@@ -299,6 +324,13 @@ def es_indexable(a) -> bool:
     """Una noticia se indexa y lleva anuncios solo si tiene texto propio suficiente y al menos dos medios,
     y no está en la lista temporal de noindex (config/noindex_temporal.yaml)."""
     if f"{a.edicion}/{a.slug}" in _noindex_temporal():
+        return False
+    control = getattr(a, "control_editorial", {}) or {}
+    agencia_valida = (control.get("modo_corroboracion") == "agencia_atribuida"
+                      and control.get("agencia") in {"efe.com", "europapress.es", "reuters.com", "afp.com", "apnews.com"}
+                      and a.palabras >= PALABRAS_MINIMAS_INDEXAR and len(set(control.get("agencia_urls") or [])) >= 2)
+    if control.get("version") == 2 and (control.get("tipo") == "servicio" or
+            (not a.propio and ((control.get("grupos_evidencia", 0) < FUENTES_MINIMAS_INDEXAR and not agencia_valida) or not control.get("aporte")))):
         return False
     if a.propio:  # artículo escrito por una persona (panel de supervisión): las fuentes son opcionales
         return a.palabras >= PALABRAS_MINIMAS_INDEXAR
@@ -486,6 +518,7 @@ def cargar_articulos(cfg: dict, codigo: str, tz: ZoneInfo, avisos: list, errores
                 autor=agente["nombre"] if agente else str(meta.get("autor") or "JM Triviño"),
                 propio=propio, autor_bio=str(meta.get("autor_bio") or "") if propio else "",
                 ruta_fuente=rel, url=url, datos=datos, revision=revision,
+                control_editorial=meta.get("control_editorial") or {},
             ))
         except Exception as e:  # noqa: BLE001 — un artículo roto no debe tirar la web
             errores.append(f"{rel}: {e}")
@@ -596,7 +629,8 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
     Respeta config/imagenes_personas.yaml: nunca usa un archivo vetado y, para las personas
     con foto fija, usa esa foto (o su imagen de recurso si Commons no la sirve)."""
     reglas = reglas_imagenes()
-    clave = "commons:" + (str(img.get("commons")) if img.get("commons") else "buscar:" + json.dumps(img.get("buscar"), ensure_ascii=False))
+    sufijo = str(img.get("commons")) if img.get("commons") else "buscar:" + json.dumps(img.get("buscar"), ensure_ascii=False)
+    clave = "commons-v2:" + edicion + ":" + sufijo
     registro = cache / "commons.json"
     datos = json.loads(registro.read_text()) if registro.exists() else {}
     excluidas = reglas["vetadas"] | set(descartar)
@@ -621,9 +655,21 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
     if (clave in datos and en_cache not in excluidas and not any(x in en_cache.lower() for x in reglas["patrones"])
             and not (fija and fija.get("commons") and en_cache != str(fija["commons"]))):
         return datos[clave]
+    # Reutilizar solo el resultado de la API anterior SI sigue acreditado y existe el archivo en la caché.
+    # La comprobación de correspondencia/autor/huella V2 se ejecuta igualmente; no se hereda un visto bueno.
+    viejo = datos.get("commons:" + sufijo) or {}
+    archivo_viejo = str(viejo.get("archivo_commons", ""))
+    url_vieja = str(viejo.get("url", ""))
+    if (clave not in datos and archivo_viejo.startswith("File:") and archivo_viejo not in excluidas
+            and not any(x in archivo_viejo.lower() for x in reglas["patrones"])
+            and not (fija and fija.get("commons") and archivo_viejo != str(fija["commons"]))
+            and urlparse(url_vieja).hostname == "upload.wikimedia.org"
+            and CM.evidencia_licencia(viejo, commons_api=True)
+            and (cache / (hashlib.sha1(url_vieja.encode()).hexdigest()[:16] + ".orig")).is_file()):
+        return viejo
     from urllib.parse import urlencode
     base = {"action": "query", "format": "json", "prop": "imageinfo",
-            "iiprop": "url|size|extmetadata|mime", "iiurlwidth": "1600", "iiextmetadatalanguage": "es"}
+             "iiprop": "url|size|extmetadata|mime", "iiurlwidth": "1600", "iiextmetadatalanguage": edicion}
     personas = []
     if img.get("commons"):
         if str(img["commons"]) in reglas["vetadas"]:
@@ -649,15 +695,25 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
                     vistas.add(q.lower())
                     consultas.append(({**base, "generator": "search", "gsrnamespace": "6", "gsrlimit": "25",
                                        "gsrsearch": f"{q} filetype:bitmap"}, False))
+    def api(url, parametros):
+        pet = urllib.request.Request(url + "?" + urlencode(parametros), headers=AGENTE_CABECERA)
+        with urllib.request.urlopen(pet, timeout=timeout_imagen(12)) as r:
+            return json.load(r)
+
+    buscador_saturado = False
     for params, exacto in consultas[:8]:
         try:
-            pet = urllib.request.Request(COMMONS_API + "?" + urlencode(params), headers=AGENTE_CABECERA)
-            with urllib.request.urlopen(pet, timeout=20) as r:
-                respuesta = json.load(r)
-        except Exception:  # noqa: BLE001 — si hay respaldo (imagen de recurso), se usa; si no, se informa abajo
-            if personas:
-                continue
-            raise
+            if params.get("generator") == "search":
+                q = params["gsrsearch"].replace(" filetype:bitmap", "")
+                respuesta = {} if buscador_saturado else api(COMMONS_API, params)
+                if buscador_saturado or respuesta.get("error"):
+                    buscador_saturado = True
+                    respuesta = api(COMMONS_API, {**base, "generator": "prefixsearch", "gpsnamespace": "6",
+                                                "gpslimit": "15", "gpssearch": "File:" + q})
+            else:
+                respuesta = api(COMMONS_API, params)
+        except (OSError, ValueError):
+            continue
         paginas = sorted((respuesta.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 0))
         paginas = [p for p in paginas if p.get("title") not in excluidas
                    and not any(x in str(p.get("title", "")).lower() for x in reglas["patrones"])]
@@ -667,6 +723,39 @@ def resolver_commons(img: dict, cache: Path, edicion: str = "es", descartar: fro
             cache.mkdir(parents=True, exist_ok=True)
             registro.write_text(json.dumps(datos, ensure_ascii=False, indent=1))
             return encontrado
+    # La búsqueda de Commons no cubre toda la actualidad y su índice puede
+    # saturarse; las páginas enciclopédicas ofrecen nombres de archivos libres
+    # que se verifican de nuevo como archivos exactos en Commons.
+    if not img.get("commons"):
+        terminos = img.get("buscar") or []
+        if isinstance(terminos, str):
+            terminos = [terminos]
+        titulos = []
+        for termino in terminos:
+            palabras = str(termino).split()
+            for n in (len(palabras), min(3, len(palabras)), min(2, len(palabras))):
+                titulo = " ".join(palabras[:n])
+                if titulo and titulo not in titulos:
+                    titulos.append(titulo)
+        for idioma in (edicion, "en" if edicion == "es" else "es"):
+            try:
+                resultado = api(f"https://{idioma}.wikipedia.org/w/api.php",
+                                {"action":"query","format":"json","redirects":"1","titles":"|".join(titulos[:7]),
+                                 "prop":"pageimages","piprop":"name","pilicense":"free"})
+                archivos = list(dict.fromkeys("File:" + x["pageimage"].replace("_"," ") for x in
+                            (resultado.get("query") or {}).get("pages",{}).values() if x.get("pageimage")))
+                archivos = [a for a in archivos if a not in excluidas and not any(p in a.lower() for p in reglas["patrones"])]
+                if not archivos:
+                    continue
+                resultado = api(COMMONS_API, {**base, "titles":"|".join(archivos)})
+                encontrado = _elegir_commons(list((resultado.get("query") or {}).get("pages", {}).values()), True)
+                if encontrado:
+                    datos[clave] = encontrado
+                    cache.mkdir(parents=True, exist_ok=True)
+                    registro.write_text(json.dumps(datos, ensure_ascii=False, indent=1))
+                    return encontrado
+            except (OSError, ValueError):
+                continue
     for persona in personas:
         defecto = persona.get("por_defecto") or {}
         if defecto.get("archivo"):
@@ -712,7 +801,7 @@ def _buscar_og(url: str) -> str:
     """Imagen principal (og:image o twitter:image) de una página de fuente. Vacío si no hay o falla."""
     try:
         pet = urllib.request.Request(url, headers=AGENTE_CABECERA)
-        with urllib.request.urlopen(pet, timeout=8) as r:
+        with urllib.request.urlopen(pet, timeout=timeout_imagen(8)) as r:
             texto = r.read(400 * 1024).decode("utf-8", "ignore")
         m = (re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\'][^>]+content=["\']([^"\']+)["\']', texto, re.I)
              or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\']', texto, re.I))
@@ -743,49 +832,38 @@ def og_de(url: str, cache: Path) -> str:
 
 
 def imagen_de_video(art: Articulo, salida: Path, cache: Path, avisos: list) -> dict | None:
-    """Miniatura del vídeo de YouTube de la noticia (preferente si existe)."""
-    vid = (art.video or {}).get("id")
-    if not vid:
-        return None
-    img = {"url": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg", "autor": str(art.video.get("autor") or "YouTube"),
-           "licencia": "video-oficial", "alt": str(art.video.get("titulo") or art.titulo), "minimo": 300}
-    return _preparar_imagen(art, img, salida, cache, avisos)
+    """Insertar un vídeo no acredita derechos para descargar y rehostear su miniatura."""
+    return None
 
 
-def completar_imagenes(a: Articulo, salida: Path, cache: Path, avisos: list, vistas: set) -> None:
-    """Hasta dos imágenes por noticia, sin repetir ninguna en otra noticia.
-    Orden: las propias de la noticia y después la imagen principal de cada fuente (og:image)."""
+def completar_imagenes(a: Articulo, salida: Path, cache: Path, avisos: list, vistas: set, huellas: list | None = None) -> None:
+    """Imágenes adicionales de la noticia, sin repetir ninguna en otra noticia.
+    Desde la auditoría de licencias (16/12/2026) ya no se toma la imagen principal de cada fuente
+    (og:image): es una foto del medio sin licencia para NewTimes."""
+    huellas = huellas if huellas is not None else []
     extras = []
     for f in a.fotos_extra:
-        if f["archivo"] not in vistas:
-            vistas.add(f["archivo"])
+        if not CM.repetida(f, vistas, huellas):
+            CM.registrar(f, vistas, huellas)
             extras.append(f)
     a.fotos_extra = extras
     if a.foto is None and a.fotos_extra:
         a.foto = a.fotos_extra.pop(0)
-    es_en = "/en/" in str(a.ruta_fuente)
-    for f in a.fuentes:
-        if a.foto is not None and a.fotos_extra:
-            break
-        url = str(f.get("url", ""))
-        og = og_de(url, cache) if url.startswith("https://") else ""
-        if not og:
-            continue
-        foto = _preparar_imagen(a, {"url": og, "autor": str(f.get("medio") or "Fuente"),
-                                    "licencia": "source image" if es_en else "imagen de la fuente",
-                                    "alt": a.titulo, "minimo": 600}, salida, cache, avisos)
-        if not foto or foto["archivo"] in vistas:
-            continue
-        vistas.add(foto["archivo"])
-        if a.foto is None:
-            a.foto = foto
-        else:
-            a.fotos_extra.append(foto)
 
 
 def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> None:
     """Prepara la foto principal y las adicionales, sin repetir la misma imagen."""
-    art.foto = _preparar_imagen(art, art.imagen, salida, cache, avisos) if art.imagen else None
+    art.foto = None
+    if art.imagen:
+        # La foto de origen tiene prioridad si el archivo y su licencia son verificables.
+        for archivo in (art.imagen.get("commons_fuente") or [])[:3]:
+            if not isinstance(archivo, str) or not archivo.startswith("File:"):
+                continue
+            art.foto = _preparar_imagen(art, {**art.imagen, "commons": archivo}, salida, cache, avisos)
+            if art.foto:
+                break
+        if art.foto is None:
+            art.foto = _preparar_imagen(art, art.imagen, salida, cache, avisos)
     vistas = {str(art.foto["original"])} if art.foto else set()
     art.fotos_extra = []
     for im in art.imagenes:
@@ -796,12 +874,15 @@ def preparar_foto(art: Articulo, salida: Path, cache: Path, avisos: list) -> Non
 
 
 def asegurar_foto(a: Articulo, propia: dict | None, salida: Path, cache: Path, avisos: list) -> None:
-    """Ninguna noticia se queda sin imagen. Si no hay una nueva, se repite la propia
-    (aunque ya salga en otra noticia) y, en último caso, se genera una ilustración."""
+    """Recupera solo una ilustración existente si no hay una foto acreditada.
+
+    No genera una viñeta nueva, ni pide dibujos a la IA, ni alimenta la cola.
+    """
     if a.foto is None:
-        a.foto = propia or generar_imagen_articulo(a, salida, cache)
+        import vinetas
+        a.foto = vinetas.generar(a, salida, cache)
         if a.foto is None:
-            avisos.append(f"{a.ruta_fuente}: la noticia se queda sin imagen")
+            avisos.append(f"{a.ruta_fuente}: sin foto acreditada ni viñeta previa recuperable; no se genera una nueva")
 
 
 def _blanco_y_negro(datos: bytes) -> bool:
@@ -834,6 +915,8 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
         for _ in range(4):
             try:
                 resuelta = {**img, **resolver_commons(img, cache, art.edicion, frozenset(descartadas))}
+                resuelta["_commons_api"] = bool(resuelta.get("archivo_commons", "").startswith("File:"))
+                resuelta["_solicitud"] = img
                 resuelta["autor"] = _limpiar_html(resuelta.get("autor"))
             except Exception as e:  # noqa: BLE001
                 avisos.append(f"{art.ruta_fuente}: no se encontró la imagen en Commons ({e})")
@@ -846,7 +929,12 @@ def _preparar_imagen(art: Articulo, img: dict, salida: Path, cache: Path, avisos
             descartadas.add(resuelta["archivo_commons"])
         avisos.append(f"{art.ruta_fuente}: ninguna candidata de Commons sirvió ({', '.join(sorted(descartadas))})")
         return None
-    return _descargar_y_optimizar(art, img, salida, cache, avisos)
+    return _descargar_y_optimizar(art, {k: v for k, v in img.items() if not k.startswith("_")}, salida, cache, avisos)
+
+
+def imagen_acreditada(img: dict) -> bool:
+    """Una etiqueta de licencia no acredita su origen. Exige evidencia de Commons o revisión documentada."""
+    return CM.evidencia_licencia(img, commons_api=bool(img.get("_commons_api")))
 
 
 def _descargar_y_optimizar(art: Articulo, img: dict, salida: Path, cache: Path, avisos: list) -> dict | None:
@@ -858,23 +946,33 @@ def _descargar_y_optimizar(art: Articulo, img: dict, salida: Path, cache: Path, 
     try:
         if clave in reglas_imagenes()["claves"]:
             raise ValueError(f"/img/n/{clave} está vetada en config/imagenes_personas.yaml")
+        if not imagen_acreditada(img):
+            raise ValueError("imagen sin licencia acreditada (falta evidencia de origen, autor o licencia); se sustituye")
+        if img.get("_commons_api"):
+            encaja, motivo = CM.correspondencia(art, img.get("_solicitud") or img, img)
+            if not encaja:
+                raise ValueError(motivo)
+            descripcion = CM.descripcion_real(img)
+            img = {**img, "alt": descripcion,
+                   "pie": ("File image: " if art.edicion == "en" else "Imagen de archivo: ") + descripcion}
         if not original.exists():
             if img.get("url"):
+                if img.get("_commons_api") and urlparse(str(img["url"])).hostname != "upload.wikimedia.org":
+                    raise ValueError("CDN de Commons no reconocido")
                 pet = urllib.request.Request(str(img["url"]), headers=AGENTE_CABECERA)
-                with urllib.request.urlopen(pet, timeout=20) as r:
+                with urllib.request.urlopen(pet, timeout=timeout_imagen(20)) as r:
+                    if img.get("_commons_api") and urlparse(r.geturl()).hostname != "upload.wikimedia.org":
+                        raise ValueError("redirección fuera de Commons")
                     datos = r.read(25 * 1024 * 1024 + 1)
                 if not _es_imagen(datos):
-                    # Se ha pegado la página de una noticia: se usa su imagen principal
-                    pagina_og = _buscar_og(str(img["url"]))
-                    if not pagina_og:
-                        raise ValueError("la URL no es una imagen ni tiene imagen principal")
-                    pet = urllib.request.Request(pagina_og, headers=AGENTE_CABECERA)
-                    with urllib.request.urlopen(pet, timeout=20) as r:
-                        datos = r.read(25 * 1024 * 1024 + 1)
+                    raise ValueError("la URL acreditada no es una imagen; nunca se descarga la og:image de otra página")
                 if len(datos) > 25 * 1024 * 1024:
                     raise ValueError("imagen de más de 25 MB")
             else:
-                datos = (RAIZ / "static" / origen.lstrip("/")).read_bytes()
+                ruta = (RAIZ / "static" / origen.lstrip("/")).resolve()
+                if not ruta.is_relative_to((RAIZ / "static").resolve()):
+                    raise ValueError("archivo local fuera de static")
+                datos = ruta.read_bytes()
             Image.open(BytesIO(datos)).verify()
             if img.get("minimo") and Image.open(BytesIO(datos)).size[0] < img["minimo"]:
                 raise ValueError("imagen demasiado pequeña")
@@ -903,6 +1001,8 @@ def _descargar_y_optimizar(art: Articulo, img: dict, salida: Path, cache: Path, 
             "licencia_url": img.get("licencia_url") or "", "fuente": img.get("fuente") or "",
             "original": original,
             "archivo": str(img.get("archivo_commons") or origen),
+            "huella": CM.huella(original), "evidencia_licencia": img.get("evidencia_licencia") or {},
+            "descripcion_commons": img.get("descripcion_commons") or "",
         }
     except Exception as e:  # noqa: BLE001 — sin foto se usa la cubierta tipográfica
         avisos.append(f"{art.ruta_fuente}: no se pudo preparar la imagen ({e})")
@@ -1070,38 +1170,28 @@ def generar_og(art: Articulo, salida: Path, cache: Path) -> str:
 
 # ---------------------------------------------------------------- construcción
 
-# Portada: actualidad, no archivo. Ventana de 24 h (36 h si hay pocas noticias),
-# nunca más: una noticia de hace días no puede abrir la portada aunque esté marcada.
-PORTADA_VENTANA_H = (24, 36)
-PORTADA_MINIMO = 3
+# La portada y los flujos de actualidad nunca se rellenan con hemeroteca.
+PORTADA_HORAS = 24
 PORTADA_MAX = 5
 PORTADA_MAX_POR_SECCION = 2
-PORTADA_BONUS_DESTACADO_H = 6  # una marcada «destacado» equivale a 6 h más reciente
-PORTADA_APERTURA_H = 12        # la noticia que abre la portada debe tener menos de 12 h si existe alguna
+PORTADA_BONUS_DESTACADO_H = 6
+PORTADA_APERTURA_H = 12
 
 
 def vigencia(a, tope: datetime | None = None) -> datetime:
-    """Hora que cuenta para la portada: la de la última actualización si la hay (una futura no cuenta)."""
-    act = getattr(a, "actualizado", None)
-    return act if act and act > a.fecha and (tope is None or act <= tope) else a.fecha
+    """Una ampliación editorial no cambia la fecha original de la noticia."""
+    return a.fecha
+
+
+def actualidad_portada(articulos: list, ahora: datetime) -> list:
+    """Ventana móvil de 24 horas desde la publicación original, sin excepciones."""
+    return [a for a in articulos if ahora - timedelta(hours=PORTADA_HORAS) <= a.fecha <= ahora]
 
 
 def elegir_portada(articulos: list, ahora: datetime) -> list:
-    """Noticias del carrusel: las más recientes y relevantes, nunca de días anteriores.
-
-    Orden: fecha de publicación (la hora manda) con un bonus de 6 h para las marcadas
-    como destacado, de modo que la más importante de las últimas horas abre la portada,
-    pero una marcada de hace 20 h no desplaza a una noticia de hace 1 h.
-    """
-    tope = ahora + timedelta(minutes=5)
-    candidatas: list = []
-    for horas in PORTADA_VENTANA_H:
-        limite = ahora - timedelta(hours=horas)
-        candidatas = [a for a in articulos if limite <= vigencia(a, tope) and a.fecha <= tope]
-        if len(candidatas) >= PORTADA_MINIMO:
-            break
-    if not candidatas:  # redacción parada: mejor lo último que una portada vacía
-        candidatas = sorted([a for a in articulos if a.fecha <= tope], key=lambda a: vigencia(a, tope), reverse=True)[:PORTADA_MINIMO]
+    """Las historias más relevantes de las últimas 24 horas; nunca archivo."""
+    tope = ahora
+    candidatas = actualidad_portada(articulos, ahora)
     bonus = timedelta(hours=PORTADA_BONUS_DESTACADO_H)
     orden = sorted(candidatas, key=lambda a: vigencia(a, tope) + (bonus if a.destacado else timedelta(0)), reverse=True)
     # Apertura: si hay alguna noticia de menos de 12 h, abre una de ellas (una destacada vieja no abre)
@@ -1137,13 +1227,23 @@ class Constructor:
         self.paginas_sitemap: list[tuple[str, str, str]] = []
         self.temas: dict = {}
         self.avisos: list[str] = []
+        self.fotos_vistas: set = set()
+        self.huellas_vistas: list[int] = []
 
     def publicar_short(self, a: Articulo) -> None:
         """Copia el vídeo corto de la noticia a /v/. Si el archivo no está en el servidor, no se muestra."""
+        if not CM.short_acreditado(a.short):
+            self.avisos.append(f"{a.ruta_fuente}: short sin inventario acreditado de fotogramas; oculto hasta revisión (archivo conservado)")
+            a.short = None
+            return
         origen = VIDEOS_DIR / a.edicion / a.short["archivo"]
         mp4 = origen.with_suffix(".mp4")
         if not mp4.is_file():
             self.avisos.append(f"{a.ruta_fuente}: el short {mp4} no está en el servidor; no se muestra")
+            a.short = None
+            return
+        if CM.sha256_archivo(mp4) != a.short["sha256_video"]:
+            self.avisos.append(f"{a.ruta_fuente}: short no coincide con el archivo inventariado; oculto")
             a.short = None
             return
         destino = self.salida / "v"
@@ -1230,31 +1330,25 @@ class Constructor:
             base_ctx["loterias_cfg"] = especiales.cargar_loterias()
         cache_og = RAIZ / ".cache" / "og"
         hoy_local = self.ahora.date()
-        fotos_vistas: set = set()
+        fotos_vistas = set()
+        huellas_vistas = []
         for a in todos:
             # En portada y listas, la hora sola solo vale para lo de hoy; lo anterior lleva la fecha
             a.de_hoy = a.fecha.date() == hoy_local
             a.actualizada = bool(a.actualizado and a.actualizado > a.fecha + timedelta(minutes=10))
             preparar_foto(a, self.salida, RAIZ / ".cache" / "img", self.avisos)
-            propia = a.foto  # se guarda por si al final la noticia se queda sin ninguna otra
             # Una misma foto no se repite: se queda en la noticia más reciente (la lista va de más a menos reciente)
             if a.foto:
-                if a.foto["archivo"] in fotos_vistas:
+                if CM.repetida(a.foto, fotos_vistas, huellas_vistas):
                     self.avisos.append(f"{a.ruta_fuente}: foto repetida en otra noticia más reciente; se busca otra")
                     a.foto = None
                 else:
-                    fotos_vistas.add(a.foto["archivo"])
-            # En Curiosidades la imagen es una foto de archivo sobre la historia, nunca la portada del vídeo.
-            if a.video and a.seccion["slug"] != "curiosidades":
-                vf = imagen_de_video(a, self.salida, RAIZ / ".cache" / "img", self.avisos)
-                if vf and vf["archivo"] not in fotos_vistas:
-                    if a.foto:
-                        fotos_vistas.discard(a.foto["archivo"])
-                        a.fotos_extra.insert(0, a.foto)
-                    a.foto = vf
-                    fotos_vistas.add(vf["archivo"])
-            completar_imagenes(a, self.salida, RAIZ / ".cache" / "img", self.avisos, fotos_vistas)
-            asegurar_foto(a, propia, self.salida, RAIZ / ".cache" / "img", self.avisos)
+                    CM.registrar(a.foto, fotos_vistas, huellas_vistas)
+            if a.video and not CM.video_apto(a, a.video):
+                self.avisos.append(f"{a.ruta_fuente}: vídeo sin correspondencia suficiente; oculto hasta revisión")
+                a.video = None
+            completar_imagenes(a, self.salida, RAIZ / ".cache" / "img", self.avisos, fotos_vistas, huellas_vistas)
+            asegurar_foto(a, None, self.salida, RAIZ / ".cache" / "img", self.avisos)
             a.og = generar_og(a, self.salida, cache_og)
             if a.short:
                 self.publicar_short(a)
@@ -1263,12 +1357,13 @@ class Constructor:
         por_seccion = {s["slug"]: [a for a in todos if a.seccion["slug"] == s["slug"]] for s in ed["secciones"]}
 
         # Portada
-        destacados = elegir_portada(articulos, self.ahora)
-        resto = [a for a in articulos if a not in destacados]
+        actuales = actualidad_portada(articulos, self.ahora)
+        destacados = elegir_portada(actuales, self.ahora)
+        resto = [a for a in actuales if a not in destacados]
         hoy = self.ahora.date()
-        de_hoy = [a for a in articulos if a.fecha.date() == hoy]
+        de_hoy = [a for a in actuales if a.fecha.date() == hoy]
         # «Hora a hora»: ventana móvil de 12 h (a las 00:30 «de hoy» quedaba casi vacío)
-        ventana = [a for a in articulos if self.ahora - timedelta(hours=12) <= a.fecha <= self.ahora + timedelta(minutes=5)]
+        ventana = [a for a in actuales if self.ahora - timedelta(hours=12) <= a.fecha]
         horas = {}
         for a in sorted(ventana, key=lambda x: x.fecha):
             horas.setdefault((a.fecha.date(), a.fecha.hour), []).append(a)
@@ -1279,14 +1374,17 @@ class Constructor:
         for s in ed["secciones"]:
             if s.get("sin_portada"):
                 continue
-            lista = [a for a in por_seccion[s["slug"]] if a not in destacados and id(a) not in vistas_portada][:PORTADA_POR_SECCION]
+            lista = [a for a in actuales if a.seccion["slug"] == s["slug"] and a not in destacados and id(a) not in vistas_portada][:PORTADA_POR_SECCION]
             if lista:
                 bloques.append((s, lista, mapa_banner.get(s["slug"])))
         ruta_creditos = RAIZ / "static/img/banners/creditos.json"
         creditos_banner = json.loads(ruta_creditos.read_text(encoding="utf-8")) if ruta_creditos.exists() else {}
         agenda_portada = especiales.preparar_agenda(self, ed, articulos)[0][:4] if codigo == "es" else []
+        # No se disfraza el archivo de actualidad. Si escasea la actualidad, una
+        # sección separada permite navegar por la hemeroteca con fechas reales.
+        archivo_portada = [a for a in articulos if a.fecha < self.ahora - timedelta(hours=PORTADA_HORAS)][:6] if len(actuales) < 8 else []
         self.escribir(f"{pre}/", self.render(f"{t}/portada.html", **base_ctx, destacados=destacados, agenda=agenda_portada,
-                                               ultima=resto[:12], horas=horas, bloques=bloques,
+                                               ultima=resto[:12], horas=horas, bloques=bloques, archivo_portada=archivo_portada,
                                                creditos=creditos_banner,
                                                ultimo=ultimo, total_hoy=len(de_hoy)), prioridad="1.0", lastmod=ultimo)
 
@@ -1317,7 +1415,7 @@ class Constructor:
             relacionados = relacionados_de(a, pool, por_seccion[a.seccion["slug"]],
                                            veces_todas if a.seccion.get("independiente") else veces_etiqueta)
             suficiente = es_indexable(a)
-            nacional, ultimas = columna_lateral(a, articulos, seccion_nacional)
+            nacional, ultimas = columna_lateral(a, actuales, seccion_nacional)
             self.escribir(a.url, self.render(f"{t}/articulo.html", **base_ctx, a=a, relacionados=relacionados,
                                              nacional=nacional, ultimas=ultimas, seccion_nacional=seccion_nacional,
                                              temas=self.temas, extension_suficiente=suficiente),
@@ -1365,12 +1463,12 @@ class Constructor:
 
         # Directo: vídeo y noticias minuto a minuto (el feed lo refresca el navegador)
         feed = [{"t": a.titulo, "e": a.entradilla, "u": a.url, "s": a.seccion["nombre"], "c": a.seccion["color"],
-                 "h": a.fecha_iso, "a": a.autor, "f": a.foto["src_peq"] if a.foto else ""} for a in articulos[:40]]
+                 "h": a.fecha_iso, "a": a.autor, "f": a.foto["src_peq"] if a.foto else ""} for a in actuales[:40]]
         (self.salida / pre.lstrip("/") / r["directo"]).mkdir(parents=True, exist_ok=True)
         (self.salida / pre.lstrip("/") / r["directo"] / "feed.json").write_text(
             json.dumps({"generado": self.ahora.isoformat(), "noticias": feed}, ensure_ascii=False, separators=(",", ":")),
             encoding="utf-8")
-        self.escribir(f"{pre}/{r['directo']}/", self.render(f"{t}/directo.html", **base_ctx, lista=articulos[:40],
+        self.escribir(f"{pre}/{r['directo']}/", self.render(f"{t}/directo.html", **base_ctx, lista=actuales[:40],
                                                       seccion_actual="directo"), sitemap=False)  # lleva noindex
 
         # Equipo: una página general y una por agente
@@ -1463,6 +1561,9 @@ def main() -> int:
     temporal = final.with_name(final.name + ".nuevo")
     shutil.rmtree(temporal, ignore_errors=True)
     temporal.mkdir(parents=True)
+    global _LIMITE_RED, _RESTANTES_RED
+    _LIMITE_RED = time.monotonic() + 75
+    _RESTANTES_RED = 48
     c = Constructor(cfg, temporal)
     for codigo, arts in ediciones.items():
         c.edicion(codigo, arts)
@@ -1483,3 +1584,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

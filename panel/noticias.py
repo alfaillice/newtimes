@@ -437,7 +437,8 @@ def extras_desde(texto, anteriores):
         elif s.startswith("File:"):
             im = {"commons": s}
         elif s.startswith("https://"):
-            im = {"url": s}
+            raise Error("las imágenes adicionales por URL no llevan licencia: súbelas con su autor y licencia, "
+                        "o usa Commons (File:…) o una búsqueda")
         elif s.lower().startswith("buscar:"):
             im = {"buscar": [t.strip() for t in s[7:].split("|") if t.strip()]}
         else:
@@ -485,7 +486,12 @@ def aplicar_medios(meta, f, archivos):
     elif origen == "url":
         if not url.startswith("https://"):
             raise Error("la URL de la imagen tiene que empezar por https://")
-        imagen["url"] = url
+        # Una URL de otra web solo vale con autor y licencia acreditados (auditoría de licencias, 16/12/2026):
+        # una foto de un medio sin permiso no se publica.
+        datos = _datos_medio(f)
+        imagen.update({"url": url, "autor": datos["autor"], "licencia": datos["licencia"]})
+        if datos["fuente"]:
+            imagen["fuente"] = datos["fuente"]
     elif origen == "commons":
         imagen["commons"] = commons
     elif origen == "buscar":

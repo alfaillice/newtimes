@@ -42,18 +42,6 @@ video:
   id: ikLDcEWVQEo
   titulo: Las peticiones de Feijóo al Gobierno en funciones
   autor: LibertadDigital
-short:
-  archivo: 20261214-feijoo-designa-alma-ezcurra-negociar-traspaso-poderes-sanchez
-  duracion: 45.9
-  guion: Feijóo ha designado a Alma Ezcurra para negociar el traspaso de poderes con el Gobierno en funciones. Negociará junto a Marta Varela, directora de gabinete de Feijóo, en un equipo reducido. Feijóo propuso ese equipo a Pedro Sánchez tras su reunión de este lunes en La Moncloa. El encuentro duró más de dos horas y fue el primero en 21 meses. Feijóo ha invitado también a Vox, que ha aceptado y debe designar a su representante. Feijóo ha pedido documentación sobre seis asuntos, entre ellos Gibraltar y Marruecos. Las Cortes se constituirán el 23 de diciembre y la investidura está prevista para mediados de enero. Feijóo se ha comprometido a presentar los Presupuestos de 2027 en primavera.
-  creditos:
-  - 'Foto: El Español (imagen de la fuente)'
-  - 'Foto: El Confidencial (imagen de la fuente)'
-  - 'Foto: Libertad Digital (imagen de la fuente)'
-  - 'Foto: El Debate (imagen de la fuente)'
-  - 'Foto: El Confidencial (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-14T22:41+01:00
 ---
 
 Alberto Núñez Feijóo ha designado a Alma Ezcurra para liderar, por parte del PP, la negociación del traspaso de poderes con el Gobierno en funciones. Ezcurra, vicesecretaria de Coordinación Sectorial del partido y eurodiputada desde 2024, negociará junto a Marta Varela, directora de gabinete de Feijóo, en un equipo reducido que el líder popular propuso a Pedro Sánchez tras su reunión de este lunes en La Moncloa.

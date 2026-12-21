@@ -37,19 +37,6 @@ imagenes:
   - fishing boat harbour Spain
   alt: Barco de pesca en un puerto mediterráneo
   pie: Imagen de archivo de una embarcación de pesca.
-short:
-  archivo: 20261216-ue-fija-140-dias-pesca-mediterraneo-2027-suaviza
-  duracion: 47.1
-  guion: La UE fija una media de 140 días de pesca por embarcación en el Mediterráneo para 2027. Son tres días menos que este año. La Comisión Europea había propuesto 97 días para la flota de arrastre del Mediterráneo occidental. El pacto permite recuperar hasta 43 jornadas de media mediante un mecanismo de compensación. A cambio, se aplicarán medidas de conservación, como vedas o artes de pesca más selectivas. En el Atlántico, el reparto ha salido adelante con el voto en contra de España. Según fuentes diplomáticas, el resultado es «agridulce» para el Ejecutivo español. El texto rebaja del 20 % al 15 % el recorte previsto para la merluza sur.
-  creditos:
-  - 'Foto: Europa Press (imagen de la fuente)'
-  - 'Foto: El Mundo (imagen de la fuente)'
-  - 'Foto: ABC (imagen de la fuente)'
-  - 'Foto: La Vanguardia (imagen de la fuente)'
-  - 'Foto: ABC (imagen de la fuente)'
-  - 'Foto: La Vanguardia (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-16T08:41+01:00
 ---
 
 Los ministros de Pesca de la Unión Europea alcanzaron en la madrugada de este miércoles un acuerdo sobre las posibilidades de pesca de la flota comunitaria para 2027. Tras dos jornadas de negociaciones en Bruselas, los pescadores españoles del Mediterráneo dispondrán de una media de 140 días de actividad por embarcación, tres menos que este año. En el Atlántico, en cambio, el reparto ha salido adelante con el voto en contra de España.

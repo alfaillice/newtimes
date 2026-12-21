@@ -20,20 +20,32 @@ fuentes:
 - medio: Europa Press
   titulo: Davidovich se pierde la Davis por lesión y su sustituto será Dani Mérida
   url: https://www.europapress.es/deportes/tenis-00166/noticia-davidovich-pierde-davis-lesion-sustituto-sera-dani-merida-20261116103239.html
+- medio: libertaddigital.com
+  titulo: 'Davidovich se cae de las finales de la Copa Davis: Ferrer ya tiene sustituto - Libertad Digital'
+  url: https://www.libertaddigital.com/deportes/tenis/2026-11-16/davidovich-se-cae-de-las-finales-de-la-copa-davis-ferrer-ya-tiene-sustituto-7491983/
 imagenes:
 - buscar:
   - Bologna Italy city centre
   - Bologna Italy
   alt: Vista de una calle del centro histórico de Bolonia
   pie: Imagen de archivo de Bolonia, sede de la Final 8 de la Copa Davis.
+actualizado: '2026-12-17T04:47:00+01:00'
+ampliado: true
 ---
 
-Alejandro Davidovich no formará parte de la Selección Española de tenis en las Finales de la Copa Davis, que se disputarán en Bolonia entre el 24 y el 29 de noviembre. Problemas físicos le impiden acudir, y su plaza la ocupará Dani Mérida, madrileño que se une a la convocatoria junto a Carlos Alcaraz, Rafael Jódar, Pedro Martínez y Marcel Granollers.
+Alejandro Davidovich no formará parte de la Selección Española de tenis en la Final 8 de la Copa Davis, que se disputa en Bolonia del 24 al 29 de noviembre. Problemas físicos le impiden acudir, y su lugar lo ocupará Dani Mérida, madrileño que se une a la convocatoria junto a Carlos Alcaraz, Rafael Jódar, Pedro Martínez y Marcel Granollers.
 
-Davidovich, número 16 del ranking mundial, explicó en un comunicado publicado en sus redes sociales que, tras valorarlo con su equipo y tratar de llegar hasta el último momento, no podrá estar en la competición. Señaló que la temporada ha sido difícil a nivel físico y que las lesiones le han obligado a parar en varias ocasiones. «Mi cuerpo todavía necesita más tiempo antes de volver a competir», añadió.
+El tenista, número 16 del ranking mundial, comunicó su decisión en un mensaje publicado en sus redes sociales. Explicó que, tras valorarlo mucho con su equipo e intentarlo hasta el último momento, no podrá estar en la competición. Añadió que la temporada no ha sido fácil a nivel físico y que las lesiones le han obligado a parar en varios momentos: «Mi cuerpo todavía necesita más tiempo antes de volver a competir».
 
-El tenista reconoció que le duele no representar a su país en una cita que, según escribió, lleva siguiendo desde que empezó a jugar al tenis. Agradeció la confianza, la comprensión y el apoyo a la Federación, al capitán David Ferrer y a sus compañeros, y anunció que seguirá a la selección desde casa.
+Davidovich afirmó que le duele no representar a su país en una competición «especial y única», que lleva viendo y soñando con disputar desde que empezó a jugar al tenis. Dio las gracias a la Federación, al capitán David Ferrer y a sus compañeros por la confianza, la comprensión y el apoyo, y anunció que seguirá al equipo desde casa.
 
-Mérida formó parte del equipo que logró la eliminatoria de clasificación disputada en Santiago de Chile en septiembre, en la que debutó en la competición. La selección buscará en Bolonia su séptimo título de la Copa Davis.
+Mérida ya formó parte del equipo que logró el triunfo de España en la eliminatoria de clasificación disputada en Santiago de Chile en septiembre, donde debutó en la competición. Ahora llegará a Bolonia para ayudar a la selección en la búsqueda de su séptimo título de Copa Davis.
 
-La agencia sitúa al jugador en el puesto 52 del ranking en un pasaje de su información y, en otro, indica que llegará a las Finales asentado en el Top-50, en el puesto 42.
+La baja obliga a un cambio en la convocatoria, que queda completada con Alcaraz, Jódar, Martínez, Granollers y el propio Mérida. La selección disputará la Final 8 con esta formación, después de que Davidovich, número 16 del mundo, quedara fuera por problemas físicos.
+
+## Claves
+
+- **Qué ha pasado:** Alejandro Davidovich causa baja en la Copa Davis por problemas físicos y Dani Mérida ocupa su plaza.
+- **Por qué importa:** España busca en Bolonia su séptimo título de la competición, y el cambio se produce a pocos días de la Final 8.
+- **A quién afecta:** al propio Davidovich, que se pierde la cita, y a la selección, que incorpora a Mérida.
+- **Qué viene:** la Final 8 se disputa del 24 al 29 de noviembre en Bolonia, y Davidovich seguirá al equipo desde casa.

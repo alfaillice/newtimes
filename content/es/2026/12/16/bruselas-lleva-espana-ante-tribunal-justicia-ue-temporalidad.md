@@ -11,11 +11,9 @@ etiquetas:
 - temporalidad
 - empleo público
 imagen:
-  buscar:
-  - Court of Justice of the European Union building
-  - Court of Justice European Union
   alt: Edificio del Tribunal de Justicia de la Unión Europea
   pie: Imagen de archivo de la sede del Tribunal de Justicia de la Unión Europea.
+  url: https://www.publico.es/files/image_horizontal_mobile/files/fp/uploads/2026/05/07/69fc7251c50a6.r_d.865-1059-2500.jpeg
 fuentes:
 - medio: laSexta
   titulo: Bruselas lleva a España ante la Justicia europea por el abuso de temporalidad en el empleo público
@@ -32,6 +30,7 @@ imagenes:
   - Berlaymont building Brussels
   alt: Edificio Berlaymont, sede de la Comisión Europea en Bruselas
   pie: Imagen de archivo de la sede de la Comisión Europea.
+actualizado: '2026-12-18T19:26:49+01:00'
 ---
 
 La Comisión Europea ha llevado este miércoles a España ante el Tribunal de Justicia de la Unión Europea por dos asuntos relacionados con el empleo temporal en el sector público. Bruselas sostiene que la normativa española es contraria a las normas europeas sobre el trabajo de duración determinada.

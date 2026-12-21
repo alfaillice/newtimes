@@ -35,15 +35,12 @@ imagenes:
   pie: Imagen de archivo del Camp Nou, en Barcelona.
 short:
   archivo: 20261215-lamine-yamal-alcanza-250-millones-bate-record-transfermarkt
-  duracion: 47.4
+  duracion: 47.3
   guion: Lamine Yamal alcanza los 250 millones de euros en Transfermarkt, un récord para un futbolista. El delantero del FC Barcelona suma 30 millones a su valoración de hace seis meses. Ahora queda en solitario como el jugador más valioso de la clasificación de Transfermarkt. Erling Haaland se mantiene en 220 millones y ocupa la segunda posición, según Transfermarkt. Por detrás aparecen Jude Bellingham, Kylian Mbappé y Michael Olise, con 200 millones cada uno. Tras conquistar el Mundial, se recupera de una lesión muscular en el bíceps femoral de la pierna derecha. La plantilla del Barcelona sube 47,4 millones, hasta 1.343 millones, su cifra más alta en la historia.
   creditos:
-  - 'Foto: Mundo Deportivo (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
   - 'Foto: Bryan Berlin / Wikimedia Commons, CC BY-SA'
-  - 'Foto: infobae.com (imagen de la fuente)'
   - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-15T21:41+01:00
+  generado: 2026-12-16T22:57+01:00
 ---
 
 Lamine Yamal alcanza los 250 millones de euros de valor de mercado en Transfermarkt, una cifra récord para un futbolista en este portal especializado. El delantero del FC Barcelona, de 19 años, suma 30 millones a la valoración que tenía hace seis meses, cuando compartía el primer puesto con Erling Haaland, que se mantiene en 220 millones. Ahora queda en solitario como el jugador más valioso de la clasificación.

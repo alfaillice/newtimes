@@ -36,20 +36,6 @@ imagenes:
   - computer security data
   alt: Teclado de ordenador, ilustración genérica de seguridad informática
   pie: Imagen de archivo de un equipo informático, ilustrativa.
-short:
-  archivo: 20261216-aena-confirma-acceso-no-autorizado-filtracion-datos
-  duracion: 49.0
-  guion: Aena ha sufrido un acceso no autorizado a sus sistemas informáticos por parte de un agente externo. Ese acceso ha derivado en la filtración de información de varios repositorios documentales de la compañía. La gestora aeroportuaria tuvo conocimiento del incidente el pasado 14 de diciembre, lunes, según ha comunicado. Según la propia compañía, la operativa de sus aeropuertos en España no se ha visto afectada. Aena ha adoptado medidas técnicas y organizativas para contener el incidente y prevenir nuevos accesos no autorizados. Ha comunicado lo ocurrido a la Policía Nacional y a la Agencia Española de Protección de Datos. La investigación continúa abierta. Aena todavía no ha determinado el volumen de datos comprometidos ni los colectivos afectados.
-  creditos:
-  - 'Foto: COPE (imagen de la fuente)'
-  - 'Foto: ABC (imagen de la fuente)'
-  - 'Foto: OKDiario (imagen de la fuente)'
-  - 'Foto: El Debate (imagen de la fuente)'
-  - 'Foto: COPE (imagen de la fuente)'
-  - 'Foto: ABC (imagen de la fuente)'
-  - 'Foto: El Debate (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-16T20:41+01:00
 ---
 
 Aena ha sufrido un acceso no autorizado a sus sistemas informáticos por parte de un agente externo, que ha derivado en la filtración de información de varios repositorios documentales de la compañía. Así lo ha comunicado la gestora aeroportuaria, que tuvo conocimiento del incidente el pasado 14 de diciembre, lunes.

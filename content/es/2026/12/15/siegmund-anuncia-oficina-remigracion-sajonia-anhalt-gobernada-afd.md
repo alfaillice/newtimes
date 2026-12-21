@@ -37,16 +37,6 @@ imagenes:
   - Magdeburg Landtag
   alt: Edificio del Parlamento regional de Sajonia-Anhalt en Magdeburgo
   pie: Imagen de archivo del Parlamento de Sajonia-Anhalt, en Magdeburgo.
-short:
-  archivo: 20261215-siegmund-anuncia-oficina-remigracion-sajonia-anhalt-gobernada-afd
-  duracion: 51.4
-  guion: Ulrich Siegmund, presidente de Sajonia-Anhalt, ha anunciado la creación de una oficina de coordinación para la remigración. La oficina estará en la Cancillería regional, bajo el control directo del presidente. Siegmund, de 36 años, es presidente del land desde hace una semana. Es el primer dirigente de un Gobierno regional de ultraderecha desde el fin de la Segunda Guerra Mundial. Gobierna en minoría y necesitará el apoyo de la Alianza Sahra Wagenknecht (BSW). La oficina coordinará a los ministerios regionales y supervisará la expulsión de extranjeros en situación irregular. Siegmund afirma que el programa identificará a los ilegales y combatirá la migración descontrolada. La oposición considera que la política perjudicará a la economía y a la sanidad.
-  creditos:
-  - 'Foto: El País (imagen de la fuente)'
-  - 'Foto: El Debate (imagen de la fuente)'
-  - 'Foto: Europa Press (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-15T22:41+01:00
 ---
 
 Ulrich Siegmund, presidente de Sajonia-Anhalt desde hace una semana, ha anunciado este martes la creación de una oficina de coordinación para la remigración en la Cancillería regional. Lo ha hecho en su primera declaración de Gobierno ante el Parlamento del land, en Magdeburgo. Según ha explicado, la oficina estará bajo su control directo y coordinará a los ministerios regionales.

@@ -21,6 +21,8 @@ vetadas:
     motivo: "Retrato de 1912 de otra persona; salía al buscar «Pablo Hernández de Cos» (exgobernador del Banco de España)."
 
 vetadas_web:
+  - clave: 42e7dc59b0e213db
+    motivo: "Foto de Expansión sin licencia para NewTimes (auditoría de licencias, 16/12/2026)."
   - clave: d21cc98075cc9802
     motivo: "Es solo un logo, no una foto de Alberto Núñez Feijóo; salía en las noticias con el pie «Imagen de archivo de Alberto Núñez Feijóo»."
 
@@ -45,11 +47,10 @@ personas:
 
   - nombre: Alberto Núñez Feijóo
     alias: ["alberto núñez feijóo", "alberto nuñez feijoo", "núñez feijóo", "nuñez feijoo", "feijóo", "feijoo"]
-    # Foto ya archivada en la web (/img/n/42e7dc59b0e213db-1200.jpg), de la noticia de Expansión
-    # del 8-12-2026; elegida por Jose. Misma URL = misma clave, así se reutiliza el original guardado.
-    url: "https://e00-xlk-ue-expansion.uecdn.es/uploads/2026/12/08/6b18674f981da.jpeg"
-    autor: Expansión
-    fuente: "https://www.expansion.com/economia/2026/12/08/feijoo-priorizara-perfiles-tecnicos-areas-economicas-futuro-gobierno.html"
+    # Auditoría de licencias (16/12/2026): la foto que elegió Jose el 13/12 era de Expansión, sin licencia
+    # para NewTimes (clave /img/n/42e7dc59b0e213db). Se sustituye por el retrato del Partido Popular en
+    # Commons, CC0 (dominio público), que sí se puede publicar.
+    commons: "File:Alberto Núñez Feijóo 2025a (cropped).jpg"
 
 # Igual que 'personas', pero para competiciones, lugares o temas.
 temas:

@@ -35,17 +35,6 @@ imagenes:
   - Recoletos Madrid
   alt: Paseo de Recoletos, en el centro de Madrid, con árboles y edificios a ambos lados
   pie: Imagen de archivo del paseo de Recoletos, por el que discurrió la marcha.
-short:
-  archivo: 20261215-docentes-madrilenos-mantienen-huelga-indefinida
-  duracion: 45.0
-  guion: Docentes en huelga indefinida han marchado por el centro de Madrid este martes. Protestan contra la infrafinanciación de la educación pública en los presupuestos regionales de 2027. La Delegación del Gobierno en Madrid cifra en 2.500 los participantes. El paro comenzó el 14 de octubre. Ya es la huelga educativa más larga de la historia de la región. La Consejería sostiene que el seguimiento no supera el 3 % del profesorado. Están convocados unos 65.000 docentes, que dan clase a más de 666.000 alumnos. El comité reclama reducir las horas lectivas, subir el sueldo 600 euros al mes y renovar los edificios.
-  creditos:
-  - 'Foto: laSexta (imagen de la fuente)'
-  - 'Foto: El País (imagen de la fuente)'
-  - 'Foto: El Debate (imagen de la fuente)'
-  - 'Foto: laSexta (imagen de la fuente)'
-  - Voz sintética Piper (davefx, CC0)
-  generado: 2026-12-15T16:41+01:00
 ---
 
 Docentes en huelga indefinida han marchado este martes por el centro de Madrid para protestar contra la infrafinanciación de la educación pública en los presupuestos regionales de 2027. La Delegación del Gobierno en Madrid cifra en 2.500 los participantes. La marcha partió de la Consejería de Educación, Ciencia y Universidades, recorrió el paseo de Recoletos y terminó ante la Consejería de Economía, Hacienda y Empleo, con una parada frente a la sede del PP, en la calle de Génova.

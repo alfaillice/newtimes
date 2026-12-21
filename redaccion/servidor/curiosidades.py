@@ -10,7 +10,7 @@ portada, a «Lo último», a la hemeroteca ni al RSS general. Cada ejecución:
   4. si pasa build.py --check, hace commit y push: el servidor publica en unos minutos.
 
 Uso: python3 redaccion/servidor/curiosidades.py [--max 3] [--canal 1] [--prueba]
-  --canal N  hasta N curiosidades de vídeos del canal de config/curiosidades.yaml, sin Shorts
+  --canal N  hasta N curiosidades de vídeos del canal de config/curiosidades.yaml, solo Shorts verificados
              y todavía sin artículo (--max 0 desactiva la búsqueda web)
   --prueba   escribe los archivos pero no hace commit ni push
 """
@@ -37,23 +37,23 @@ GUIA = """Guía de Curiosidades de NewTimes.news
 
 Curiosidades no es noticia. Cada artículo cuenta un hecho real, verificable y sorprendente, para lectores curiosos que vuelven por el gusto de aprender algo.
 
-1. Hecho real y comprobable: basta una fuente admitida y legible (criterio confirmado por JM Triviño el 07/12/2026). Cada dato del texto está en esa fuente; nada de rumores ni datos sin fuente. Si la propia fuente lo presenta como leyenda o tradición, se dice así.
+1. Hecho real y comprobable: exige dos orígenes informativos independientes, además del vídeo propio que inspira el tema. Cada dato del texto está en esa fuente; nada de rumores ni datos sin fuente. Si la propia fuente lo presenta como leyenda o tradición, se dice así.
 2. Sorpresa explicada: qué es, por qué ocurre y qué se sabe con seguridad.
 3. Alcance honesto: si es una hipótesis, un estudio concreto o un hallazgo preliminar, se dice.
 4. Sin actualidad: no empieces con «hoy» ni «esta semana» ni cites cifras de la última hora.
 5. Tono de divulgación, cercano y claro. El titular enseña el dato en 60 a 90 caracteres (máximo 100), sin comillas alrededor ni dos puntos de rótulo («La explosión de Tunguska: …»).
-6. Imágenes: dos como mínimo, de motivos distintos y relacionadas con el hecho; un vídeo si hay uno que muestre exactamente el hecho.
+6. Imágenes pertinentes con licencia comercial acreditada; si no hay foto adecuada, publica sin ella. Nunca viñetas automáticas. Un vídeo solo si corresponde exactamente al tema.
    Si la curiosidad nace de un vídeo del canal propio (Newtimes Files), ese vídeo se inserta, pero el texto se escribe solo con lo que confirman las fuentes oficiales o de archivo, nunca con el guion del vídeo.
 7. Nada de consejos médicos, ofertas ni contenido comercial.
 8. Ningún medio de comunicación nombrado en el texto; las fuentes van al final, con su enlace."""
 
 
-def publicados_recientes(n: int = 60) -> list:
+def publicados_recientes(n: int = 60, seccion: str = SECCION) -> list:
     """Títulos de las últimas curiosidades publicadas, para no repetir tema."""
     titulos = []
     for ruta in sorted((R.RAIZ / "content" / "es").rglob("*.md"), reverse=True):
         cabecera = ruta.read_text(encoding="utf-8")[:800]
-        if f"seccion: {SECCION}" not in cabecera:
+        if f"seccion: {seccion}" not in cabecera:
             continue
         for linea in cabecera.splitlines():
             if linea.startswith("titulo:"):
@@ -90,8 +90,7 @@ def claude_con_busqueda(sistema: str, usuario: str, max_tokens: int = 8000) -> s
     except OSError as e:
         raise R.Reintentar(f"API: {e}") from e
     uso = resp.get("usage", {})
-    R.GASTO["entrada"] += uso.get("input_tokens", 0)
-    R.GASTO["salida"] += uso.get("output_tokens", 0)
+    R.registrar_uso(uso, "curiosidades")
     if resp.get("stop_reason") not in ("end_turn", "stop_sequence", None):
         raise ValueError(f"respuesta incompleta de la API: {resp.get('stop_reason')}")
     return "".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text")
@@ -155,7 +154,7 @@ def insertable(vid: str) -> bool:
 
 
 def candidatas_canal(n: int) -> list:
-    """Hasta n vídeos del canal (sin Shorts) que aún no tienen artículo, cada uno con sus fuentes."""
+    """Hasta n vídeos del canal (solo Shorts verificados) que aún no tienen artículo, cada uno con sus fuentes."""
     cfg = (yaml.safe_load(CONFIG_CANAL.read_text(encoding="utf-8")) or {}).get("canal") or {}
     dias = int(cfg.get("dias", 0))   # 0: todos los vídeos del canal, sin límite de fecha
     limite = datetime.now(R.TZ) - timedelta(days=dias) if dias else datetime.min.replace(tzinfo=R.TZ)
@@ -163,13 +162,13 @@ def candidatas_canal(n: int) -> list:
     recientes = []
     try:
         recientes = [v for v in R.videos_canal({"nombre": cfg["nombre"], "canal": cfg["canal"],
-                                                "canal_id": cfg["canal_id"]})
+                                                "canal_id": cfg["canal_id"]}, modo="shorts")
                      if v["id"] not in ya and v["publicado"] >= limite]
     except Exception as e:  # noqa: BLE001
         R.log(f"AVISO no se pudo leer el canal de curiosidades: {e}")
     recientes.sort(key=lambda v: v["publicado"], reverse=True)
     candidatas = []
-    for v in recientes:
+    for v in recientes[:max(1, min(5, int(cfg.get("intentos", 3))))]:
         if len(candidatas) >= n:
             break
         if not insertable(v["id"]):
@@ -220,7 +219,7 @@ Sigue esta guía (manda sobre tu estilo):
 
 Usa ÚNICAMENTE los hechos de estas fuentes. No añadas ningún dato, cifra, nombre ni cita que no aparezca en ellas.
 Escribe con tus palabras y tu propia estructura. Citas literales: máximo dos, cortas, solo si están en la fuente.
-NUNCA nombres un medio de comunicación en el texto: las fuentes se listan aparte, al final.
+Evita menciones innecesarias a medios, pero atribuye citas, primicias y afirmaciones específicas de terceros; las fuentes oficiales se enlazan y la trazabilidad interna se conserva.
 El titular y la entradilla no afirman más que el cuerpo ni que las fuentes: sin precisiones de hora, lugar o resultado que no estén escritas en ellas.
 
 {bloque}
@@ -231,7 +230,7 @@ VÍDEOS DE YOUTUBE insertados en las fuentes (elige uno solo si muestra exactame
 Es la sección de entretenimiento de NewTimes.news, no de noticias: si la historia es una leyenda o un cuento popular,
 cuéntala como tal y di que es una leyenda; no inventes nombres, fechas, cifras ni citas que no estén en las fuentes.
 
-Imágenes: son obligatorias DOS búsquedas en Wikimedia Commons (en inglés, 2-5 palabras, de la más precisa a la más general),
+Imágenes: propón una o dos búsquedas específicas en Wikimedia Commons (en inglés, 2-5 palabras, de la más precisa a la más general),
 una para la foto principal y otra para una segunda foto de un motivo distinto relacionado con el hecho.
 
 Responde solo con este JSON:
@@ -241,7 +240,7 @@ Responde solo con este JSON:
  "video": "id de la lista de vídeos o vacío",
  "cuerpo": "texto en Markdown, 250-450 palabras, párrafos separados por línea en blanco"}}
 Si las fuentes no bastan para un artículo riguroso, responde {{"descartar": "motivo"}}."""
-    return sistema, usuario
+    return sistema + R.lecciones_calidad(agente), usuario
 
 
 def dos_imagenes(ruta: Path) -> bool:
@@ -250,35 +249,39 @@ def dos_imagenes(ruta: Path) -> bool:
     return bool(cabecera.get("imagen", {}).get("buscar")) and len(cabecera.get("imagenes") or []) >= 1
 
 
-def escribir(candidata: dict, agente: dict, ahora: datetime):
+def escribir(candidata: dict, agente: dict, ahora: datetime, seccion=SECCION):
     tema = str(candidata.get("tema", "")).strip()
     if not tema:
         return None
     fuentes = fuentes_legibles(candidata)
-    if not fuentes:   # entretenimiento: basta una fuente admitida y legible
-        R.log(f"descartada (sin fuente legible): {tema}")
+    if seccion == "loterias":
+        fuentes = [f for f in fuentes if R.CE.es_primaria(f["url"], R._admitidas()["fuertes"])]
+    if not any(R.CE.es_primaria(f["url"], R._admitidas()["fuertes"]) for f in fuentes):
+        R.log(f"descartada (sin documento original u oficial): {tema}")
+        return None
+    if len(fuentes) < max(2, R.FUENTES_MINIMAS):
+        R.log(f"descartada (sin suficientes fuentes legibles): {tema}")
         return None
     propio = candidata.get("video")   # vídeo del canal propio: se inserta y su descripción cuenta como fuente
-    extra = None
+    extra = {"origen_curiosidad": "propia"} if seccion == SECCION else {}
     if propio:
         texto = (f"Canal: {propio['artista']}\nTítulo del vídeo: {propio['titulo']}\n"
                  f"Publicado el {propio['publicado']:%d/%m/%Y}\n\nDescripción del vídeo:\n"
                  f"{propio['descripcion'] or '(sin descripción)'}")
         _TEXTOS_PROPIOS[propio["url"]] = texto
         fuentes.append({"medio": f"{propio['artista']} (canal propio en YouTube)", "titulo": propio["titulo"],
-                        "url": propio["url"], "texto": texto})
+                         "url": propio["url"], "texto": texto, "medio_propio": True})
         videos = []
-        extra = {"video": {"id": propio["id"], "autor": propio["artista"], "titulo": propio["titulo"]}}
+        extra = {"video": {"id": propio["id"], "autor": propio["artista"], "titulo": propio["titulo"]},
+                 "origen_curiosidad": "short-newtimesfiles", "origen_url": f"https://www.youtube.com/shorts/{propio['id']}"}
     else:
         videos = R.videos_fuentes(fuentes)
     sistema, usuario = prompts(agente, tema, fuentes, videos, ahora, propio)
+    if seccion == "loterias":
+        usuario += "\nPieza de servicio o historia documentada de la lotería: no actualidad, no recomendaciones de apuestas, estrategias, promesas de ganancias ni llamadas a jugar. Coteja los datos oficiales."
     # El mismo flujo que las noticias: texto, cifras frente a fuentes, verificación y build --check.
-    ruta = R._escribir({"seccion": SECCION, "destacado": False, "videos": videos},
+    ruta = R._escribir({"seccion": seccion, "destacado": False, "videos": videos},
                        agente, fuentes, sistema, usuario, ahora, extra=extra, entretenimiento=True)
-    if ruta and not dos_imagenes(R.RAIZ / ruta):
-        (R.RAIZ / ruta).unlink()
-        R.log(f"descartada (menos de dos imágenes): {tema}")
-        return None
     return ruta
 
 
@@ -298,7 +301,7 @@ def traducir(ruta_es: str, agente_en: dict, ahora: datetime):
         return None
     sistema = f"""You are {agente_en['nombre']}, author of the Curiosities section of NewTimes.news (English edition). Your style: {agente_en['estilo']}
 
-You translate and adapt the Spanish article below into British English for English-speaking readers. It must say exactly what the Spanish says: no new facts, figures, names or quotes, and the same sources. Keep dates and figures identical. Never name a media outlet in the text. Respond only with JSON."""
+You translate and adapt the Spanish article below into British English for English-speaking readers. It must say exactly what the Spanish says: no new facts, figures, names or quotes, and the same sources. Keep dates and figures identical. Preserve attribution of quotations and exclusive claims; avoid unnecessary outlet mentions. Respond only with JSON."""
     usuario = f"""ARTICLE (Spanish)
 Titular: {meta['titulo']}
 Entradilla: {meta.get('entradilla', '')}
@@ -315,9 +318,11 @@ Respond only with this JSON:
     if not d.get("titulo") or not d.get("cuerpo"):
         R.log("  versión inglesa sin titular o texto")
         return None
-    problemas = []   # entretenimiento: la versión inglesa no pasa la segunda lectura de las fuentes
-    if problemas:
-        R.log("  versión inglesa no verificada: " + "; ".join(problemas)[:300])
+    d["seccion"] = "curiosities"
+    control = R.verificar_editorial(d, fuentes, R.FUENTES_MINIMAS)
+    R._registrar_calidad(agente_en, d, control)
+    if control["problemas"] or control["revision_humana"]:
+        R.log("  versión inglesa no verificada: " + "; ".join(control["problemas"])[:300])
         return None
 
     def pie(texto_pie):
@@ -325,6 +330,8 @@ Respond only with this JSON:
         return texto_pie if texto_pie.startswith("File image") else "File image. " + texto_pie
 
     en = dict(meta)
+    en["fuentes"] = [{"medio": f["medio"], "titulo": f["titulo"], "url": f["url"], "rol": f["rol_editorial"]} for f in control["usadas"]]
+    en["control_editorial"] = {"version": 2, "grupos_evidencia": control["grupos"], "primarias": control["primarias"], "aporte": (control["aporte"] or {}).get("tipo"), "revisado_humano": False, "tipo": "editorial"}
     en.update({"titulo": d["titulo"].strip(), "entradilla": d.get("entradilla", "").strip(),
                "seccion": "curiosities", "agente": agente_en["slug"],
                "etiquetas": d.get("etiquetas") or meta.get("etiquetas") or []})
@@ -352,8 +359,10 @@ Respond only with this JSON:
     return str(ruta.relative_to(R.RAIZ))
 
 
-def publicar(rutas: list, ahora: datetime) -> None:
-    msg = f"Curiosidades {ahora:%Y-%m-%d}: {len(rutas) // 2} artículos en español e inglés (agente: {AGENTE}) [servidor]"
+def publicar(rutas: list, ahora: datetime, loteria: str | None = None) -> None:
+    msg = f"Secciones independientes {ahora:%Y-%m-%d}: {len(rutas) // 2} curiosidades ES/EN + {int(bool(loteria))} lotería de servicio [servidor]"
+    if loteria:
+        rutas = [*rutas, loteria]
     R.git("add", "--", *rutas)
     R.git("commit", "-q", "-m", msg)
     if R.git("push", "-q", "origin", "HEAD:main", ok=True).returncode:
@@ -385,40 +394,80 @@ def _escribir_pares(candidatas: list, tope: int, agente: dict, agente_en: dict) 
     return pares
 
 
+def cobertura_independiente_hoy(ahora):
+    n = {"canal": 0, "propia": 0, "loterias": 0}
+    ruta = R.RAIZ / "content/es" / ahora.strftime("%Y/%m/%d")
+    for p in ruta.glob("*.md"):
+        try:
+            meta = yaml.safe_load(p.read_text(encoding="utf-8").split("\n---", 1)[0][3:]) or {}
+            if meta.get("seccion") == "loterias":
+                n["loterias"] += 1
+            elif meta.get("seccion") == SECCION:
+                vid = meta.get("video") or {}
+                es_canal = meta.get("origen_curiosidad") == "short-newtimesfiles" or (isinstance(vid, dict) and "newtimesfiles" in str(vid.get("autor", "")).lower().replace(" ", ""))
+                n["canal" if es_canal else "propia"] += 1
+        except (OSError, ValueError, TypeError, yaml.YAMLError):
+            continue
+    return n
+
+
+def buscar_loterias_diaria():
+    ya = "\n".join(publicados_recientes(60, "loterias"))
+    usuario = f"""Busca dos propuestas de historia, patrimonio o funcionamiento administrativo de los sorteos en España,
+para una pieza informativa de Lucía Navarro. No noticias de última hora, no consejos de apuestas, no estrategias,
+no recomendación de jugar, ni promesas de ganancias. Evita temas ya publicados: {ya}.
+Cada propuesta debe tener al menos dos documentos independientes verificables (SELAE, BOE, archivos/bibliotecas
+nacionales, Ministerio de Hacienda u organismos oficiales admitidos). Nunca inventes URL ni afirmaciones.
+Devuelve solo JSON: {{"candidatas":[{{"tema":"hecho verificable","fuentes":[{{"medio":"organismo","url":"https://..."}}]}}]}}.
+Si no se sostiene, lista vacía."""
+    return R.extraer_json(claude_con_busqueda("Documentalista de servicio público de NewTimes; responde JSON estricto.", usuario)).get("candidatas") or []
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Escribe y publica curiosidades en español e inglés (sin pasar por la redacción de noticias).")
-    ap.add_argument("--max", type=int, default=3, help="curiosidades por ejecución (cada una en dos idiomas)")
-    ap.add_argument("--canal", type=int, default=0,
-                    help="curiosidades de vídeos recientes de los canales propios (config/curiosidades.yaml)")
+    ap = argparse.ArgumentParser(description="Curiosidades ES/EN y contenido diario de servicio de loterías.")
+    ap.add_argument("--max", type=int, default=1, help="curiosidad propia; el catálogo limita a una diaria")
+    ap.add_argument("--canal", type=int, default=1, help="Shorts del canal propio; el catálogo limita a uno diario")
+    ap.add_argument("--solo-canal", action="store_true", help="solo el Short, sin curiosidad propia ni pieza de loterías")
     ap.add_argument("--prueba", action="store_true", help="no hace commit ni push")
     a = ap.parse_args()
     ahora = datetime.now(R.TZ)
     config = yaml.safe_load((R.RAIZ / "config/agentes.yaml").read_text(encoding="utf-8"))
+    politica = yaml.safe_load(CONFIG_CANAL.read_text(encoding="utf-8")) or {}
     agente = next(x for x in config["es"] if x["slug"] == AGENTE)
     agente_en = next(x for x in config["en"] if x["slug"] == AGENTE)
-    # La sección de curiosidades sigue igual: la búsqueda web tiene siempre su cupo (--max).
-    # Los vídeos del canal propio (--canal) son una curiosidad extra por ejecución, aparte.
-    canal = []
-    if a.canal:
+    hoy = cobertura_independiente_hoy(ahora)
+    cupo_canal = max(0, min(1, a.canal, int(politica.get("canal", {}).get("maximo", 1))) - hoy["canal"])
+    # El temporizador instalado pasa --max 0 --canal 10: la política diaria prevalece sin reiniciar systemd.
+    cupo_propio = 0 if a.solo_canal else max(0, min(1, max(a.max, int(a.canal > 0)), int(politica.get("propias_diarias", 1))) - hoy["propia"])
+    pares = []
+    if cupo_canal:
         try:
-            canal = candidatas_canal(a.canal)
-        except Exception as e:  # noqa: BLE001
-            R.log(f"no se pudieron preparar los vídeos del canal propio: {e}")
-    web = []
-    if a.max > 0:
-        try:
-            web = buscar_candidatas(a.max, publicados_recientes())
+            pares += _escribir_pares(candidatas_canal(2), cupo_canal, agente, agente_en)
         except (R.ErrorAPI, R.Reintentar, ValueError) as e:
-            R.log(f"no se pudo buscar candidatas: {e}")
-    pares = (_escribir_pares(canal, a.canal, agente, agente_en)
-             + _escribir_pares(web, a.max, agente, agente_en))
+            R.log(f"no se pudieron preparar Shorts del canal: {e}")
+    if cupo_propio:
+        try:
+            pares += _escribir_pares(buscar_candidatas(1, publicados_recientes()), cupo_propio, agente, agente_en)
+        except (R.ErrorAPI, R.Reintentar, ValueError) as e:
+            R.log(f"no se pudieron preparar curiosidades propias: {e}")
+    loteria = None
+    if not a.solo_canal and hoy["loterias"] < min(1, int(politica.get("loterias_diarias", 1))):
+        lucia = next(x for x in config["es"] if x["slug"] == "lucia-navarro")
+        try:
+            for candidata in buscar_loterias_diaria()[:2]:
+                loteria = escribir(candidata, lucia, datetime.now(R.TZ), seccion="loterias")
+                if loteria:
+                    break
+        except (R.ErrorAPI, R.Reintentar, ValueError) as e:
+            R.log(f"no se pudo preparar la pieza de lotería: {e}")
     R.informar_gasto()
-    if not pares or a.prueba:
-        R.log(f"{len(pares)} curiosidades escritas en español e inglés" + (" (modo prueba, sin commit)" if a.prueba else ""))
+    if not (pares or loteria) or a.prueba:
+        R.log(f"{len(pares)} curiosidades ES/EN y {int(bool(loteria))} piezas de lotería escritas; sin commit")
         return
-    publicar([r for par in pares for r in par], ahora)
-    R.log(f"Publicadas {len(pares)} curiosidades en español e inglés")
+    publicar([r for par in pares for r in par], ahora, loteria)
+    R.log(f"Publicadas {len(pares)} curiosidades ES/EN y {int(bool(loteria))} piezas de lotería")
 
 
 if __name__ == "__main__":
     main()
+

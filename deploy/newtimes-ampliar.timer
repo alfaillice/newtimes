@@ -1,8 +1,8 @@
 [Unit]
-Description=NewTimes.news: ampliación diaria de noticias sin indexar (madrugada, fuera de los turnos)
+Description=NewTimes.news: ampliación incremental de noticias sin indexar
 
 [Timer]
-OnCalendar=*-*-* 04:40:00 Europe/Madrid
+OnCalendar=*-*-* 00..23/4:05:00 Europe/Madrid
 Persistent=true
 
 [Install]

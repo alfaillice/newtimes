@@ -1,0 +1,18 @@
+seccion: deportes
+tema: 'Sorteo de los octavos de final de la Copa del Rey: emparejamientos de los grandes. Da los cruces tal como figuran en las fuentes; las fechas solo si las dan. Solo con lo que digan las fuentes: sin horas, sin lugares que no figuren en ellas, sin añadir contexto que las fuentes no den y sin alterar las citas.'
+destacado: false
+fuentes:
+- medio: Europa Press
+  titulo: Sporting-Barça, Europa-Real Madrid, Majadahonda-Atlético y Antequera-Real Sociedad, en octavos de Copa
+  url: https://www.europapress.es/deportes/futbol-00162/noticia-sporting-barca-europa-real-madrid-majadahonda-atletico-antequera-real-sociedad-octavos-copa-20261218133404.html
+- medio: Mundo Deportivo
+  titulo: Así quedan los octavos de la Copa, con un Sporting-Barça y un Europa-Real Madrid
+  url: https://www.mundodeportivo.com/futbol/copa-del-rey/20261218/1004264546/asi-quedan-octavos-final-copa-rey-europa-barca-albacete-real-madrid.html
+- medio: El Mundo
+  titulo: Europa - Real Madrid, Sporting de Gijón - Barça y Rayo Majadahonda - Atlético en los octavos de la Copa del Rey
+  url: https://www.elmundo.es/deportes/futbol/copa-del-rey/2026/12/18/6b2529a3fc6c83994e8b45ba.html
+- medio: La Vanguardia
+  titulo: Al Barça le toca el Sporting y el Europa se las verá con el Madrid en la Copa cien años después
+  url: https://www.lavanguardia.com/deportes/futbol/20261218/11712016/europa.html
+motivo: 'cifras que no están en las fuentes: 1993'
+descartado: '2026-12-18T15:15:42+01:00'

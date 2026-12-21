@@ -1,1 +1,56 @@
-{}
+{
+ "espana": {
+  "archivo": "File:Gran Via, Madrid 2021-01-08 - 50852667698.jpg",
+  "autor": "Nicolas Vigier",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File%3AGran_Via%2C_Madrid_2021-01-08_-_50852667698.jpg"
+ },
+ "internacional": {
+  "archivo": "File:Brussels-Berlaymont building (1).jpg",
+  "autor": "Romaine",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File%3ABrussels-Berlaymont_building_%281%29.jpg"
+ },
+ "economia": {
+  "archivo": "File:Canary Wharf skyline in September 2025.png",
+  "autor": "Azurevanilla ash",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File%3ACanary_Wharf_skyline_in_September_2025.png"
+ },
+ "sociedad": {
+  "archivo": "File:Madrid (2019-10) - 50654214692.jpg",
+  "autor": "Nicolas Vigier",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File%3AMadrid_%282019-10%29_-_50654214692.jpg"
+ },
+ "ciencia-salud": {
+  "archivo": "File:View of scientist looking at a Surveyor III components with a microscope in a Lunar Receiving Laboratory sterile vacuum cabinet (s70-22401).jpg",
+  "autor": "NASA",
+  "licencia": "Dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File%3AView_of_scientist_looking_at_a_Surveyor_III_components_with_a_microscope_in_a_Lunar_Receiving_Laboratory_sterile_vacuum_cabinet_%28s70-22401%29.jpg"
+ },
+ "tecnologia": {
+  "archivo": "File:Laptop and a mug (Unsplash).jpg",
+  "autor": "Ryan Riggins ryan_riggins",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File%3ALaptop_and_a_mug_%28Unsplash%29.jpg"
+ },
+ "cultura": {
+  "archivo": "File:Teatro Real Madrid auditorium detail.jpg",
+  "autor": "Andreas Praefcke",
+  "licencia": "CC BY 2.5",
+  "url": "https://commons.wikimedia.org/wiki/File:Teatro_Real_Madrid_auditorium_detail.jpg"
+ },
+ "deportes": {
+  "archivo": "File:-2009-04-18 Camp Nou stadium, Barcalona, Spain (1).JPG",
+  "autor": "Kolforn",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:-2009-04-18_Camp_Nou_stadium,_Barcalona,_Spain_(1).JPG"
+ },
+ "curiosidades": {
+  "archivo": "File:Berber guide walking the dunes of the Sahara - Morocco.jpg",
+  "autor": "Mustang Joe",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Berber_guide_walking_the_dunes_of_the_Sahara_-_Morocco.jpg"
+ }
+}
