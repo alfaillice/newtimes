@@ -57,3 +57,11 @@ def test_euros():
     assert especiales.euros(400000) == "400.000 €"
     assert especiales.euros(960) == "960 €"
     assert especiales.euros(12.5) == "12,50 €"
+
+
+def test_lee_pagina_combinacionganadora_durante_el_sorteo():
+    """Página guardada el 22/12/2026 a las 10:00: aún sin Gordo y con tres quintos."""
+    html = (RAIZ / "tests" / "selae" / "navidad-en-curso.html").read_text(encoding="utf-8")
+    r = loteria.leer_html(html)
+    assert r["primero"] == "" and r["quintos"] == ["46081", "80438", "94529"]
+    assert r["pedrea"] == [] and r["cuartos"] == []

@@ -48,9 +48,31 @@ def urls_selae(fecha: date) -> list[str]:
             f"&fechaInicioInclusiva={d}&fechaFinInclusiva={d}"]
 
 
+# SELAE responde 403 a nuestro servidor; la página pública de combinacionganadora.com (fuente elegida
+# por Jose para la sección Loterías) da los premios mayores en cuanto salen del bombo.
+URL_CG = "https://www.combinacionganadora.com/loteria-navidad/"
+
+
 def descargar(url: str) -> object:
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-        return json.loads(r.read(20_000_000))
+        cuerpo = r.read(20_000_000)
+    return cuerpo.decode("utf-8", "replace") if url == URL_CG else json.loads(cuerpo)
+
+
+def leer_html(h: str) -> dict:
+    """Premios de la página de combinacionganadora.com: bloques <dl class="numbers plain"> con su título
+    («Primer premio», «Cuartos premios», «Quintos premios»…) y los números («46.081»); «?????» = aún no ha salido."""
+    h = re.sub(r"<script.*?</script>|<style.*?</style>", "", h, flags=re.S | re.I)
+    datos: dict = {}
+    for dl in re.findall(r'<dl class="numbers plain"[^>]*>(.*?)</dl>', h, flags=re.S):
+        dt = re.search(r"<dt[^>]*>(.*?)</dt>", dl, flags=re.S)
+        dd = re.search(r"<dd[^>]*>(.*)</dd>", dl, flags=re.S)
+        if not dt or not dd:
+            continue
+        nums = [re.sub(r"\D", "", x) for x in re.findall(r"\d{2}\.?\d{3}", re.sub(r"<[^>]+>", " ", dd.group(1)))]
+        if nums:
+            datos.setdefault(re.sub(r"<[^>]+>|\s+", " ", dt.group(1)).strip(), []).extend(nums)
+    return leer(datos)
 
 
 def _numero(v, enteros: bool = False) -> str:
@@ -175,14 +197,18 @@ def main() -> int:
     ahora = datetime.now(TZ)
     reciente = cache.exists() and time.time() - cache.stat().st_mtime < 240
     if a.archivo or (toca_descargar(cfg, ahora, res, a.forzar) and not reciente and not completo(res)):
-        fuentes = [a.archivo] if a.archivo else urls_selae(date.fromisoformat(str(cfg["fecha"])))
+        fuentes = [a.archivo] if a.archivo else [URL_CG, *urls_selae(date.fromisoformat(str(cfg["fecha"])))]
         for url in fuentes:
             try:
-                datos = json.loads(Path(url).read_text(encoding="utf-8")) if a.archivo else descargar(url)
+                if a.archivo:
+                    texto = Path(url).read_text(encoding="utf-8")
+                    datos = texto if url.endswith(".html") else json.loads(texto)
+                else:
+                    datos = descargar(url)
             except Exception as e:  # la web sigue con lo que tenga; se reintenta en 5 minutos
                 log(f"no se pudo leer {url}: {e}")
                 continue
-            leido = leer(datos)
+            leido = leer_html(datos) if isinstance(datos, str) else leer(datos)
             log(f"leídos {tamano(leido)} números de {url}")
             res = mezclar(res, leido)
         guardado = {"anio": cfg["anio"], "resultados": res}
